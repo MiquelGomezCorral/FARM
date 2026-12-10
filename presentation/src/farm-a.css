@@ -1,0 +1,362 @@
+/* Slides of the part "farm-a" (7 to 11). Loaded after deck.css. */
+
+/* ======================================================================================================
+   THE CHAIN OF BOXES: FARM seen from above. Drawn here on slides 7, 8, 10 and 11; part "farm-b" draws
+   slides 12 and 14 with the same boxes, so use these rules and add none of your own for the boxes.
+   Light look: soft boxes, thin arrows, nothing bold.
+
+   <div class="chain">                              one row of boxes joined by arrows, left aligned
+     <div class="item first" style="--bw:260px">    one box (--bw: its width in px); "first" = no arrow in front
+       <div class="box data"><span class="in">Task</span></div>
+     </div>
+     <div class="item" style="--bw:150px">          every other item: the arrow that comes into the box, then the box
+       <span class="link"></span>
+       <div class="box tool"><span class="in">NL2LTL<br>(IBM)</span></div>
+       <span class="step">Step 1</span>             optional small label under the box (part colour)
+     </div>
+   </div>
+
+   Kinds of box:  "data"  grey: what is handed on (a task, formulas, an RM)
+                  "tool"  white: a tool that already exists
+                  add "ours" for what FARM adds (part colour) or "off" for the grey dashed "not ready" RM.
+   Other: class "link ours" is an arrow in the part colour; --bh sets the height of the boxes (default 96px),
+   --lw the length of an arrow (default 30px); class "small" on .chain is the compact row (22px text, 64px
+   boxes). The text of a box is 24px (22px in the compact row): never smaller.
+
+   Gaining a box: give the item class="fragment custom" and data-fragment-index="N" (keep "custom": it stops
+   reveal from hiding the item). On click N the item grows in from nothing, its arrow draws itself from its
+   start to its head, and box and arrow settle from the part colour to their own look. Items of one click can
+   come one after the other: give each style="--i:0", "--i:1", ...
+   ====================================================================================================== */
+.chain { --lw: 30px; --bh: 96px; display: flex; align-items: center; justify-content: flex-start; min-height: var(--bh); }
+.chain.small { --bh: 64px; }
+.chain .item { position: relative; flex: none; display: flex; align-items: center; width: calc(var(--bw) + var(--lw)); }
+.chain .item.first { width: var(--bw); }
+.chain .box { box-sizing: border-box; flex: none; display: flex; align-items: center; justify-content: center; width: var(--bw); height: var(--bh); padding: 6px 8px; border: 1.3px solid #bcbcbc; border-radius: 12px; background: #fff; overflow: hidden; color: #262626; text-align: center; font: 24px/1.15 var(--math); transition: width 0.9s ease-in-out, height 0.7s ease-in-out, font-size 0.7s ease-in-out, background-color 0.6s ease-in-out, border-color 0.6s ease-in-out, color 0.6s ease-in-out; }
+.chain.small .box { padding: 4px 6px; font-size: 22px; }
+.chain .box.data { border-color: #cdcdcd; background: #f4f4f4; }
+.chain .box.tool { border-color: #b4b4b4; background: #fff; }
+.chain .box.ours { border: 1.6px solid var(--part); background: color-mix(in srgb, var(--part) 8%, #fff); }
+.chain .box.off { border: 1.3px dashed #bdbdbd; background: #fafafa; color: #8a8a8a; }
+/* Kinds of blocks, in the colours of the thesis figures (farmText, farmLLM, farmTool, farmItem, farmRM, farmFinal).
+   "multi" draws a block as a stack of three, because there is one per clause. "added" outlines what FARM adds. */
+.reveal { --final: #b3ffb3; }
+.chain .box:is(.k-text, .k-llm, .k-tool, .k-items, .k-rm, .k-final) { border-color: var(--kline); background: var(--kfill); }
+.chain .box.k-text { --kfill: var(--text-data); --kline: #a9a9a9; }
+.chain .box.k-llm { --kfill: var(--llm); --kline: #a886a8; }
+.chain .box.k-tool { --kfill: var(--tool); --kline: #9797c9; }
+.chain .box.k-items { --kfill: var(--item); --kline: #c9a26f; }
+.chain .box.k-rm { --kfill: var(--rm-data); --kline: #7fbcbc; }
+.chain .box.k-final { --kfill: var(--final); --kline: #6fb36f; }
+/* The stack stays inside the width of the item, so the next arrow starts at its edge and a growing item does not cut it. */
+.chain .box.multi { width: calc(var(--bw) - 10px); margin-right: 10px; box-shadow: 5px 5px 0 -1.3px var(--kfill), 5px 5px 0 0 var(--kline), 10px 10px 0 -1.3px var(--kfill), 10px 10px 0 0 var(--kline); }
+.chain .box.added { border: 2px solid var(--part); }
+.chain .step { position: absolute; left: var(--lw); top: calc(50% + var(--bh) / 2 + 8px); width: var(--bw); color: var(--part); text-align: center; font: 600 22px/1.2 var(--font-text); transition: opacity 0.6s ease-in-out; }
+.chain .item.first .step { left: 0; }
+
+/* The arrow: a thin line that stops at the base of its head, and the head. (.arr is the same arrow in a plain row.) */
+:is(.chain, .arr) .link { position: relative; flex: none; width: var(--lw); height: 11px; color: #9c9c9c; transition: color 0.6s ease-in-out; }
+:is(.chain, .arr) .link::before { content: ""; position: absolute; left: 0; right: 8px; top: 5px; height: 1.4px; background: currentColor; transform-origin: left center; }
+:is(.chain, .arr) .link::after { content: ""; position: absolute; right: 0; top: 0; width: 9px; height: 11px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); transform-origin: left center; }
+:is(.chain, .arr) .link.ours { color: var(--part); }
+
+/* Growing items. "custom" keeps reveal's own hiding off, so these rules own the whole look. */
+.chain .item.fragment { overflow-x: clip; width: 0; opacity: 0; visibility: visible; transition: width 0.9s ease-in-out calc(var(--i, 0) * 0.4s), opacity 0.6s ease-in-out calc(0.1s + var(--i, 0) * 0.4s); }
+.chain .item.fragment.visible { width: calc(var(--bw) + var(--lw)); opacity: 1; }
+
+/* What the item gains: the arrow draws in, then its head appears. The box keeps the fill of its kind. */
+@keyframes chain-line { from { transform: scaleX(0); } }
+@keyframes chain-head { from { opacity: 0; transform: scale(0.3); } }
+.chain .item.fragment.visible .link::before { animation: chain-line 0.5s ease-out calc(0.1s + var(--i, 0) * 0.4s) backwards; }
+.chain .item.fragment.visible .link::after { animation: chain-head 0.25s ease-out calc(0.6s + var(--i, 0) * 0.4s) backwards; }
+
+/* ---- Pieces shared by slides 7 to 11 */
+.chain .in sub { font-size: 0.7em; line-height: 0; vertical-align: -0.28em; }
+.chain .in.big { font-size: 32px; letter-spacing: 0.02em; }
+.goal-text, .g { color: var(--goal); }
+.key-text, .k { color: var(--key); }
+.ex-label { color: var(--muted); font: 600 22px/1.2 var(--font-text); }
+
+/* On slides 7 to 11 the chain sits in the middle and grows to both sides. */
+:is(.farm-intro, .step1, .auto1, .auto2) .chain { justify-content: center; }
+
+/* A bracket with its name over the boxes of one tool; it follows them when they move. */
+.chain .group { position: relative; display: flex; flex: none; align-items: center; }
+.chain .group::before { content: ""; position: absolute; left: var(--lw); right: 0; top: -14px; height: 9px; border: 1.3px solid #a9a9a9; border-bottom: 0; }
+.chain .group::after { content: attr(data-label); position: absolute; left: var(--lw); right: 0; top: -40px; color: var(--muted); font: 600 22px/1.2 var(--font-text); text-align: center; white-space: nowrap; }
+
+/* One line of text that is replaced by the next one: .caps holds them stacked; the base one is always there,
+   each fragment one covers the one before it. */
+.caps { display: grid; }
+.caps > .cap { grid-area: 1 / 1; font-size: 26px; line-height: 1.3; transition: opacity 0.5s ease-in-out; }
+.reveal .caps > .cap { margin: 0; }
+.reveal .caps > .cap.visible { transition-delay: 0.3s; }
+.reveal .caps > .cap:has(~ .cap.visible) { opacity: 0; visibility: hidden; transition-delay: 0s; }
+
+/* ======================================================================================================
+   7: FARM seen from above. Task and RM stay; FARM gives its place to the two tools that exist; then what
+   FARM adds comes in at both ends; last, the Critic's line returns below.
+   ====================================================================================================== */
+.farm-intro .chain:not(.critic-block) { --lw: 38px; height: 96px; margin-top: 96px; }
+
+/* "mid" is as wide as what it shows; its middle does not move when it widens, so neither does what is in it. */
+.farm-intro .mid { position: relative; flex: none; width: 278px; height: var(--bh); transition: width 0.8s ease-in-out 0.3s; }
+.farm-intro:has([data-st="1"].visible) .mid { width: 478px; transition-delay: 0s; }
+.farm-intro .chain .mid .whole { position: absolute; left: calc(50% - 139px); top: 0; transition: opacity 0.5s ease-in-out 0.6s; }
+.farm-intro:has([data-st="1"].visible) .chain .mid .whole { opacity: 0; transition-delay: 0s; }
+.farm-intro .parts { position: absolute; left: calc(50% - 239px); top: 0; display: flex; width: 478px; height: 100%; align-items: center; }
+
+/* The three tools come in reading order: the arrow, then its box. */
+.farm-intro .parts .link::before { transform: scaleX(0); transition: transform 0.25s ease-in-out; }
+.farm-intro .parts .link::after { opacity: 0; transition: opacity 0.2s ease-in-out; }
+.farm-intro .parts .box { opacity: 0; transition: opacity 0.3s ease-in-out; }
+.farm-intro:has([data-st="1"].visible) .parts .link::before { transform: none; transition: transform 0.35s ease-out calc(0.6s + var(--i) * 0.45s); }
+.farm-intro:has([data-st="1"].visible) .parts .link::after { opacity: 1; transition: opacity 0.15s linear calc(0.9s + var(--i) * 0.45s); }
+.farm-intro:has([data-st="1"].visible) .parts .box { opacity: 1; transition: opacity 0.5s ease-in-out calc(0.9s + var(--i) * 0.45s); }
+
+.farm-intro .rm1 .box { position: relative; overflow: visible; }
+.farm-intro .rm1 .box::after { content: ""; position: absolute; inset: -2px; border: 2px dashed #3f7f7f; border-radius: 12px; opacity: 0; transition: opacity 0.6s ease-in-out; }
+.farm-intro:has([data-st="2"].visible) .rm1 .box { border-color: transparent; }
+.farm-intro:has([data-st="2"].visible) .rm1 .box::after { opacity: 1; }
+.farm-intro .rm1 .nrt { position: absolute; left: var(--lw); bottom: calc(50% + var(--bh) / 2 + 10px); display: flex; width: var(--bw); justify-content: center; opacity: 0; color: #666; font: italic 22px/1.2 var(--font-text); white-space: nowrap; transition: opacity 0.4s ease-in-out; }
+.farm-intro:has([data-st="2"].visible) .rm1 .nrt { opacity: 1; transition: opacity 0.7s ease-in-out 0.3s; }
+
+.farm-intro .chain:not(.critic-block) .step { opacity: 0; }
+.farm-intro:has([data-st="3"].visible) .chain:not(.critic-block) .step { opacity: 1; transition: opacity 0.6s ease-in-out 0.9s; }
+
+/* The Critic: its line leaves the final RM, passes through the block and returns into NL2LTL. */
+.farm-intro .loop { position: relative; height: 160px; }
+.reveal .farm-intro svg.loop-svg { width: 1140px; height: 160px; margin: 0; }
+.loop-svg .draw { fill: none; stroke: var(--part); stroke-width: 1.8; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: opacity 0.4s ease-in-out, stroke-dashoffset 0s linear 0.4s; }
+.farm-intro:has([data-st="4"].visible) .loop-svg .draw { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset 0.8s ease-in-out, opacity 0.1s linear; }
+.farm-intro:has([data-st="4"].visible) .loop-svg .draw.d2 { transition-delay: 1.2s; }
+.loop-svg .head { fill: var(--part); opacity: 0; transition: opacity 0.4s ease-in-out; }
+.farm-intro:has([data-st="4"].visible) .loop-svg .head { opacity: 1; transition: opacity 0.3s ease-in-out 0.7s; }
+.farm-intro:has([data-st="4"].visible) .loop-svg .head.h2 { transition-delay: 1.9s; }
+.farm-intro .critic-block { --bh: 64px; position: absolute; left: 505px; top: 53px; width: 140px; opacity: 0; transition: opacity 0.4s ease-in-out; }
+.farm-intro:has([data-st="4"].visible) .critic-block { opacity: 1; transition: opacity 0.6s ease-in-out 0.6s; }
+
+.reveal .farm-intro .pts { width: fit-content; margin: 10px auto 0; text-align: left; } /* ends above the reference line */
+.farm-intro .pts li { position: relative; padding-left: 32px; font-size: 28px; line-height: 1.38; }
+.farm-intro .pts li::before { content: ""; position: absolute; left: 4px; top: 0.6em; width: 10px; height: 10px; border-radius: 50%; background: var(--part); }
+.reveal .farm-intro .pts li.fragment { transition: opacity 0.6s ease-in-out, visibility 0.6s; }
+.reveal .farm-intro .pts li.fragment.visible { transition-delay: 0.3s; }
+
+/* ======================================================================================================
+   8, 10 and 11: the tool's own diagram, then our additions in the part colour. When the example comes in,
+   the diagram shrinks and moves to the top and stays in view.
+   ====================================================================================================== */
+.caps.lead { margin-top: 8px; }
+.diagram { --dbh: 96px; position: relative; margin-top: 46px; padding-top: 42px; transform-origin: 50% 0; transition: margin-top 0.7s ease-in-out, transform 0.7s ease-in-out; }
+/* Alone, before the first click of 8 and before the example of 10, the chain is bigger and sits lower, in the room
+   the later clicks need; the click that brings the example shrinks it and takes it to the top. */
+.step1:not(:has(.ex-line.visible)) .diagram { transform: translateY(110px) scale(1.15); }
+.auto1:not(:has([data-st="2"].visible)) .diagram { transform: translateY(110px) scale(1.25); }
+.diagram .chain { --bh: var(--dbh); transition: min-height 0.7s ease-in-out; }
+.step1:has(.ex-line.visible) .diagram,
+.auto1:has([data-st="2"].visible) .diagram,
+.auto2 .diagram { --dbh: 64px; margin-top: 0; }
+.step1:has(.ex-line.visible) .diagram .box,
+.auto1:has([data-st="2"].visible) .diagram .box,
+.auto2 .diagram .box { padding: 4px 6px; font-size: 22px; }
+/* 10 and 11 need the room below, and share one place for the chain. */
+.auto1:has([data-st="2"].visible) .diagram,
+.auto2 .diagram { margin-top: -4px; }
+
+/* What FARM adds to Step 1, drawn under the Generator and the clauses: a page of dotted skeleton text enters
+   the Generator, a priority enters the clauses. The outline draws itself, then the text and the heads fade in. */
+.reveal .diagram svg.adds { width: 1140px; height: 130px; margin: 0; opacity: 0; visibility: visible; transition: opacity 0.4s ease-in-out; }
+.reveal .diagram svg.adds.visible { opacity: 1; }
+.adds .draw { fill: none; stroke: var(--part); stroke-width: 1.6; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1s ease-in-out; }
+.adds.visible .draw { stroke-dashoffset: 0; }
+.adds .draw.d2 { transition-delay: 0.9s; }
+.adds .draw.d3 { transition-delay: 1.9s; }
+.adds .fade { opacity: 0; transition: opacity 0.6s ease-in-out; }
+.adds.visible .fade { opacity: 1; transition-delay: 0.5s; }
+.adds.visible .fade.late { transition-delay: 1.6s; }
+.adds.visible .fade.later { transition-delay: 2.1s; }
+.adds text.head { font-weight: 400; fill: #4a4a4a; }
+.adds text.ours-text { fill: var(--part); font-weight: 600; }
+.adds .ours-fill { fill: var(--part); stroke: none; }
+.adds .rule { fill: none; stroke: color-mix(in srgb, var(--part) 40%, #fff); stroke-width: 1.2; }
+.adds .dots { fill: none; stroke: #bdbdbd; stroke-width: 3.6; stroke-linecap: round; stroke-dasharray: 0 7; }
+
+/* ---- 8: the example with a recording of its environment, then the templates under the example, then the example's
+   clauses in place of the templates, last what FARM adds. The example line stays from its click on. */
+.s1-body { margin-top: 10px; transition: transform 0.6s ease-in-out; }
+/* The templates and the clauses never share the slide with what FARM adds under the chain, so they use that room;
+   at the last click the example and its clauses move back down while the additions are drawn. */
+.step1:has(.v-table.visible):not(:has(.adds.visible)) .s1-body { transform: translateY(-76px); }
+.s1-views { display: grid; }
+.s1-views > .view { grid-area: 1 / 1; opacity: 0; visibility: visible; transition: opacity 0.5s ease-in-out; }
+.s1-views > .view.visible { opacity: 1; transition-delay: 0.35s; }
+.s1-views > .view:has(~ .view.visible) { opacity: 0; visibility: hidden; transition: opacity 0.3s ease-in-out, visibility 0s 0.3s; }
+.reveal table.tmpl { width: 100%; margin: 0; font-size: 26px; }
+.reveal table.tmpl th, .reveal table.tmpl td { padding: 6px 16px; }
+.reveal table.tmpl thead th { text-align: left; font-size: 24px; }
+.tmpl td:first-child { font-weight: 600; }
+/* Every template is drawn alike; the last row just says there are more. */
+.tmpl tr.more td { color: var(--muted); font-weight: 400; }
+.reveal .tmpl-note { margin-top: 6px; color: var(--muted); font-size: 22px; }
+
+.v-example .x { opacity: 0; transition: opacity 0.6s ease-in-out calc(0.5s + var(--d, 0) * 0.45s); }
+.v-example.visible .x { opacity: 1; }
+.reveal .ex-line { margin: 0 0 10px; font-size: 28px; }
+/* The example line and the recording come in once the diagram has shrunk */
+.reveal .slides section.step1 .ex-line { transition: opacity 0.6s ease-in-out; }
+.reveal .slides section.step1 .ex-line.visible { transition-delay: 0.5s; }
+.s1-views > .clip.visible { transition-delay: 0.95s; }
+.ex-line .ex-label { font-size: 28px; }
+.reveal .s1-views .clip { justify-self: start; width: 290px; margin: 0; text-align: left; }
+.reveal .s1-views .clip video { display: block; width: 224px; height: 224px; margin: 0; border: 1.5px solid #bbb; border-radius: 4px; }
+.s1-views .clip figcaption { margin-top: 6px; color: var(--muted); font-size: 22px; line-height: 1.2; }
+.reveal table.ex-table { width: 100%; margin: 0; font-size: 26px; }
+.reveal table.ex-table th, .reveal table.ex-table td { padding: 20px 14px; text-align: left; vertical-align: middle; }
+.reveal table.ex-table th { font-size: 24px; }
+.ex-table td.clause, .ex-table td.formula { font-family: var(--math); white-space: nowrap; }
+.ex-table code { font-size: 24px; }
+.pill { display: inline-block; width: 68px; margin-left: 12px; border-radius: 999px; background: var(--part); color: #fff; font: 600 22px/1.3 var(--font-text); text-align: center; opacity: 0; transition: opacity 0.5s ease-in-out; }
+.reveal .slides .pill.visible { opacity: 1; transition-delay: calc(2.5s + var(--d, 0) * 0.45s); }
+/* The same pill, always there, after a caption on slides 10 and 11 ("Hard" after Existence, "Soft" after Absence). It is
+   22px high and its negative margins keep it out of the line, so a caption keeps its place and its neighbours' gaps. */
+.pill.fixed { position: relative; top: -1px; height: 22px; margin: -6px 0 -6px 12px; line-height: 22px; vertical-align: middle; opacity: 1; transition: none; }
+.fcard { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 5px 12px; border: 1.3px solid #c9c9c9; border-radius: 10px; color: #262626; font: 24px/1.2 var(--math); white-space: nowrap; }
+.fcard.g { border-color: color-mix(in srgb, var(--goal) 45%, #fff); background: color-mix(in srgb, var(--goal) 5%, #fff); }
+.fcard.k { border-color: color-mix(in srgb, var(--key) 45%, #fff); background: color-mix(in srgb, var(--key) 6%, #fff); }
+.fcard code { font-size: 22px; }
+.arr { --lw: 84px; position: relative; display: flex; align-items: center; justify-content: center; height: 62px; }
+.arr .al { position: absolute; left: 0; right: 0; top: -2px; text-align: center; color: var(--muted); font: 22px/1.2 var(--font-text); }
+
+/* ---- 9: hard and soft */
+:is(.priority, .backup) .quad { display: grid; grid-template-columns: 130px 1fr 1fr; gap: 16px 22px; margin-top: 24px; align-items: stretch; }
+.quad .head { align-self: start; text-align: center; font-size: 38px; font-weight: 600; line-height: 1.2; }
+.quad .side { display: flex; align-items: center; justify-content: flex-end; color: var(--muted); font-size: 32px; font-weight: 600; }
+.quad .head span { display: block; margin-top: 4px; color: var(--muted); font-size: 26px; font-weight: 400; line-height: 1.25; }
+.quad .cell { box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 8px; min-height: 160px; padding: 12px; border: 1.3px solid color-mix(in srgb, currentColor 28%, #fff); border-radius: 12px; background: color-mix(in srgb, currentColor 4%, #fff); text-align: center; font-size: 30px; line-height: 1.25; }
+.quad .cell.used { border: 2.6px solid color-mix(in srgb, currentColor 70%, #fff); background: color-mix(in srgb, currentColor 13%, #fff); }
+.quad .cell code { font-size: 23px; }
+/* Slide 9 keeps two columns only; the backup slide keeps the full 3 x 3 grid above. */
+.priority .quad.two { grid-template-columns: 1fr 1fr; gap: 20px 40px; margin-top: 44px; }
+.quad.two .head { font-size: 46px; }
+.quad.two .head span { margin-top: 8px; font-size: 30px; }
+.quad.two .cell { min-height: 280px; gap: 14px; font-size: 38px; }
+.quad.two .cell code { font-size: 28px; }
+.backup .quad { margin-top: 30px; }
+.backup .quad .cell { min-height: 170px; }
+.reveal :is(.priority, .backup) .closing { margin-top: 52px; color: var(--part); font-size: 32px; font-weight: 600; text-align: center; }
+
+/* ---- 10: from the formulas to the two automata, which then slide aside for their intersection */
+.auto-fig figcaption { margin-bottom: 2px; text-align: center; font: 24px/1.3 var(--math); }
+.auto-fig figcaption code { font-size: 22px; }
+/* Where a tag (.pill.fixed) follows a caption, "lift" draws the caption and its tag higher than their line, so that the
+   tag sits 8px or more from the panel under it. The line box stays where it is: no gap between blocks changes. */
+.auto-fig .lift { position: relative; top: -3.6px; }
+.auto1 .ex10 { position: absolute; left: var(--pad-x); top: 270px; width: 1140px; }
+.reveal .auto1 .ex10 > * { position: absolute; margin: 0; opacity: 0; transition: opacity 0.3s ease-in-out; }
+.reveal .auto1 .ex10 svg { display: block; margin: 0; }
+/* Two rows, each read from left to right: the clause (x 0), its formula (330), the arrow (506), its automaton (622);
+   the example line over them and a small label over each column. */
+.ex10 .ex-line { left: 0; top: 0; line-height: 1.2; white-space: nowrap; }
+.ex10 .ex-task { transition: opacity 0.5s ease-in-out 1s; }
+.ex10 .col { top: 44px; white-space: nowrap; }
+.ex10 .c-clause { left: 0; }
+.ex10 .c-formula { left: 330px; width: 160px; text-align: center; }
+.ex10 .c-dfa { left: 622px; width: 360px; text-align: center; }
+.ex10 sub { font-size: 0.7em; line-height: 0; vertical-align: -0.28em; }
+.ex10 .clause { left: 0; font: 24px/1.3 var(--math); white-space: nowrap; }
+.ex10 .clause code { font-size: 22px; }
+.ex10 .clause .lift { position: relative; top: -3.6px; }
+.ex10 .cl1 { top: 145px; }
+.ex10 .cl2 { top: 275px; }
+.ex10 .f1, .ex10 .f2 { left: 330px; width: 160px; }
+.ex10 .f1 { top: 140px; }
+.ex10 .f2 { top: 270px; }
+.ex10 .a1, .ex10 .a2 { left: 506px; width: 100px; }
+.ex10 .a1 { top: 127px; }
+.ex10 .a2 { top: 257px; }
+.ex10 .fig-e { left: 622px; top: 76px; transform-origin: 0 0; }
+.ex10 .fig-a { left: 622px; top: 201px; transform-origin: 0 0; }
+.ex10 .both { left: 340px; top: 14px; }
+.ex10 .five { left: 356px; top: 360px; width: 180px; color: var(--muted); font-size: 24px; line-height: 1.25; text-wrap: balance; }
+
+/* One 1.1 s glide (longer or sharper easing would pass 40 px per 50 ms). Going back it waits for the big graph to leave, and the formulas wait for it. */
+.reveal .auto1:has([data-st="2"].visible) .ex10 > :is(.ex-line, .c-clause, .cl1, .cl2, .c-formula, .f1, .f2, .a1, .a2, .fig-e, .fig-a, .c-dfa) { opacity: 1; transition: opacity 0.6s ease-in-out 1s, transform 1.1s cubic-bezier(0.3, 0, 0.7, 1) 0.3s; }
+/* The example reads from left to right: the clause, then its formula, the arrow, the automaton; each column's label comes with it. */
+.reveal .auto1:has([data-st="2"].visible) .ex10 > :is(.c-formula, .f1, .f2) { transition-delay: 1.2s, 0.3s; }
+.reveal .auto1:has([data-st="2"].visible) .ex10 > :is(.a1, .a2) { transition-delay: 1.4s, 0.3s; }
+.reveal .auto1:has([data-st="2"].visible) .ex10 > :is(.fig-e, .fig-a, .c-dfa) { transition-delay: 1.6s, 0.3s; }
+/* Going back, the clauses wait for the automata to leave their column. */
+.reveal .auto1:has([data-st="2"].visible) .ex10 > :is(.cl1, .cl2) { transition: opacity 0.6s ease-in-out 1s, transform 0.9s cubic-bezier(0.3, 0, 0.7, 1) 0.8s; }
+/* The formulas, the arrows and the labels leave, the example line keeps only its word, the clauses go up over their
+   automata, the automata move to the left and the big one takes the room. */
+.reveal .auto1:has([data-st="3"].visible) .ex10 > :is(.c-clause, .c-formula, .c-dfa, .f1, .f2, .a1, .a2) { opacity: 0; transition: opacity 0.25s ease-in-out; }
+.reveal .auto1:has([data-st="3"].visible) .ex10 > :is(.fig-e, .fig-a) { transition-delay: 0s, 0.15s; }
+.reveal .auto1:has([data-st="3"].visible) .ex10 > :is(.cl1, .cl2) { transition: opacity 0.6s ease-in-out 1s, transform 0.9s cubic-bezier(0.3, 0, 0.7, 1) 0s; }
+.reveal .auto1:has([data-st="3"].visible) .ex10 .ex-task { opacity: 0; transition: opacity 0.25s ease-in-out; }
+.auto1:has([data-st="3"].visible) .ex10 .fig-e { transform: translate(-622px, 2px) scale(0.86); }
+.auto1:has([data-st="3"].visible) .ex10 .fig-a { transform: translate(-622px, 15px) scale(0.86); }
+.auto1:has([data-st="3"].visible) .ex10 .cl1 { transform: translate(33px, -102px); }
+.auto1:has([data-st="3"].visible) .ex10 .cl2 { transform: translate(17px, -93px); }
+.reveal .auto1:has([data-st="3"].visible) .ex10 > .both { opacity: 1; transition: opacity 0.9s ease-in-out 1.3s; }
+.reveal .auto1:has([data-st="3"].visible) .ex10 > .five { opacity: 1; transition: opacity 0.7s ease-in-out 2.1s; }
+
+/* The FL-AT box opens into its tools, as the FARM box of slide 7 does. "group" is as wide as what it shows and keeps its
+   middle when it widens, so the boxes at both ends move apart and none jumps. Its box fades out, the bracket draws
+   itself, the tools come in reading order: the arrow, then the box. The Preparation click widens it once more. */
+.auto1 .chain .group { width: 180px; justify-content: center; transition: width 0.9s ease-in-out 0.3s; }
+.auto1:has([data-st="1"].visible) .chain .group { width: 560px; transition-delay: 0s; }
+.auto1:has([data-st="4"].visible) .chain .group { width: 760px; }
+:is(.auto1, .step1) .chain .group::before, :is(.auto1, .step1) .chain .group::after { opacity: 0; transition: opacity 0.4s ease-in-out; }
+:is(.auto1, .step1):has([data-st="1"].visible) .chain .group::before, :is(.auto1, .step1):has([data-st="1"].visible) .chain .group::after { opacity: 1; transition-delay: 0.5s; }
+.auto1 .chain .group .whole { position: absolute; left: calc(50% - 90px); top: 0; transition: opacity 0.5s ease-in-out 0.6s; }
+/* Slide 8 opens its NL2LTL box the same way; only the widths differ (whole box 170 px, parts 560 px, 30 px per link). */
+.step1 .chain .group { width: 200px; justify-content: center; transition: width 0.9s ease-in-out 0.3s; }
+.step1:has([data-st="1"].visible) .chain .group { width: 650px; transition-delay: 0s; }
+.step1 .chain .group .whole { position: absolute; left: calc(50% - 100px); top: 0; transition: opacity 0.5s ease-in-out 0.6s; }
+:is(.auto1, .step1):has([data-st="1"].visible) .chain .group .whole { opacity: 0; transition-delay: 0s; }
+:is(.auto1, .step1) .group .item:not(.whole, .fragment) .link::before { transform: scaleX(0); transition: transform 0.25s ease-in-out; }
+:is(.auto1, .step1) .group .item:not(.whole, .fragment) .link::after { opacity: 0; transition: opacity 0.2s ease-in-out; }
+:is(.auto1, .step1) .chain .group .item:not(.whole, .fragment) .box { opacity: 0; transition: width 0.9s ease-in-out, height 0.7s ease-in-out, font-size 0.7s ease-in-out, background-color 0.6s ease-in-out, border-color 0.6s ease-in-out, color 0.6s ease-in-out, opacity 0.3s ease-in-out; }
+:is(.auto1, .step1):has([data-st="1"].visible) .group .item:not(.whole, .fragment) .link::before { transform: none; transition: transform 0.35s ease-out calc(0.6s + var(--i) * 0.45s); }
+:is(.auto1, .step1):has([data-st="1"].visible) .group .item:not(.whole, .fragment) .link::after { opacity: 1; transition: opacity 0.15s linear calc(0.9s + var(--i) * 0.45s); }
+:is(.auto1, .step1):has([data-st="1"].visible) .chain .group .item:not(.whole, .fragment) .box { opacity: 1; transition: width 0.9s ease-in-out, height 0.7s ease-in-out, font-size 0.7s ease-in-out, background-color 0.6s ease-in-out, border-color 0.6s ease-in-out, color 0.6s ease-in-out, opacity 0.5s ease-in-out calc(0.9s + var(--i) * 0.45s); }
+
+/* ---- Automata of 10 and 11: break edges in red. "cost" is the red label of a flash (part farm-b uses it). */
+.reveal .drawing.g-calm path.edge.brk { stroke: #cc706a; }
+.reveal .drawing.g-calm text[data-label].brk { fill: #b3302a; }
+.reveal .slides .drawing.g-calm text[data-label].cost { fill: #b3302a; }
+
+/* ---- 11: the Absence automaton with its three steps, then the join */
+.auto2 .chain .box.added { box-shadow: 0 0 0 4px color-mix(in srgb, var(--part) 30%, #fff); }
+.s10-main { margin-top: 23px; }
+.s10-top { display: grid; grid-template-columns: 440px max-content; align-items: center; column-gap: 56px; }
+.reveal .s10-top svg { margin: 0; }
+.s10-top .auto-fig figcaption { margin: 0; line-height: 1.15; text-align: left; }
+.s10-top .auto-fig .lift { top: -5.6px; } /* its panel is right under the line */
+/* Alone, S2 gets a panel as wide as what it holds, with S2 in its middle: S2 is at x 150. */
+#p-absence .g-panel { transition: width 0.3s ease-in-out; }
+.auto2:has(.join.visible) #p-absence.alone .g-panel { width: 300px; }
+/* The animation sets each label's opacity frame by frame: the labels' own CSS fade would hold them back. */
+.reveal #p-absence text { transition: none; }
+.steps { counter-reset: step; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 38px 1fr; margin: 14px 0; color: var(--muted); font-size: 28px; line-height: 1.3; transition: color 0.4s ease-in-out; }
+.steps li::before { content: counter(step) "."; }
+.steps li.on { color: var(--part); }
+/* One click for each step: a step not yet clicked is dimmed, a clicked one is full, the lit one is in the part colour. */
+.reveal .auto2 .steps li.fragment { opacity: 0.4; visibility: visible; transition: color 0.4s ease-in-out, opacity 0.5s ease-in-out; }
+.reveal .auto2 .steps li.fragment.visible { opacity: 1; }
+/* Until the join comes, the figure and its steps are the only content under the chain: they sit lower and to the right,
+   the figure a little bigger. The last click brings them to their place and the join row in; going back, the reverse. */
+.auto2 .s10-top { transition: transform 0.7s ease-in-out; }
+.auto2 .s10-top .auto-fig { transform-origin: 0 50%; transition: transform 0.7s ease-in-out; }
+.auto2:not(:has(.join.visible)) .s10-top { transform: translate(30px, 90px); }
+.auto2:not(:has(.join.visible)) .s10-top .auto-fig { transform: scale(1.08); }
+/* Two columns, those of the row above: panels of one top and one height, their captions on one line under them.
+   Going back, the row fades as it is and folds away after. */
+.reveal .join { display: flex; align-items: flex-start; margin-top: 11px; max-height: 0; opacity: 0; overflow: hidden; visibility: visible; transition: opacity 0.3s ease-in-out, max-height 0s linear 0.3s; }
+.reveal .join.visible { max-height: 200px; opacity: 1; transition: max-height 0.7s ease-in-out, opacity 0.6s ease-in-out 0.3s; }
+.join .arr { width: 196px; margin-top: 38px; flex: none; }
+.reveal .join svg { margin: 0; }
+.reveal .join :is(figcaption, .two) { margin: 15px 0 0; text-align: center; font-size: 22px; line-height: 23px; }
+.reveal .join figcaption code { line-height: 1; } /* else the typewriter face stretches the line */
+.reveal .join .two { color: var(--muted); }

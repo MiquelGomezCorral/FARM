@@ -1,0 +1,209 @@
+<!-- 3 ===================================================================== Introduction -->
+<section class="rl" data-part="intro" data-timing="25" data-shot-t="2900">
+  <h2>Reinforcement learning</h2>
+  <div class="rl-row">
+    <!-- The look of the chain blocks (farm-a.css): rounded grey blocks, thin grey arrows with small heads (9 x 11).
+         Arrows run to the outer edge of the blocks (Agent 10 to 210, y 170 to 300; Environment 430 to 630). The icon
+         before each word is placed by intro.js (data-w is its width at 22 px high); the word is 30 px and its icon 25 px
+         high. The drawing is as tall as the video beside it (a 450 high window from y 20). -->
+    <svg class="drawing loop" viewBox="0 20 640 450" width="640" height="450" role="img" aria-label="Loop between an agent and its environment: the agent acts, the environment answers with an observation and a reward">
+      <g class="part action">
+        <path class="arrow" data-path="action" d="M110,170 V84 Q110,70 124,70 H516 Q530,70 530,84 V170"/>
+        <polygon class="tip" points="524.5,161 535.5,161 530,170"/>
+        <g class="tag" data-cx="320" data-y="52">
+          <g class="icon" data-w="22"><path d="M11,1.8 V20.2 M1.8,11 H20.2 M7.6,5.4 L11,1.8 L14.4,5.4 M7.6,16.6 L11,20.2 L14.4,16.6 M5.4,7.6 L1.8,11 L5.4,14.4 M16.6,7.6 L20.2,11 L16.6,14.4"/></g>
+          <text class="label" y="52">Action</text>
+        </g>
+        <circle class="dot dot-action" r="9" cx="110" cy="170" opacity="0"/>
+      </g>
+      <g class="part observation">
+        <path class="arrow" data-path="observation" d="M495,300 V366 Q495,380 481,380 H159 Q145,380 145,366 V300"/>
+        <polygon class="tip" points="139.5,309 150.5,309 145,300"/>
+        <g class="tag" data-cx="320" data-y="362">
+          <g class="icon" data-w="26"><path d="M1,11 C4.5,4.5 8.5,2 13,2 C17.5,2 21.5,4.5 25,11 C21.5,17.5 17.5,20 13,20 C8.5,20 4.5,17.5 1,11 Z"/><circle cx="13" cy="11" r="4"/></g>
+          <text class="label" y="362">Observation</text>
+        </g>
+        <circle class="dot dot-observation" r="9" cx="495" cy="300" opacity="0"/>
+      </g>
+      <g class="part reward">
+        <path class="arrow" data-path="reward" d="M565,300 V436 Q565,450 551,450 H89 Q75,450 75,436 V300"/>
+        <polygon class="tip" points="69.5,309 80.5,309 75,300"/>
+        <g class="tag" data-cx="320" data-y="432">
+          <g class="icon" data-w="22"><path d="M11.0,1.5 L13.7,8.2 L20.9,8.7 L15.4,13.3 L17.1,20.3 L11.0,16.5 L4.9,20.3 L6.6,13.3 L1.1,8.7 L8.3,8.2 Z"/></g>
+          <text class="label" y="432">Reward</text>
+        </g>
+        <!-- The highlight: a thick line that stops at the base of a bigger head (20 x 24), so the arrow stays an arrow. -->
+        <g class="focus-layer">
+          <path class="thick" d="M565,300 V436 Q565,450 551,450 H89 Q75,450 75,436 V318"/>
+          <polygon class="head" points="63,320 87,320 75,300"/>
+        </g>
+        <circle class="dot dot-reward" r="10" cx="565" cy="300" opacity="0"/>
+      </g>
+      <g class="part agent">
+        <!-- Grows from its left edge (data-cx), which sits on the slide's left margin. The blocks are drawn 0.65 in:
+             the 1.3 border then ends on the edge the arrows reach. -->
+        <g class="pulse" data-cx="10" data-cy="235">
+          <rect class="box" x="10.65" y="170.65" width="198.7" height="128.7" rx="11.35"/>
+          <text class="big" x="110" y="226">Agent</text>
+          <text class="ital note" x="110" y="272" opacity="0">Learns</text>
+        </g>
+      </g>
+      <g class="part environment">
+        <g class="pulse" data-cx="530" data-cy="235">
+          <rect class="box" x="430.65" y="170.65" width="198.7" height="128.7" rx="11.35"/>
+          <text class="big" x="530" y="226">Environment</text>
+          <text class="ital note" x="530" y="272" opacity="0">Event</text>
+        </g>
+      </g>
+    </svg>
+    <div class="rl-video">
+      <video src="media/rec-doorkey.mp4" poster="media/rec-doorkey.png" width="470" height="470" muted loop playsinline preload="auto" data-autoplay data-rate="0.6"></video>
+    </div>
+  </div>
+  <p class="fragment rl-caption" data-fragment-index="0">Of everything that can be tuned, we look at <b>the reward</b>.</p>
+  <aside class="notes">
+    <ul>
+      <li>Estamos en aprendizaje por refuerzo: un agente actúa en un entorno.</li>
+      <li>Pasan cosas, porque las provoca el agente o porque las provoca el entorno. El agente recibe una recompensa y aprende de ella.</li>
+      <li>Clic: de todo lo que se puede ajustar aquí, nos fijamos en la recompensa.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 4 -->
+<section class="why-hard" data-part="intro" data-timing="45" data-shot-t="7250">
+  <h2>The reward guides the agent</h2>
+  <!-- Entry: four points in the middle; click 1 moves them up and brings "Why it is hard" (intro.css). -->
+  <div class="why-intro">
+    <p>The reward is how the user tells the agent what to do.</p>
+    <p>The reward is given by a reward function.</p>
+    <p>The agent learns to maximise the reward it collects.</p>
+    <p>Defining this reward function is hard.</p>
+  </div>
+  <h3>Why it is hard</h3>
+  <!-- Three points side by side, each heading its drawing (intro.css). -->
+  <ul>
+    <li>Reward only at the end gives little signal.</li>
+    <li>Reward on the way needs an expert.</li>
+    <li>A careless reward gets exploited.</li>
+  </ul>
+  <div class="ways fragment" data-fragment-index="0">
+    <svg class="drawing way-a" viewBox="22 0 284 130" width="284" height="130" role="img" aria-label="Steps of the task with a plus only at the goal">
+      <path class="edge plain" d="M38,100 H91 M129,100 H176 M214,100 H264"/>
+      <circle class="dot" cx="30" cy="100" r="8"/>
+      <circle class="dot" cx="110" cy="100" r="19"/><g class="glyph" transform="translate(110 100)"><circle cx="-6" cy="0" r="4"/><path d="M-2,0 H9 M6,0 V4 M9,0 V3"/></g>
+      <circle class="dot" cx="195" cy="100" r="19"/><g class="glyph" transform="translate(195 100)"><rect x="-6" y="-9" width="12" height="18" rx="1"/><circle cx="2" cy="1" r="1.4"/></g>
+      <circle class="dot goal-dot" cx="285" cy="100" r="21"/><rect class="goal-mark" x="276" y="91" width="18" height="18" rx="3"/>
+      <text class="coin" data-p="a" x="285" y="60">+</text>
+      <circle class="p-token" cx="30" cy="100" r="6"/>
+    </svg>
+    <svg class="drawing way-b" viewBox="22 0 284 130" width="284" height="130" role="img" aria-label="Steps of the task with a plus at the key, the door and the goal">
+      <path class="edge plain" d="M38,100 H91 M129,100 H176 M214,100 H264"/>
+      <circle class="dot" cx="30" cy="100" r="8"/>
+      <circle class="dot" cx="110" cy="100" r="19"/><g class="glyph" transform="translate(110 100)"><circle cx="-6" cy="0" r="4"/><path d="M-2,0 H9 M6,0 V4 M9,0 V3"/></g>
+      <circle class="dot" cx="195" cy="100" r="19"/><g class="glyph" transform="translate(195 100)"><rect x="-6" y="-9" width="12" height="18" rx="1"/><circle cx="2" cy="1" r="1.4"/></g>
+      <circle class="dot goal-dot" cx="285" cy="100" r="21"/><rect class="goal-mark" x="276" y="91" width="18" height="18" rx="3"/>
+      <text class="coin" data-p="b1" x="110" y="60">+</text><text class="coin" data-p="b2" x="195" y="60">+</text><text class="coin" data-p="b3" x="285" y="60">+</text>
+      <circle class="p-token" cx="30" cy="100" r="6"/>
+    </svg>
+    <svg class="drawing way-c" viewBox="22 0 284 130" width="284" height="130" role="img" aria-label="A loop on the key: dropping it and picking it up pays each time, and the agent never reaches the goal">
+      <path class="edge plain" d="M38,100 H91"/>
+      <circle class="dot" cx="30" cy="100" r="8"/>
+      <circle class="dot" cx="110" cy="100" r="19"/><g class="glyph" transform="translate(110 100)"><circle cx="-6" cy="0" r="4"/><path d="M-2,0 H9 M6,0 V4 M9,0 V3"/></g>
+      <g class="rest">
+        <path class="edge plain" d="M129,100 H176 M214,100 H264"/>
+        <circle class="dot" cx="195" cy="100" r="19"/><g class="glyph" transform="translate(195 100)"><rect x="-6" y="-9" width="12" height="18" rx="1"/><circle cx="2" cy="1" r="1.4"/></g>
+        <circle class="dot goal-dot" cx="285" cy="100" r="21"/><rect class="goal-mark" x="276" y="91" width="18" height="18" rx="3"/>
+      </g>
+      <path class="edge costs" data-path="loop" d="M101,81 C60,26 160,26 119,81"/>
+      <text class="coin" data-p="c1" x="76" y="30">+</text><text class="coin" data-p="c2" x="110" y="18">+</text><text class="coin" data-p="c3" x="144" y="30">+</text>
+      <circle class="p-token" cx="110" cy="100" r="6"/>
+    </svg>
+  </div>
+  <aside class="notes">
+    <ul>
+      <li>La recompensa es la forma en que una persona le dice al agente qué hacer. Suele ser código que alguien escribe para un entorno y una tarea. El agente aprende a maximizar la recompensa que acumula. La recompensa la da una función de recompensa, y definirla es difícil.</li>
+      <li>Clic: por qué es difícil: una recompensa solo al final da poca señal mientras el agente aprende; dar recompensa por el camino exige a alguien que sepa qué recompensar y cuándo; y una recompensa descuidada se acaba explotando.</li>
+      <li>En los dibujos: solo al final; en cada paso; y un bucle de recompensa: si cada recogida diera recompensa, el agente podría soltar y recoger la llave una y otra vez sin terminar nunca.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 5 -->
+<section class="rm-intro" data-part="intro" data-timing="60" data-shot-t="4000">
+  <h2>Reward Machines</h2>
+  <p class="rm-lead">A small graph that pays when the steps of the task are completed.</p>
+  <!-- The recording of the environment and its RM; the video is the clock of the RM pointer (intro.js). -->
+  <div class="pair">
+    <video src="media/rec-doorkey.mp4" poster="media/rec-doorkey.png" width="290" height="290" muted loop playsinline preload="auto" data-autoplay data-rate="0.3"></video>
+    <svg class="drawing rm-graph" viewBox="0 0 800 160" width="800" height="160" role="img" aria-label="Reward Machine with four states: key picked up pays 1, door opened pays 1, goal reached pays 11"></svg>
+    <p class="rm-moves fragment" data-fragment-index="0">The agent moves at every step; the RM moves only when an event happens.</p>
+  </div>
+  <div class="rm-use fragment" data-fragment-index="0">
+    <div class="rm-uses">
+      <div>
+        <h3>Good for</h3>
+        <ul><li>Tasks with steps</li><li>Goals</li><li>Rules over time</li><li>Non Markovian tasks</li></ul>
+      </div>
+      <div>
+        <h3>Not for</h3>
+        <ul><li>Counting</li><li>“As much as possible”</li></ul>
+      </div>
+    </div>
+  </div>
+  <p class="cite">Toro Icarte et al., ICML 2018; JAIR 2022</p>
+  <aside class="notes">
+    <ul>
+      <li>Una Reward Machine estructura la recompensa. Atención al puntero: avanza cuando el agente recoge la llave, abre la puerta y llega al objetivo.</li>
+      <li>Evita la recompensa dispersa: da recompensas intermedias en lugar de solo al final.</li>
+      <li>Es un objeto formal, matemático, y eso facilita el aprendizaje: al agente se le da el estado de la RM junto con lo que ve, así que sirven los métodos habituales.</li>
+      <li>El estado del entorno cambia en cada paso; el de la RM, solo con los eventos. Ese estado recuerda lo que ya ha pasado.</li>
+      <li>Clic: sirve para tareas con pasos, objetivos y reglas a lo largo del tiempo. No sirve para contar y no optimiza: no puede pedir la mayor cantidad posible de algo.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 6 -->
+<section class="who" data-part="intro" data-timing="50">
+  <h2>Who writes the RM?</h2>
+  <div class="who-row">
+    <div class="who-track">
+      <div class="who-card w-hand">
+        <h3>Hand crafted by an expert</h3>
+        <ul>
+          <li>An expert writes every RM by hand.</li>
+          <li>It needs someone who knows RMs & RL.</li>
+          <li>Not automated.</li>
+        </ul>
+      </div>
+      <div class="who-card w-arm fragment" data-fragment-index="0">
+        <h3>ARM-FM: Automated Reward Machines<br>via Foundation Models</h3>
+        <ul>
+          <li>No formal check of the result.</li>
+          <li>Same task, a different RM each time.</li>
+          <li>Only steps: no rules, no preferences.</li>
+          <li>Human intervention.</li>
+        </ul>
+      </div>
+      <div class="who-card w-farm fragment" data-fragment-index="1">
+        <h3>FARM, Formal Approach<br>to Reward Machines</h3>
+        <ul>
+          <li>User only knows natural language.</li>
+          <li>No human expert.</li>
+          <li>The RM is built with formal tools <span class="to">→</span> Guarantees.</li>
+          <li>Guaranteed: consistency, verification, proper rewards, ...</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <p class="cite">Toro Icarte et al., ICML 2018; JAIR 2022<span class="fragment" data-fragment-index="0"> &ensp;·&ensp; Creus Castanyer et al., ICLR 2026</span></p>
+  <aside class="notes">
+    <ul>
+      <li>A mano: las funciones de recompensa y las RM las escribe una persona, también en los artículos que presentaron las RM.</li>
+      <li>Clic: ARM-FM hace que un modelo fundacional escriba la RM entera a partir de la tarea en lenguaje natural. Funciona, con límites: la RM la revisa una persona u otro modelo de lenguaje, y sus autores dejan la verificación formal como trabajo futuro; la misma tarea puede dar una RM distinta cada vez; solo se mostró en tareas paso a paso; y el modelo elige las recompensas libremente.</li>
+      <li>Clic: esos límites motivan FARM. El modelo de lenguaje solo lee la tarea; la RM se construye con herramientas formales, sin experto humano.</li>
+      <li>Las garantías: recompensas correctas (avanzar en la tarea da recompensa y ningún bucle la da) y consistencia (la misma tarea da la misma RM).</li>
+      <li>De palabra, no está en la diapositiva: FARM cubre la tarea entera, con objetivos, reglas y preferencias. En una frase: un método que codifica de forma fiable, en una RM, la tarea que una persona quiere enseñar al agente.</li>
+    </ul>
+  </aside>
+</section>

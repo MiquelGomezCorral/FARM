@@ -1,0 +1,230 @@
+/* Slides of the part "experiments" (16 to 21). Loaded after deck.css. Every class starts with x- (or is a state of
+   a chart) so that it never meets the classes of another part. The methods always come as no RM, ARM-FM, FARM. */
+
+/* ---- Bullets of the part (16, 18 to 21) */
+.reveal ul.x-list { display: flex; flex-direction: column; gap: 6px; }
+.x-list li { position: relative; padding-left: 28px; font-size: 26px; line-height: 1.3; }
+.x-list li::before { content: ""; position: absolute; left: 3px; top: calc(0.65em - 5px); width: 10px; height: 10px; border-radius: 50%; background: var(--part); }
+/* What a click brings: slowly, and one after the other when --d says so. */
+.reveal .slides section :is(.x-list li, .x-row, .x-numbers).fragment, .reveal .slides section .fragment.x-take { transition: opacity 0.6s ease-in-out, visibility 0.6s; }
+.reveal .slides section :is(.x-list li, .x-row, .x-numbers).fragment.visible, .reveal .slides section .fragment.x-take.visible { transition-delay: var(--d, 0s); }
+
+/* ---- 16: how we tested. Three views, one per marker (.x-at1 and .x-at3; the boxes and the facts share click 1). Each block is placed by hand, so that what
+   stays only shrinks and moves up. Forward, the newcomers wait until the room is free; back, they leave first. */
+/* 99px centres the list at 44px; a percentage offset would shrink with the font and make the list drift right first. */
+.reveal .x-tested ol.x-questions { position: absolute; left: 99px; top: 338px; width: max-content; font-size: 44px; line-height: 1.3; counter-reset: x-question; transition: left 1s ease-in-out 0.3s, top 1s ease-in-out 0.3s, font-size 1s ease-in-out 0.3s; }
+.x-questions li { counter-increment: x-question; }
+.x-questions li + li { margin-top: 0.3em; }
+.x-questions li::before { content: counter(x-question) "."; display: inline-block; width: 1.1em; color: var(--part); font-weight: 600; }
+.x-questions .x-tag { display: inline-block; width: 5.5em; color: var(--part); font-weight: 600; }
+.reveal .x-tested:has(.x-at1.visible) ol.x-questions { left: 70px; top: 120px; font-size: 24px; transition-delay: 0s; }
+
+.x-methods { position: absolute; left: var(--pad-x); right: var(--pad-x); top: 280px; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 40px; transition: top 0.7s ease-in-out 0.15s; }
+.x-method { padding: 30px 10px 32px; border: 2px solid var(--m); border-radius: 14px; background: color-mix(in srgb, var(--m) 14%, #fff); text-align: center; opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s, padding 1s ease-in-out 0.3s; }
+.x-method .x-name { font-size: 42px; font-weight: 700; line-height: 1.2; transition: font-size 1s ease-in-out 0.3s; }
+.reveal .x-method p { font-size: 24px; line-height: 1.25; white-space: nowrap; transition: font-size 1s ease-in-out 0.3s; }
+.x-method:nth-child(2), .x-facts li:nth-child(2), .x-strip figure:nth-child(2) { --i: 1; }
+.x-method:nth-child(3), .x-facts li:nth-child(3), .x-strip figure:nth-child(3) { --i: 2; }
+.x-strip figure:nth-child(4) { --i: 3; }
+.x-tested:has(.x-at1.visible) .x-method { opacity: 1; visibility: visible; transition: opacity 0.6s ease-in-out calc(0.8s + var(--i, 0) * 0.35s), visibility 0.6s linear calc(0.8s + var(--i, 0) * 0.35s), padding 1s ease-in-out; }
+
+.reveal ul.x-facts { position: absolute; left: var(--pad-x); top: 452px; gap: 0; transition: top 0.7s ease-in-out 0.15s; }
+.x-facts li { font-size: 28px; line-height: 1.5; opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s, font-size 1s ease-in-out 0.3s, line-height 1s ease-in-out 0.3s; }
+/* Click 1: the facts come in with the boxes, same delays (asked 2026-12-10: one click, not two). The boxes and the facts take the
+   same time to move, so that going back from the last click they never run into each other. */
+.x-tested:has(.x-at1.visible) .x-facts li { opacity: 1; visibility: visible; transition: opacity 0.6s ease-in-out calc(0.8s + var(--i, 0) * 0.35s), visibility 0.6s linear calc(0.8s + var(--i, 0) * 0.35s), font-size 1s ease-in-out, line-height 1s ease-in-out; }
+
+.x-tested:has(.x-at3.visible) .x-methods { top: 202px; transition: top 1s ease-in-out; }
+.x-tested:has(.x-at3.visible) .x-method { padding-top: 9px; padding-bottom: 9px; }
+.x-tested:has(.x-at3.visible) .x-method .x-name { font-size: 26px; transition-delay: 0s; }
+.reveal .x-tested:has(.x-at3.visible) .x-method p { font-size: 22px; transition-delay: 0s; }
+.reveal .x-tested:has(.x-at3.visible) ul.x-facts { top: 295px; transition: top 1s ease-in-out; }
+.x-tested:has(.x-at3.visible) .x-facts li { font-size: 22px; line-height: 1.25; }
+
+.x-strip { position: absolute; left: var(--pad-x); right: var(--pad-x); top: 392px;display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 40px; text-align: center; }
+.x-strip figure { opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s; }
+.x-tested:has(.x-at3.visible) .x-strip figure { opacity: 1; visibility: visible; transition: opacity 0.6s ease-in-out calc(0.9s + var(--i, 0) * 0.35s), visibility 0.6s linear calc(0.9s + var(--i, 0) * 0.35s); }
+.x-strip img { display: block; width: 172px; height: 172px; margin: 0 auto; border-radius: 4px; }
+.reveal .x-strip figcaption { margin-top: 4px; font-size: 24px; line-height: 1.2; }
+.reveal .x-strip p { margin-top: 3px; font-size: 18px; line-height: 1.25; text-wrap: balance; } /* 18px: asked for these captions only */
+
+.reveal .x-cite { position: absolute; left: var(--pad-x); bottom: 18px;margin: 0; color: var(--muted); font-size: 22px; line-height: 1.2; opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s; }
+.reveal .x-tested:has(.x-at1.visible) .x-cite { opacity: 1; visibility: visible; transition: opacity 0.6s ease-in-out 0.8s, visibility 0.6s linear 0.8s; }
+
+/* ---- Plots (17 and 18), redrawn from the thesis figure sources */
+.reveal .x-chart { display: block; margin: 0 auto; }
+.x-chart text { font: 22px var(--font-text); fill: var(--ink); text-anchor: middle; dominant-baseline: middle; font-variant-numeric: lining-nums; }
+.x-chart text.start { text-anchor: start; }
+.x-chart text.end { text-anchor: end; }
+.x-chart text.on-bar { fill: #fff; font-weight: 600; }
+.x-chart text.note { fill: var(--muted); font-style: italic; }
+.x-chart .axis { fill: none; stroke: #666; stroke-width: 1; }
+.x-chart .gridline { stroke: #000; stroke-opacity: 0.12; stroke-width: 1; }
+.x-chart .m-farm { --method: var(--plot-farm); }
+.x-chart .m-arm { --method: var(--plot-arm); }
+.x-chart .m-norm { --method: var(--plot-norm); }
+.x-chart .bar-learned { fill: var(--method); stroke: #737373; stroke-width: 0.5; }
+.x-chart .bar-light { fill: color-mix(in srgb, var(--method) 45%, #fff); stroke: #737373; stroke-width: 0.5; }
+.x-chart .bar-open { fill: #fff; stroke: var(--method); stroke-width: 1.2; }
+.x-chart .bar-unbuilt { stroke: var(--method); stroke-width: 1.2; }
+.x-chart .whisker { fill: none; stroke: #000; stroke-width: 1.4; }
+
+/* ---- Entrance of the plots (17 and 18), played again each time the slide is shown; not in the PDF and not with reduced
+   motion, which both show the finished plot. experiments.js groups what comes together and sets its delay in --d. */
+@keyframes x-grow-right { from { clip-path: inset(-2px 100% -2px -2px); } to { clip-path: inset(-2px); } }
+@keyframes x-grow-up { from { clip-path: inset(100% -2px -2px -2px); } to { clip-path: inset(-2px); } }
+@keyframes x-appear { from { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.reveal-print) .x-built.present .x-grow-right { animation: x-grow-right 0.5s ease-in-out var(--d) backwards; }
+  html:not(.reveal-print) .x-learned.present .x-grow-up { animation: x-grow-up 0.7s ease-in-out var(--d) backwards; }
+  html:not(.reveal-print) section.present .x-late { animation: x-appear 0.6s ease-in-out var(--d) backwards; }
+}
+
+/* ---- 17: the plot alone; the first click shrinks it to the top and brings the table, whose rows then take turns.
+   Forward, the table waits until the room is free; back, it leaves first. At 0.69 the plot's 22px labels are 15.2px. */
+.reveal .x-built .x-chart { position: absolute; left: var(--pad-x); top: 116px; margin: 0; transform-origin: 50% 0; translate: 0 124px; transition: translate 1s ease-in-out 0.3s, scale 1s ease-in-out 0.3s; }
+.reveal .x-built:has([data-focus="r1"].visible) .x-chart { translate: 0 0; scale: 0.69; transition-delay: 0s; }
+.x-built .x-panel { position: absolute; left: var(--pad-x); right: var(--pad-x); top: 346px;opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s; }
+.x-built:has([data-focus="r1"].visible) .x-panel { opacity: 1; visibility: visible; transition: opacity 0.6s ease-in-out 0.8s, visibility 0.6s linear 0.8s; }
+.reveal .x-built table.booktabs { width: 100%; font-size: 24px; }
+.reveal .x-built table.booktabs td, .reveal .x-built table.booktabs th { padding-top: 5px; padding-bottom: 5px; }
+.x-built th.num, .x-built td.num { width: 330px; }
+.reveal .x-built table.booktabs tbody tr { transition: opacity 0.7s ease-in-out, background-color 0.7s ease-in-out; }
+.x-built:has(.current-fragment[data-focus="r1"]) tbody tr:not(.r1),
+.x-built:has(.current-fragment[data-focus="r2"]) tbody tr:not(.r2),
+.x-built:has(.current-fragment[data-focus="r3"]) tbody tr:not(.r3),
+.x-built:has(.current-fragment[data-focus="r4"]) tbody tr:not(.r4) { opacity: 0.25; }
+.x-built:has(.current-fragment[data-focus="r1"]) tbody tr.r1,
+.x-built:has(.current-fragment[data-focus="r2"]) tbody tr.r2,
+.x-built:has(.current-fragment[data-focus="r3"]) tbody tr.r3,
+.x-built:has(.current-fragment[data-focus="r4"]) tbody tr.r4 { background: var(--row-focus); }
+
+/* ---- 18: three bullets, each with the group it speaks of */
+/* The plot alone sits lower, balanced between the title and the bottom; the first click moves it up (0.7s) and the first bullet
+   waits for it. Back, the bullet leaves first. */
+.reveal .x-learned .x-chart { margin-top: 10px; translate: 0 56px; transition: translate 0.7s ease-in-out 0.3s; }
+.reveal .x-learned:has([data-focus="all"].visible) .x-chart { translate: 0 0; transition-delay: 0s; }
+.x-learned .x-lines li[data-focus="all"] { --d: 0.7s; }
+.reveal ul.x-lines { margin-top: 8px; } /* three bullets must end above the bottom corner shape */
+.x-grp { transition: opacity 0.7s ease-in-out; }
+.x-learned:has(.current-fragment[data-focus="all"]) .x-grp:not(.g-all),
+.x-learned:has(.current-fragment[data-focus="nogoal"]) .x-grp:not(.g-nogoal),
+.x-learned:has(.current-fragment[data-focus="goal"]) .x-grp:not(.g-goal) { opacity: 0.25; }
+
+/* ---- Grids of learned and not learned (19 and 21). The negative margin takes back the outer border spacing, so the
+   cells start and end where the figure beside them does. */
+.reveal table.x-grid { width: calc(100% + 6px); margin: -3px; table-layout: fixed; border-collapse: separate; border-spacing: 3px; font-size: 24px; line-height: 1.2; }
+.reveal table.x-grid th, .reveal table.x-grid td { padding: 0; border: 0; text-align: center; vertical-align: middle; font-weight: 400; }
+.reveal table.x-grid tr:first-child th, .reveal table.x-grid tr:has(th.m-norm) th { background: color-mix(in srgb, var(--part) 9%, #fff); }
+.reveal table.x-grid th.row { padding-left: 10px; text-align: left; white-space: nowrap; }
+.reveal table.x-grid th.group { border-bottom: 2px solid var(--part); font-weight: 600; }
+.reveal table.x-grid th.corner { padding-left: 10px; text-align: left; white-space: nowrap; font-weight: 600; }
+.reveal table.x-grid th.m-farm, .reveal table.x-grid th.m-arm, .reveal table.x-grid th.m-norm { font-weight: 600; }
+.reveal table.x-grid th.m-farm { color: var(--farm); }
+.reveal table.x-grid th.m-arm { color: var(--armfm); }
+.reveal table.x-grid th.m-norm { color: var(--norm); }
+.reveal .x-grid td { font-weight: 700; font-size: 28px; }
+.x-grid td.yes { background: #a6e8a6; }
+.x-grid td.no { background: #f9b3b3; }
+.x-grid td.yes::before { content: "✓"; }
+.x-grid td.no::before { content: "✗"; }
+.x-grid td.star::after { content: "*"; }
+.x-grid .gap { border-left: 3px solid #888; }
+
+/* ---- Video slots (the recordings are named in experiments.js) */
+.reveal :is(.x-row, .x-frame) video { display: block; box-sizing: border-box; object-fit: contain; border: 1.5px solid #bbb; border-radius: 4px; background: #f4f1ee; }
+
+/* The takeaway of a slide: one line, always at this place */
+.reveal p.x-take { position: absolute; left: var(--pad-x); right: 120px; bottom: 18px; margin: 0; color: var(--part); font-size: 26px; font-weight: 600; line-height: 1.3; text-align: left; }
+
+/* Two figures side by side (19 and 21): one top edge, one height, each caption under its figure */
+.x-row { display: grid; column-gap: 40px; align-items: start; }
+.reveal .x-row figcaption, .reveal .x-row figcaption p { margin: 0; color: var(--muted); font-size: 22px; line-height: 1.25; text-align: left; }
+.reveal .x-row > figure > figcaption { margin-top: 8px; }
+
+/* ---- 19: the falling box */
+.x-box .x-row { grid-template-columns: minmax(0, 1fr) auto; margin-top: 22px; } /* the recording sets its column */
+.x-box .x-row video { max-width: none; max-height: none; width: 340px; height: 340px; }
+.x-box [data-rec] figcaption { contain: inline-size; } /* as wide as the recording, never wider */
+/* The table holds both rules from the start. Until the second click the soft columns and the rule between the groups are
+   zero wide; the extra 12px take back their border spacing. */
+.reveal .x-box table.x-grid { width: calc(100% + 18px); height: 360px; }
+.x-box .x-grid th { white-space: nowrap; } /* no header may wrap in a column of no width */
+.x-box .x-grid col.x-setup { width: 170px; } /* the corner label "% of possible / pickups" on two lines (asked 2026-12-10: not that wide) */
+.x-box .x-grid col:is(.x-sep, .x-soft) { width: 0; }
+.x-box .x-grid .x-pill { display: inline-block; width: auto; padding: 0 18px; }
+.x-box .x-grid td.x-sep { background: linear-gradient(var(--muted), var(--muted)) center / 2px 100% no-repeat; }
+.reveal .x-box:has(li.visible) table.x-grid { width: calc(100% + 6px); }
+.x-box:has(li.visible) .x-grid col.x-setup { width: 160px; }
+.x-box:has(li.visible) .x-grid col.x-sep { width: 14px; }
+.x-box:has(li.visible) .x-grid col.x-soft { width: 97.5px; } /* the hard columns share the rest: the same width */
+.x-box:has(li.visible) .x-row video { width: 320px; height: 320px; }
+/* Forward the table opens at once and the soft cells come once there is room; back, they leave first. */
+.reveal .x-box :is(table.x-grid, col, video) { transition: width 0.7s ease-in-out 0.2s, height 0.7s ease-in-out 0.2s; }
+.reveal .x-box:has(li.visible) :is(table.x-grid, col, video) { transition-delay: 0s; }
+.x-box .x-grid :is(th, td).x-soft { overflow: hidden; opacity: 0; transition: opacity 0.2s; }
+.x-box:has(li.visible) .x-grid :is(th, td).x-soft { opacity: 1; transition: opacity 0.5s ease-in-out 0.5s; }
+/* The two bullets of the first state sit bigger and lower, balanced on the slide; the first click moves them up (0.7s) and the
+   table and the recording wait for it (0.7s). Back, the table leaves first. A transform, so that nothing below moves. */
+.reveal .x-box ul.x-list { width: calc(100% / 1.15); transform-origin: 0 0; translate: 0 252px; scale: 1.15; transition: translate 0.7s ease-in-out 0.3s, scale 0.7s ease-in-out 0.3s; }
+.reveal .x-box:has(.x-row.visible) ul.x-list { translate: 0 0; scale: 1; transition-delay: 0s; }
+.x-box .x-list li { white-space: nowrap; } /* the third bullet is wider than the scaled-down list: wrapping would push the table down */
+.x-box .x-row.fragment { --d: 0.7s; }
+
+/* ---- 20: the zombie lanes. The task, one clause per line in its clause colour with its tag (the look of slide 8:
+   blue for the hard clause, orange for the soft one, a pill in the part colour), then bullets and the table. */
+.x-lanes .x-list li { font-size: 24px; }
+.x-task { margin-bottom: 22px; }
+.reveal .x-clause { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; font-size: 26px; line-height: 1.3; text-align: left; }
+.x-g { color: var(--goal); }
+.x-k { color: var(--key); }
+.x-c { color: #6a3d8f; } /* a third clause: the violet of slide 13 */
+.x-pill { display: inline-block; width: 68px; border-radius: 999px; background: var(--part); color: #fff; font: 600 22px/1.3 var(--font-text); text-align: center; }
+.x-numbers { margin-top: 20px; }
+.reveal .x-lanes table.booktabs { width: 100%; margin: 0; font-size: 22px; }
+.reveal .x-lanes table.booktabs th, .reveal .x-lanes table.booktabs td { padding: 6px 8px; white-space: nowrap; }
+/* The two clips (720 x 458) side by side over the whole width with the task under them, each block placed by hand.
+   Click 1 shrinks the pair (554px clips to 450px) and brings one row under it: the task slides to the left and the three
+   points come in at its right, both centred on the same line (the -50%); click 2 shrinks the pair again (320px) to the
+   left, puts the table at its right and takes the row up. Forward the blocks move at once; back, what the click brought
+   leaves first. */
+.x-lanes :where(.x-pair, .x-same, .x-task, .x-list) { position: absolute; left: var(--pad-x); transition: translate 0.7s ease-in-out 0.3s, width 0.7s ease-in-out 0.3s, column-gap 0.7s ease-in-out 0.3s; }
+.x-lanes:has(li.visible) :where(.x-pair, .x-same, .x-task, .x-list) { transition-delay: 0.15s; }
+.x-lanes:has(.x-numbers.visible) :where(.x-pair, .x-same, .x-task, .x-list) { transition-delay: 0s; }
+.x-lanes .x-pair { top: 122px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; width: 1140px; }
+.reveal .x-lanes .x-pair figure { margin: 0; }
+.reveal .x-lanes .x-who { margin: 0 0 4px; font-size: 28px; font-weight: 600; line-height: 1.2; text-align: center; }
+.x-lanes .x-who.norm { color: var(--norm); }
+.x-lanes .x-who.farm { color: var(--farm); }
+.reveal .x-lanes .x-frame video { width: 100%; height: auto; aspect-ratio: 720 / 458; max-width: none; max-height: none; margin: 0; }
+.x-lanes .x-same { top: 518px; width: 1140px; }
+.x-lanes .x-task { top: 578px; display: flex; align-items: stretch; gap: 10px; width: max-content; margin: 0; translate: calc(570px - 50%) 0; }
+.reveal .x-lanes ul.x-list { top: 595px; width: 476px; gap: 10px; translate: 664px -50%; }
+.x-lanes:has(li.visible) .x-pair { width: 932px; translate: 104px 0; }
+.x-lanes:has(li.visible) .x-same { translate: 0 -66px; }
+.x-lanes:has(li.visible) .x-task { translate: 0 calc(17px - 50%); }
+.x-lanes:has(.x-numbers.visible) .x-pair { width: 660px; column-gap: 20px; translate: 0 0; }
+.x-lanes:has(.x-numbers.visible) .x-same { width: 660px; translate: 0 -148px; }
+.x-lanes:has(.x-numbers.visible) .x-task { translate: 0 calc(-45px - 50%); }
+.reveal .x-lanes:has(.x-numbers.visible) ul.x-list { translate: 664px calc(-62px - 50%); }
+.reveal .x-lanes .x-task-label { align-self: center; color: var(--ink); font-size: 24px; font-weight: 600; line-height: 1.25; }
+.x-lanes .x-brace { position: relative; flex: none; width: 16px; }
+.x-lanes .x-brace svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.x-lanes .x-brace path { fill: none; stroke: var(--muted); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.x-lanes .x-task-lines { display: flex; flex-direction: column; gap: 10px; padding: 3px 0; }
+.reveal .x-lanes .x-clause { display: block; margin: 0; font-size: 24px; line-height: 1.25; text-wrap: balance; }
+.x-lanes .x-pill { margin-left: 10px; }
+.reveal .slides .x-lanes .x-list li.fragment.visible { transition-delay: 0.7s; } /* after the task has moved left */
+.x-lanes .x-numbers { position: absolute; left: 748px; top: 164px; width: 462px; margin: 0; }
+.reveal .slides .x-lanes .x-numbers.fragment.visible { transition-delay: 0.6s; } /* after the pair has moved left */
+.reveal .slides .x-lanes .x-numbers.fragment:not(.visible) { transition-duration: 0.2s; } /* gone before the pair grows back */
+.x-lanes th.norm { color: var(--norm); }
+.reveal .x-lanes .x-note { margin: 6px 0 0; color: var(--muted); font-size: 22px; line-height: 1.25; text-align: left; text-wrap: balance; }
+.reveal .x-lanes p.x-same { margin: 0; text-align: center; text-wrap: balance; }
+
+/* ---- 21: the shop */
+.reveal .x-shop ul.x-list { gap: 4px; }
+.x-shop .x-row { grid-template-columns: 340px minmax(0, 1fr); margin-top: 14px; }
+.x-shop .x-row video { width: 340px; height: 340px; }
+.reveal .x-shop table.x-grid { height: 340px; }
+.x-shop .x-grid th:first-child { width: 250px; }

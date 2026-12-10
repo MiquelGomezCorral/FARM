@@ -1,0 +1,351 @@
+<!-- 7 ===================================================================== FARM, in levels -->
+<section class="farm-intro" data-part="farm" data-timing="70">
+  <h2>FARM: a Formal Approach to Reward Machine generation</h2>
+  <div class="chain">
+    <div class="item first" style="--bw:150px">
+      <div class="box k-text"><span class="in">Task</span></div>
+    </div>
+    <!-- FARM and the three tools that replace it share one place: both are centred on the middle of "mid" -->
+    <div class="mid">
+      <div class="item whole" style="--bw:240px">
+        <span class="link"></span>
+        <div class="box ours"><span class="in big">FARM</span></div>
+      </div>
+      <div class="parts">
+        <div class="item" style="--bw:144px; --i:0">
+          <span class="link"></span>
+          <div class="box k-llm"><span class="in">NL2LTL<br>(IBM)</span></div>
+          <span class="step">Step 1</span>
+        </div>
+        <div class="item" style="--bw:110px; --i:1">
+          <span class="link"></span>
+          <div class="box k-items multi"><span class="in">LTL<sub>f</sub></span></div>
+        </div>
+        <div class="item" style="--bw:110px; --i:2">
+          <span class="link"></span>
+          <div class="box k-tool"><span class="in">FL-AT</span></div>
+          <span class="step">Step 2</span>
+        </div>
+      </div>
+    </div>
+    <div class="item rm1" style="--bw:100px">
+      <span class="link"></span>
+      <div class="box k-rm"><span class="in">RM</span></div>
+      <span class="nrt">Not ready to train an agent</span>
+    </div>
+    <div class="item fragment custom" data-fragment-index="2" style="--bw:168px">
+      <span class="link ours"></span>
+      <div class="box k-tool added"><span class="in">RM<br>refinement</span></div>
+      <span class="step">Step 3</span>
+    </div>
+    <div class="item fragment custom" data-fragment-index="2" style="--bw:108px; --i:1">
+      <span class="link ours"></span>
+      <div class="box k-final added"><span class="in">RM</span></div>
+    </div>
+  </div>
+  <div class="loop">
+    <svg class="drawing loop-svg" viewBox="0 0 1140 160" width="1140" height="160" role="img" aria-label="The Critic takes the final RM and returns to NL2LTL">
+      <path class="draw" pathLength="1" d="M1075,1 V73 Q1075,85 1063,85 H657"/>
+      <polygon class="head h1" points="658,79.5 646,85 658,90.5"/>
+      <path class="draw d2" pathLength="1" d="M505,85 H337 Q325,85 325,73 V13"/>
+      <polygon class="head h2" points="319.5,13 325,1 330.5,13"/>
+    </svg>
+    <div class="chain critic-block">
+      <div class="item first" style="--bw:140px">
+        <div class="box k-llm added"><span class="in">Critic</span></div>
+        <span class="step">Step 4</span>
+      </div>
+    </div>
+  </div>
+  <ul class="pts">
+    <li>FARM is a framework that takes a task and gives an RM.</li>
+    <li class="fragment" data-fragment-index="0" data-st="1">Two existing tools already take a task to an RM.</li>
+    <li class="fragment" data-fragment-index="1" data-st="2">That RM is not ready to train an agent.</li>
+    <li class="fragment" data-fragment-index="2" data-st="3">FARM adds a refinement of the RM.</li>
+    <li class="fragment" data-fragment-index="3" data-st="4">A second language model, the Critic, reviews the result.</li>
+  </ul>
+  <p class="cite fragment" data-fragment-index="0">Fuggitti and Chakraborti, AAAI 2023 &ensp;·&ensp; Middleton et al., ICAPS 2020</p>
+  <aside class="notes">
+    <ul>
+      <li>FARM es un framework: recibe una tarea y devuelve una RM.</li>
+      <li>Ya hay dos herramientas que hacen ese camino. NL2LTL, de IBM, convierte la tarea en LTLf, y FL-AT convierte LTLf en una RM.</li>
+      <li>Pero esa RM no está lista para entrenar a un agente.</li>
+      <li>FARM añade un refinamiento de la RM al final.</li>
+      <li>Un segundo modelo de lenguaje, el Critic, revisa el resultado. Es el paso 4.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 8===================================================================== Step 1 -->
+<section class="step1" data-part="farm" data-timing="60">
+  <h2>Step 1: from the task to formal statements</h2>
+  <div class="caps lead">
+    <p class="cap base">The tool takes plain language and returns a formal statement of the task.</p>
+    <p class="cap fragment" data-fragment-index="2">The model can only pick from a closed set of templates and fill them with events.</p>
+    <p class="cap fragment" data-fragment-index="3">In our example: two clauses, and a fixed formula for each.</p>
+    <p class="cap fragment" data-fragment-index="4">FARM adds the environment description and a priority for each clause.</p>
+  </div>
+  <div class="diagram">
+    <span class="fragment custom" data-fragment-index="0" data-st="1" hidden></span>
+    <div class="chain">
+      <div class="item first" style="--bw:130px">
+        <div class="box k-text"><span class="in">Task</span></div>
+      </div>
+      <div class="group" data-label="NL2LTL (IBM)">
+        <div class="item whole" style="--bw:170px">
+          <span class="link"></span>
+          <div class="box k-tool"><span class="in">NL2LTL<br>(IBM)</span></div>
+        </div>
+        <div class="item" style="--bw:230px; --i:0">
+          <span class="link"></span>
+          <div class="box k-llm"><span class="in">Generator,<br>a language model</span></div>
+        </div>
+        <div class="item" style="--bw:150px; --i:1">
+          <span class="link"></span>
+          <div class="box k-items multi"><span class="in">Clauses</span></div>
+        </div>
+        <div class="item" style="--bw:180px; --i:2">
+          <span class="link"></span>
+          <div class="box k-tool"><span class="in">Template<br>mapping</span></div>
+        </div>
+      </div>
+      <div class="item" style="--bw:120px">
+        <span class="link"></span>
+        <div class="box k-items multi"><span class="in">LTL<sub>f</sub></span></div>
+      </div>
+    </div>
+    <svg class="drawing adds fragment custom" data-fragment-index="4" viewBox="0 0 1140 130" width="1140" height="130" role="img" aria-label="Added by FARM: the environment description enters the Generator, and each clause carries a priority">
+      <path class="draw" pathLength="1" d="M11,14 H291 Q301,14 301,24 V112 Q301,122 291,122 H11 Q1,122 1,112 V24 Q1,14 11,14 Z"/>
+      <g class="fade page">
+        <text class="sans head ours-text" x="151" y="33">Environment description</text>
+        <path class="rule" d="M15,47 H287"/>
+        <text class="sans head start" x="17" y="65">Environment</text>
+        <path class="dots" d="M19,80 H125"/>
+        <text class="sans head start" x="165" y="65">Objective</text>
+        <path class="dots" d="M167,80 H267"/>
+        <text class="sans head start" x="17" y="97">Events</text>
+        <path class="dots" d="M19,111 H113"/>
+        <text class="sans head start" x="165" y="97">Constraints</text>
+        <path class="dots" d="M167,111 H279"/>
+      </g>
+      <path class="draw d2" pathLength="1" d="M301,68 H380 V15"/>
+      <polygon class="fade late ours-fill" points="374.5,15 380,3 385.5,15"/>
+      <path class="draw d3" pathLength="1" d="M595,44 V25"/>
+      <polygon class="fade later ours-fill" points="589.5,25 595,14 600.5,25"/>
+      <text class="sans fade later ours-text" x="595" y="62">Priority: hard or soft</text>
+    </svg>
+  </div>
+  <!-- Click 1: the NL2LTL box opens into its parts, as FL-AT does on slide 10 (the hidden marker carries data-st="1").
+       Click 2: the example and a recording of its environment. Click 3: the recording goes, the example moves up and the
+       templates come under it. Click 4: the example's clauses replace the templates. Click 5: what FARM adds. -->
+  <div class="s1-body">
+    <p class="ex-line fragment" data-fragment-index="1"><span class="ex-label">Example:</span> <span class="g">Reach the goal,</span> <span class="k">ideally without ever losing the key.</span></p>
+    <div class="views s1-views">
+      <figure class="view clip fragment" data-fragment-index="1">
+        <video src="media/rec-doorkey.mp4" poster="media/rec-doorkey.png" width="200" height="200" muted loop playsinline preload="auto" data-autoplay data-rate="0.3"></video>
+        <figcaption>DoorKey, the environment</figcaption>
+      </figure>
+      <div class="view fragment v-table" data-fragment-index="2">
+        <table class="booktabs tmpl">
+          <thead><tr><th>Template</th><th>Reads as</th><th>Formula</th></tr></thead>
+          <tbody>
+            <tr><td>Existence($a$)</td><td>$a$ happens at some point</td><td>$\mathrm{F}\,a$</td></tr>
+            <tr><td>Absence($a$)</td><td>$a$ never happens</td><td>$\neg\,\mathrm{F}\,a$</td></tr>
+            <tr class="other"><td>Precedence($a$, $b$)</td><td>$b$ cannot happen before $a$</td><td>$(\neg b\ \mathrm{U}\ a) \lor \mathrm{G}\,\neg b$</td></tr>
+            <tr class="other"><td>Response($a$, $b$)</td><td>Every $a$ is answered by $b$</td><td>$\mathrm{G}\,(a \rightarrow \mathrm{F}\,b)$</td></tr>
+            <tr class="more" aria-label="and more templates"><td>…</td><td></td><td></td></tr>
+          </tbody>
+        </table>
+        <p class="tmpl-note">4 of the 8 templates of the catalogue.</p>
+      </div>
+      <div class="view fragment v-example" data-fragment-index="3">
+        <table class="booktabs ex-table">
+        <thead><tr class="x" style="--d:0"><th>Part of the task</th><th>Clause</th><th>LTL<sub>f</sub> formula</th></tr></thead>
+        <tbody>
+          <tr class="x" style="--d:1"><td class="g">Reach the goal,</td><td class="clause g">Existence(<code>goal</code>)<span class="pill fragment custom" data-fragment-index="4" style="--d:0">Hard</span></td><td class="formula g">F <code>goal</code></td></tr>
+          <tr class="x" style="--d:2"><td class="k">ideally without ever losing the key.</td><td class="clause k">Absence(<code>key lost</code>)<span class="pill fragment custom" data-fragment-index="4" style="--d:1">Soft</span></td><td class="formula k">¬ F <code>key lost</code></td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+  <p class="cite fragment fade-out" data-fragment-index="1">Fuggitti and Chakraborti, AAAI 2023</p>
+  <aside class="notes">
+    <ul>
+      <li>NL2LTL, de IBM, convierte la tarea en fórmulas LTLf.</li>
+      <li>Clic: por dentro, un modelo de lenguaje, el Generator, convierte la tarea en cláusulas. El template mapping da a cada cláusula su fórmula LTLf.</li>
+      <li>Clic: nuestro ejemplo, que seguirá toda la parte de FARM: «Reach the goal, ideally without ever losing the key». El vídeo muestra el entorno, DoorKey, no un agente entrenado con esta tarea.</li>
+      <li>Clic: las plantillas. El modelo solo puede elegir de un conjunto cerrado de plantillas y rellenarlas con eventos; cada una tiene su fórmula fija. Aquí hay cuatro de las ocho del catálogo.</li>
+      <li>Clic: con esas plantillas se traduce la tarea. Nuestro ejemplo son dos cláusulas, Existence para el objetivo y Absence para la llave, cada una con su fórmula.</li>
+      <li>Clic: FARM añade la descripción del entorno, que entra en el Generator, y una prioridad por cláusula. El objetivo es hard y la llave es soft, por la palabra «ideally».</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 9 ===================================================================== Hard and soft -->
+<section class="priority" data-part="farm" data-timing="30">
+  <h2>Hard and soft</h2>
+  <div class="quad two">
+    <div class="head">Hard<span>Must hold. Breaking it fails the task.</span></div>
+    <div class="head">Soft<span>A preference. Breaking it costs a penalty, and the task goes on.</span></div>
+    <div class="cell used g"><div>Reach the goal</div><code>Existence(goal)</code></div>
+    <div class="cell used k"><div>Ideally, never lose the key</div><code>Absence(key lost)</code></div>
+  </div>
+  <p class="closing">The priority is what lets one task carry rules and preferences.</p>
+  <aside class="notes">
+    <ul>
+      <li>Hay dos prioridades. Hard se tiene que cumplir y romperla hace fallar la tarea; soft es una preferencia: romperla tiene una penalización y la tarea sigue.</li>
+      <li>Nuestro ejemplo: el objetivo es hard y la llave es soft, por «ideally».</li>
+      <li>Con la prioridad, una sola tarea puede llevar reglas y preferencias.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 10 ==================================================================== Step 2 (1/2) -->
+<section class="auto1" data-part="farm" data-timing="25">
+  <h2>Step 2 (1/2): from formulas to one automaton</h2>
+  <div class="caps lead">
+    <p class="cap base">FL-AT turns the formulas, one for each part of the task, into one automaton.</p>
+    <p class="cap fragment" data-fragment-index="0" data-st="1">It works in two steps: MONA, then the intersection.</p>
+    <p class="cap fragment" data-fragment-index="1" data-st="2">MONA builds one automaton for each formula.</p>
+    <p class="cap fragment" data-fragment-index="2" data-st="3">The intersection joins them into one automaton.</p>
+    <p class="cap fragment" data-fragment-index="3" data-st="4">FARM prepares each automaton before they are joined.</p>
+  </div>
+  <!-- Click 0: three boxes. Click 1: the FL-AT box opens into its tools (as the FARM box of slide 7 does): "group" is as wide
+       as what it shows and keeps its middle, so the boxes at both ends move apart and none jumps. -->
+  <div class="diagram">
+    <div class="chain">
+      <div class="item first" style="--bw:160px">
+        <div class="box k-items multi"><span class="in">LTL<sub>f</sub><br>formulas</span></div>
+      </div>
+      <div class="group" data-label="FL-AT">
+        <div class="item whole" style="--bw:150px">
+          <span class="link"></span>
+          <div class="box k-tool"><span class="in">FL-AT</span></div>
+        </div>
+        <div class="item" style="--bw:110px; --i:0">
+          <span class="link"></span>
+          <div class="box k-tool"><span class="in">MONA</span></div>
+        </div>
+        <div class="item" style="--bw:200px; --i:1">
+          <span class="link"></span>
+          <div class="box k-items multi"><span class="in">One automaton<br>per clause</span></div>
+        </div>
+        <div class="item fragment custom" data-fragment-index="3" data-st="4" style="--bw:170px">
+          <span class="link ours"></span>
+          <div class="box k-tool added"><span class="in">Preparation<br>(FARM)</span></div>
+        </div>
+        <div class="item" style="--bw:160px; --i:2">
+          <span class="link"></span>
+          <div class="box k-tool"><span class="in">Intersection</span></div>
+        </div>
+      </div>
+      <div class="item" style="--bw:150px">
+        <span class="link"></span>
+        <div class="box k-rm"><span class="in">One<br>automaton</span></div>
+      </div>
+    </div>
+  </div>
+  <!-- Every piece has its own place, so that the two automata can slide aside for the big one -->
+  <div class="ex10">
+    <p class="ex-line"><span class="ex-label">Example<span class="ex-task">:</span></span><span class="ex-task"> <span class="g">Reach the goal,</span> <span class="k">ideally without ever losing the key.</span></span></p>
+    <div class="ex-label col c-clause">Clause</div>
+    <div class="ex-label col c-formula">LTL<sub>f</sub> formula</div>
+    <div class="ex-label col c-dfa">DFA</div>
+    <p class="clause g cl1"><span class="lift">Existence(<code>goal</code>)<span class="pill fixed">Hard</span></span></p>
+    <div class="fcard g f1">F <code>goal</code></div>
+    <div class="arr a1"><span class="al">MONA</span><span class="link"></span></div>
+    <figure class="auto-fig fig-e">
+      <svg id="a9-existence" viewBox="0 -3 360 115" width="360" height="115" role="img" aria-label="Automaton of Existence(goal): S1 waits for goal, S2 is reached for good"></svg>
+    </figure>
+    <p class="clause k cl2"><span class="lift">Absence(<code>key lost</code>)<span class="pill fixed">Soft</span></span></p>
+    <div class="fcard k f2">¬ F <code>key lost</code></div>
+    <div class="arr a2"><span class="al">MONA</span><span class="link"></span></div>
+    <figure class="auto-fig fig-a">
+      <svg id="a9-absence" viewBox="0 7 360 225" width="360" height="225" role="img" aria-label="Automaton of Absence(key lost): the first loss of the key leads to S3, which never reacts again"></svg>
+    </figure>
+    <svg id="a9-both" class="both" viewBox="0 0 760 416" width="760" height="416" role="img" aria-label="The intersection of the two automata: five states and thirteen edges, q3 is the only accepting state"></svg>
+    <p class="five">Five states for two clauses.</p>
+  </div>
+  <p class="cite fragment fade-out" data-fragment-index="1">Middleton et al., ICAPS 2020</p>
+  <aside class="notes">
+    <ul>
+      <li>Hay una fórmula por cada parte de la tarea. FL-AT las convierte en un solo autómata.</li>
+      <li>Clic: la caja de FL-AT se abre en sus dos pasos, MONA y después la intersección.</li>
+      <li>Clic: nuestro ejemplo, de izquierda a derecha: la cláusula, su fórmula LTLf y su autómata (DFA). MONA construye un autómata para F goal y otro para ¬F key lost.</li>
+      <li>Clic: la intersección los une en un solo autómata: cinco estados para dos cláusulas.</li>
+      <li>Clic: FARM prepara cada autómata antes de unirlos. Es lo que vemos en la siguiente diapositiva.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 11 ==================================================================== Step 2 (2/2) -->
+<section class="auto2" data-part="farm" data-timing="40">
+  <h2>Step 2 (2/2): our part, preparing the automata</h2>
+  <div class="caps lead">
+    <p class="cap base">FARM simplifies each automaton before the intersection.</p>
+    <p class="cap fragment" data-fragment-index="3">The intersection now has two states.</p>
+  </div>
+  <div class="diagram">
+    <div class="chain">
+      <div class="item first" style="--bw:160px">
+        <div class="box k-items multi"><span class="in">LTL<sub>f</sub><br>formulas</span></div>
+      </div>
+      <div class="group" data-label="FL-AT">
+        <div class="item" style="--bw:110px">
+          <span class="link"></span>
+          <div class="box k-tool"><span class="in">MONA</span></div>
+        </div>
+        <div class="item" style="--bw:200px">
+          <span class="link"></span>
+          <div class="box k-items multi"><span class="in">One automaton<br>per clause</span></div>
+        </div>
+        <div class="item" style="--bw:170px">
+          <span class="link ours"></span>
+          <div class="box k-tool added"><span class="in">Preparation<br>(FARM)</span></div>
+        </div>
+        <div class="item" style="--bw:160px">
+          <span class="link"></span>
+          <div class="box k-tool"><span class="in">Intersection</span></div>
+        </div>
+      </div>
+      <div class="item" style="--bw:150px">
+        <span class="link"></span>
+        <div class="box k-rm"><span class="in">One<br>automaton</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="s10-main">
+    <div class="s10-top">
+      <figure class="auto-fig">
+        <figcaption class="k"><span class="lift">Absence(<code>key lost</code>)<span class="pill fixed">Soft</span></span></figcaption>
+        <svg id="p-absence" viewBox="0 15 440 210" width="440" height="210" role="img" aria-label="The automaton of Absence(key lost): S1 merges into S2, FARM adds an edge at S3, S3 merges into S2, and one state is left with two loops"></svg>
+      </figure>
+      <ol class="steps">
+        <li class="fragment custom" data-fragment-index="0">S1 and S2 behave alike: they merge</li>
+        <li class="fragment custom" data-fragment-index="1">FARM adds an edge: a second loss is seen again</li>
+        <li class="fragment custom" data-fragment-index="2">S3 and S2 behave alike: they merge</li>
+      </ol>
+    </div>
+    <div class="join fragment custom" data-fragment-index="3">
+      <figure class="auto-fig">
+        <svg id="p-exist" viewBox="9 16 344.4 155" width="300" height="135" role="img" aria-label="The automaton of Existence(goal)"></svg>
+        <figcaption class="g">Existence(<code>goal</code>)<span class="pill fixed">Hard</span></figcaption>
+      </figure>
+      <div class="arr"><span class="al">Intersection</span><span class="link"></span></div>
+      <figure class="auto-fig">
+        <svg id="p-join" viewBox="0 3 460 155" width="400.6" height="135" role="img" aria-label="The two automata joined into one: p1 is the start, p2 is reached when the goal is; the two red loops lose the key"></svg>
+        <p class="two">Two states, where there were five.</p>
+      </figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <ul>
+      <li>FARM simplifica cada autómata antes de la intersección. En pantalla, el de Absence tal como lo deja la herramienta, con tres estados, y los tres pasos todavía apagados.</li>
+      <li>Clic: primer paso. S1 y S2 se comportan igual, así que se fusionan.</li>
+      <li>Clic: segundo paso. FARM añade una arista para que una segunda pérdida de la llave se vuelva a ver.</li>
+      <li>Clic: tercer paso. S3 y S2 se comportan igual, así que se fusionan. Queda un solo estado.</li>
+      <li>Clic: la intersección une Existence con el Absence preparado. Quedan dos estados, donde antes había cinco.</li>
+    </ul>
+  </aside>
+</section>

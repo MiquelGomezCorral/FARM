@@ -1,0 +1,57 @@
+/* Slides of the part "conclusions". Loaded after deck.css. */
+/* ---- 21 to 24 */
+.points li { position: relative; padding-left: 38px; margin-bottom: 24px; line-height: 1.3; }
+.points li::before { content: ""; position: absolute; left: 4px; top: 0.48em; width: 11px; height: 11px; border-radius: 50%; background: var(--part); }
+.conclusions .columns { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 44px; margin-top: 44px; font-size: 31px; }
+.conclusions .points li { margin-bottom: 32px; text-wrap: balance; }
+.reveal .conclusions .sub { margin-bottom: 28px; font-size: 34px; font-weight: 600; }
+.reveal .conclusions .achieved { color: var(--gain); }
+.reveal .conclusions .open { color: var(--cost); }
+
+/* ---- 23: four points; the first two carry a figure, one above the other with the same left and right edges.
+   The points are ".point", not ".item": ".item" is a box of the chain. */
+.future-grid { display: grid; grid-template-columns: 410px 680px; column-gap: 40px; row-gap: 16px; align-items: center; margin-top: 22px; }
+.reveal .future-grid .point { position: relative; margin: 0; padding-left: 36px; font-size: 34px; line-height: 1.25; }
+.future-grid .point::before { content: ""; position: absolute; left: 4px; top: 0.55em; width: 11px; height: 11px; border-radius: 50%; background: var(--part); }
+.reveal .future-grid .drawing { margin: 0; }
+.future-grid .i3, .future-grid .i4 { grid-column: 1 / -1; }
+/* the first point sits beside the boxes, not beside the arc over them */
+.reveal .future-grid .i1 { align-self: end; margin-bottom: 5px; }
+/* room between the figures, so "The same task" reads as the title of the pair below it */
+.reveal .future-grid .i2, .reveal .future-grid .drawing.sizes { margin-top: 16px; }
+/* both figures are 8% larger than they are drawn: zoom scales the boxes, the arc and the pointers together */
+.formulas-fig { position: relative; padding-top: 80px; zoom: 1.08; }
+.reveal .future-grid .drawing.sizes { zoom: 1.08; }
+.reveal .future-grid .formulas-fig .drawing { position: absolute; left: 0; top: 0; }
+.future-work .chain .link.skipped { opacity: 0.45; }
+/* calm look: small states, thin grey lines, colour only where it means something */
+.future-work .small-rm .edge { stroke: #9a9a9a; stroke-width: 1.3; }
+.future-work .small-rm .state { stroke: #8f8f8f; stroke-width: 1.4; }
+.future-work .small-rm [data-s="x3"], .future-work .small-rm [data-s="y3"] { fill: var(--fill-satisfied); stroke: var(--satisfied); }
+.future-work .token { fill: var(--accent); stroke: #fff; stroke-width: 1.6; }
+.future-work .edge.new { stroke: var(--part); stroke-width: 2.1; }
+.future-work .ltlf text.label-new { fill: var(--part); font-weight: bold; }
+.future-work .sizes text.pair-title { fill: var(--muted); font-weight: 600; }
+
+/* ---- 24: close, the video on the right */
+.reveal .slides section.close { text-align: center; padding-top: 56px; }
+.reveal .close h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.close .close-text { position: absolute; left: var(--pad-x); top: 290px; width: 620px; }
+.reveal .close .thanks { margin: 0; font-size: 84px; font-weight: 600; }
+.reveal .close .repo { margin: 40px 0 0; font-family: var(--mono); font-size: 28px; color: var(--part); }
+/* The video itself is placed (no box around it): auto-animate moves and scales what carries the data-id, and a box around a
+   video that matches by its source would be moved twice. It measures offsetLeft and offsetTop, so no transform places it. */
+.close .close-video { position: absolute; left: 708px; top: 150px; display: block; width: 500px; height: 500px; border: 1.5px solid #bbb; border-radius: 4px; }
+
+/* ---- 25: questions, the same video small at the bottom centre, under the middle column */
+.summary { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 32px; margin-top: 30px; font-size: 29px; }
+.reveal .summary h3 { margin: 0 0 10px; font-size: 32px; font-weight: 600; color: var(--part); text-transform: none; text-shadow: none; }
+.reveal .summary h3.after { margin-top: 28px; }
+.reveal .summary ol { list-style: decimal; margin-left: 1.2em; }
+.summary li { margin-bottom: 9px; line-height: 1.3; }
+.reveal .summary ul li { position: relative; padding-left: 24px; }
+.summary ul li::before { content: ""; position: absolute; left: 2px; top: 0.55em; width: 9px; height: 9px; border-radius: 50%; background: var(--part); }
+.reveal .summary ul.extra { margin-top: 14px; }
+.reveal .summary ul.extra li { padding-left: 1.2em; } /* its words start where those of the numbered list do */
+/* Centred by its left edge, not by a transform: auto-animate measures offsetLeft, and a transform would not count. */
+.questions .bottom-video { position: absolute; left: 528px; bottom: 18px; display: block; width: 224px; height: 224px; border: 1.5px solid #bbb; border-radius: 4px; }

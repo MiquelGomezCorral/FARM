@@ -1,0 +1,63 @@
+/* The look of automata and Reward Machines drawn by graph.js, the highlight that fades out, and the
+   "shrink and move up" layout. Linked right after deck.css. Every class of its own starts with "g-". */
+
+/* ---- Highlights, in every drawing of the deck: a coloured copy on top, in at once, out softly. The edge under
+   it keeps its normal look (the --g-rest values, read by graph.js while the edge was not highlighted). */
+.drawing .edge[data-hl] { stroke: var(--g-rest-stroke) !important; stroke-width: var(--g-rest-width) !important; marker-end: var(--g-rest-head) !important; filter: var(--g-rest-filter) !important; }
+.drawing .edge[data-drawing] { stroke-opacity: 0 !important; marker-end: none !important; filter: none !important; }
+.drawing .state[data-drawing] { stroke-opacity: 0 !important; fill-opacity: 0; }
+.g-over { pointer-events: none; }
+.drawing .g-over .g-line { fill: none; stroke-linecap: butt; }
+.drawing .g-over .g-head { stroke: none; }
+.g-flash { opacity: 0; transition: opacity 0.6s ease-in-out; }
+.g-flash.g-on { opacity: 1; transition: none; }
+html.reveal-print .g-flash { transition: none; }
+.reveal .drawing path.edge { transition: none; }
+/* Weak on purpose (:where), so a part's own fade wins with a plain class selector. At most 0.6 s. */
+:where(.reveal .drawing) .state { transition: stroke 0.6s ease-in-out, stroke-width 0.6s ease-in-out, fill 0.6s ease-in-out, filter 0.6s ease-in-out; }
+:where(.reveal .slides .drawing) text { transition: fill 0.6s ease-in-out, opacity 0.6s ease-in-out; }
+:where(.reveal .drawing) .state:is(.cost, .gain, .move, .g-lit), :where(.reveal .slides .drawing) text:is(.cost, .gain, .move, .g-lit) { transition: none; }
+
+/* ---- Calm automata: small states with a thin grey outline, thin grey edges, colour only where it means something */
+.reveal .drawing.g-calm { --g-halo: #fff; }
+.reveal .drawing.g-calm.g-on-panel { --g-halo: color-mix(in srgb, var(--part) 5%, #fff); }
+.drawing .g-panel { fill: color-mix(in srgb, var(--part) 5%, #fff); stroke: none; }
+.reveal .drawing.g-calm .state { fill: #fff; stroke: #565656; stroke-width: 1.3px; }
+.reveal .drawing.g-calm .state.g-goal { fill: #dcefe2; }
+.reveal .drawing.g-calm .state.g-failed { fill: #f8dfdd; }
+.reveal .drawing.g-calm .state.inner { fill: none; }
+.reveal .drawing.g-calm .state.g-alike { stroke: var(--part); stroke-width: 2px; stroke-dasharray: 5 4; }
+.reveal .drawing.g-calm .edge { stroke: #868686; stroke-width: 1.3px; marker-end: url(#g-tip); }
+.reveal .drawing.g-calm text { font-size: var(--g-label); fill: #333; }
+.reveal .drawing.g-calm text[data-label] { font-size: var(--g-event); fill: #4a4a4a; stroke: var(--g-halo); stroke-width: 4px; stroke-linejoin: round; paint-order: stroke; }
+.reveal .drawing.g-calm text.g-note { font-style: italic; fill: var(--muted); }
+.drawing .g-var { font-family: KaTeX_Math, var(--math); font-style: italic; }
+.drawing.g-calm tspan.tt { font-size: 94%; }
+.drawing .g-pays { fill: #1b7a34; }
+.drawing .g-costs { fill: #b3302a; }
+.drawing.g-calm .token { fill: var(--part); stroke: #fff; stroke-width: 2px; }
+/* A flash is a small soft glow, not a thick bright stroke: add "gain", "cost", "move" or "g-lit" */
+.reveal .slides .drawing.g-calm path.edge.gain { stroke: #1e8e3e; stroke-width: 2.6px; filter: drop-shadow(0 0 3px rgb(30 142 62 / 45%)); }
+.reveal .slides .drawing.g-calm path.edge.cost { stroke: #c5392f; stroke-width: 2.6px; filter: drop-shadow(0 0 3px rgb(197 57 47 / 45%)); }
+.reveal .slides .drawing.g-calm path.edge:is(.move, .g-lit) { stroke: var(--part); stroke-width: 2.6px; filter: drop-shadow(0 0 3px color-mix(in srgb, var(--part) 45%, transparent)); }
+.reveal .slides .drawing.g-calm .state:is(.move, .g-lit) { stroke: var(--part); stroke-width: 2px; filter: drop-shadow(0 0 4px color-mix(in srgb, var(--part) 55%, transparent)); }
+.reveal .slides .drawing.g-calm .state.gain { stroke: #1e8e3e; stroke-width: 2px; filter: drop-shadow(0 0 4px rgb(30 142 62 / 55%)); }
+.reveal .slides .drawing.g-calm .state.cost { stroke: #c5392f; stroke-width: 2px; filter: drop-shadow(0 0 4px rgb(197 57 47 / 55%)); }
+/* The reward that rises from an edge when it is collected */
+.reveal .slides .drawing.g-calm text.pop { font-size: 28px; font-weight: bold; }
+.reveal .slides .drawing.g-calm text.pop.gain { fill: #1a7f2a; }
+.reveal .slides .drawing.g-calm text.pop.cost { fill: #a32a2a; }
+
+/* ---- Shrink and move up: first one thing, then another, on one slide. The first child is shown large in the
+   middle; the reveal fragment that follows moves it to the top and takes the freed space below.
+   <div class="g-lift" style="--g-lift-h: 520px; --g-lift-scale: 0.55">
+     <div>first thing</div>
+     <div class="fragment">second thing</div>
+   </div> */
+.g-lift { position: relative; height: var(--g-lift-h, 520px); }
+.g-lift > :first-child { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%) scale(1); transform-origin: 50% 0; transition: top 0.6s ease-in-out, transform 0.6s ease-in-out; }
+.g-lift:has(> .fragment.visible) > :first-child { top: 0; transform: translateY(0) scale(var(--g-lift-scale, 0.55)); }
+.g-lift > .fragment { position: absolute; left: 0; right: 0; bottom: var(--g-lift-bottom, 0px); }
+.reveal .slides .g-lift > .fragment { transform: translateY(28px); transition: opacity 0.6s ease-in-out 0.15s, transform 0.6s ease-in-out 0.15s, visibility 0.6s; }
+.reveal .slides .g-lift > .fragment.visible { transform: none; }
+html.reveal-print .g-lift > :first-child, html.reveal-print .reveal .slides .g-lift > .fragment { transition: none; }

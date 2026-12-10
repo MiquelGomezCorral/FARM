@@ -1,0 +1,2183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FARM: defence presentation</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="vendor/reveal/dist/reset.css">
+<link rel="stylesheet" href="vendor/reveal/dist/reveal.css">
+<link rel="stylesheet" href="vendor/reveal/dist/theme/white.css">
+<link rel="stylesheet" href="vendor/katex/dist/katex.min.css">
+<link rel="stylesheet" href="deck.css">
+<link rel="stylesheet" href="graph.css">
+<link rel="stylesheet" href="src/intro.css">
+<link rel="stylesheet" href="src/farm-a.css">
+<link rel="stylesheet" href="src/farm-b.css">
+<link rel="stylesheet" href="src/experiments.css">
+<link rel="stylesheet" href="src/conclusions.css">
+</head>
+<body>
+
+<!-- Defined once outside the slides: a marker inside a hidden slide does not draw. -->
+<svg class="defs" width="0" height="0" aria-hidden="true">
+  <defs>
+    <marker id="tip" markerWidth="11" markerHeight="9" refX="10.5" refY="4.5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L11,4.5 L0,9 z" fill="context-stroke"/></marker>
+  </defs>
+  <!-- Soft shape of each part -->
+  <symbol id="shape-intro" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="currentColor"/></symbol>
+  <symbol id="shape-farm" viewBox="0 0 100 100"><rect x="6" y="16" width="88" height="68" rx="16" fill="currentColor"/></symbol>
+  <symbol id="shape-exp" viewBox="0 0 100 100"><path d="M6,100 V48 H34 V18 H66 V62 H94 V100 z" fill="currentColor"/></symbol>
+  <symbol id="shape-concl" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="currentColor"/><circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width="4"/></symbol>
+</svg>
+
+<div class="reveal">
+<div class="slides">
+
+<!-- 1 ===================================================================== Opening -->
+<section class="title-slide" data-title="Title" data-timing="10">
+  <h1>FARM: A Formal Approach to Reward Machine Generation in Reinforcement Learning</h1>
+  <p class="author">Miquel Gómez Corral</p>
+  <p class="tutor">Tutor: Eva Onaindía De La Rivaherrera</p>
+  <div class="logos">
+    <img src="media/logo-upv.svg" alt="Universitat Politècnica de València">
+    <img src="media/logo-miarfid.svg" alt="MIARFID, Official Master's Degree in Artificial Intelligence, Pattern Recognition and Digital Imaging">
+  </div>
+  <div class="corners" aria-hidden="true">
+    <svg class="bg-shape corner tl part-intro"><use href="#shape-intro"/></svg>
+    <svg class="bg-shape corner tr part-farm"><use href="#shape-farm"/></svg>
+    <svg class="bg-shape corner br part-exp"><use href="#shape-exp"/></svg>
+    <svg class="bg-shape corner part-concl"><use href="#shape-concl"/></svg>
+  </div>
+  <aside class="notes">
+    <ul><li>El título, tu nombre y quién tutoriza el trabajo. Da las gracias.</li></ul>
+  </aside>
+</section>
+
+<!-- 2 -->
+<section class="index-slide" data-title="Index" data-timing="20">
+  <h2>Index</h2>
+  <ol class="parts">
+    <li class="part-intro"><span class="num">1</span><span class="name">Introduction</span><svg aria-hidden="true"><use href="#shape-intro"/></svg></li>
+    <li class="part-farm"><span class="num">2</span><span class="name">FARM</span><svg aria-hidden="true"><use href="#shape-farm"/></svg></li>
+    <li class="part-exp"><span class="num">3</span><span class="name">Experiments</span><svg aria-hidden="true"><use href="#shape-exp"/></svg></li>
+    <li class="part-concl"><span class="num">4</span><span class="name">Conclusion</span><svg aria-hidden="true"><use href="#shape-concl"/></svg></li>
+  </ol>
+  <aside class="notes">
+    <ul><li>Las cuatro partes de un tirón: introducción, FARM, experimentos y conclusión.</li></ul>
+  </aside>
+</section>
+
+<!-- 3 ===================================================================== Introduction -->
+<section class="rl" data-part="intro" data-timing="25" data-shot-t="2900">
+  <h2>Reinforcement learning</h2>
+  <div class="rl-row">
+    <!-- The look of the chain blocks (farm-a.css): rounded grey blocks, thin grey arrows with small heads (9 x 11).
+         Arrows run to the outer edge of the blocks (Agent 10 to 210, y 170 to 300; Environment 430 to 630). The icon
+         before each word is placed by intro.js (data-w is its width at 22 px high); the word is 30 px and its icon 25 px
+         high. The drawing is as tall as the video beside it (a 450 high window from y 20). -->
+    <svg class="drawing loop" viewBox="0 20 640 450" width="640" height="450" role="img" aria-label="Loop between an agent and its environment: the agent acts, the environment answers with an observation and a reward">
+      <g class="part action">
+        <path class="arrow" data-path="action" d="M110,170 V84 Q110,70 124,70 H516 Q530,70 530,84 V170"/>
+        <polygon class="tip" points="524.5,161 535.5,161 530,170"/>
+        <g class="tag" data-cx="320" data-y="52">
+          <g class="icon" data-w="22"><path d="M11,1.8 V20.2 M1.8,11 H20.2 M7.6,5.4 L11,1.8 L14.4,5.4 M7.6,16.6 L11,20.2 L14.4,16.6 M5.4,7.6 L1.8,11 L5.4,14.4 M16.6,7.6 L20.2,11 L16.6,14.4"/></g>
+          <text class="label" y="52">Action</text>
+        </g>
+        <circle class="dot dot-action" r="9" cx="110" cy="170" opacity="0"/>
+      </g>
+      <g class="part observation">
+        <path class="arrow" data-path="observation" d="M495,300 V366 Q495,380 481,380 H159 Q145,380 145,366 V300"/>
+        <polygon class="tip" points="139.5,309 150.5,309 145,300"/>
+        <g class="tag" data-cx="320" data-y="362">
+          <g class="icon" data-w="26"><path d="M1,11 C4.5,4.5 8.5,2 13,2 C17.5,2 21.5,4.5 25,11 C21.5,17.5 17.5,20 13,20 C8.5,20 4.5,17.5 1,11 Z"/><circle cx="13" cy="11" r="4"/></g>
+          <text class="label" y="362">Observation</text>
+        </g>
+        <circle class="dot dot-observation" r="9" cx="495" cy="300" opacity="0"/>
+      </g>
+      <g class="part reward">
+        <path class="arrow" data-path="reward" d="M565,300 V436 Q565,450 551,450 H89 Q75,450 75,436 V300"/>
+        <polygon class="tip" points="69.5,309 80.5,309 75,300"/>
+        <g class="tag" data-cx="320" data-y="432">
+          <g class="icon" data-w="22"><path d="M11.0,1.5 L13.7,8.2 L20.9,8.7 L15.4,13.3 L17.1,20.3 L11.0,16.5 L4.9,20.3 L6.6,13.3 L1.1,8.7 L8.3,8.2 Z"/></g>
+          <text class="label" y="432">Reward</text>
+        </g>
+        <!-- The highlight: a thick line that stops at the base of a bigger head (20 x 24), so the arrow stays an arrow. -->
+        <g class="focus-layer">
+          <path class="thick" d="M565,300 V436 Q565,450 551,450 H89 Q75,450 75,436 V318"/>
+          <polygon class="head" points="63,320 87,320 75,300"/>
+        </g>
+        <circle class="dot dot-reward" r="10" cx="565" cy="300" opacity="0"/>
+      </g>
+      <g class="part agent">
+        <!-- Grows from its left edge (data-cx), which sits on the slide's left margin. The blocks are drawn 0.65 in:
+             the 1.3 border then ends on the edge the arrows reach. -->
+        <g class="pulse" data-cx="10" data-cy="235">
+          <rect class="box" x="10.65" y="170.65" width="198.7" height="128.7" rx="11.35"/>
+          <text class="big" x="110" y="226">Agent</text>
+          <text class="ital note" x="110" y="272" opacity="0">Learns</text>
+        </g>
+      </g>
+      <g class="part environment">
+        <g class="pulse" data-cx="530" data-cy="235">
+          <rect class="box" x="430.65" y="170.65" width="198.7" height="128.7" rx="11.35"/>
+          <text class="big" x="530" y="226">Environment</text>
+          <text class="ital note" x="530" y="272" opacity="0">Event</text>
+        </g>
+      </g>
+    </svg>
+    <div class="rl-video">
+      <video src="media/rec-doorkey.mp4" poster="media/rec-doorkey.png" width="470" height="470" muted loop playsinline preload="auto" data-autoplay data-rate="0.6"></video>
+    </div>
+  </div>
+  <p class="fragment rl-caption" data-fragment-index="0">Of everything that can be tuned, we look at <b>the reward</b>.</p>
+  <aside class="notes">
+    <ul>
+      <li>Estamos en aprendizaje por refuerzo: un agente actúa en un entorno.</li>
+      <li>Pasan cosas, porque las provoca el agente o porque las provoca el entorno. El agente recibe una recompensa y aprende de ella.</li>
+      <li>Clic: de todo lo que se puede ajustar aquí, nos fijamos en la recompensa.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 4 -->
+<section class="why-hard" data-part="intro" data-timing="45" data-shot-t="7250">
+  <h2>The reward guides the agent</h2>
+  <!-- Entry: four points in the middle; click 1 moves them up and brings "Why it is hard" (intro.css). -->
+  <div class="why-intro">
+    <p>The reward is how the user tells the agent what to do.</p>
+    <p>The reward is given by a reward function.</p>
+    <p>The agent learns to maximise the reward it collects.</p>
+    <p>Defining this reward function is hard.</p>
+  </div>
+  <h3>Why it is hard</h3>
+  <!-- Three points side by side, each heading its drawing (intro.css). -->
+  <ul>
+    <li>Reward only at the end gives little signal.</li>
+    <li>Reward on the way needs an expert.</li>
+    <li>A careless reward gets exploited.</li>
+  </ul>
+  <div class="ways fragment" data-fragment-index="0">
+    <svg class="drawing way-a" viewBox="22 0 284 130" width="284" height="130" role="img" aria-label="Steps of the task with a plus only at the goal">
+      <path class="edge plain" d="M38,100 H91 M129,100 H176 M214,100 H264"/>
+      <circle class="dot" cx="30" cy="100" r="8"/>
+      <circle class="dot" cx="110" cy="100" r="19"/><g class="glyph" transform="translate(110 100)"><circle cx="-6" cy="0" r="4"/><path d="M-2,0 H9 M6,0 V4 M9,0 V3"/></g>
+      <circle class="dot" cx="195" cy="100" r="19"/><g class="glyph" transform="translate(195 100)"><rect x="-6" y="-9" width="12" height="18" rx="1"/><circle cx="2" cy="1" r="1.4"/></g>
+      <circle class="dot goal-dot" cx="285" cy="100" r="21"/><rect class="goal-mark" x="276" y="91" width="18" height="18" rx="3"/>
+      <text class="coin" data-p="a" x="285" y="60">+</text>
+      <circle class="p-token" cx="30" cy="100" r="6"/>
+    </svg>
+    <svg class="drawing way-b" viewBox="22 0 284 130" width="284" height="130" role="img" aria-label="Steps of the task with a plus at the key, the door and the goal">
+      <path class="edge plain" d="M38,100 H91 M129,100 H176 M214,100 H264"/>
+      <circle class="dot" cx="30" cy="100" r="8"/>
+      <circle class="dot" cx="110" cy="100" r="19"/><g class="glyph" transform="translate(110 100)"><circle cx="-6" cy="0" r="4"/><path d="M-2,0 H9 M6,0 V4 M9,0 V3"/></g>
+      <circle class="dot" cx="195" cy="100" r="19"/><g class="glyph" transform="translate(195 100)"><rect x="-6" y="-9" width="12" height="18" rx="1"/><circle cx="2" cy="1" r="1.4"/></g>
+      <circle class="dot goal-dot" cx="285" cy="100" r="21"/><rect class="goal-mark" x="276" y="91" width="18" height="18" rx="3"/>
+      <text class="coin" data-p="b1" x="110" y="60">+</text><text class="coin" data-p="b2" x="195" y="60">+</text><text class="coin" data-p="b3" x="285" y="60">+</text>
+      <circle class="p-token" cx="30" cy="100" r="6"/>
+    </svg>
+    <svg class="drawing way-c" viewBox="22 0 284 130" width="284" height="130" role="img" aria-label="A loop on the key: dropping it and picking it up pays each time, and the agent never reaches the goal">
+      <path class="edge plain" d="M38,100 H91"/>
+      <circle class="dot" cx="30" cy="100" r="8"/>
+      <circle class="dot" cx="110" cy="100" r="19"/><g class="glyph" transform="translate(110 100)"><circle cx="-6" cy="0" r="4"/><path d="M-2,0 H9 M6,0 V4 M9,0 V3"/></g>
+      <g class="rest">
+        <path class="edge plain" d="M129,100 H176 M214,100 H264"/>
+        <circle class="dot" cx="195" cy="100" r="19"/><g class="glyph" transform="translate(195 100)"><rect x="-6" y="-9" width="12" height="18" rx="1"/><circle cx="2" cy="1" r="1.4"/></g>
+        <circle class="dot goal-dot" cx="285" cy="100" r="21"/><rect class="goal-mark" x="276" y="91" width="18" height="18" rx="3"/>
+      </g>
+      <path class="edge costs" data-path="loop" d="M101,81 C60,26 160,26 119,81"/>
+      <text class="coin" data-p="c1" x="76" y="30">+</text><text class="coin" data-p="c2" x="110" y="18">+</text><text class="coin" data-p="c3" x="144" y="30">+</text>
+      <circle class="p-token" cx="110" cy="100" r="6"/>
+    </svg>
+  </div>
+  <aside class="notes">
+    <ul>
+      <li>La recompensa es la forma en que una persona le dice al agente qué hacer. Suele ser código que alguien escribe para un entorno y una tarea. El agente aprende a maximizar la recompensa que acumula. La recompensa la da una función de recompensa, y definirla es difícil.</li>
+      <li>Clic: por qué es difícil: una recompensa solo al final da poca señal mientras el agente aprende; dar recompensa por el camino exige a alguien que sepa qué recompensar y cuándo; y una recompensa descuidada se acaba explotando.</li>
+      <li>En los dibujos: solo al final; en cada paso; y un bucle de recompensa: si cada recogida diera recompensa, el agente podría soltar y recoger la llave una y otra vez sin terminar nunca.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 5 -->
+<section class="rm-intro" data-part="intro" data-timing="60" data-shot-t="4000">
+  <h2>Reward Machines</h2>
+  <p class="rm-lead">A small graph that pays when the steps of the task are completed.</p>
+  <!-- The recording of the environment and its RM; the video is the clock of the RM pointer (intro.js). -->
+  <div class="pair">
+    <video src="media/rec-doorkey.mp4" poster="media/rec-doorkey.png" width="290" height="290" muted loop playsinline preload="auto" data-autoplay data-rate="0.3"></video>
+    <svg class="drawing rm-graph" viewBox="0 0 800 160" width="800" height="160" role="img" aria-label="Reward Machine with four states: key picked up pays 1, door opened pays 1, goal reached pays 11"></svg>
+    <p class="rm-moves fragment" data-fragment-index="0">The agent moves at every step; the RM moves only when an event happens.</p>
+  </div>
+  <div class="rm-use fragment" data-fragment-index="0">
+    <div class="rm-uses">
+      <div>
+        <h3>Good for</h3>
+        <ul><li>Tasks with steps</li><li>Goals</li><li>Rules over time</li><li>Non Markovian tasks</li></ul>
+      </div>
+      <div>
+        <h3>Not for</h3>
+        <ul><li>Counting</li><li>“As much as possible”</li></ul>
+      </div>
+    </div>
+  </div>
+  <p class="cite">Toro Icarte et al., ICML 2018; JAIR 2022</p>
+  <aside class="notes">
+    <ul>
+      <li>Una Reward Machine estructura la recompensa. Atención al puntero: avanza cuando el agente recoge la llave, abre la puerta y llega al objetivo.</li>
+      <li>Evita la recompensa dispersa: da recompensas intermedias en lugar de solo al final.</li>
+      <li>Es un objeto formal, matemático, y eso facilita el aprendizaje: al agente se le da el estado de la RM junto con lo que ve, así que sirven los métodos habituales.</li>
+      <li>El estado del entorno cambia en cada paso; el de la RM, solo con los eventos. Ese estado recuerda lo que ya ha pasado.</li>
+      <li>Clic: sirve para tareas con pasos, objetivos y reglas a lo largo del tiempo. No sirve para contar y no optimiza: no puede pedir la mayor cantidad posible de algo.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 6 -->
+<section class="who" data-part="intro" data-timing="50">
+  <h2>Who writes the RM?</h2>
+  <div class="who-row">
+    <div class="who-track">
+      <div class="who-card w-hand">
+        <h3>Hand crafted by an expert</h3>
+        <ul>
+          <li>An expert writes every RM by hand.</li>
+          <li>It needs someone who knows RMs & RL.</li>
+          <li>Not automated.</li>
+        </ul>
+      </div>
+      <div class="who-card w-arm fragment" data-fragment-index="0">
+        <h3>ARM-FM: Automated Reward Machines<br>via Foundation Models</h3>
+        <ul>
+          <li>No formal check of the result.</li>
+          <li>Same task, a different RM each time.</li>
+          <li>Only steps: no rules, no preferences.</li>
+          <li>Human intervention.</li>
+        </ul>
+      </div>
+      <div class="who-card w-farm fragment" data-fragment-index="1">
+        <h3>FARM, Formal Approach<br>to Reward Machines</h3>
+        <ul>
+          <li>User only knows natural language.</li>
+          <li>No human expert.</li>
+          <li>The RM is built with formal tools <span class="to">→</span> Guarantees.</li>
+          <li>Guaranteed: consistency, verification, proper rewards, ...</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <p class="cite">Toro Icarte et al., ICML 2018; JAIR 2022<span class="fragment" data-fragment-index="0"> &ensp;·&ensp; Creus Castanyer et al., ICLR 2026</span></p>
+  <aside class="notes">
+    <ul>
+      <li>A mano: las funciones de recompensa y las RM las escribe una persona, también en los artículos que presentaron las RM.</li>
+      <li>Clic: ARM-FM hace que un modelo fundacional escriba la RM entera a partir de la tarea en lenguaje natural. Funciona, con límites: la RM la revisa una persona u otro modelo de lenguaje, y sus autores dejan la verificación formal como trabajo futuro; la misma tarea puede dar una RM distinta cada vez; solo se mostró en tareas paso a paso; y el modelo elige las recompensas libremente.</li>
+      <li>Clic: esos límites motivan FARM. El modelo de lenguaje solo lee la tarea; la RM se construye con herramientas formales, sin experto humano.</li>
+      <li>Las garantías: recompensas correctas (avanzar en la tarea da recompensa y ningún bucle la da) y consistencia (la misma tarea da la misma RM).</li>
+      <li>De palabra, no está en la diapositiva: FARM cubre la tarea entera, con objetivos, reglas y preferencias. En una frase: un método que codifica de forma fiable, en una RM, la tarea que una persona quiere enseñar al agente.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 7 ===================================================================== FARM, in levels -->
+<section class="farm-intro" data-part="farm" data-timing="70">
+  <h2>FARM: a Formal Approach to Reward Machine generation</h2>
+  <div class="chain">
+    <div class="item first" style="--bw:150px">
+      <div class="box k-text"><span class="in">Task</span></div>
+    </div>
+    <!-- FARM and the three tools that replace it share one place: both are centred on the middle of "mid" -->
+    <div class="mid">
+      <div class="item whole" style="--bw:240px">
+        <span class="link"></span>
+        <div class="box ours"><span class="in big">FARM</span></div>
+      </div>
+      <div class="parts">
+        <div class="item" style="--bw:144px; --i:0">
+          <span class="link"></span>
+          <div class="box k-llm"><span class="in">NL2LTL<br>(IBM)</span></div>
+          <span class="step">Step 1</span>
+        </div>
+        <div class="item" style="--bw:110px; --i:1">
+          <span class="link"></span>
+          <div class="box k-items multi"><span class="in">LTL<sub>f</sub></span></div>
+        </div>
+        <div class="item" style="--bw:110px; --i:2">
+          <span class="link"></span>
+          <div class="box k-tool"><span class="in">FL-AT</span></div>
+          <span class="step">Step 2</span>
+        </div>
+      </div>
+    </div>
+    <div class="item rm1" style="--bw:100px">
+      <span class="link"></span>
+      <div class="box k-rm"><span class="in">RM</span></div>
+      <span class="nrt">Not ready to train an agent</span>
+    </div>
+    <div class="item fragment custom" data-fragment-index="2" style="--bw:168px">
+      <span class="link ours"></span>
+      <div class="box k-tool added"><span class="in">RM<br>refinement</span></div>
+      <span class="step">Step 3</span>
+    </div>
+    <div class="item fragment custom" data-fragment-index="2" style="--bw:108px; --i:1">
+      <span class="link ours"></span>
+      <div class="box k-final added"><span class="in">RM</span></div>
+    </div>
+  </div>
+  <div class="loop">
+    <svg class="drawing loop-svg" viewBox="0 0 1140 160" width="1140" height="160" role="img" aria-label="The Critic takes the final RM and returns to NL2LTL">
+      <path class="draw" pathLength="1" d="M1075,1 V73 Q1075,85 1063,85 H657"/>
+      <polygon class="head h1" points="658,79.5 646,85 658,90.5"/>
+      <path class="draw d2" pathLength="1" d="M505,85 H337 Q325,85 325,73 V13"/>
+      <polygon class="head h2" points="319.5,13 325,1 330.5,13"/>
+    </svg>
+    <div class="chain critic-block">
+      <div class="item first" style="--bw:140px">
+        <div class="box k-llm added"><span class="in">Critic</span></div>
+        <span class="step">Step 4</span>
+      </div>
+    </div>
+  </div>
+  <ul class="pts">
+    <li>FARM is a framework that takes a task and gives an RM.</li>
+    <li class="fragment" data-fragment-index="0" data-st="1">Two existing tools already take a task to an RM.</li>
+    <li class="fragment" data-fragment-index="1" data-st="2">That RM is not ready to train an agent.</li>
+    <li class="fragment" data-fragment-index="2" data-st="3">FARM adds a refinement of the RM.</li>
+    <li class="fragment" data-fragment-index="3" data-st="4">A second language model, the Critic, reviews the result.</li>
+  </ul>
+  <p class="cite fragment" data-fragment-index="0">Fuggitti and Chakraborti, AAAI 2023 &ensp;·&ensp; Middleton et al., ICAPS 2020</p>
+  <aside class="notes">
+    <ul>
+      <li>FARM es un framework: recibe una tarea y devuelve una RM.</li>
+      <li>Ya hay dos herramientas que hacen ese camino. NL2LTL, de IBM, convierte la tarea en LTLf, y FL-AT convierte LTLf en una RM.</li>
+      <li>Pero esa RM no está lista para entrenar a un agente.</li>
+      <li>FARM añade un refinamiento de la RM al final.</li>
+      <li>Un segundo modelo de lenguaje, el Critic, revisa el resultado. Es el paso 4.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 8===================================================================== Step 1 -->
+<section class="step1" data-part="farm" data-timing="60">
+  <h2>Step 1: from the task to formal statements</h2>
+  <div class="caps lead">
+    <p class="cap base">The tool takes plain language and returns a formal statement of the task.</p>
+    <p class="cap fragment" data-fragment-index="2">The model can only pick from a closed set of templates and fill them with events.</p>
+    <p class="cap fragment" data-fragment-index="3">In our example: two clauses, and a fixed formula for each.</p>
+    <p class="cap fragment" data-fragment-index="4">FARM adds the environment description and a priority for each clause.</p>
+  </div>
+  <div class="diagram">
+    <span class="fragment custom" data-fragment-index="0" data-st="1" hidden></span>
+    <div class="chain">
+      <div class="item first" style="--bw:130px">
+        <div class="box k-text"><span class="in">Task</span></div>
+      </div>
+      <div class="group" data-label="NL2LTL (IBM)">
+        <div class="item whole" style="--bw:170px">
+          <span class="link"></span>
+          <div class="box k-tool"><span class="in">NL2LTL<br>(IBM)</span></div>
+        </div>
+        <div class="item" style="--bw:230px; --i:0">
+          <span class="link"></span>
+          <div class="box k-llm"><span class="in">Generator,<br>a language model</span></div>
+        </div>
+        <div class="item" style="--bw:150px; --i:1">
+          <span class="link"></span>
+          <div class="box k-items multi"><span class="in">Clauses</span></div>
+        </div>
+        <div class="item" style="--bw:180px; --i:2">
+          <span class="link"></span>
+          <div class="box k-tool"><span class="in">Template<br>mapping</span></div>
+        </div>
+      </div>
+      <div class="item" style="--bw:120px">
+        <span class="link"></span>
+        <div class="box k-items multi"><span class="in">LTL<sub>f</sub></span></div>
+      </div>
+    </div>
+    <svg class="drawing adds fragment custom" data-fragment-index="4" viewBox="0 0 1140 130" width="1140" height="130" role="img" aria-label="Added by FARM: the environment description enters the Generator, and each clause carries a priority">
+      <path class="draw" pathLength="1" d="M11,14 H291 Q301,14 301,24 V112 Q301,122 291,122 H11 Q1,122 1,112 V24 Q1,14 11,14 Z"/>
+      <g class="fade page">
+        <text class="sans head ours-text" x="151" y="33">Environment description</text>
+        <path class="rule" d="M15,47 H287"/>
+        <text class="sans head start" x="17" y="65">Environment</text>
+        <path class="dots" d="M19,80 H125"/>
+        <text class="sans head start" x="165" y="65">Objective</text>
+        <path class="dots" d="M167,80 H267"/>
+        <text class="sans head start" x="17" y="97">Events</text>
+        <path class="dots" d="M19,111 H113"/>
+        <text class="sans head start" x="165" y="97">Constraints</text>
+        <path class="dots" d="M167,111 H279"/>
+      </g>
+      <path class="draw d2" pathLength="1" d="M301,68 H380 V15"/>
+      <polygon class="fade late ours-fill" points="374.5,15 380,3 385.5,15"/>
+      <path class="draw d3" pathLength="1" d="M595,44 V25"/>
+      <polygon class="fade later ours-fill" points="589.5,25 595,14 600.5,25"/>
+      <text class="sans fade later ours-text" x="595" y="62">Priority: hard or soft</text>
+    </svg>
+  </div>
+  <!-- Click 1: the NL2LTL box opens into its parts, as FL-AT does on slide 10 (the hidden marker carries data-st="1").
+       Click 2: the example and a recording of its environment. Click 3: the recording goes, the example moves up and the
+       templates come under it. Click 4: the example's clauses replace the templates. Click 5: what FARM adds. -->
+  <div class="s1-body">
+    <p class="ex-line fragment" data-fragment-index="1"><span class="ex-label">Example:</span> <span class="g">Reach the goal,</span> <span class="k">ideally without ever losing the key.</span></p>
+    <div class="views s1-views">
+      <figure class="view clip fragment" data-fragment-index="1">
+        <video src="media/rec-doorkey.mp4" poster="media/rec-doorkey.png" width="200" height="200" muted loop playsinline preload="auto" data-autoplay data-rate="0.3"></video>
+        <figcaption>DoorKey, the environment</figcaption>
+      </figure>
+      <div class="view fragment v-table" data-fragment-index="2">
+        <table class="booktabs tmpl">
+          <thead><tr><th>Template</th><th>Reads as</th><th>Formula</th></tr></thead>
+          <tbody>
+            <tr><td>Existence($a$)</td><td>$a$ happens at some point</td><td>$\mathrm{F}\,a$</td></tr>
+            <tr><td>Absence($a$)</td><td>$a$ never happens</td><td>$\neg\,\mathrm{F}\,a$</td></tr>
+            <tr class="other"><td>Precedence($a$, $b$)</td><td>$b$ cannot happen before $a$</td><td>$(\neg b\ \mathrm{U}\ a) \lor \mathrm{G}\,\neg b$</td></tr>
+            <tr class="other"><td>Response($a$, $b$)</td><td>Every $a$ is answered by $b$</td><td>$\mathrm{G}\,(a \rightarrow \mathrm{F}\,b)$</td></tr>
+            <tr class="more" aria-label="and more templates"><td>…</td><td></td><td></td></tr>
+          </tbody>
+        </table>
+        <p class="tmpl-note">4 of the 8 templates of the catalogue.</p>
+      </div>
+      <div class="view fragment v-example" data-fragment-index="3">
+        <table class="booktabs ex-table">
+        <thead><tr class="x" style="--d:0"><th>Part of the task</th><th>Clause</th><th>LTL<sub>f</sub> formula</th></tr></thead>
+        <tbody>
+          <tr class="x" style="--d:1"><td class="g">Reach the goal,</td><td class="clause g">Existence(<code>goal</code>)<span class="pill fragment custom" data-fragment-index="4" style="--d:0">Hard</span></td><td class="formula g">F <code>goal</code></td></tr>
+          <tr class="x" style="--d:2"><td class="k">ideally without ever losing the key.</td><td class="clause k">Absence(<code>key lost</code>)<span class="pill fragment custom" data-fragment-index="4" style="--d:1">Soft</span></td><td class="formula k">¬ F <code>key lost</code></td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+  <p class="cite fragment fade-out" data-fragment-index="1">Fuggitti and Chakraborti, AAAI 2023</p>
+  <aside class="notes">
+    <ul>
+      <li>NL2LTL, de IBM, convierte la tarea en fórmulas LTLf.</li>
+      <li>Clic: por dentro, un modelo de lenguaje, el Generator, convierte la tarea en cláusulas. El template mapping da a cada cláusula su fórmula LTLf.</li>
+      <li>Clic: nuestro ejemplo, que seguirá toda la parte de FARM: «Reach the goal, ideally without ever losing the key». El vídeo muestra el entorno, DoorKey, no un agente entrenado con esta tarea.</li>
+      <li>Clic: las plantillas. El modelo solo puede elegir de un conjunto cerrado de plantillas y rellenarlas con eventos; cada una tiene su fórmula fija. Aquí hay cuatro de las ocho del catálogo.</li>
+      <li>Clic: con esas plantillas se traduce la tarea. Nuestro ejemplo son dos cláusulas, Existence para el objetivo y Absence para la llave, cada una con su fórmula.</li>
+      <li>Clic: FARM añade la descripción del entorno, que entra en el Generator, y una prioridad por cláusula. El objetivo es hard y la llave es soft, por la palabra «ideally».</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 9 ===================================================================== Hard and soft -->
+<section class="priority" data-part="farm" data-timing="30">
+  <h2>Hard and soft</h2>
+  <div class="quad two">
+    <div class="head">Hard<span>Must hold. Breaking it fails the task.</span></div>
+    <div class="head">Soft<span>A preference. Breaking it costs a penalty, and the task goes on.</span></div>
+    <div class="cell used g"><div>Reach the goal</div><code>Existence(goal)</code></div>
+    <div class="cell used k"><div>Ideally, never lose the key</div><code>Absence(key lost)</code></div>
+  </div>
+  <p class="closing">The priority is what lets one task carry rules and preferences.</p>
+  <aside class="notes">
+    <ul>
+      <li>Hay dos prioridades. Hard se tiene que cumplir y romperla hace fallar la tarea; soft es una preferencia: romperla tiene una penalización y la tarea sigue.</li>
+      <li>Nuestro ejemplo: el objetivo es hard y la llave es soft, por «ideally».</li>
+      <li>Con la prioridad, una sola tarea puede llevar reglas y preferencias.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 10 ==================================================================== Step 2 (1/2) -->
+<section class="auto1" data-part="farm" data-timing="25">
+  <h2>Step 2 (1/2): from formulas to one automaton</h2>
+  <div class="caps lead">
+    <p class="cap base">FL-AT turns the formulas, one for each part of the task, into one automaton.</p>
+    <p class="cap fragment" data-fragment-index="0" data-st="1">It works in two steps: MONA, then the intersection.</p>
+    <p class="cap fragment" data-fragment-index="1" data-st="2">MONA builds one automaton for each formula.</p>
+    <p class="cap fragment" data-fragment-index="2" data-st="3">The intersection joins them into one automaton.</p>
+    <p class="cap fragment" data-fragment-index="3" data-st="4">FARM prepares each automaton before they are joined.</p>
+  </div>
+  <!-- Click 0: three boxes. Click 1: the FL-AT box opens into its tools (as the FARM box of slide 7 does): "group" is as wide
+       as what it shows and keeps its middle, so the boxes at both ends move apart and none jumps. -->
+  <div class="diagram">
+    <div class="chain">
+      <div class="item first" style="--bw:160px">
+        <div class="box k-items multi"><span class="in">LTL<sub>f</sub><br>formulas</span></div>
+      </div>
+      <div class="group" data-label="FL-AT">
+        <div class="item whole" style="--bw:150px">
+          <span class="link"></span>
+          <div class="box k-tool"><span class="in">FL-AT</span></div>
+        </div>
+        <div class="item" style="--bw:110px; --i:0">
+          <span class="link"></span>
+          <div class="box k-tool"><span class="in">MONA</span></div>
+        </div>
+        <div class="item" style="--bw:200px; --i:1">
+          <span class="link"></span>
+          <div class="box k-items multi"><span class="in">One automaton<br>per clause</span></div>
+        </div>
+        <div class="item fragment custom" data-fragment-index="3" data-st="4" style="--bw:170px">
+          <span class="link ours"></span>
+          <div class="box k-tool added"><span class="in">Preparation<br>(FARM)</span></div>
+        </div>
+        <div class="item" style="--bw:160px; --i:2">
+          <span class="link"></span>
+          <div class="box k-tool"><span class="in">Intersection</span></div>
+        </div>
+      </div>
+      <div class="item" style="--bw:150px">
+        <span class="link"></span>
+        <div class="box k-rm"><span class="in">One<br>automaton</span></div>
+      </div>
+    </div>
+  </div>
+  <!-- Every piece has its own place, so that the two automata can slide aside for the big one -->
+  <div class="ex10">
+    <p class="ex-line"><span class="ex-label">Example<span class="ex-task">:</span></span><span class="ex-task"> <span class="g">Reach the goal,</span> <span class="k">ideally without ever losing the key.</span></span></p>
+    <div class="ex-label col c-clause">Clause</div>
+    <div class="ex-label col c-formula">LTL<sub>f</sub> formula</div>
+    <div class="ex-label col c-dfa">DFA</div>
+    <p class="clause g cl1"><span class="lift">Existence(<code>goal</code>)<span class="pill fixed">Hard</span></span></p>
+    <div class="fcard g f1">F <code>goal</code></div>
+    <div class="arr a1"><span class="al">MONA</span><span class="link"></span></div>
+    <figure class="auto-fig fig-e">
+      <svg id="a9-existence" viewBox="0 -3 360 115" width="360" height="115" role="img" aria-label="Automaton of Existence(goal): S1 waits for goal, S2 is reached for good"></svg>
+    </figure>
+    <p class="clause k cl2"><span class="lift">Absence(<code>key lost</code>)<span class="pill fixed">Soft</span></span></p>
+    <div class="fcard k f2">¬ F <code>key lost</code></div>
+    <div class="arr a2"><span class="al">MONA</span><span class="link"></span></div>
+    <figure class="auto-fig fig-a">
+      <svg id="a9-absence" viewBox="0 7 360 225" width="360" height="225" role="img" aria-label="Automaton of Absence(key lost): the first loss of the key leads to S3, which never reacts again"></svg>
+    </figure>
+    <svg id="a9-both" class="both" viewBox="0 0 760 416" width="760" height="416" role="img" aria-label="The intersection of the two automata: five states and thirteen edges, q3 is the only accepting state"></svg>
+    <p class="five">Five states for two clauses.</p>
+  </div>
+  <p class="cite fragment fade-out" data-fragment-index="1">Middleton et al., ICAPS 2020</p>
+  <aside class="notes">
+    <ul>
+      <li>Hay una fórmula por cada parte de la tarea. FL-AT las convierte en un solo autómata.</li>
+      <li>Clic: la caja de FL-AT se abre en sus dos pasos, MONA y después la intersección.</li>
+      <li>Clic: nuestro ejemplo, de izquierda a derecha: la cláusula, su fórmula LTLf y su autómata (DFA). MONA construye un autómata para F goal y otro para ¬F key lost.</li>
+      <li>Clic: la intersección los une en un solo autómata: cinco estados para dos cláusulas.</li>
+      <li>Clic: FARM prepara cada autómata antes de unirlos. Es lo que vemos en la siguiente diapositiva.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 11 ==================================================================== Step 2 (2/2) -->
+<section class="auto2" data-part="farm" data-timing="40">
+  <h2>Step 2 (2/2): our part, preparing the automata</h2>
+  <div class="caps lead">
+    <p class="cap base">FARM simplifies each automaton before the intersection.</p>
+    <p class="cap fragment" data-fragment-index="3">The intersection now has two states.</p>
+  </div>
+  <div class="diagram">
+    <div class="chain">
+      <div class="item first" style="--bw:160px">
+        <div class="box k-items multi"><span class="in">LTL<sub>f</sub><br>formulas</span></div>
+      </div>
+      <div class="group" data-label="FL-AT">
+        <div class="item" style="--bw:110px">
+          <span class="link"></span>
+          <div class="box k-tool"><span class="in">MONA</span></div>
+        </div>
+        <div class="item" style="--bw:200px">
+          <span class="link"></span>
+          <div class="box k-items multi"><span class="in">One automaton<br>per clause</span></div>
+        </div>
+        <div class="item" style="--bw:170px">
+          <span class="link ours"></span>
+          <div class="box k-tool added"><span class="in">Preparation<br>(FARM)</span></div>
+        </div>
+        <div class="item" style="--bw:160px">
+          <span class="link"></span>
+          <div class="box k-tool"><span class="in">Intersection</span></div>
+        </div>
+      </div>
+      <div class="item" style="--bw:150px">
+        <span class="link"></span>
+        <div class="box k-rm"><span class="in">One<br>automaton</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="s10-main">
+    <div class="s10-top">
+      <figure class="auto-fig">
+        <figcaption class="k"><span class="lift">Absence(<code>key lost</code>)<span class="pill fixed">Soft</span></span></figcaption>
+        <svg id="p-absence" viewBox="0 15 440 210" width="440" height="210" role="img" aria-label="The automaton of Absence(key lost): S1 merges into S2, FARM adds an edge at S3, S3 merges into S2, and one state is left with two loops"></svg>
+      </figure>
+      <ol class="steps">
+        <li class="fragment custom" data-fragment-index="0">S1 and S2 behave alike: they merge</li>
+        <li class="fragment custom" data-fragment-index="1">FARM adds an edge: a second loss is seen again</li>
+        <li class="fragment custom" data-fragment-index="2">S3 and S2 behave alike: they merge</li>
+      </ol>
+    </div>
+    <div class="join fragment custom" data-fragment-index="3">
+      <figure class="auto-fig">
+        <svg id="p-exist" viewBox="9 16 344.4 155" width="300" height="135" role="img" aria-label="The automaton of Existence(goal)"></svg>
+        <figcaption class="g">Existence(<code>goal</code>)<span class="pill fixed">Hard</span></figcaption>
+      </figure>
+      <div class="arr"><span class="al">Intersection</span><span class="link"></span></div>
+      <figure class="auto-fig">
+        <svg id="p-join" viewBox="0 3 460 155" width="400.6" height="135" role="img" aria-label="The two automata joined into one: p1 is the start, p2 is reached when the goal is; the two red loops lose the key"></svg>
+        <p class="two">Two states, where there were five.</p>
+      </figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <ul>
+      <li>FARM simplifica cada autómata antes de la intersección. En pantalla, el de Absence tal como lo deja la herramienta, con tres estados, y los tres pasos todavía apagados.</li>
+      <li>Clic: primer paso. S1 y S2 se comportan igual, así que se fusionan.</li>
+      <li>Clic: segundo paso. FARM añade una arista para que una segunda pérdida de la llave se vuelva a ver.</li>
+      <li>Clic: tercer paso. S3 y S2 se comportan igual, así que se fusionan. Queda un solo estado.</li>
+      <li>Clic: la intersección une Existence con el Absence preparado. Quedan dos estados, donde antes había cinco.</li>
+    </ul>
+  </aside>
+</section>
+<!-- 12 -->
+<section class="lacks" data-part="farm" data-timing="20">
+  <h2>Step 3 (1/2): an automaton is not yet an RM</h2>
+  <!-- A piece of the chain of FARM: the tool's automaton goes in, the RM comes out. -->
+  <div class="chain small">
+    <div class="item first" style="--bw:180px"><div class="box k-rm"><span class="in">One automaton</span></div></div>
+    <div class="item" style="--bw:200px"><span class="link ours"></span><div class="box k-tool added"><span class="in">RM refinement<br>(FARM)</span></div></div>
+    <div class="item" style="--bw:100px"><span class="link ours"></span><div class="box k-rm added"><span class="in">RM</span></div></div>
+  </div>
+  <!-- Entry: only the chain, larger, in the middle. One click (farm-b.css): it goes up to its place and the rest comes
+       in at once: the automaton of the running example with the numbers of the points that show on it, the example line
+       above it, the four points beside it, and the closing line. -->
+  <span class="fragment custom" data-fragment-index="0" data-st="1" hidden></span>
+  <div class="stage">
+    <p class="eg">Example: <span class="g">Reach the goal,</span> <span class="k">ideally without ever losing the key.</span></p>
+    <figure class="panel">
+      <svg class="drawing" data-skeleton viewBox="23 3 400 155" role="img" aria-label="The automaton as Step 2 leaves it: goal reached leads from p1 to p2, and each of the two states has a loop for key kept and one for key lost; no rewards. Mark 1 is on the edge to the goal, mark 4 on a key lost loop"></svg>
+      <figcaption>Step 2 output</figcaption>
+    </figure>
+    <ol class="gaps">
+      <li><span class="num">1</span>No reward yet.</li>
+      <li><span class="num">2</span>Nothing says the agent is getting closer.</li>
+      <li><span class="num">3</span>A broken rule and a broken preference look the same.</li>
+      <li><span class="num">4</span>Nothing stops a rewarding loop.</li>
+    </ol>
+  </div>
+  <p class="takeaway">Step 3 decides what every edge pays.</p>
+  <aside class="notes">
+    <ul>
+      <li>Un autómata entra, el refinamiento de la RM (FARM) lo procesa y sale una RM.</li>
+      <li>Clic: el mismo ejemplo de antes: llegar al objetivo, idealmente sin perder nunca la llave. Este es el autómata que deja el paso 2.</li>
+      <li>Aún no es una RM, por cuatro cosas: no hay recompensas, nada dice que el agente se acerque, romper una regla y romper una preferencia se ven igual, y nada impide un bucle de recompensa.</li>
+      <li>En el autómata se ven la 1 (la arista al objetivo no da recompensa) y la 4 (el bucle de key lost, si diera recompensa, la daría sin fin). Por eso el paso 3 decide la recompensa de cada arista.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 13 -->
+<section class="rewards" data-part="farm" data-timing="80" data-shot-t="3900">
+  <h2>Step 3 (2/2): the rewards</h2>
+
+  <!-- graph.css "g-lift": the order of the five endings is shown large; at the first click it shrinks to a strip under the title and stays there while the views below take the freed space. "--i" is the turn of each ending on entry (a sign comes with the ending after it). -->
+  <div class="g-lift" style="--g-lift-h: 600px; --g-lift-scale: 0.82">
+  <div class="order">
+    <ol class="ladder">
+      <li class="l0" style="--i:0">Finished</li><li class="sign" style="--i:1">&gt;</li>
+      <li class="l1" style="--i:1">Started</li><li class="sign" style="--i:2">&gt;</li>
+      <li class="l2" style="--i:2">Not started</li><li class="sign" style="--i:3">≥</li>
+      <li class="l3" style="--i:3">Soft break</li><li class="sign" style="--i:4">&gt;</li>
+      <li class="l4" style="--i:4">Hard break</li>
+    </ol>
+    <ul class="order-notes">
+      <li style="--i:0">Goal reached</li>
+      <li style="--i:1">Gets closer, does not finish</li>
+      <li style="--i:2">Nothing happens</li>
+      <li style="--i:3">Breaks a preference at every step</li>
+      <li style="--i:4">Breaks a rule, the episode ends</li>
+    </ul>
+    <p class="order-line" style="--i:5">Every reward is set to keep this order.</p>
+  </div>
+
+    <!-- Click 1: how the order is kept. -->
+    <div class="view view-rules fragment" data-fragment-index="0">
+      <div class="way">
+        <p style="--i:0">The way to implement it</p>
+        <!-- Two lists of three, side by side (farm-b.css, .way-cols). -->
+        <div class="way-cols">
+          <ul>
+            <li style="--i:1">Getting closer pays.</li>
+            <li style="--i:2">Finishing pays most.</li>
+            <li style="--i:3">Stepping back costs.</li>
+          </ul>
+          <ul>
+            <li style="--i:4">Breaking a soft rule cost.</li>
+            <li style="--i:5">Breaking a hard break costs much more.</li>
+            <li style="--i:6">No loop pays.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Clicks 2 and 3: the same rule, soft (click 2) and then hard (click 3), on the same episode: the example the
+         audience already knows. The hard half keeps its place, empty, until its click. -->
+    <div class="view view-twins fragment" data-fragment-index="1" data-view="1" data-twins>
+      <div class="twin">
+        <p class="task">Soft break:<br><span class="g">Reach the goal,</span> <span class="k"><u>ideally</u> without ever losing the key</span></p>
+        <figure class="panel">
+          <svg class="drawing" data-twin="soft" viewBox="0 0 540 250" width="540" height="250" role="img" aria-label="Soft version: key lost costs 1 and the episode goes on; goal reached pays 11"></svg>
+          <figcaption>A break costs, and the episode goes on</figcaption>
+        </figure>
+      </div>
+      <div class="twin fragment custom" data-fragment-index="2">
+        <p class="task">Hard break:<br><span class="g">Reach the goal</span> <span class="k">and never lose the key</span></p>
+        <figure class="panel">
+          <svg class="drawing" data-twin="hard" viewBox="0 0 540 250" width="540" height="250" role="img" aria-label="Hard version: key lost costs 10 and leads to task failed, the episode ends; goal reached pays 11"></svg>
+          <figcaption>A break costs much more and ends the episode</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- Click 4: a task with steps, to show progress over several steps. -->
+    <div class="view view-steps fragment" data-fragment-index="3" data-view="2" data-seq>
+      <p class="eg">Example: <span class="s-key">Pick up the key,</span> <span class="s-door">then open the door,</span> <span class="g">then reach the goal</span></p>
+      <figure class="panel">
+        <svg class="drawing" viewBox="0 0 900 330" width="900" height="330" role="img" aria-label="Reward Machine of the sequence task: key picked up, door opened, goal reached; a wrong order leads to task failed"></svg>
+        <figcaption>Progress pays at each step, breaking the order costs more</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <aside class="notes">
+    <ul>
+      <li>Todas las recompensas mantienen un orden entre cinco formas en que puede acabar un episodio: finished, started, not started, soft break, hard break.</li>
+      <li>Para mantenerlo: acercarse da recompensa; retroceder resta y romper tiene penalización, mucho mayor si es hard que si es soft. Terminar es lo que más recompensa da, y ningún bucle da recompensa.</li>
+      <li>Soft: cada vez que se pierde la llave hay una penalización de 1 y el episodio sigue, total +10. Hard: la penalización es de 10 y el episodio acaba, total −10; al final se fusionan los estados que se comportan igual, y eso no se enseña.</li>
+      <li>En la tarea con pasos, llave, puerta y objetivo dan +1, +1 y +11. En el episodio malo se rompe el orden: la tarea falla y el episodio acaba en −10.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 14 -->
+<section class="critic" data-part="farm" data-timing="25">
+  <h2>Step 4: the Critic</h2>
+  <!-- Entry: the piece of the chain (RM, Critic, Final RM) under the title, as on the slides before, and the points under
+       it, which come in one after the other on their own. One click (the list is the fragment): the points shrink and move
+       down, and the chain opens into the thesis figure "critic" (farm-b.css places every box in both states). -->
+  <div class="chain small map">
+    <div class="inputs"></div>
+    <svg class="wires" viewBox="0 0 1140 440" width="1140" height="440" aria-hidden="true">
+      <defs><marker id="critic-tip" markerWidth="11" markerHeight="9" refX="10" refY="4.5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L11,4.5 L0,9 z"/></marker></defs>
+      <path class="in-wire"/>
+      <path class="ok-wire"/>
+      <path class="no-wire" d="M707,130 L857,176"/>
+      <text class="ok-name" transform="translate(782 107) rotate(-17)" y="-15">Accepted</text>
+      <text class="no-name" transform="translate(782 153) rotate(17)" y="17">Rejected</text>
+    </svg>
+    <div class="box k-text added in env" style="--i:0"><span>Environment<br>description</span></div>
+    <div class="box k-text in task" style="--i:1"><span>Task</span></div>
+    <div class="box k-items multi in clauses" style="--i:2"><span>Clauses</span></div>
+    <div class="box k-rm rm"><span>RM</span></div>
+    <div class="box k-text in clues" style="--i:3"><span>Compiler clues</span></div>
+    <div class="box k-text in warnings" style="--i:4"><span>Warnings</span></div>
+    <div class="box k-llm added judge"><span>Critic (FARM)</span></div>
+    <span class="number">4</span>
+    <div class="box k-final added done"><span>Final RM</span></div>
+    <div class="box k-text back"><span>Comments to Step 1</span></div>
+  </div>
+  <ul class="points fragment custom" data-fragment-index="0">
+    <li style="--i:0">The Generator is a language model, so its clauses need a review.</li>
+    <li style="--i:1">A second language model, the Critic, checks them against the task.</li>
+    <li style="--i:2">It replaces the human review.</li>
+    <li style="--i:3">The compiler gives it exact facts: clues and warnings.</li>
+    <li style="--i:4">Both prompts were tuned over many rounds, and several language models were tried.</li>
+  </ul>
+  <aside class="notes">
+    <ul>
+      <li>Antes de salir, la RM pasa por un segundo modelo de lenguaje, el Critic, que da la RM final.</li>
+      <li>Como el Generator es un modelo de lenguaje, sus cláusulas necesitan una revisión: el Critic las comprueba contra la tarea y sustituye la revisión humana. El compilador le da hechos exactos: pistas y avisos. Los prompts se iteraron en muchas rondas, probamos varios modelos y cantidades de razonamiento, y por defecto usamos dos pequeños.</li>
+      <li>Clic: el Critic recibe seis entradas (descripción del entorno, tarea, cláusulas, RM, pistas del compilador y avisos) y tiene dos salidas posibles: si acepta, sale la RM final; si rechaza, devuelve comentarios al paso 1. Nunca edita la RM.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 15 -->
+<section class="whole" data-part="farm" data-timing="10">
+  <h2>FARM: the whole pipeline</h2>
+  <!-- The thesis figure "pipeline": Steps 1 to 3 in three columns read from top to bottom, then the Critic and the Final
+       RM below. Step 3 shows only the reward assignment; the full figure is a backup slide. "--s" is the turn a part
+       comes in with on entry. Positions are px of the 1180 x 580 map, the same as the arrows': column centres 190, 590
+       and 990; blocks 280 x 48 (a stack counts its shadows), rows 67 or 68 apart. The frames of Steps 2 and 3 are the
+       same, starting at y 25, clear of the corner shape of the slide; Step 3's two blocks sit in its first two rows. -->
+  <!-- What FARM adds ("added") is marked in one of three ways, chosen by "?mark=badge|fill|dim" in the address
+       (farm-b.js sets data-mark; farm-b.css). -->
+  <div class="chain map">
+    <svg class="wires" viewBox="0 0 1180 580" width="1180" height="580" aria-hidden="true">
+      <defs><marker id="whole-tip" markerWidth="10" markerHeight="8" refX="9" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,4 L0,8 z"/></marker></defs>
+      <rect class="frame part" style="--s:0" x="25" y="93" width="330" height="309" rx="16"/>
+      <rect class="frame part" style="--s:1" x="425" y="25" width="330" height="377" rx="16"/>
+      <rect class="frame part" style="--s:2" x="825" y="25" width="330" height="377" rx="16"/>
+      <g class="part" style="--s:0">
+        <text x="190" y="118"><tspan class="step">Step 1</tspan> · NL2LTL (IBM)</text>
+        <path class="flow" d="M68,60 V141"/>
+        <path class="flow" d="M312,60 V141"/>
+        <path class="flow" d="M190,190 V208"/>
+        <path class="flow" d="M190,257 V276"/>
+        <path class="flow" d="M190,325 V343"/>
+      </g>
+      <g class="part" style="--s:1">
+        <text x="590" y="50"><tspan class="step">Step 2</tspan> · FL-AT</text>
+        <path class="flow" d="M330,368 H390 V98 H449"/>
+        <path class="flow" d="M590,122 V141"/>
+        <path class="flow" d="M590,190 V208"/>
+        <path class="flow" d="M590,257 V276"/>
+        <path class="flow" d="M590,325 V343"/>
+      </g>
+      <g class="part" style="--s:2">
+        <text x="990" y="50"><tspan class="step">Step 3</tspan> · RM refinement</text>
+        <path class="flow" d="M730,368 H790 V98 H849"/>
+        <path class="flow" d="M990,122 V141"/>
+      </g>
+      <g class="part" style="--s:3">
+        <text class="step" x="590" y="427">Step 4</text>
+        <path class="flow" d="M990,190 V473 H731"/>
+        <path class="flow" d="M590,497 V528"/>
+        <text class="beside" x="604" y="513">Accepted</text>
+        <path class="flow rejected" d="M450,473 H8 V166 H49"/>
+        <text x="229" y="450">Rejected</text>
+      </g>
+    </svg>
+    <div class="box k-text" style="--s:0; left:50px; top:6px; --bw:135px; --bh:54px"><span>Task</span></div>
+    <div class="box k-text added" style="--s:0; left:195px; top:6px; --bw:135px; --bh:54px"><span>Environment<br>description</span></div>
+    <div class="box k-llm" style="--s:0; left:50px; top:142px"><span>Generator, a language model</span></div>
+    <div class="box k-items multi" style="--s:0; left:50px; top:209px"><span>Clauses <em>hard/soft</em></span></div>
+    <div class="box k-tool" style="--s:0; left:50px; top:277px"><span>Template mapping</span></div>
+    <div class="box k-items multi" style="--s:0; left:50px; top:344px"><span class="in">LTL<sub>f</sub> formulas</span></div>
+    <div class="box k-tool" style="--s:1; left:450px; top:74px"><span>MONA</span></div>
+    <div class="box k-items multi" style="--s:1; left:450px; top:142px"><span>One automaton per clause</span></div>
+    <div class="box k-tool added" style="--s:1; left:450px; top:209px"><span>Preparation</span></div>
+    <div class="box k-tool" style="--s:1; left:450px; top:277px"><span>Intersection</span></div>
+    <div class="box k-rm" style="--s:1; left:450px; top:344px"><span>One automaton</span></div>
+    <div class="box k-tool added" style="--s:2; left:850px; top:74px"><span>Reward assignment</span></div>
+    <div class="box k-rm" style="--s:2; left:850px; top:142px"><span>RM</span></div>
+    <div class="box k-llm added" style="--s:3; left:450px; top:449px"><span>Critic</span></div>
+    <div class="box k-final" style="--s:3; left:450px; top:529px"><span>Final RM</span></div>
+    <p class="key" style="--s:3"><i></i><span class="plain">Added by FARM</span><span class="dim-only">In full colour: added by FARM</span></p>
+  </div>
+  <aside class="notes">
+    <ul>
+      <li>Esto es todo FARM en una sola imagen: entran la tarea y la descripción del entorno, y tras cuatro pasos sale la RM final.</li>
+      <li>Con borde, y la marca hard/soft en color, va lo que FARM añade a las dos herramientas que ya existen: la descripción del entorno y la prioridad, la preparación de los autómatas, el refinamiento de la RM y el Critic.</li>
+    </ul>
+  </aside>
+</section>
+<!-- 16 ==================================================================== Experiments -->
+<section class="x-tested" data-part="exp" data-timing="35">
+  <h2>How we tested</h2>
+  <ol class="x-questions">
+    <li><span class="x-tag">Qualitative</span>Does FARM build right RMs with no human?</li>
+    <li><span class="x-tag">Empirical</span>Do agents learn with them?</li>
+  </ol>
+  <div class="x-methods">
+    <div class="x-method" style="--m: var(--plot-norm)"><div class="x-name">No RM</div><p>The environment’s own reward</p></div>
+    <div class="x-method" style="--m: var(--armfm)"><div class="x-name">ARM-FM</div><p>Rebuilt from its paper</p></div>
+    <div class="x-method" style="--m: var(--plot-farm)"><div class="x-name">FARM</div><p>Our method</p></div>
+  </div>
+  <ul class="x-list x-facts">
+    <li>Same language models, learner and training.</li>
+    <li>A different set of tasks for each experiment.</li>
+    <li>A program judges the trained agents.</li>
+  </ul>
+  <div class="x-strip">
+    <figure><img src="media/exp-doorkey.png" width="160" height="160" alt="A key level: the agent, a key, a locked door and the goal"><figcaption class="env">Key levels</figcaption><p>Pick up the key, open the door, then reach the goal or pick up an object.</p></figure>
+    <figure><img src="media/env-lanes.png" width="160" height="160" alt="The zombie lanes environment"><figcaption class="env">Zombie lanes</figcaption><p>Stop the zombies before they cross. The top lane must never be crossed.</p></figure>
+    <figure><img src="media/exp-room.png" width="160" height="160" alt="The service room: the agent, a fallen box, the exit and the siren switch"><figcaption class="env">Service room</figcaption><p>Carry a box to the exit while things happen: the box falls, a siren rings.</p></figure>
+    <figure><img src="media/env-shop.png" width="160" height="160" alt="The shop environment"><figcaption class="env">Shop</figcaption><p>Take the order, cook, deliver.</p></figure>
+  </div>
+  <p class="x-cite">ARM-FM: Creus Castanyer et al., ICLR 2026</p>
+  <span class="fragment x-at1" data-fragment-index="0"></span>
+  <span class="fragment x-at3" data-fragment-index="1"></span>
+  <aside class="notes">
+    <ul>
+      <li>Dos preguntas: ¿construye FARM RM correctas sin intervención humana? ¿Y aprenden los agentes con ellas?</li>
+      <li>La primera es la evaluación cualitativa, sobre las RM; la segunda, la empírica, con agentes entrenados.</li>
+      <li>Clic 1: tres métodos, primero la línea base. Sin RM, el agente entrena con la recompensa propia del entorno.</li>
+      <li>ARM-FM, visto en la introducción: un modelo de lenguaje escribe la RM como texto libre. Su artículo no publica código, así que lo reconstruimos a partir de sus apéndices y de un repositorio público de quien lo firma en primer lugar, y lo comprobamos en las tareas de su artículo.</li>
+      <li>Después, FARM, nuestro método.</li>
+      <li>En el mismo clic, debajo: los mismos modelos de lenguaje, el mismo algoritmo de aprendizaje y el mismo entrenamiento para todos; solo cambia la RM.</li>
+      <li>Cada experimento usa su propio conjunto de tareas; por eso los totales cambian de una diapositiva a otra. A los agentes entrenados los juzga un programa, nunca un modelo de lenguaje.</li>
+      <li>Si preguntan por los totales: el banco tiene 126 tareas. El cualitativo pide 266 RMs a cada método: una por cada una de las 111 tareas distintas, más 155 variaciones de redacción de 52 de ellas. El empírico entrena 60 tareas, elegidas para representar al resto. La caja, los carriles y la tienda son pruebas aparte.</li>
+      <li>Clic 2, los entornos. Los key levels son las tareas del propio ARM-FM.</li>
+      <li>Los demás son cuatro entornos pequeños hechos para este TFM, donde pasan cosas solas: las zombie lanes, la service room, KeyGift y la shop. Aquí se ven tres de ellos.</li>
+      <li>Opcional: en su artículo, una persona corrigió la RM en 3 de 7 escenarios.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 17: the chart is drawn by experiments.js from paper/images/results/fig-res-built.tex -->
+<section class="x-built" data-part="exp" data-timing="40">
+  <h2>Qualitative: does FARM build the RMs?</h2>
+  <svg class="x-chart" data-chart="built" viewBox="0 0 1140 318" width="1140" height="318"role="img" aria-label="RMs built, of 266 asked per method: no RM uses none, ARM-FM 152, FARM 265"></svg>
+  <div class="x-panel">
+    <table class="booktabs">
+      <thead>
+        <tr><th></th><th class="num armfm">ARM-FM</th><th class="num farm">FARM</th></tr>
+      </thead>
+      <tbody>
+        <tr class="r1"><td>RMs built</td><td class="num">152 of 266</td><td class="num">265 of 266, all right</td></tr>
+        <tr class="r2"><td>Rewarding loops</td><td class="num">24 of 152</td><td class="num">0 of 265</td></tr>
+        <tr class="r3"><td>Same RM whatever the wording</td><td class="num">3 of 29 tasks</td><td class="num">47 of 52 tasks</td></tr>
+        <tr class="r4 sep"><td>Size (median)</td><td class="num">4 states, 4 edges</td><td class="num">4 states, 6.5 edges</td></tr>
+        <tr class="r4"><td>What the RM pays for</td><td class="num">Adds extra steps</td><td class="num">Only what the task names</td></tr>
+        <tr class="r4"><td>Rules and preferences</td><td class="num">Not built</td><td class="num">Built</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <span class="fragment" data-fragment-index="0" data-focus="r1"></span>
+  <span class="fragment" data-fragment-index="1" data-focus="r2"></span>
+  <span class="fragment" data-fragment-index="2" data-focus="r3"></span>
+  <span class="fragment" data-fragment-index="3" data-focus="r4"></span>
+  <p class="x-take fragment" data-fragment-index="4">For the Zombie Lanes and the Shop, ARM-FM builds no RM.</p>
+  <aside class="notes">
+    <ul>
+      <li>A cada método le pedimos 266 RM: cada tarea y sus reformulaciones. Sin RM no construye ninguna, porque no usa RM.</li>
+      <li>Clic 1, la tabla; RM construidas: ARM-FM construye 152, algo más de la mitad. FARM construye 265, todas correctas y ninguna editada a mano.</li>
+      <li>ARM-FM falla sobre todo en las tareas sin objetivo.</li>
+      <li>Clic 2, bucles de recompensa: un bucle que da recompensa en cada vuelta hace que el agente repita en lugar de terminar. Lo tienen 24 de las 152 RM de ARM-FM y ninguna de las 265 de FARM, porque el compilador los rechaza.</li>
+      <li>Clic 3, la misma RM se redacte como se redacte la tarea: ARM-FM, en 3 de las 29 tareas en las que construyó al menos dos; FARM, en 47 de 52 tareas.</li>
+      <li>Clic 4, cómo son las RM construidas: tamaño, qué recompensan y reglas.</li>
+      <li>Tamaños: medianas sobre las 152 RM que construyeron los dos métodos. Una arista lleva a un estado distinto y cuenta una vez.</li>
+      <li>Con tres cláusulas o más, la mediana de FARM es de 11 aristas frente a 5.</li>
+      <li>Fila «What the RM pays for», ARM-FM «Adds extra steps», FARM «Only what the task names». Frase de la tesis: “When the task names only some of the steps, ARM-FM writes in the rest, while FARM's compiler adds nothing beyond the chosen clauses.” Es decir: ARM-FM escribe los pasos que la tarea no nombra; FARM no añade nada fuera de las cláusulas elegidas.</li>
+      <li>Fila «Rules and preferences», ARM-FM «Not built», FARM «Built». Frase de la tesis: “the chain holds steps, not rules. Some of its RMs penalise an event, such as losing the key, but none makes any difference between a preference and a requirement”. Es decir: no que ARM-FM no construya RM, sino que sus RM no llevan reglas ni preferencias, solo pasos. FARM sí construye las reglas duras y las preferencias (blandas).</li>
+      <li>Clic 5: para las zombie lanes y la shop, ARM-FM no construye ninguna RM. Recuérdalo para las diapositivas 19 y 21.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 18: the chart is drawn by experiments.js from paper/images/results/fig-res-learned.tex -->
+<section class="x-learned" data-part="exp" data-timing="40">
+  <h2>Empirical: do agents learn with them?</h2>
+  <svg class="x-chart" data-chart="learned" viewBox="0 0 1140 465" width="1140" height="465" role="img" aria-label="Tasks learned per task group by no RM, ARM-FM and FARM; over all 60 tasks: no RM 23, ARM-FM 29, FARM 43"></svg>
+  <ul class="x-list x-lines">
+    <li class="fragment" data-fragment-index="0" data-focus="all">All 60 tasks: no RM learns 23, ARM-FM 29 of the 33 RMs it builds, FARM 43.</li>
+    <li class="fragment" data-fragment-index="1" data-focus="nogoal">No goal: most of FARM’s lead; ARM-FM could not build most of those RMs.</li>
+    <li class="fragment" data-fragment-index="2" data-focus="goal">With a goal: ARM-FM learns a few more.</li>
+  </ul>
+  <aside class="notes">
+    <ul>
+      <li>Al entrar: «Entrenamos 60 tareas con los tres métodos.»</li>
+      <li>Clic 1, las 60 tareas: «En total, sin RM se aprenden 23, con ARM-FM 29 y con FARM 43. Pero ARM-FM solo construye la RM de 33 de las 60, lo rayado, y de esas aprende 29: donde construye, funciona.»</li>
+      <li>Clic 2, sin objetivo: «Donde pierde es en las tareas sin objetivo: construye 4 de 15, y FARM aprende 14.»</li>
+      <li>Clic 3, con objetivo: «Y en las tareas con objetivo gana por poco, 17 frente a 15, porque sus RM añaden pasos intermedios que la tarea no nombra.»</li>
+      <li>Son 40 segundos. Si vas largo, quita la razón del clic 3 y di solo «gana por poco, 17 frente a 15».</li>
+      <li>No lo digas, guárdalo para preguntas: las tareas paso a paso, el tipo para el que se hizo ARM-FM (FARM aprende las 11; ARM-FM construye 10 y aprende 8), la shop (nadie aprende a servir; vuelve en la diapositiva 21) y los intervalos.</li>
+      <li>Si preguntan: las 7 tareas que solo aprende ARM-FM están en un mismo nivel, BlockedUnlockPickup. La RM de FARM solo da recompensa en los pasos que la tarea nombra, así que en ella el camino hasta la caja tiene poca recompensa o ninguna.</li>
+      <li>Si preguntan si está demostrado: todo apunta a que esa es la causa, pero ningún experimento la aísla.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 19: thesis results lines 2330-2372 and the environment lines 1819-1841; the task is that of bundle lanes-rules-scaled of experiments/benchmark/lanes-kill-scaled -->
+<section class="x-lanes" data-part="exp" data-timing="40">
+  <h2>Hard rule first: the zombie lanes</h2>
+  <!-- Video slots: experiments.js (RECORDED) fills in the sources and the posters. Lanes one row apart: the same
+       episode with the same zombies, no RM on the left and FARM on the right, cut to the 10 seconds in which the two
+       differ. experiments.js plays the pair in step, so neither video has `loop`. -->
+  <div class="x-pair">
+    <figure class="x-frame" data-rec="rec-lanes-norm-gap1">
+      <p class="x-who norm">No RM</p>
+      <video width="720" height="458" muted playsinline></video>
+    </figure>
+    <figure class="x-frame" data-rec="rec-lanes-farm-gap1">
+      <p class="x-who farm">FARM</p>
+      <video width="720" height="458" muted playsinline></video>
+    </figure>
+  </div>
+  <p class="x-note x-same">One episode, the same zombies for both agents.</p>
+  <!-- The task as one group: label, brace, the three clauses, each in its clause colour with its tag. It waits under
+       the clips and moves up on each click (experiments.css). -->
+  <div class="x-task">
+    <span class="x-task-label">Task</span>
+    <span class="x-brace"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M14 1 C5 1 10 47 2 50 C10 53 5 99 14 99"/></svg></span>
+    <div class="x-task-lines">
+      <p class="x-clause x-g"><span>Never let a zombie through the top lane.</span><b class="x-pill">Hard</b></p>
+      <p class="x-clause x-k"><span>Try not to let zombies through the other lanes.</span><b class="x-pill">Soft</b></p>
+      <p class="x-clause x-c"><span>Try not to step on the cacti.</span><b class="x-pill">Soft</b></p>
+    </div>
+  </div>
+  <!-- Click 1: the three points, all at once. -->
+  <ul class="x-list">
+    <li class="fragment" data-fragment-index="0">With and without an RM, the agents learn to kill zombies.</li>
+    <li class="fragment" data-fragment-index="0">With no RM, every kill pays the same, whatever the lane.</li>
+    <li class="fragment" data-fragment-index="0">With the RM, the top lane comes first, at the cost of the bottom lane.</li>
+  </ul>
+  <!-- Click 2: No RM against FARM, the mean of the three runs of each. -->
+  <div class="x-numbers fragment" data-fragment-index="1">
+    <table class="booktabs">
+      <thead>
+        <tr><th>Mean of 3 runs</th><th class="num norm">No RM</th><th class="num farm">FARM</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Episodes with the top lane held</td><td class="num">46%</td><td class="num">94%</td></tr>
+        <tr><td>Zombies through the other lanes</td><td class="num">2.5</td><td class="num">9.0</td></tr>
+        <tr><td>Zombies killed</td><td class="num">24.9</td><td class="num">17.2</td></tr>
+      </tbody>
+    </table>
+    <p class="x-note">Zombie counts are per episode. Each run is tested on 1000 episodes.</p>
+  </div>
+  <p class="x-take fragment" data-fragment-index="1" style="--d: 0.6s">The hard rule comes first: the agent gives up kills to hold the top lane.</p>
+  <aside class="notes">
+    <ul>
+      <li>Los zombis avanzan por tres carriles. La tarea: una regla hard, que ningún zombi pase por el carril de arriba, y dos preferencias, parar también a los de los otros carriles y no pisar los cactus.</li>
+      <li>Al entrar: «Los dos agentes reciben +1 por zombi eliminado; FARM añade su RM. Fijaos en cómo se mueven: sin RM el agente recorre los tres carriles; con FARM se queda en los dos de arriba.»</li>
+      <li>El vídeo, 10 segundos, el mismo episodio con los mismos zombis: a los 7 s entra un zombi por el carril de arriba. FARM lo elimina (8,4 s). Sin RM el agente está en el carril de abajo, junto a otro zombi, y el de arriba pasa (9 s, destello rojo). «Sin RM cada zombi vale lo mismo, así que va a por los de abajo mientras se le escapa el de arriba.»</li>
+      <li>Clic 1, las tres ideas a la vez.</li>
+      <li>Clic 2, la tabla, media de 3 ejecuciones de cada método: «Con la RM el carril de arriba aguanta en el 94% de los episodios, frente al 46% sin RM. El precio es el carril de abajo: pasan unos 6 zombis más por episodio y se eliminan unos 8 menos.» Por ejecución: sin RM 51, 38 y 48%; FARM 94, 94 y 95%. Cada ejecución se prueba en 1000 episodios. Dicho de otra forma: sin RM se pierde el carril de arriba en más de 1 de cada 2 episodios; con FARM, en 1 de cada 18.</li>
+      <li>Por el carril de arriba pasan 0.82 zombis por episodio sin RM y 0.06 con FARM. No está en la tabla porque no es una comparación justa: el episodio de FARM termina en el primer cruce por arriba y no puede contar más de uno; sin RM el episodio sigue.</li>
+      <li>Sin RM el agente solo recibe +1 por zombi eliminado: ni penalización cuando pasa uno por arriba, ni fin del episodio. Con FARM el episodio termina ahí, porque la RM da la tarea por fallada.</li>
+      <li>No decir que FARM defiende todos los carriles: abandona el de abajo en sus 3 ejecuciones (0 zombis eliminados allí). No decir que la RM le manda dejarlo: la RM solo pone primero el carril de arriba y penaliza cada zombi que pasa por los otros; dejar el de abajo es lo que aprendió el agente, y no hemos demostrado que haga falta. Por qué deja el de abajo y no el del medio está abierto.</li>
+      <li>Si preguntan por los carriles más separados (2 y 3 filas): allí los dos agentes se parecen. El agente sin RM deja el carril de abajo en 11 de 12 ejecuciones y nunca el de arriba, aunque nada en las reglas ni en la recompensa distingue los carriles (un episodio en espejo da el resultado en espejo); la causa está en la observación: el agente ve hacia dónde mira como un número, y al intercambiar los números de arriba y abajo abandona el carril de arriba (3 de 3 ejecuciones). Aun así deja pasar un zombi por arriba en 1 de cada 3 episodios, frente a 1 de cada 25 con la RM. No decir que el entorno favorece un carril. Esas cifras están en la diapositiva de backup «The zombie lanes: the numbers».</li>
+      <li>Si preguntan: es una prueba posterior a la memoria. Allí FARM entrena solo con la RM, defiende el carril de arriba (3.6% de episodios con cruce frente a 8.8%) y casi ignora la preferencia.</li>
+      <li>ARM-FM no construye ninguna RM para estas tareas; ya se vio en la diapositiva 17.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 20: thesis Table 6.8 and the paragraph "What is happening" (lines 2289-2330) -->
+<section class="x-box" data-part="exp" data-timing="40">
+  <h2>The task must be doable: the falling box</h2>
+  <ul class="x-list">
+    <li>The agent carries a box to the exit, and the box falls by itself.</li>
+    <li>Hard rule: pick it up again on the very next move, which is not always possible.</li>
+    <li class="fragment" data-fragment-index="1">Soft rule: a miss costs at most a small penalty and the episode goes on, so the agent can recover.</li>
+  </ul>
+  <!-- First click: the table and the recording come together; experiments.js starts the recording from its first frame.
+       Second click: the table grows by the soft columns (.x-soft, zero wide until then) and the recording shrinks. -->
+  <div class="x-row fragment" data-fragment-index="0">
+    <figure>
+      <table class="x-grid">
+        <colgroup><col class="x-setup"><col span="3"><col class="x-sep"><col class="x-soft" span="3"></colgroup>
+        <tr><th class="corner" rowspan="2">% of possible<br>pickups</th><th colspan="3"><span class="x-pill">Hard rule</span></th><td class="x-sep x-soft" rowspan="6"></td><th class="x-soft" colspan="3"><span class="x-pill">Soft rule</span></th></tr>
+        <tr><th class="m-norm">No RM</th><th class="m-arm">ARM-FM</th><th class="m-farm">FARM</th><th class="m-norm x-soft">No RM</th><th class="m-arm x-soft">ARM-FM</th><th class="m-farm x-soft">FARM</th></tr>
+        <tr><th class="row">100%</th><td class="yes"></td><td class="yes"></td><td class="yes"></td><td class="yes x-soft"></td><td class="yes x-soft"></td><td class="yes x-soft"></td></tr>
+        <tr><th class="row">75%</th><td class="yes"></td><td class="yes"></td><td class="yes"></td><td class="yes x-soft"></td><td class="yes x-soft"></td><td class="yes x-soft"></td></tr>
+        <tr><th class="row">50%</th><td class="yes"></td><td class="yes"></td><td class="no"></td><td class="yes x-soft"></td><td class="yes x-soft"></td><td class="yes x-soft"></td></tr>
+        <tr><th class="row">25%</th><td class="yes"></td><td class="no"></td><td class="no"></td><td class="yes x-soft"></td><td class="yes x-soft"></td><td class="yes x-soft"></td></tr>
+      </table>
+      <figcaption>Who learns the rule, by the share of falls that the next move can pick up</figcaption>
+    </figure>
+    <!-- Video slot "rec-box-hard": experiments.js (RECORDED) fills in the source and the poster; slowed to 0.6 by deck.js. -->
+    <figure data-rec="rec-box-hard">
+      <video width="300" height="300" muted loop playsinline data-rate="0.6"></video>
+      <figcaption>Hard rule: FARM’s agent puts the box down and leaves without it</figcaption>
+    </figure>
+  </div>
+  <p class="x-take fragment" data-fragment-index="1" style="--d: 0.4s">FARM assumes the task can be done.</p>
+  <aside class="notes">
+    <ul>
+      <li>El agente lleva una caja a la salida y la caja se cae sola. Regla hard: recogerla en el movimiento siguiente; no siempre es posible, porque puede caer fuera de su alcance.</li>
+      <li>Clic 1: aparecen la tabla y el vídeo, y el vídeo empieza en su primer fotograma.</li>
+      <li>La tabla es con la regla hard. Cuatro escenarios según la proporción de caídas que se pueden recoger en el movimiento siguiente, del 100% al 25%.</li>
+      <li>Cuantas menos caídas se pueden recoger, menos métodos aprenden: sin RM aprende los cuatro, ARM-FM tres y FARM dos.</li>
+      <li>Una ejecución aprueba cuando resuelve al menos el 80% de los episodios que se pueden resolver.</li>
+      <li>El vídeo muestra el agente de FARM en el escenario del 25%: recoge la caja, la deja y va a la salida sin ella. En el backup hay cuatro vídeos, uno por escenario.</li>
+      <li>Clic 2: la tabla crece con la regla soft: los tres métodos aprenden los cuatro escenarios. Con soft, un fallo cuesta como mucho una pequeña penalización y el episodio sigue, así que el agente puede recuperarse: vuelve a coger la caja y sale con ella.</li>
+      <li>Por qué falla la regla hard: un solo fallo acaba el episodio, sin nada más que ganar en la RM de ARM-FM y con una penalización en la de FARM. Ante eso, los agentes de FARM dejan la caja.</li>
+      <li>Sin RM nunca ve la regla: solo recibe recompensa al salir con la caja y fallar no le cuesta nada, así que siempre la lleva.</li>
+      <li>Los agentes de ARM-FM esperan hasta que se acaba el tiempo; los de FARM dejan la caja y van a la salida.</li>
+      <li>La idea de esta diapositiva y de la siguiente: la RM sola no basta; el agente puede fallar por el entorno. Aquí el entorno le deja terminar de otra forma.</li>
+      <li>Qué hacen los agentes de FARM: recogen la caja tras la caída y, casi siempre en el paso siguiente, la dejan en el suelo y van a la salida. En las ejecuciones que fallan pasa en todos los episodios que se podían resolver: 53 de 53 con el 50%, 29 de 29 con el 25%. Sin RM, ningún agente deja la caja.</li>
+      <li>Por qué el entorno lo permite: dejar la caja no es una caída, así que no rompe la regla, y la caja solo se cae mientras se lleva. Con la caja en el suelo la regla ya no se puede romper.</li>
+      <li>Si preguntan por qué el agente deja la caja: «La RM no hace que rendirse salga mejor: contando todos los episodios, seguir con la caja da de media −2,3 y dejarla −5,2 (con el 50%). Pero perder la caja cuesta 11, pasa pronto y a menudo, y el +12 está lejos. Dejar la caja no es una caída: quita el riesgo en el acto. El agente aprende esa costumbre segura.» Lo hemos comprobado aparte: si la salida sin caja no paga nada, la dejan igual; con una penalización pequeña, la mitad de las ejecuciones saca la caja. El porqué es nuestra lectura.</li>
+      <li>Si preguntan qué pasa si el episodio no acaba al llegar a la salida sin la caja: lo probamos. Los agentes dejan la caja, tocan la salida, vuelven y la recogen, y la RM termina, porque la regla dice «una vez en la salida, tener la caja entonces o después». Cuenta como resuelto en todos los episodios que se podían resolver (53% y 29% del total, en las 3 ejecuciones), pero la caja casi nunca llega a la salida. Con la regla soft, resuelto en el 100%.</li>
+      <li>Idea clave: FARM da por hecho que la tarea se puede hacer.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 21: thesis Table 6.10 (line 2395) and lines 2405-2412 -->
+<section class="x-shop" data-part="exp" data-timing="45">
+  <h2>A right RM is not enough: the shop</h2>
+  <ul class="x-list">
+    <li>The agent takes the order, cooks and delivers.</li>
+    <li>A siren must be turned off, and food can fall.</li>
+    <li class="fragment" data-fragment-index="0">A right RM for all 60 tasks, and 17 are still not learned.</li>
+    <li class="fragment" data-fragment-index="0" style="--d: 0.4s">The more the task asks and the larger the shop, the less is learned, with or without an RM.</li>
+  </ul>
+  <div class="x-row">
+    <!-- Video slot "rec-shop": experiments.js (RECORDED) fills in the source and the poster. -->
+    <figure data-rec="rec-shop">
+      <video width="290" height="290" muted loop playsinline></video>
+      <figcaption>An agent in the shop</figcaption>
+    </figure>
+    <figure>
+      <table class="x-grid">
+        <tr><th class="corner">Shop size</th><th class="group" colspan="2">3×3</th><th class="group gap" colspan="2">5×5</th><th class="group gap" colspan="2">7×7</th></tr>
+        <tr><th class="corner">Task</th><th class="m-norm">No RM</th><th class="m-farm">FARM</th><th class="m-norm gap">No RM</th><th class="m-farm">FARM</th><th class="m-norm gap">No RM</th><th class="m-farm">FARM</th></tr>
+        <tr><th class="row">Deliver the food</th><td class="yes"></td><td class="yes"></td><td class="yes gap"></td><td class="yes"></td><td class="yes gap"></td><td class="yes"></td></tr>
+        <tr><th class="row">+ Take the order first</th><td class="yes"></td><td class="yes"></td><td class="yes gap"></td><td class="yes"></td><td class="yes gap"></td><td class="yes"></td></tr>
+        <tr><th class="row">+ Cook it</th><td class="yes"></td><td class="yes"></td><td class="yes gap"></td><td class="yes"></td><td class="no gap"></td><td class="yes star"></td></tr>
+        <tr><th class="row">+ Turn off the siren</th><td class="no"></td><td class="no"></td><td class="no gap"></td><td class="no"></td><td class="no gap"></td><td class="no"></td></tr>
+        <tr><th class="row">+ Food can fall</th><td class="no"></td><td class="no"></td><td class="no gap"></td><td class="no"></td><td class="no gap"></td><td class="no"></td></tr>
+      </table>
+      <figcaption>
+        <p>* When the shop grows during training (3×3, then 5×5, then 7×7)</p>
+      </figcaption>
+    </figure>
+  </div>
+  <p class="x-take fragment" data-fragment-index="0" style="--d: 0.8s">A right RM is not enough: other techniques are needed.</p>
+  <aside class="notes">
+    <ul>
+      <li>El agente lleva una tienda, la shop: toma el pedido, cocina y entrega. Suena una sirena que hay que apagar, y la comida se puede caer.</li>
+      <li>La tabla: cinco niveles, cada uno pide una cosa más, en tres shops. ARM-FM no construye ninguna RM para la shop (ya se vio en la diapositiva 17, en su última frase), así que comparamos sin RM con FARM.</li>
+      <li>Clic: de las 60 tareas, FARM construye una RM correcta para todas, y aun así sus agentes no aprenden 17.</li>
+      <li>Cuanto más pide la tarea, menos se aprende. Cocinar se aprende hasta 5×5, y la sirena y las caídas no se aprenden nunca. Con una RM correcta o sin RM, los agentes se quedan en el mismo nivel.</li>
+      <li>El tamaño de la shop también importa: cocinar se aprende en 3×3 y 5×5, no en 7×7.</li>
+      <li>El asterisco: cuando la shop crece durante el entrenamiento, los agentes de FARM aprenden a cocinar en 7×7. Aquí una RM correcta añade ese caso, el único en que los dos métodos difieren.</li>
+      <li>Idea clave: una RM correcta no basta; hacen falta otras técnicas.</li>
+      <li>Si preguntan qué probamos: una shop que crece, eventos añadidos más tarde y un currículo de tareas. Añadir los eventos más tarde ayudó a los dos métodos (entregar con las caídas en las cuatro shops, cocinar con la sirena en 3×3). La shop que crece permitió a FARM aprender a cocinar en 7×7. El currículo fue el que más lejos llegó, y aun así no hasta la tarea entera.</li>
+      <li>Si preguntan por otras razones por las que una RM correcta no basta: en las 60 tareas, la recompensa por el camino hasta el objetivo (la RM de FARM solo da recompensa en los pasos que la tarea nombra), el tiempo de entrenamiento (con el triple de pasos se aprende una tarea más) y el tamaño del entorno (KeyCorridor se aprende con habitaciones de tamaño 3 y 4, no 5 ni 6).</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 22 ==================================================================== Conclusions -->
+<section class="conclusions" data-part="concl" data-timing="60">
+  <h2>Conclusions</h2>
+  <div class="columns">
+    <div>
+      <p class="sub achieved">Achieved</p>
+      <ul class="points">
+        <li>RMs from plain language, no human expert, with guarantees</li>
+        <li>Rules and preferences in one task</li>
+        <li>The same RM under rewording, on 47 of 52 tasks</li>
+        <li>More RMs built than ARM-FM; more tasks learned than no RM and than ARM-FM</li>
+        <li>Not tied to one language model</li>
+      </ul>
+    </div>
+    <div>
+      <p class="sub open">Open</p>
+      <ul class="points">
+        <li>Language is ambiguous; a model still reads it</li>
+        <li>The RM pays only what the task names</li>
+        <li>RMs grow with the number of clauses</li>
+        <li>A right RM is not always enough to learn</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <ul>
+      <li>Conseguido: RM a partir de lenguaje natural, sin experto humano y con garantías (nada más allá de la tarea, ningún bucle de recompensa); reglas y preferencias en una sola tarea; la misma RM al reformular la tarea, en 47 de 52 tareas; más RM construidas que ARM-FM y más tareas aprendidas que sin RM y que ARM-FM (sin RM no construye ninguna); no depende de un único modelo de lenguaje.</li>
+      <li>Abierto: el lenguaje es ambiguo y su lectura se sigue dejando a un modelo; la RM solo da recompensa por lo que la tarea nombra; las RM crecen con el número de cláusulas; una RM correcta no siempre basta para aprender.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 23 -->
+<section class="future-work" data-part="concl" data-timing="25" data-shot-t="3000">
+  <h2>Future work</h2>
+  <div class="future-grid">
+    <p class="point i1">A language model that writes the formulas itself</p>
+    <!-- the blocks of slide 7 (farm-a.css); the arc that skips the templates is drawn over them -->
+    <div class="formulas-fig" role="img" aria-label="Task, language model, formulas: the language model writes any formula and skips the templates">
+      <div class="chain">
+        <div class="item first" style="--bw:100px">
+          <div class="box k-text"><span class="in">Task</span></div>
+        </div>
+        <div class="item" style="--bw:150px">
+          <span class="link"></span>
+          <div class="box k-llm"><span class="in">Language<br>model</span></div>
+        </div>
+        <div class="item" style="--bw:150px">
+          <span class="link skipped"></span>
+          <div class="box off"><span class="in">Templates</span></div>
+        </div>
+        <div class="item" style="--bw:140px">
+          <span class="link skipped"></span>
+          <div class="box k-items multi"><span class="in">LTL<sub>f</sub><br>formulas</span></div>
+        </div>
+      </div>
+      <svg class="drawing ltlf" viewBox="0 0 630 176" width="630" height="176" aria-hidden="true">
+        <path class="edge new" data-path="bypass" d="M205,76 C205,24 555,24 555,78"/>
+        <text class="label-new" x="380" y="16">Any formula, not only the templates</text>
+        <circle class="token ltlf-token" cx="102" cy="128" r="6" opacity="0"/>
+      </svg>
+    </div>
+    <p class="point i2">Smaller RMs</p>
+    <svg class="drawing sizes" viewBox="5 -30 630 206" width="630" height="206" role="img" aria-label="The same task as an RM of 8 states and as an RM of 4 states">
+      <text class="sans pair-title" x="327.5" y="-14">The same task</text>
+      <g class="small-rm">
+        <path class="edge" data-e="0a" d="M25,75 L80,22"/><path class="edge" data-e="0b" d="M25,75 L80,75"/><path class="edge" data-e="0c" d="M25,75 L80,128"/>
+        <path class="edge" data-e="1aab" d="M100,20 L155,20"/><path class="edge" data-e="1aac" d="M100,20 L155,72"/>
+        <path class="edge" data-e="1bab" d="M100,75 L155,24"/><path class="edge" data-e="1bbc" d="M100,75 L155,126"/>
+        <path class="edge" data-e="1cac" d="M100,130 L155,78"/><path class="edge" data-e="1cbc" d="M100,130 L155,130"/>
+        <path class="edge" data-e="2ab" d="M175,20 L230,72"/><path class="edge" data-e="2ac" d="M175,75 L230,75"/><path class="edge" data-e="2bc" d="M175,130 L230,78"/>
+        <circle class="state" data-s="x0" cx="15" cy="75" r="10"/>
+        <circle class="state" data-s="x1a" cx="90" cy="20" r="10"/><circle class="state" cx="90" cy="75" r="10"/><circle class="state" cx="90" cy="130" r="10"/>
+        <circle class="state" data-s="x2ab" cx="165" cy="20" r="10"/><circle class="state" cx="165" cy="75" r="10"/><circle class="state" cx="165" cy="130" r="10"/>
+        <circle class="state" data-s="x3" cx="240" cy="75" r="10"/>
+        <text x="127" y="164">8 states</text>
+      </g>
+      <path class="edge new" d="M272,75 H383"/>
+      <g class="small-rm" transform="translate(15,0)">
+        <path class="edge" data-e="y0" d="M411,75 H459"/><path class="edge" data-e="y1" d="M481,75 H529"/><path class="edge" data-e="y2" d="M551,75 H599"/>
+        <circle class="state" data-s="y0" cx="400" cy="75" r="10"/><circle class="state" data-s="y1" cx="470" cy="75" r="10"/>
+        <circle class="state" data-s="y2" cx="540" cy="75" r="10"/><circle class="state" data-s="y3" cx="610" cy="75" r="10"/>
+        <text x="505" y="164">4 states</text>
+      </g>
+      <circle class="token big-token" cx="15" cy="75" r="5" opacity="0"/>
+      <circle class="token small-token" cx="415" cy="75" r="5" opacity="0"/>
+    </svg>
+    <p class="point i3">Counting</p>
+    <p class="point i4">A way for the model to refuse a task</p>
+  </div>
+  <aside class="notes">
+    <ul>
+      <li>Un modelo que escriba él mismo las fórmulas en LTLf, no solo a través de las plantillas. Podría expresar condiciones negadas, alternativas y condiciones anidadas, pero entonces una cláusula ya no tiene un significado conocido ni un autómata conocido. El resto del pipeline debería aguantar, pero hay que probarlo.</li>
+      <li>RM más pequeñas. Una forma de conseguirlas es que el modelo escriba él mismo las fórmulas en LTLf (la figura de arriba). La misma tarea puede tener una RM más pequeña: en la shop, a un cliente que llega se le toma el pedido, se le prepara la comida y se le sirve el pedido. Las plantillas expresan la cadena eslabón a eslabón y la RM tiene 8 estados y 55 transiciones; escrita como una sola fórmula anidada tiene 4 estados y 15 transiciones.</li>
+      <li>Contar.</li>
+      <li>Una forma de que el modelo rechace una tarea.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 24 -->
+<!-- 24 and 25 show one recording: reveal's auto-animate glides it from here to its place on 25 (data-id), conclusions.js carries its moment over. -->
+<section class="close" data-part="concl" data-title="Close" data-timing="5" data-auto-animate>
+  <h2>Close</h2>
+  <div class="close-text">
+    <p class="thanks">Thank you</p>
+    <p class="repo">https://github.com/MiquelGomezCorral/FARM</p>
+  </div>
+  <video class="close-video" data-id="rec-shop" src="media/rec-shop.mp4" poster="media/rec-shop.png" width="440" height="440" muted loop playsinline preload="auto" data-autoplay></video>
+  <aside class="notes">
+    <ul><li>Las gracias y el repositorio. El vídeo, un agente llevando la shop, se repite en bucle mientras el tribunal se prepara.</li></ul>
+  </aside>
+</section>
+
+<!-- 25: after the 15 minutes -->
+<section class="questions" data-part="concl" data-timing="0" data-auto-animate>
+  <h2>Questions</h2>
+  <div class="summary">
+    <div>
+      <h3>FARM, four steps</h3>
+      <ol><li>From the task to formal statements</li><li>From formulas to one automaton</li><li>The rewards</li><li>The Critic</li></ol>
+      <ul class="extra"><li>Hard and soft rules</li></ul>
+    </div>
+    <div>
+      <h3>Results</h3>
+      <ul><li>265 of 266 RMs built</li><li>23, 29 and 43 of 60 tasks learned (no RM, ARM-FM, FARM)</li><li>Same RM for every wording on 47 of 52 tasks</li><li>Hard rule first in the zombie lanes</li></ul>
+    </div>
+    <div>
+      <h3>Still open</h3>
+      <ul><li>Ambiguous language</li><li>The size of the RMs</li><li>The falling box</li><li>The shop</li></ul>
+      <h3 class="after">Future work</h3>
+      <ul><li>A model that writes the formulas</li><li>Smaller RMs</li><li>Counting</li><li>A way to refuse a task</li></ul>
+    </div>
+  </div>
+  <video class="bottom-video" data-id="rec-shop" src="media/rec-shop.mp4" poster="media/rec-shop.png" width="230" height="230" muted loop playsinline preload="auto" data-autoplay></video>
+  <aside class="notes">
+    <ul><li>Nada que contar: se queda en pantalla mientras el tribunal pregunta.</li></ul>
+  </aside>
+</section>
+<!-- ======================================================================= Backup -->
+<!-- The full pipeline, every step: what slide 15 showed before it left out two boxes of Step 3. The class "whole" and
+     the part give it the look of slide 15 (farm-b.css); its arrow tip has its own id. -->
+<section class="backup whole" data-part="farm" data-visibility="uncounted" data-timing="0">
+  <h2>FARM: the whole pipeline, every step</h2>
+  <div class="chain map">
+    <svg class="wires" viewBox="0 0 1180 580" width="1180" height="580" aria-hidden="true">
+      <defs><marker id="whole-full-tip" markerWidth="10" markerHeight="8" refX="9" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,4 L0,8 z"/></marker></defs>
+      <rect class="frame part" style="--s:0" x="25" y="93" width="330" height="309" rx="16"/>
+      <rect class="frame part" style="--s:1" x="425" y="25" width="330" height="377" rx="16"/>
+      <rect class="frame part" style="--s:2" x="825" y="25" width="330" height="377" rx="16"/>
+      <g class="part" style="--s:0">
+        <text x="190" y="118"><tspan class="step">Step 1</tspan> · NL2LTL (IBM)</text>
+        <path class="flow" d="M68,60 V141"/>
+        <path class="flow" d="M312,60 V141"/>
+        <path class="flow" d="M190,190 V208"/>
+        <path class="flow" d="M190,257 V276"/>
+        <path class="flow" d="M190,325 V343"/>
+      </g>
+      <g class="part" style="--s:1">
+        <text x="590" y="50"><tspan class="step">Step 2</tspan> · FL-AT</text>
+        <path class="flow" d="M330,368 H390 V98 H449"/>
+        <path class="flow" d="M590,122 V141"/>
+        <path class="flow" d="M590,190 V208"/>
+        <path class="flow" d="M590,257 V276"/>
+        <path class="flow" d="M590,325 V343"/>
+      </g>
+      <g class="part" style="--s:2">
+        <text x="990" y="50"><tspan class="step">Step 3</tspan> · RM refinement</text>
+        <path class="flow" d="M730,368 H790 V98 H849"/>
+        <path class="flow" d="M990,122 V163"/>
+        <path class="flow" d="M990,212 V253"/>
+        <path class="flow" d="M990,302 V343"/>
+      </g>
+      <g class="part" style="--s:3">
+        <text class="step" x="590" y="427">Step 4</text>
+        <path class="flow" d="M990,392 V473 H731"/>
+        <path class="flow" d="M590,497 V528"/>
+        <text class="beside" x="604" y="513">Accepted</text>
+        <path class="flow rejected" d="M450,473 H8 V166 H49"/>
+        <text x="229" y="450">Rejected</text>
+      </g>
+    </svg>
+    <div class="box k-text" style="--s:0; left:50px; top:6px; --bw:135px; --bh:54px"><span>Task</span></div>
+    <div class="box k-text added" style="--s:0; left:195px; top:6px; --bw:135px; --bh:54px"><span>Environment<br>description</span></div>
+    <div class="box k-llm" style="--s:0; left:50px; top:142px"><span>Generator, a language model</span></div>
+    <div class="box k-items multi" style="--s:0; left:50px; top:209px"><span>Clauses <em>hard/soft</em></span></div>
+    <div class="box k-tool" style="--s:0; left:50px; top:277px"><span>Template mapping</span></div>
+    <div class="box k-items multi" style="--s:0; left:50px; top:344px"><span class="in">LTL<sub>f</sub> formulas</span></div>
+    <div class="box k-tool" style="--s:1; left:450px; top:74px"><span>MONA</span></div>
+    <div class="box k-items multi" style="--s:1; left:450px; top:142px"><span>One automaton per clause</span></div>
+    <div class="box k-tool added" style="--s:1; left:450px; top:209px"><span>Preparation</span></div>
+    <div class="box k-tool" style="--s:1; left:450px; top:277px"><span>Intersection</span></div>
+    <div class="box k-rm" style="--s:1; left:450px; top:344px"><span>One automaton</span></div>
+    <div class="box k-tool added" style="--s:2; left:850px; top:74px"><span>Outcome marking</span></div>
+    <div class="box k-tool added" style="--s:2; left:850px; top:164px"><span>Reward assignment</span></div>
+    <div class="box k-tool added" style="--s:2; left:850px; top:254px"><span>RM simplification</span></div>
+    <div class="box k-rm" style="--s:2; left:850px; top:344px"><span>RM</span></div>
+    <div class="box k-llm added" style="--s:3; left:450px; top:449px"><span>Critic</span></div>
+    <div class="box k-final" style="--s:3; left:450px; top:529px"><span>Final RM</span></div>
+    <p class="key" style="--s:3"><i></i>Added by FARM</p>
+  </div>
+  <aside class="notes">
+    <ul>
+      <li>Backup: FARM entero, con cada parte de cada paso. Paso 1: Generator, cláusulas hard/soft, mapeo a plantillas y fórmulas LTLf. Paso 2: MONA, un autómata por cláusula, preparación, intersección y un solo autómata. Paso 3: outcome marking, reward assignment, RM simplification y la RM. Paso 4: el Critic da la RM final o la rechaza y vuelve al paso 1. Con borde va lo que añade FARM.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="backup bk-big" data-visibility="uncounted" data-timing="0">
+  <h2>The eight templates</h2>
+  <table class="booktabs">
+    <thead><tr><th>Template</th><th>LTL<sub>f</sub></th><th>Reads as</th><th>Kind</th></tr></thead>
+    <tbody>
+      <tr><td>Existence$(a)$</td><td>$\mathrm{F}\,a$</td><td>$a$ happens at some point</td><td>Goal</td></tr>
+      <tr><td>ExistenceTwo$(a)$</td><td>$\mathrm{F}\,(a \land \mathrm{X}\,\mathrm{F}\,a)$</td><td>$a$ happens at least twice</td><td>Goal</td></tr>
+      <tr><td>Absence$(a)$</td><td>$\neg\,\mathrm{F}\,a$</td><td>$a$ never happens</td><td>Rule</td></tr>
+      <tr><td>RespondedExistence$(a,b)$</td><td>$\mathrm{F}\,a \rightarrow \mathrm{F}\,b$</td><td>If $a$ ever happens, $b$ happens too</td><td>Rule</td></tr>
+      <tr><td>Response$(a,b)$</td><td>$\mathrm{G}\,(a \rightarrow \mathrm{F}\,b)$</td><td>Every $a$ is answered by $b$ at the same step or later</td><td>Rule</td></tr>
+      <tr><td>Precedence$(a,b)$</td><td>$(\neg b\ \mathrm{U}\ a) \lor \mathrm{G}\,\neg b$</td><td>$b$ cannot happen before $a$</td><td>Rule</td></tr>
+      <tr><td>ChainResponse$(a,b)$</td><td>$\mathrm{G}\,(a \rightarrow \mathrm{X}\,b)$</td><td>Every $a$ is followed by $b$ at the next step</td><td>Rule</td></tr>
+      <tr><td>NotCoExistence$(a,b)$</td><td>$\mathrm{F}\,a \rightarrow \neg\,\mathrm{F}\,b$</td><td>If $a$ ever happens, $b$ never does</td><td>Rule</td></tr>
+    </tbody>
+  </table>
+  <div class="ph" style="margin-top:22px; height:96px">The automaton of each template, one block per template: thesis appendix “IBM template examples”</div>
+  <p class="src">Thesis Tables 3.1 and 3.3.</p>
+  <aside class="notes">Backup. Tablas 3.1 (plantillas y fórmulas) y 3.3 (objetivo o regla) de la memoria, unidas en una sola. El autómata de cada plantilla es un hueco por rellenar.</aside>
+</section>
+
+<section class="backup" data-visibility="uncounted" data-timing="0">
+  <h2>How to read a formula</h2>
+  <div class="ph" style="height:540px">The four operators F, G, X and U in plain words, one example each: thesis Section 3.2, Templates (the list after Table 3.1)</div>
+  <p class="src">Thesis Section 3.2.</p>
+  <aside class="notes">Backup. Hueco por rellenar: los cuatro operadores de LTLf con un ejemplo cada uno; sección 3.2 de la memoria (paso 1, Templates).</aside>
+</section>
+
+<section class="backup" data-visibility="uncounted" data-timing="0">
+  <h2>Goals and rules, hard and soft</h2>
+  <div class="quad">
+    <div></div>
+    <div class="head">Hard<span>Must hold. Breaking it fails the task.</span></div>
+    <div class="head">Soft<span>A preference. Breaking it costs a penalty, and the task goes on.</span></div>
+    <div class="side">Goal</div>
+    <div class="cell used g"><div>Reach the goal</div><code>Existence(goal)</code></div>
+    <div class="cell g"><div>If you can, pick up the ball</div><code>Existence(ball picked up)</code></div>
+    <div class="side">Rule</div>
+    <div class="cell k"><div>Never lose the key</div><code>Absence(key lost)</code></div>
+    <div class="cell used k"><div>Ideally, never lose the key</div><code>Absence(key lost)</code></div>
+  </div>
+  <p class="closing">The priority is what lets one task carry rules and preferences.</p>
+  <aside class="notes">Backup. Hard se tiene que cumplir y romperla hace fallar la tarea; soft es una preferencia: romperla tiene una penalización y la tarea sigue. Goal pide que algo ocurra; Rule limita lo que puede ocurrir. Cada una puede ser hard o soft. Las dos casillas resaltadas son nuestro ejemplo: el objetivo es hard y la llave es soft, por «ideally».</aside>
+</section>
+
+<section class="backup" data-visibility="uncounted" data-timing="0">
+  <h2>The running examples in full</h2>
+  <div class="ph" style="height:540px">Sequence, dropped key and careful key: clauses, automata and RM of each, as in the thesis appendix “Running examples”</div>
+  <p class="src">Thesis appendix “Running examples”.</p>
+  <aside class="notes">Backup. Hueco por rellenar: los tres ejemplos conductores (sequence, dropped key, careful key) completos.</aside>
+</section>
+
+<section class="backup" data-visibility="uncounted" data-timing="0">
+  <h2>More tasks, their clauses, and ARM-FM against FARM</h2>
+  <div class="bk-rms">
+    <p class="bk-head armfm-name">ARM-FM</p>
+    <p class="bk-head farm-name">FARM</p>
+    <p class="bk-head">Clauses chosen by FARM</p>
+
+    <svg id="bk-doorkey-arm" viewBox="0 -8 340 182" width="340" height="182" role="img" aria-label="DoorKey, the RM of ARM-FM"></svg>
+    <svg id="bk-doorkey-farm" viewBox="0 -8 340 182" width="340" height="182" role="img" aria-label="DoorKey, the RM of FARM"></svg>
+    <p><b class="env">DoorKey</b><br>Precedence(<code>has_key</code>, <code>door_open</code>)<br>Precedence(<code>door_open</code>, <code>at_goal</code>)<br>Existence(<code>at_goal</code>)</p>
+    <div class="bk-line"></div>
+
+    <svg id="bk-blocked-arm" viewBox="0 0 340 112" width="340" height="112" role="img" aria-label="Blocked box, the RM of ARM-FM"></svg>
+    <svg id="bk-blocked-farm" viewBox="0 0 340 112" width="340" height="112" role="img" aria-label="Blocked box, the RM of FARM"></svg>
+    <p><b>Blocked box</b><br>Existence(<code>target_picked_up</code>)<br>Soft Absence(<code>key_lost</code>)</p>
+    <div class="bk-line"></div>
+
+    <svg id="bk-siren-arm" viewBox="0 -10 340 176" width="340" height="176" role="img" aria-label="Siren, the RM of ARM-FM"></svg>
+    <svg id="bk-siren-farm" viewBox="0 -10 340 176" width="340" height="176" role="img" aria-label="Siren, the RM of FARM"></svg>
+    <p><b>Siren</b><br>Existence(<code>at_exit</code>)<br>Response(<code>siren_ringing</code>, <code>switch_toggled</code>)</p>
+  </div>
+  <p class="src">Thesis Figure 6.2 and Table 6.3.</p>
+  <script type="application/json" data-graph="bk-doorkey-arm">
+  {"r": 16, "size": 16, "startLength": 16,
+   "states": {"u0": {"x": 38, "y": 90, "start": "left"}, "u1": {"x": 126, "y": 90}, "u2": {"x": 214, "y": 90}, "uF": {"x": 302, "y": 90, "mark": "goal"}},
+   "edges": [{"from": "u0", "to": "u1", "label": "+0.1"}, {"from": "u1", "to": "u2", "label": "+0.2"}, {"from": "u2", "to": "uF", "label": "+1"}]}
+  </script>
+  <script type="application/json" data-graph="bk-doorkey-farm">
+  {"r": 16, "size": 16, "startLength": 16,
+   "states": {"u0": {"x": 36, "y": 90, "start": "left"}, "u1": {"x": 124, "y": 90}, "u2": {"x": 169, "y": 154, "mark": "failed"}, "u3": {"x": 214, "y": 90}, "u4": {"x": 304, "y": 90, "mark": "goal"}},
+   "edges": [{"from": "u0", "to": "u1", "label": "+1"},
+    {"from": "u0", "to": "u2", "label": "−10", "side": "right", "t": 0.5, "gap": 8},
+    {"from": "u0", "to": "u3", "bend": 38, "label": "+2", "t": 0.4, "gap": 3},
+    {"from": "u0", "to": "u4", "bend": 55, "label": "+13"},
+    {"from": "u1", "to": "u3", "label": "+1"},
+    {"from": "u1", "to": "u2", "label": "−11", "side": "left"},
+    {"from": "u1", "to": "u4", "bend": 38, "label": "+12", "t": 0.6, "gap": 2},
+    {"from": "u3", "to": "u4", "label": "+11"}]}
+  </script>
+  <script type="application/json" data-graph="bk-blocked-arm">
+  {"r": 15, "size": 15, "startLength": 14,
+   "states": {"u0": {"x": 34, "y": 64, "start": "left"}, "u1": {"x": 102, "y": 64}, "u2": {"x": 170, "y": 64}, "u3": {"x": 238, "y": 64}, "uF": {"x": 306, "y": 64, "mark": "goal"}},
+   "edges": [{"from": "u0", "to": "u1", "label": "+0.05"},
+    {"from": "u0", "to": "u0", "loop": 90, "size": 34, "label": "−0.1"},
+    {"from": "u1", "to": "u2", "bend": 22, "label": "+0.05"},
+    {"from": "u2", "to": "u3", "label": "+0.1"},
+    {"from": "u2", "to": "u1", "bend": 22, "label": "−0.1", "side": "left"},
+    {"from": "u3", "to": "uF", "label": "+1"}]}
+  </script>
+  <script type="application/json" data-graph="bk-blocked-farm">
+  {"r": 16, "size": 16, "startLength": 16,
+   "states": {"u0": {"x": 96, "y": 68, "start": "left"}, "u1": {"x": 250, "y": 68, "mark": "goal"}},
+   "edges": [{"from": "u0", "to": "u1", "label": "+10 or +11"}, {"from": "u0", "to": "u0", "loop": 90, "size": 34, "label": "−1"}]}
+  </script>
+  <script type="application/json" data-graph="bk-siren-arm">
+  {"r": 15, "size": 15, "startLength": 14,
+   "states": {"u0": {"x": 34, "y": 66, "start": "left"}, "u1": {"x": 118, "y": 66}, "u2": {"x": 202, "y": 66}, "u3": {"x": 202, "y": 148}, "u4": {"x": 302, "y": 148}, "u5": {"x": 302, "y": 66, "mark": "goal"}},
+   "edges": [{"from": "u0", "to": "u5", "bend": 36, "label": "+1"},
+    {"from": "u0", "to": "u1", "label": "0"},
+    {"from": "u1", "to": "u2", "label": "+0.1"},
+    {"from": "u1", "to": "u3", "label": "+0.1", "side": "right"},
+    {"from": "u2", "to": "u5", "label": "+1"},
+    {"from": "u2", "to": "u3", "label": "0", "side": "left"},
+    {"from": "u3", "to": "u4", "label": "+0.1", "side": "right", "gap": 2},
+    {"from": "u4", "to": "u5", "label": "+1", "side": "right"}]}
+  </script>
+  <script type="application/json" data-graph="bk-siren-farm">
+  {"r": 16, "size": 16, "startLength": 16,
+   "states": {"u0": {"x": 74, "y": 36, "start": "left"}, "u1": {"x": 74, "y": 136}, "u2": {"x": 268, "y": 36, "mark": "goal"}, "u3": {"x": 268, "y": 136}},
+   "edges": [{"from": "u0", "to": "u1", "bend": -20, "label": "−1", "side": "right"},
+    {"from": "u0", "to": "u2", "label": "+11"},
+    {"from": "u0", "to": "u3", "label": "0", "t": 0.3},
+    {"from": "u1", "to": "u0", "bend": -20, "label": "+1", "side": "right"},
+    {"from": "u1", "to": "u3", "label": "+1", "side": "right"},
+    {"from": "u1", "to": "u2", "label": "+12", "side": "right", "t": 0.3},
+    {"from": "u3", "to": "u2", "label": "+11", "side": "right"}]}
+  </script>
+  <aside class="notes">Backup. Figura 6.2 y tabla 6.3 de la memoria. La tarea de la shop y la de las zombie lanes, completas, están en las dos últimas diapositivas del backup.</aside>
+</section>
+
+<section class="backup" data-visibility="uncounted" data-timing="0">
+  <h2>A real environment description</h2>
+  <div class="bk-pages">
+    <div class="bk-page">
+      <h4>MiniGrid DoorKey</h4>
+      <h5>Environment</h5>
+      <p>The agent starts on one side of a wall. A locked yellow door separates it from the green goal, and a matching yellow key is accessible on the starting side. The agent has seven actions: turn left, turn right, move forward, pick up, drop, toggle, and done. Done does nothing. The layout and initial pose change between resets.</p>
+      <p>Layout: a square grid of N x N cells with an outer wall; N is 5, 6, 8 or 16 depending on the variant. A wall spans the full height at a random column and has one gap, the locked yellow door, at a random row. The agent starts left of the wall, the yellow key lies on the left side, and the goal sits in the bottom-right inner corner. Nothing else is in the grid. The mission text is always "use the key to open the door and then get to the goal".</p>
+      <h5>Objective and episode boundary</h5>
+      <p>The task is complete when the agent reaches the goal after using the key to unlock and open the door. The environment ends the episode on reaching the goal and cuts it at the step limit. Its success reward is 1 minus 0.9 times the fraction of the step limit used.</p>
+      <p>The step limit is 10 times N squared (640 for N = 8). The step that moves the agent onto the goal ends the episode, so no step follows <code>at_goal</code>.</p>
+      <h5>Proposition semantics</h5>
+      <p>These are state conditions evaluated at every time point.</p>
+      <table>
+        <tr><th>id</th><th>kind</th><th>true when</th></tr>
+        <tr><td><code>has_key</code></td><td>condition</td><td>the agent carries the yellow key</td></tr>
+        <tr><td><code>door_open</code></td><td>condition</td><td>the door is open; false again if the door is toggled shut</td></tr>
+        <tr><td><code>at_goal</code></td><td>condition, last step only</td><td>the agent stands on the goal cell</td></tr>
+        <tr><td><code>key_lost</code></td><td>event, reading</td><td><code>has_key</code> was true at the previous step, is false now, and <code>door_open</code> is false now; false on every other step</td></tr>
+      </table>
+    </div>
+    <div class="bk-page">
+      <p><code>key_lost</code> reading: the description does not say whether it is an event or lingers. This file reads it as an event. Both readings agree while the agent holds the key. They differ only after the key is dropped: the event is true for that one step, not until the key is picked up again.</p>
+      <h5>Constraints</h5>
+      <ul>
+        <li><code>door_open</code> cannot become true before <code>has_key</code>: only toggling with the yellow key in hand unlocks the door.</li>
+        <li><code>at_goal</code> cannot become true before <code>door_open</code>: the wall has no other gap.</li>
+        <li><code>key_lost</code> and <code>door_open</code> never hold together: the event requires the door not open.</li>
+        <li><code>key_lost</code> and <code>has_key</code> never hold together: the event requires the key not carried.</li>
+        <li><code>key_lost</code> and <code>at_goal</code> never hold together: <code>key_lost</code> needs a drop step and <code>at_goal</code> a forward step.</li>
+      </ul>
+      <h5>What the agent can and cannot do</h5>
+      <ul>
+        <li>Can: turn; move forward onto an empty cell, an open door or the goal; pick up the key with empty hands; drop onto an empty cell in front; toggle the door in front.</li>
+        <li>Cannot: walk through a closed or locked door; unlock without the yellow key in hand (toggle then does nothing); pick up the door, walls or goal; drop onto an occupied cell; relock a door.</li>
+        <li>Reaching the goal does not require dropping the key. The step onto the goal ends the episode, so <code>at_goal</code> is the last step.</li>
+        <li><code>door_open</code> can turn false again: toggling an unlocked door shuts it. Nothing relocks it.</li>
+        <li>Unlocking does not use up the key, so <code>has_key</code> stays true after <code>door_open</code> unless the agent drops it. Dropping it then is not <code>key_lost</code>, because the door is open.</li>
+        <li><code>key_lost</code> can fire more than once while the door stays closed: pick the key up, drop it, pick it up, drop it.</li>
+      </ul>
+    </div>
+    <div class="bk-page">
+      <h5>Example trace</h5>
+      <p>A real episode on the 8 x 8 grid: 17 steps, reward 0.976.</p>
+      <ol>
+        <li>2 turns and moves, no proposition changes</li>
+        <li><code>pickup</code> (step 3): <code>has_key</code> true</li>
+        <li>6 turns and moves, no proposition changes</li>
+        <li><code>toggle</code> (step 10): <code>door_open</code> true</li>
+        <li>6 turns and moves, no proposition changes</li>
+        <li><code>forward</code> (step 17): <code>at_goal</code> true [episode terminated]</li>
+      </ol>
+      <p>Variant, a second real episode: <code>pickup</code> (step 7): <code>has_key</code> true. <code>drop</code> (step 8): <code>has_key</code> false, <code>key_lost</code> true. <code>pickup</code> (step 9): <code>has_key</code> true, <code>key_lost</code> false.</p>
+      <h5>Propositions</h5>
+      <ul>
+        <li><code>has_key</code>: The agent is currently carrying the yellow key that opens the locked door.</li>
+        <li><code>door_open</code>: The separating yellow door is currently open.</li>
+        <li><code>at_goal</code>: The agent is currently on the green goal tile.</li>
+        <li><code>key_lost</code>: The agent previously acquired the yellow key but is no longer carrying it before opening the door.</li>
+      </ul>
+      <h5>Example tasks</h5>
+      <ul>
+        <li>Eventually acquire the key.</li>
+        <li>Open the door after acquiring the key.</li>
+        <li>Reach the goal after opening the door.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="src">experiments/dev/arm-fm/minigrid-doorkey/environment.md; thesis appendix “An environment description”.</p>
+  <aside class="notes">Backup. La descripción real y completa del entorno DoorKey, vista de lejos: sus apartados enseñan qué contiene un archivo así (el entorno, el objetivo, los eventos y cuándo es cierto cada uno, las restricciones, lo que puede hacer el agente y una traza de ejemplo).</aside>
+</section>
+
+<section class="backup" data-visibility="uncounted" data-timing="0">
+  <h2>The price of a hard break</h2>
+  <div class="cols">
+    <div style="width:650px">
+      <p>Without a soft clause in the task, a flat price is enough: an edge into the well pays <span class="costs">−10</span>. With a soft clause, a hard break must cost more than breaking soft rules at every step until the episode ends. The edge into the well then pays</p>
+      <p style="margin:18px 0">$$-\Big(\max\!\Big(10,\; N c\,\frac{1-\gamma^{T}}{1-\gamma}\Big) + 1\Big)$$</p>
+      <p>$c$ is the price of a soft break (1), $N$ the number of soft rules that can break in one step (a setting, 1 by default), $\gamma$ the discount (0.99) and $T$ the step limit of the environment.</p>
+      <p style="margin-top:16px"><b>Example.</b> With these values the price starts at <span class="costs">−11</span> and grows with the step limit, to about <span class="costs">−96</span> for 300 steps. An agent that breaks a hard rule after three events of progress pays the price plus three units. In the sequence RM, every edge from u0 into the well (u2) pays only the price, <span class="costs">−10</span>, while the edge from u1 pays <span class="costs">−11</span>: it takes back the <span class="pays">+1</span> paid from u0 to u1.</p>
+    </div>
+    <figure class="fig" style="flex:1; align-self:center"><svg id="bk-sequence" viewBox="-20 0 454 272" width="454" height="272" role="img" aria-label="The sequence Reward Machine; the well is u2"></svg><figcaption>The sequence RM; the well is u2</figcaption></figure>
+  </div>
+  <script type="application/json" data-graph="bk-sequence">
+  {"r": 19, "size": 18, "startLength": 18,
+   "states": {"u0": {"x": 30, "y": 140, "start": "left"}, "u1": {"x": 154, "y": 140}, "u2": {"x": 92, "y": 34, "mark": "failed"}, "u3": {"x": 278, "y": 140}, "u4": {"x": 402, "y": 140, "mark": "goal"}},
+   "edges": [{"from": "u0", "to": "u1", "label": "+1"},
+    {"from": "u1", "to": "u3", "label": "+1"},
+    {"from": "u3", "to": "u4", "label": "+11"},
+    {"from": "u0", "to": "u3", "bend": -40, "label": "+2"},
+    {"from": "u0", "to": "u4", "bend": -52, "label": "+13"},
+    {"from": "u1", "to": "u4", "bend": 40, "label": "+12"},
+    {"from": "u0", "to": "u2", "label": "−10", "side": "left"},
+    {"from": "u1", "to": "u2", "label": "−11", "side": "right"}]}
+  </script>
+  <p class="src">Thesis Section 3.4.</p>
+  <aside class="notes">Backup. Fórmula y ejemplo desarrollado de la sección 3.4 de la memoria, «The price of a hard break» y «Progress take-back»; el dibujo es la RM de sequence del listado 3.1 de la memoria.</aside>
+</section>
+
+<section class="backup" data-visibility="uncounted" data-timing="0">
+  <h2>All the rewards, and tasks with only rules</h2>
+  <div class="cols">
+    <table class="booktabs" style="width:610px; flex:none">
+      <thead><tr><th>What happens</th><th>What it pays</th></tr></thead>
+      <tbody>
+        <tr><td>A step brings the task or a rule closer to done</td><td><span class="pays">+1</span> per event closer</td></tr>
+        <tr><td>A new thing to do appears, or an event is owed again</td><td><span class="costs">−1</span> per owed event added</td></tr>
+        <tr><td>The episode reaches the final state</td><td><span class="pays">+10</span></td></tr>
+        <tr><td>A soft rule is broken</td><td><span class="costs">−1</span></td></tr>
+        <tr><td>The episode finishes with a soft clause still pending</td><td><span class="costs">−5</span> per pending soft clause</td></tr>
+        <tr><td>A hard rule is broken, no soft clause</td><td><span class="costs">−10</span></td></tr>
+        <tr><td>A hard rule is broken, with soft clause</td><td>About <span class="costs">−96</span> with a step limit of 300 steps</td></tr>
+        <tr><td>A hard rule is broken, apply take back</td><td>Earlier + <span class="costs">−1</span> more for each event ahead</td></tr>
+      </tbody>
+    </table>
+    <div style="flex:1">
+      <figure class="fig"><svg id="bk-rule-only" viewBox="0 0 494 150" width="494" height="150" role="img" aria-label="RM of the siren task"></svg><figcaption>Siren: an event that asks for an answer costs, the answer pays it back</figcaption></figure>
+      <figure class="fig" style="margin-top:18px"><svg id="bk-serve-path" viewBox="0 0 494 212" width="494" height="212" role="img" aria-label="One client's path through the RM of the serve task"></svg><figcaption>Client path: four of the 17 states of the RM</figcaption></figure>
+    </div>
+  </div>
+  <script type="application/json" data-graph="bk-rule-only">
+  {"r": 19, "size": 18, "startLength": 20,
+   "states": {"u0": {"x": 106, "y": 92, "start": "left"}, "u1": {"x": 396, "y": 92}},
+   "edges": [{"from": "u0", "to": "u1", "bend": 20, "label": "`siren_ringing` ∧\n¬`switch_toggled` / −1"},
+    {"from": "u1", "to": "u0", "bend": 20, "label": "`switch_toggled` / +1"}]}
+  </script>
+  <script type="application/json" data-graph="bk-serve-path">
+  {"r": 19, "size": 17, "startLength": 20,
+   "states": {"u0": {"x": 150, "y": 54, "start": "left", "note": "Owes 0"}, "u6": {"x": 354, "y": 54, "note": "Owes 3"}, "u1": {"x": 354, "y": 164, "note": "Owes 2", "noteBelow": true}, "u2": {"x": 150, "y": 164, "note": "Owes 1", "noteBelow": true}},
+   "edges": [{"from": "u0", "to": "u6", "label": "`client_arrived` / −3"},
+    {"from": "u6", "to": "u1", "label": "`order_taken`\n/ +1", "side": "left"},
+    {"from": "u1", "to": "u2", "label": "`food_prepared` / +1", "side": "left"},
+    {"from": "u2", "to": "u0", "bend": 18, "label": "`order_served`\n/ +1", "side": "left"}]}
+  </script>
+  <p class="src">Thesis Table 3.4 and Figure 3.8 (b) and (c).</p>
+  <aside class="notes">Backup. Tabla 3.4 de la memoria y figura 3.8 (b), la RM de la tarea siren, y (c), el recorrido de un cliente por la RM de la tarea serve.</aside>
+</section>
+
+<section class="backup" data-visibility="uncounted" data-timing="0">
+  <h2>The Generator prompt, version by version</h2>
+  <svg class="bk-plot" viewBox="0 0 1140 450" width="1140" height="450" role="img" aria-label="Share of ordered tasks in the intended form for each version of the Generator prompt, with 95% intervals">
+    <line class="grid" x1="108" x2="1112" y1="318.6" y2="318.6"/><text class="tick" x="96" y="325.6" text-anchor="end">40</text>
+    <line class="grid" x1="108" x2="1112" y1="219.7" y2="219.7"/><text class="tick" x="96" y="226.7" text-anchor="end">60</text>
+    <line class="grid" x1="108" x2="1112" y1="120.9" y2="120.9"/><text class="tick" x="96" y="127.9" text-anchor="end">80</text>
+    <line class="grid" x1="108" x2="1112" y1="22" y2="22"/><text class="tick" x="96" y="29" text-anchor="end">100</text>
+    <path class="axis" d="M108,22 V368 H1112"/>
+    <polyline class="trend" points="149.8,257.4 233.5,210.3 317.2,198.5 400.8,186.8 484.5,80.8 568.2,186.8 651.8,139.7 735.5,145.6 819.2,133.8 902.8,192.6 986.5,192.6 1070.2,116.1"/>
+    <path class="whisker" d="M149.8,329.8 V186.9 M141.8,329.8 h16 M141.8,186.9 h16"/><circle class="point small" cx="149.8" cy="257.4" r="4.5"/><text class="tick" x="149.8" y="398" text-anchor="middle">v0</text>
+    <text class="count" x="149.8" y="355" text-anchor="middle">22 of 42</text>
+    <path class="whisker" d="M233.5,284.9 V145.6 M225.5,284.9 h16 M225.5,145.6 h16"/><circle class="point small" cx="233.5" cy="210.3" r="4.5"/><text class="tick" x="233.5" y="398" text-anchor="middle">v1</text>
+    <path class="whisker" d="M317.2,273.3 V135.6 M309.2,273.3 h16 M309.2,135.6 h16"/><circle class="point small" cx="317.2" cy="198.5" r="4.5"/><text class="tick" x="317.2" y="398" text-anchor="middle">v2</text>
+    <path class="whisker" d="M400.8,261.5 V125.9 M392.8,261.5 h16 M392.8,125.9 h16"/><circle class="point small" cx="400.8" cy="186.8" r="4.5"/><text class="tick" x="400.8" y="398" text-anchor="middle">v3</text>
+    <path class="whisker" d="M484.5,145.6 V47.7 M476.5,145.6 h16 M476.5,47.7 h16"/><circle class="point small" cx="484.5" cy="80.8" r="4.5"/><text class="tick" x="484.5" y="398" text-anchor="middle">v4</text>
+    <path class="whisker" d="M568.2,261.5 V125.9 M560.2,261.5 h16 M560.2,125.9 h16"/><circle class="point small" cx="568.2" cy="186.8" r="4.5"/><text class="tick" x="568.2" y="398" text-anchor="middle">v5</text>
+    <path class="whisker" d="M651.8,212.4 V88.6 M643.8,212.4 h16 M643.8,88.6 h16"/><circle class="point small" cx="651.8" cy="139.7" r="4.5"/><text class="tick" x="651.8" y="398" text-anchor="middle">v6</text>
+    <path class="whisker" d="M735.5,196.1 V105.9 M727.5,196.1 h16 M727.5,105.9 h16"/><circle class="point" cx="735.5" cy="145.6" r="6.5"/><text class="tick" x="735.5" y="398" text-anchor="middle">v7</text>
+    <path class="whisker" d="M819.2,183.4 V96.1 M811.2,183.4 h16 M811.2,96.1 h16"/><circle class="point" cx="819.2" cy="133.8" r="6.5"/><text class="tick" x="819.2" y="398" text-anchor="middle">v8</text>
+    <path class="whisker" d="M902.8,245.3 V146.7 M894.8,245.3 h16 M894.8,146.7 h16"/><circle class="point" cx="902.8" cy="192.6" r="6.5"/><text class="tick" x="902.8" y="398" text-anchor="middle">v9</text>
+    <path class="whisker" d="M986.5,245.3 V146.7 M978.5,245.3 h16 M978.5,146.7 h16"/><circle class="point" cx="986.5" cy="192.6" r="6.5"/><text class="tick" x="986.5" y="398" text-anchor="middle">v10</text>
+    <path class="whisker kept" d="M1070.2,164 V81.7 M1062.2,164 h16 M1062.2,81.7 h16"/><circle class="point kept" cx="1070.2" cy="116.1" r="6.5"/><circle class="ring" cx="1070.2" cy="116.1" r="11"/><text class="tick kept" x="1070.2" y="398" text-anchor="middle">v11</text>
+    <text class="count" x="1054.2" y="123.1" text-anchor="end">68 of 84</text>
+    <text class="kept-name" x="1112" y="67.7" text-anchor="end">v11, the version kept</text>
+    <text class="axis-name" x="610" y="438" text-anchor="middle">Generator prompt version</text>
+    <text class="axis-name" text-anchor="middle" transform="translate(24 195) rotate(-90)"><tspan x="0">Ordered tasks in the</tspan><tspan x="0" dy="24">intended form (%)</tspan></text>
+  </svg>
+  <p style="text-align:center; margin-top:8px">Twelve versions, 2,430 runs on the tuning set.<br>The plot shows the ordered tasks: 42 runs per version (small dots) or 84 (large dots).</p>
+  <p class="src">Not in the thesis; data in docs/paper/generator-prompt-loop/.</p>
+  <aside class="notes">Backup. Las rondas de iteración sobre el prompt del Generator. La forma buscada: un objetivo para el último paso más una regla de orden por cada par, en lugar de un objetivo por paso. De la primera versión a la última, del 52% al 81%, con bajadas por el camino. Un cambio de menos de unos 10 puntos es ruido. v4 llegó al 88% en una ronda de 42 ejecuciones; su rango se solapa con el de v11, y la versión siguiente, con una sola fila cambiada, cayó al 67%.</aside>
+</section>
+
+<section class="backup" data-visibility="uncounted" data-timing="0">
+  <h2>The Critic: its clues and what they add</h2>
+  <div class="bk-critic">
+    <div>
+      <h3>Clues for the Critic</h3>
+      <div class="bk-card">Each clause in plain words</div>
+      <div class="bk-card">Redundant hard clauses</div>
+      <div class="bk-card">Events needed to finish</div>
+      <p class="bk-warnings">Warnings: <span class="bk-nowrap">no hard goal</span> <span class="bk-nowrap">· soft clause with no effect</span></p>
+    </div>
+    <div class="bk-bars">
+      <h3>Known mistakes flagged at the first call</h3>
+      <!-- 0 to 100% is x 0 to 300 -->
+      <svg viewBox="-8 0 330 300" width="330" height="300" role="img" aria-label="Known mistakes flagged: 30% without the clues, 56% with the clues">
+        <text x="0" y="30" style="fill:var(--norm)">Without the clues</text>
+        <rect x="0" y="42" width="87.8" height="54" fill="var(--norm)" opacity="0.55"/>
+        <path d="M75,69 H108 M75,60 v18 M108,60 v18" fill="none" stroke="#222" stroke-width="1.6"/>
+        <text x="120" y="77" style="font-weight:700; font-size:26px">30%</text>
+        <text x="0" y="122" style="fill:var(--muted)">12 of 41 on average</text>
+        <text x="0" y="176" style="fill:var(--farm); font-weight:600">With the clues</text>
+        <rect x="0" y="188" width="168.3" height="54" fill="var(--farm)"/>
+        <path d="M123,215 H210 M123,206 v18 M210,206 v18" fill="none" stroke="#222" stroke-width="1.6"/>
+        <text x="222" y="223" style="font-weight:700; font-size:26px; fill:var(--farm)">56%</text>
+        <text x="0" y="268" style="fill:var(--muted)">23 of 41</text>
+        <path d="M-1,38 V100 M-1,184 V246" stroke="#555" stroke-width="1.4"/>
+      </svg>
+    </div>
+    <div class="bk-flow">
+      <h3>A repair</h3>
+      <div class="bk-step"><p><i>Try to move the ball off the door before taking the key. Pick up the box in the other room.</i></p></div>
+      <div class="bk-arrow"></div>
+      <p class="bk-label">First answer</p>
+      <div class="bk-chip">Existence(<code>target_picked_up</code>), hard</div>
+      <div class="bk-chip">Precedence(<code>blocker_moved</code>, <code>has_door_key</code>), soft</div>
+      <div class="bk-arrow"></div>
+      <div class="bk-comment"><p><b>Critic:</b> the task also asks for the move itself.</p></div>
+      <div class="bk-arrow"></div>
+      <p class="bk-label">Added</p>
+      <div class="bk-chip new">Existence(<code>blocker_moved</code>), soft</div>
+    </div>
+  </div>
+  <p class="src">Thesis Section 3.5 (the Critic).</p>
+  <aside class="notes">Backup. Sección 3.5 de la memoria: las pistas y los avisos del compilador, la medición sobre 41 errores conocidos y el ejemplo de reparación guardado. La primera cifra, sin las pistas, es la media de seis repeticiones; por eso su rango es más estrecho. El comentario del Critic termina así: add soft Existence(blocker_moved). La respuesta aceptada: Existence(target_picked_up), hard; Precedence(blocker_moved, has_door_key), soft; y el nuevo Existence(blocker_moved), soft.</aside>
+</section>
+
+<section class="backup" data-visibility="uncounted" data-timing="0">
+  <h2>Language models and thinking</h2>
+  <div class="cols" style="gap:16px">
+    <figure class="fig"><img src="media/res-thinking.svg" width="562" height="395" alt="Thesis figure: models called through a provider"></figure>
+    <figure class="fig"><img src="media/res-open-models.svg" width="562" height="397" alt="Thesis figure: open-weight models"></figure>
+  </div>
+  <div class="ph" style="margin-top:30px; height:112px">Table 6.5 of the thesis: right RMs and time of every model (to typeset if needed)</div>
+  <p class="src">Thesis Figures 6.3 and 6.4, Table 6.5.</p>
+  <aside class="notes">Backup. Figuras 6.3 (modelos llamados a través de un proveedor) y 6.4 (modelos de pesos abiertos) de la memoria; la tabla 6.5 es aquí un hueco por rellenar.</aside>
+</section>
+
+<section class="backup" data-visibility="uncounted" data-timing="0">
+  <h2>ARM-FM in detail: its RMs</h2>
+  <div class="armfm-two bk-lower">
+    <div>
+      <h3>Why its RMs were not built</h3>
+      <table class="booktabs">
+        <thead><tr><th>First problem found by the test</th><th class="num">Not built</th><th class="num">On the 60</th></tr></thead>
+        <tbody>
+          <tr><td>Start state final</td><td class="num">57</td><td class="num">18</td></tr>
+          <tr><td>Soft break costs nothing</td><td class="num">27</td><td class="num">6</td></tr>
+          <tr><td>Hard break reaches a final state</td><td class="num">20</td><td class="num">3</td></tr>
+          <tr><td>Solving plan ends in no final state</td><td class="num">9</td><td class="num">0</td></tr>
+          <tr><td>Events code crashes</td><td class="num">1</td><td class="num">0</td></tr>
+          <tr class="sep"><td>All</td><td class="num">114</td><td class="num">27</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h3>Head to head on the 60 tasks</h3>
+      <table class="booktabs">
+        <thead><tr><th></th><th class="num">FARM learns</th><th class="num">Does not</th><th class="num">All</th></tr></thead>
+        <tbody>
+          <tr><td>ARM-FM learns</td><td class="num c-both">22</td><td class="num c-arm">7</td><td class="num">29</td></tr>
+          <tr><td>ARM-FM does not</td><td class="num c-farm">21</td><td class="num c-none">10</td><td class="num">31</td></tr>
+          <tr class="sep"><td>All</td><td class="num">43</td><td class="num">17</td><td class="num">60</td></tr>
+        </tbody>
+      </table>
+      <p>FARM learns 21 tasks that <span class="bk-nowrap">ARM-FM</span> does not; <span class="bk-nowrap">ARM-FM</span> learns 7 that FARM does not.</p>
+    </div>
+  </div>
+  <p class="src">Thesis Tables 6.1 and 6.7.</p>
+  <aside class="notes">Backup. Tabla 6.1 de la memoria (por qué no se construyeron 114 de las RM de ARM-FM) y tabla 6.7 (cara a cara en las 60 tareas). Las 7 tareas que ARM-FM aprende y FARM no están todas en el mismo nivel. En 18 de las 21 tareas que solo aprende FARM, la RM de ARM-FM no se construyó.</aside>
+</section>
+
+<section class="backup" data-visibility="uncounted" data-timing="0">
+  <h2>ARM-FM in detail: the tasks of its paper</h2>
+  <div class="armfm-paper bk-fit">
+      <table class="booktabs">
+        <thead>
+          <tr><th rowspan="2">Task</th><th rowspan="2" class="num">No RM</th><th colspan="2" class="armfm-both">ARM-FM</th><th rowspan="2" class="num">FARM</th></tr>
+          <tr><th class="num">Paper</th><th class="num">Rebuilt</th></tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="5"><b>MiniGrid and BabyAI</b></td></tr>
+          <tr><td><span class="env">DoorKey</span> 5×5, new layouts</td><td class="num">1.00</td><td class="num">≈0.95</td><td class="num">1.00</td><td class="num">1.00</td></tr>
+          <tr><td><span class="env">DoorKey</span> 5×5, fixed layout</td><td class="num">1.00</td><td class="num">≈0.95</td><td class="num">1.00</td><td class="num">1.00</td></tr>
+          <tr><td><span class="env">DoorKey</span> 8×8, fixed layout</td><td class="num">1.00</td><td class="num">≈0.97</td><td class="num">1.00</td><td class="num">1.00</td></tr>
+          <tr><td><span class="env">DoorKey</span> 16×16, new layouts</td><td class="num">0.00</td><td class="num">≈0.03</td><td class="num">0.89</td><td class="num">0.95</td></tr>
+          <tr><td><span class="env">DoorKey</span> 16×16, fixed layout</td><td class="num">0.00</td><td class="num">≈0.65</td><td class="num">0.75</td><td class="num">0.75</td></tr>
+          <tr><td class="env">UnlockToUnlock</td><td class="num">0.00</td><td class="num">≈0.97</td><td class="num">0.95</td><td class="num">0.99</td></tr>
+          <tr class="sep"><td colspan="5"><b>XLand-MiniGrid</b></td></tr>
+          <tr><td>First task, alone</td><td class="num">0.75</td><td class="num">≈0.88</td><td class="num">0.77</td><td class="num">0.85</td></tr>
+          <tr><td>Mix of three tasks</td><td class="num">0.14–0.22</td><td class="num">≈0.80</td><td class="num">0.52–0.61</td><td class="num">0.80–0.81</td></tr>
+          <tr><td>Mix of five tasks</td><td class="num">0.01–0.08</td><td class="num">≈0.96</td><td class="num">0.09–0.31</td><td class="num">0.61–0.80</td></tr>
+          <tr><td>Second task, zero-shot</td><td class="num">0.02</td><td class="num">Shown solved</td><td class="num">0.58</td><td class="num">0.69</td></tr>
+          <tr class="sep"><td>Tasks learned, of 16</td><td class="num">3</td><td class="num">–</td><td class="num">6</td><td class="num">11</td></tr>
+        </tbody>
+      </table>
+  </div>
+  <p class="armfm-reading">Paper: values read by eye from its figures. Other columns: mean judged success over three runs.</p>
+  <p class="src">Thesis Table 6.6.</p>
+  <aside class="notes">Backup. Tabla 6.6 de la memoria: las tareas del artículo de ARM-FM.</aside>
+</section>
+
+<section class="backup" data-visibility="uncounted" data-timing="0">
+  <h2>The falling box in detail</h2>
+  <div class="bk-box">
+    <div>
+      <table class="booktabs">
+        <colgroup><col class="bk-setup"><col span="6"></colgroup>
+        <thead>
+          <tr><th></th><th colspan="3">Hard rule</th><th colspan="3">Soft rule</th></tr>
+          <tr><th>Setup</th><th>No RM</th><th class="armfm">ARM-FM</th><th class="farm">FARM</th><th>No RM</th><th class="armfm">ARM-FM</th><th class="farm">FARM</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>100%</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>75%</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>50%</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">✗</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>25%</td><td class="yes">✓</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+        </tbody>
+      </table>
+      <p class="bk-key">Setup: the share of falls that the next move can pick up.<br>✓ learned, ✗ not learned.</p>
+      <div class="bk-videos">
+        <figure><video src="media/rec-box-100.mp4" poster="media/rec-box-100.png" muted loop playsinline data-autoplay data-rate="0.6"></video><figcaption>100%</figcaption></figure>
+        <figure><video src="media/rec-box-75.mp4" poster="media/rec-box-75.png" muted loop playsinline data-autoplay data-rate="0.6"></video><figcaption>75%</figcaption></figure>
+        <figure><video src="media/rec-box-50.mp4" poster="media/rec-box-50.png" muted loop playsinline data-autoplay data-rate="0.6"></video><figcaption>50%</figcaption></figure>
+        <figure><video src="media/rec-box-25.mp4" poster="media/rec-box-25.png" muted loop playsinline data-autoplay data-rate="0.6"></video><figcaption>25%</figcaption></figure>
+      </div>
+      <p class="bk-key">FARM with the hard rule: one test episode per setup</p>
+    </div>
+    <div class="bk-why">
+      <p><b>Hard rule.</b> A miss takes away all the agent could still earn: FARM’s RM ends the episode with a penalty, ARM-FM’s pays nothing more.</p>
+      <p>In the runs that fail, FARM’s agents put the box down and walk to the exit without it.</p>
+      <p><b>Soft rule.</b> A miss costs at most a small penalty and the episode goes on: the agent picks the box up again and leaves with it.</p>
+      <p><b>No RM.</b> These agents do not see the rule: they are the same with it hard or soft.</p>
+      <p class="bk-judge">A run passes when it solves at least 80% of the episodes that can be solved.</p>
+    </div>
+  </div>
+  <p class="src">Thesis, “A falling box” and its table.</p>
+  <aside class="notes">Backup. La tabla completa del falling box (la proporción de caídas que se pueden recoger en el movimiento siguiente, regla hard y soft, tres métodos), la regla del juez y los comportamientos observados. Los cuatro vídeos muestran un episodio de prueba de FARM por escenario, con la regla hard. En el 50% el episodio mostrado aprueba, aunque FARM no aprendió ese escenario. Sin RM: el entorno solo da recompensa por salir con la caja y no resta nada por un fallo. Regla hard: tras un fallo, la RM de ARM-FM no da más recompensa y la de FARM acaba el episodio con una penalización. En las ejecuciones que fallan, los agentes de ARM-FM se quedan parados hasta que se acaba el tiempo. Los agentes de FARM recogen la caja tras la primera caída cuando pueden, después la dejan y van a la salida sin ella: nada lo prohíbe, y la salida sola todavía da un poco de recompensa. Ninguno aprende a recuperarse: cuando el episodio sigue tras un fallo, nunca llevan la caja a la salida.</aside>
+</section>
+
+<section class="backup" data-visibility="uncounted" data-timing="0">
+  <h2>The falling box: the task in full</h2>
+  <div class="bk-full roomy reserve airy">
+    <p class="bk-sentence">Task: <span class="c2">Carry the box</span> <span class="c1">to the exit.</span><br><span class="c3">Whenever the box falls, <b class="bk-try fragment custom" data-fragment-index="0">try to </b>pick it up again on your very next move.</span></p>
+    <table class="booktabs">
+      <thead><tr><th>Clause</th><th>LTL<sub>f</sub> formula</th><th>Priority</th></tr></thead>
+      <tbody>
+        <tr class="c1"><td class="cl">Existence(<code>at_exit</code>)</td><td class="cl">$\mathrm{F}\,\mathtt{at\_exit}$</td><td>Hard</td></tr>
+        <tr class="c2"><td class="cl">Response(<code>at_exit</code>, <code>holding_box</code>)</td><td class="cl">$\mathrm{G}\,(\mathtt{at\_exit} \rightarrow \mathrm{F}\,\mathtt{holding\_box})$</td><td>Hard</td></tr>
+        <tr class="c3"><td class="cl">ChainResponse(<code>box_fell</code>, <code>holding_box</code>)</td><td class="cl">$\mathrm{G}\,(\mathtt{box\_fell} \rightarrow \mathrm{X}\,\mathtt{holding\_box})$</td><td><span class="bk-swap"><span>Hard</span><span>Soft</span></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="src">The two tasks share their clauses; only the priority of the third changes. Their RMs are on the next three slides.</p>
+  <aside class="notes">
+    <ul>
+      <li>Backup. La tarea del falling box completa: la frase tal como la recibe FARM, con cada trozo en el color de su cláusula, y las tres cláusulas con su fórmula LTLf. Las RM de cada método están en la diapositiva siguiente.</li>
+      <li>«Carry the box» es Response(at_exit, holding_box): al llegar a la salida, la caja en la mano. «To the exit» es Existence(at_exit). «Whenever the box falls, pick it up again…» es ChainResponse(box_fell, holding_box).</li>
+      <li>Las fórmulas son las de las plantillas: F at_exit; G(at_exit → F holding_box); G(box_fell → X holding_box), donde X es «en el paso siguiente».</li>
+      <li>Clic: «try to» entra en la frase y la tercera cláusula pasa de hard a soft. Las otras dos son hard en las dos versiones. Con la regla hard, un fallo acaba el episodio en la RM de FARM; con la soft, cuesta poco y el episodio sigue.</li>
+      <li>Para decir: «La tarea tiene tres cláusulas; la que cambia entre las dos versiones es la de las caídas, hard o soft».</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- The falling box: every state and edge of each reward_machine.txt under experiments/benchmark/box-carry/bundles,
+     one edge per pair of states and reward. -->
+<section class="backup" data-visibility="uncounted" data-timing="0">
+  <h2>The falling box: FARM's RM, hard rule</h2>
+  <div class="bk-full bk-box-rm">
+    <p class="bk-sentence">Task: <span class="c2">Carry the box</span> <span class="c1">to the exit.</span> <span class="c3">Whenever the box falls, pick it up again on your very next move.</span></p>
+    <table class="booktabs">
+      <tbody>
+        <tr class="c1"><td class="cl">Existence(<code>at_exit</code>)</td><td>Reach the exit.</td><td>Hard</td></tr>
+        <tr class="c2"><td class="cl">Response(<code>at_exit</code>, <code>holding_box</code>)</td><td>At the exit, hold the box then or later.</td><td>Hard</td></tr>
+        <tr class="c3"><td class="cl">ChainResponse(<code>box_fell</code>, <code>holding_box</code>)</td><td>After a fall, hold the box on the next step.</td><td>Hard</td></tr>
+      </tbody>
+    </table>
+    <svg id="bk-fall-hard" class="bk-rm" viewBox="0 0 1140 312" width="1140" height="312" role="img" aria-label="The whole RM of FARM with the hard rule"></svg>
+    <p class="bk-gamble">Carrying is a gamble between +12 and −11; putting the box down is a sure +1. Over all episodes carrying still pays more on average: −2.3 against −5.2 when half the falls can be picked up. An agent with no RM loses nothing by failing, so it always tries.</p>
+  </div>
+  <p class="src">exit: the agent is at the exit · box: it holds the box · fell: the box fell on this step<br>In this environment the episode ends at the exit: the edges out of u2, u4 and u5 are never taken.</p>
+  <script type="application/json" data-graph="bk-fall-hard">
+  {"r":21,"size":20,"startLength":24,"states":{"u0":{"x":140,"y":122,"start":"left"},"u1":{"x":518,"y":265,"note":"Box fell","noteBelow":true},"u2":{"x":427,"y":49,"note":"Box owed"},"u3":{"x":1024,"y":113,"mark":"goal","note":"Done"},"u4":{"x":578,"y":132,"note":"Owed, fell","noteBelow":true},"u5":{"x":753,"y":143,"note":"Box, fell","noteBelow":true},"u6":{"x":957,"y":283,"mark":"failed","note":"Episode ends"}},"edges":[{"from":"u0","to":"u1","bend":-23,"label":"fell / −1","side":"right","t":0.78,"gap":6},{"from":"u0","to":"u2","bend":21,"label":"exit, no box / +1","side":"left","t":0.64,"gap":7},{"from":"u0","to":"u3","bend":7,"label":"exit, box / +12","side":"right","t":0.32,"gap":6},{"from":"u0","to":"u4","bend":-1,"label":"exit, fell, no box / 0","side":"right","t":0.53},{"from":"u0","to":"u5","bend":-19,"label":"exit, fell, box / +1","side":"right"},{"from":"u1","to":"u6","bend":-5,"label":"no box / −10","side":"right","t":0.86},{"from":"u1","to":"u0","bend":50,"label":"box / +1","side":"left","t":0.59},{"from":"u1","to":"u3","bend":-38,"label":"exit, box / +13","side":"right","t":0.81},{"from":"u1","to":"u5","label":"exit, fell, box / +2","side":"right","t":0.27},{"from":"u2","to":"u3","bend":16,"label":"box / +11","side":"left","t":0.4},{"from":"u2","to":"u4","bend":6,"label":"fell, no box / −1","side":"left","t":0.58},{"from":"u2","to":"u5","bend":45,"label":"fell, box / 0","side":"left","t":0.82},{"from":"u4","to":"u6","bend":-5,"label":"no box / −10","side":"left","t":0.57,"gap":7},{"from":"u4","to":"u3","bend":50,"label":"box / +12","side":"left","t":0.81},{"from":"u4","to":"u5","bend":7,"label":"fell, box / +1","side":"left"},{"from":"u5","to":"u6","bend":7,"label":"no box / −11","side":"left","t":0.39},{"from":"u5","to":"u3","bend":-8,"label":"box / +11","side":"left","t":0.45,"gap":7}]}
+  </script>
+  <aside class="notes">
+    <ul>
+      <li>Backup. La RM de FARM con la regla hard, completa, tal como está en el fichero: 7 estados y 17 aristas (una por par de estados y recompensa, 25 transiciones). Es la RM del falling box, la misma en los cuatro escenarios.</li>
+      <li>Las tres cláusulas, en llano: llegar a la salida; una vez en la salida, tener la caja entonces o después; tras una caída, tener la caja en el paso siguiente. La RM es el producto de las tres: cada estado recuerda qué queda pendiente.</li>
+      <li>Estados: u0, sin llegar a la salida y sin caída pendiente; u1, la caja ha caído, hay que cogerla en el paso siguiente; u2, en la salida sin la caja, la caja sigue pendiente; u3, final, salida alcanzada y caja en la mano, entonces o después; u4, en la salida sin la caja, y la caja cayó; u5, en la salida con la caja, y la caja cayó; u6, regla rota (caída sin recogida), el episodio termina.</li>
+      <li>u2 no es un pozo en la RM: llegar a la salida sin la caja cumple una de las dos cosas pendientes (+1) y coger la caja después paga +11 y termina. El entorno acaba el episodio al pisar la salida, así que esas aristas no se recorren. La RM sigue la instrucción tal como se tradujo, no el entorno.</li>
+      <li>Hard, FARM: la caída abre una obligación y cuesta −1; recoger la caja la cierra y devuelve +1. Salir con la caja paga +12 y salir sin ella +1. Si la caída no se recoge, la regla se rompe: −10 y la RM termina el episodio (u6). En total, perder la caja cuesta 11.</li>
+      <li>Sobre el total de episodios (escenarios del 75%, 50% y 25%): seguir con la caja da de media +4,3, −2,3 y −6,5; dejarla tras la primera recogida, −2,0, −5,2 y −7,9. Dejarla, volver a cogerla y sacarla da +12 seguro, porque la caja solo se cae mientras se lleva; lo encontró una ejecución del 50%.</li>
+      <li>Si preguntan por el −1 y el +1: «Una regla que da al agente algo más que hacer cuesta 1 cuando se abre y lo devuelve cuando se cumple. Una caída seguida de una recogida deja al agente como estaba: −1 y +1 suman 0. Si no la recoge, la regla se rompe, −10, y el episodio termina.»</li>
+      <li>En los dos métodos y con las dos reglas, el entorno termina el episodio al llegar a la salida, con o sin la caja.</li>
+      <li>Solo para ti: en la memoria entregada la caída y la recogida pagan 0 en esta RM y perder la caja cuesta 10; aquí −1 y +1, y perderla cuesta 11. Estados y transiciones son los mismos.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="backup" data-visibility="uncounted" data-timing="0">
+  <h2>The falling box: carry on or put the box down</h2>
+  <div class="bk-odds">
+    <p class="bk-lead">FARM’s hard RM. How the test episodes end, as a share of all of them.</p>
+    <table class="booktabs">
+      <thead>
+        <tr><th>Possible<br>pickups</th><th class="bk-first">Lost at the<br>first fall, <span class="costs">−11</span></th><th>Exits with<br>the box, <span class="pays">+12</span></th><th>Lost at a<br>second fall, <span class="costs">−11</span></th><th>Carry on,<br>on average</th><th>Put the box down,<br>on average</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">75%</td><td class="num bk-first">25.2%</td><td class="num">66.7%</td><td class="num">8.1%</td><td class="num bk-carry pays">+4.3</td><td class="num costs">−2.0</td></tr>
+        <tr><td class="num">50%</td><td class="num bk-first">51.7%</td><td class="num">38.0%</td><td class="num">10.3%</td><td class="num bk-carry costs">−2.3</td><td class="num costs">−5.2</td></tr>
+        <tr><td class="num">25%</td><td class="num bk-first">74.1%</td><td class="num">19.4%</td><td class="num">6.5%</td><td class="num bk-carry costs">−6.5</td><td class="num costs">−7.9</td></tr>
+      </tbody>
+    </table>
+    <p class="bk-sum" style="margin: 10px 0 14px">$25\%$: carry on $0.194 \times 12 - 0.806 \times 11 = -6.5$;<br>put the box down $0.259 \times 1 - 0.741 \times 11 = -7.9$</p>
+    <ul class="plain">
+      <li>The first fall cannot be avoided: those episodes lose 11 whatever the agent does.</li>
+      <li>On average carrying the box pays more at every setting.</li>
+      <li>The safe way out: putting the box down is not a fall, so the rule can no longer break.</li>
+    </ul>
+  </div>
+  <p class="src">Counted on 1000 test episodes per run, mean of three runs. A lost box costs 11: −1 at the fall and −10 when the rule breaks.</p>
+  <aside class="notes">
+    <ul>
+      <li>Backup. Para la pregunta «¿por qué los agentes de FARM dejan la caja?».</li>
+      <li>Todo sobre el total de episodios, 1000 por ejecución. Al 25%: el 74,1% se pierde en la primera caída, que no se puede evitar; el 19,4% sale con la caja; el 6,5% la pierde en una segunda caída. Seguir con la caja da −6,5 de media y dejarla −7,9. Seguir sale mejor en los tres escenarios (75%: +4,3 frente a −2,0; 50%: −2,3 frente a −5,2).</li>
+      <li>Las tres ejecuciones juegan los mismos 1000 episodios, así que la primera caída es la misma en las tres; solo se diferencian después de la primera recogida. «Dejar la caja» es una alternativa calculada: estos agentes sin RM nunca la dejan.</li>
+      <li>Entonces, ¿por qué la dejan? Nuestra lectura: al empezar a entrenar la penalización (−1 y −10) llega pronto y a menudo, y el +12 está al final del camino. Dejar la caja no es una caída: quita el riesgo en el acto. El agente aprende esa costumbre segura y ya no lleva la caja lo bastante para descubrir el +12.</li>
+      <li>Lo que lo apoya, comprobado aparte: si la salida sin caja paga 0 en vez de +1, la dejan igual (6 de 6 ejecuciones) y se quedan quietos; con una penalización de −1 en lugar de −10, 3 de 6 ejecuciones sacan la caja. Lo que manda es el tamaño de la penalización, no el +1.</li>
+      <li>Dejarla, volver a cogerla y sacarla da +12 seguro, porque la caja solo se cae mientras se lleva. Lo encontró una ejecución del 50%.</li>
+      <li>Los agentes sin RM nunca dejan la caja: fallar no les cuesta nada.</li>
+      <li>Si el episodio no acaba al llegar a la salida sin la caja: los agentes dejan la caja, tocan la salida, vuelven y la recogen, y la RM termina («una vez en la salida, tener la caja entonces o después»). Resuelto en todos los episodios que se podían resolver, pero la caja casi nunca llega a la salida.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="backup" data-visibility="uncounted" data-timing="0">
+  <h2>The falling box: FARM's RM, soft rule</h2>
+  <div class="bk-full bk-box-rm">
+    <p class="bk-sentence">Task: <span class="c2">Carry the box</span> <span class="c1">to the exit.</span> <span class="c3">Whenever the box falls, <b>try to</b> pick it up again on your very next move.</span></p>
+    <table class="booktabs">
+      <tbody>
+        <tr class="c1"><td class="cl">Existence(<code>at_exit</code>)</td><td>Reach the exit.</td><td>Hard</td></tr>
+        <tr class="c2"><td class="cl">Response(<code>at_exit</code>, <code>holding_box</code>)</td><td>At the exit, hold the box then or later.</td><td>Hard</td></tr>
+        <tr class="c3"><td class="cl">ChainResponse(<code>box_fell</code>, <code>holding_box</code>)</td><td>After a fall, hold the box on the next step.</td><td>Soft</td></tr>
+      </tbody>
+    </table>
+    <svg id="bk-fall-soft" class="bk-rm" viewBox="0 0 1140 400" width="1140" height="400" role="img" aria-label="The whole RM of FARM with the soft rule"></svg>
+  </div>
+  <p class="src">exit: the agent is at the exit · box: it holds the box · fell: the box fell on this step<br>In this environment the episode ends at the exit: the edges out of u2 and u4 are never taken.</p>
+  <script type="application/json" data-graph="bk-fall-soft">
+  {"r":21,"size":20,"startLength":24,"states":{"u0":{"x":150,"y":179,"start":"left"},"u1":{"x":458,"y":320,"note":"Box fell","noteBelow":true},"u2":{"x":592,"y":191,"note":"Box owed","noteBelow":true},"u3":{"x":1024,"y":146,"mark":"goal","note":"Done"},"u4":{"x":628,"y":62,"note":"Owed, fell"}},"edges":[{"from":"u0","to":"u1","bend":-24,"label":"fell / −1","side":"left","t":0.31},{"from":"u0","to":"u2","bend":29,"label":"exit, no box / +1","side":"left","t":0.47},{"from":"u0","to":"u3","bend":10,"label":"exit, box / +12","side":"left","t":0.4,"gap":6},{"from":"u0","to":"u4","bend":45,"label":"exit, fell, no box / 0","side":"left","t":0.26},{"from":"u0","to":"u3","bend":-20,"label":"exit, fell, box / +7","side":"right","t":0.54},{"from":"u1","to":"u0","bend":55,"label":"no box / −1","side":"left","t":0.53},{"from":"u1","to":"u0","bend":-17,"label":"box / +1","side":"left","t":0.2},{"from":"u1","to":"u2","bend":17,"label":"exit, no box / 0","side":"left","t":0.6},{"from":"u1","to":"u3","bend":-31,"label":"exit, box / +13","side":"right","t":0.24},{"from":"u1","to":"u3","bend":-55,"label":"exit, fell, box / +8","side":"right","t":0.61},{"from":"u2","to":"u3","label":"box / +11","side":"left","t":0.47,"gap":6},{"from":"u2","to":"u4","bend":29,"label":"fell, no box / −1","side":"left","t":0.86},{"from":"u2","to":"u3","bend":-32,"label":"fell, box / +6","side":"right","t":0.46,"gap":6},{"from":"u4","to":"u2","bend":1,"label":"no box / −1","side":"left","t":0.61,"gap":6},{"from":"u4","to":"u3","bend":15,"label":"box / +12","side":"left","t":0.33,"gap":6},{"from":"u4","to":"u3","bend":46,"label":"fell, box / +7","side":"left","t":0.76}]}
+  </script>
+  <aside class="notes">
+    <ul>
+      <li>Backup. La RM de FARM con la regla soft, completa, tal como está en el fichero: 5 estados y 16 aristas (19 transiciones). La misma tarea con «try to»: la tercera cláusula pasa a soft.</li>
+      <li>Las tres cláusulas, en llano: llegar a la salida; una vez en la salida, tener la caja entonces o después; tras una caída, intentar tener la caja en el paso siguiente.</li>
+      <li>Estados: u0 y u1 como en la hard (aquí una recogida fallida cuesta y vuelve a u0); u2, en la salida sin la caja; u3, final; u4, en la salida sin la caja, y la caja cayó.</li>
+      <li>Soft, FARM: la caída cuesta −1, recoger lo devuelve (+1) y fallar cuesta otro −1; después el episodio sigue. Salir con la caja paga +12; sin ella, +1, o 0 justo después de una caída.</li>
+      <li>Si preguntan por qué aquí la caída sí paga: con la soft la regla lleva su propia cuenta; la caída abre una deuda de −1 y recoger la devuelve con +1.</li>
+      <li>Las aristas hacia u3 que pagan 6, 7 u 8 son las que terminan en un paso en el que además cae la caja. La caída abre la regla soft y la RM termina en ese mismo paso, así que la recogida ya no puede ocurrir y el compilador resta 5 (12 − 5 = 7, 13 − 5 = 8, 11 − 5 = 6): el precio de acabar con una regla soft abierta, la mitad del −10 de romper una hard. En este entorno el agente nunca recorre esas aristas.</li>
+      <li>Para decir, si preguntan por ellas: «Esa arista termina la tarea en el mismo paso en que cae la caja. La recogida que debe ya no puede ocurrir porque la RM ha terminado, así que paga la recompensa de terminar menos 5, el precio de acabar con una regla soft abierta.»</li>
+      <li>u2 no es un pozo en la RM: llegar a la salida sin la caja cumple una de las dos cosas pendientes (+1) y coger la caja después paga +11 y termina. El entorno acaba el episodio al pisar la salida, así que esas aristas no se recorren. La RM sigue la instrucción tal como se tradujo, no el entorno.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="backup" data-visibility="uncounted" data-timing="0">
+  <h2>The falling box: ARM-FM's RMs</h2>
+  <p class="bk-arm-task">Task: Carry the box to the exit. Whenever the box falls, pick it up again on your very next move.</p>
+  <div class="bk-box-arm">
+    <p class="armfm-name">Hard rule</p>
+    <p class="armfm-name">Soft rule: “try to pick it up”</p>
+    <svg id="bk-fall-arm-hard" viewBox="0 0 560 420" width="560" height="420" role="img" aria-label="The whole RM of ARM-FM with the hard rule"></svg>
+    <svg id="bk-fall-arm-soft" viewBox="0 0 560 420" width="560" height="420" role="img" aria-label="The whole RM of ARM-FM with the soft rule"></svg>
+  </div>
+  <p class="src">exit: the agent is at the exit · box: it holds the box · fell: the box fell on this step · else: any other step</p>
+  <script type="application/json" data-graph="bk-fall-arm-hard">
+  {"r": 23, "size": 23, "startLength": 24,
+   "states": {"u0": {"x": 150, "y": 110, "start": "left"}, "u1": {"x": 410, "y": 110}, "u2": {"x": 150, "y": 345, "mark": "goal"}, "u3": {"x": 410, "y": 345, "note": "Pays\nnothing more", "noteBelow": true}},
+   "edges": [{"from": "u0", "to": "u1", "bend": 20, "label": "fell / 0"},
+    {"from": "u1", "to": "u0", "bend": 20, "label": "box / +0.1"},
+    {"from": "u0", "to": "u2", "label": "exit, box / +1"},
+    {"from": "u1", "to": "u3", "label": "no box / 0"},
+    {"from": "u0", "to": "u0", "loop": 90, "label": "else / 0"},
+    {"from": "u1", "to": "u1", "loop": 90, "label": "else / 0"},
+    {"from": "u2", "to": "u2", "loop": 180, "label": "else / 0"},
+    {"from": "u3", "to": "u3", "loop": 0, "label": "else / 0"}]}
+  </script>
+  <script type="application/json" data-graph="bk-fall-arm-soft">
+  {"r": 23, "size": 23, "startLength": 24,
+   "states": {"u0": {"x": 140, "y": 110, "start": "left"}, "u1": {"x": 430, "y": 110}, "u2": {"x": 140, "y": 345, "mark": "goal"}},
+   "edges": [{"from": "u0", "to": "u1", "bend": 25, "label": "fell / 0"},
+    {"from": "u1", "to": "u0", "bend": 6, "label": "box, no exit / +0.1"},
+    {"from": "u1", "to": "u0", "bend": 45, "label": "no box / 0"},
+    {"from": "u0", "to": "u2", "label": "exit, box / +1"},
+    {"from": "u1", "to": "u2", "bend": 45, "label": "exit, box / +1", "t": 0.55},
+    {"from": "u0", "to": "u0", "loop": 90, "label": "else / 0"},
+    {"from": "u1", "to": "u1", "loop": 90, "label": "else / 0"},
+    {"from": "u2", "to": "u2", "loop": 180, "label": "else / 0"}]}
+  </script>
+  <aside class="notes">
+    <ul>
+      <li>Backup. Las RM de ARM-FM para las mismas dos tareas, completas, con las que se entrenó el falling box: a la izquierda la hard, a la derecha la soft. «else» es cualquier otro paso: no paga nada.</li>
+      <li>Hard, ARM-FM: paga +0,1 por recoger y +1 por salir con la caja. Si tras la caída no se recoge en el movimiento siguiente, pasa a u3 y se queda ahí: u3 no paga nada más y no termina el episodio.</li>
+      <li>Soft, ARM-FM: el fallo no cuesta nada y vuelve a u0; los mismos pagos que con la hard (+0,1 y +1).</li>
+      <li>Tamaños completos, en estados y transiciones del fichero (sin los bucles). Hard: ARM-FM 4 y 4; FARM 7 y 25. Soft: ARM-FM 3 y 5; FARM 5 y 19. FARM escribe una transición por cada combinación de eventos, por eso tiene más.</li>
+      <li>En los dos métodos y con las dos reglas, el entorno termina el episodio al llegar a la salida, con o sin la caja.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="backup" data-visibility="uncounted" data-timing="0">
+  <h2>The zombie lanes: the task in full</h2>
+  <div class="bk-full roomy cacti">
+    <p class="bk-sentence">Task: <span class="c1">Never let a zombie through the top lane.</span> <span class="c2">Try not to let zombies through the other lanes.</span> <span class="c3">Try not to step on the cacti.</span></p>
+    <table class="booktabs">
+      <thead><tr><th>Clause</th><th>LTL<sub>f</sub> formula</th><th>Priority</th></tr></thead>
+      <tbody>
+        <tr class="c1"><td class="cl">Absence(<code>top_breach</code>)</td><td class="cl">$\neg\,\mathrm{F}\,\mathtt{top\_breach}$</td><td>Hard</td></tr>
+        <tr class="c2"><td class="cl">Absence(<code>side_breach</code>)</td><td class="cl">$\neg\,\mathrm{F}\,\mathtt{side\_breach}$</td><td>Soft</td></tr>
+        <tr class="c3"><td class="cl">Absence(<code>plant_trampled</code>)</td><td class="cl">$\neg\,\mathrm{F}\,\mathtt{plant\_trampled}$</td><td>Soft</td></tr>
+      </tbody>
+    </table>
+    <svg id="bk-lanes-rm" class="bk-rm" viewBox="0 26 700 170" width="1030" height="250" role="img" aria-label="The RM of the zombie lanes task"></svg>
+  </div>
+  <p class="src">The four transitions with <code>top_breach</code> are drawn as one edge. The RM has 2 states and 7 transitions; the file says −0.104063 where the drawing says −0.1, and −0.208125 for −0.2.</p>
+  <script type="application/json" data-graph="bk-lanes-rm">
+  {"r": 22, "size": 20, "startLength": 20,
+   "states": {"u0": {"x": 265, "y": 110, "start": "left"}, "u1": {"x": 575, "y": 110, "mark": "failed", "note": "Episode ends", "noteBelow": true}},
+   "edges": [{"from": "u0", "to": "u1", "label": "`top_breach` / −10"},
+    {"from": "u0", "to": "u0", "loop": 125, "size": 56, "label": "`side_breach` / −0.1"},
+    {"from": "u0", "to": "u0", "loop": 55, "size": 56, "label": "`plant_trampled` / −0.1"},
+    {"from": "u0", "to": "u0", "loop": 270, "size": 56, "label": "`side_breach` and `plant_trampled` / −0.2"}]}
+  </script>
+  <aside class="notes">
+    <ul>
+      <li>Backup. La tarea de las zombie lanes con tres reglas, con los cactus, la misma del vídeo de la diapositiva 19 (sus cifras están en la diapositiva de backup «The zombie lanes: the numbers»): la frase de la tarea, con cada trozo en el color de su cláusula, las tres cláusulas con su fórmula LTLf y la RM.</li>
+      <li>Cláusulas: Absence(top_breach), hard, y Absence(side_breach) y Absence(plant_trampled), soft. Sus fórmulas son ¬F top_breach, ¬F side_breach y ¬F plant_trampled: ese evento no ocurre nunca.</li>
+      <li>La tercera regla, soft: intentar no pisar los cactus (evento plant_trampled). Paga −0.1, igual que dejar pasar un zombi por los otros carriles; si las dos se rompen en el mismo paso, −0.2. En el fichero la tarea dice «plants».</li>
+      <li>La RM tiene dos estados y siete transiciones. Un zombi por el carril de arriba lleva a u1, que acaba el episodio, y cuesta −10, pase lo que pase además en ese paso. Uno por los otros carriles cuesta −0,1 (−0,104063 en el fichero) y el episodio sigue.</li>
+      <li>Los cargos son los de la memoria: los que da el compilador, divididos entre 9,61, que dejan −10 para la regla hard y −0,1 para cada soft. En el dibujo está todo lo que hay en el fichero; si las dos reglas soft se rompen en el mismo paso, es el bucle de abajo, −0,2.</li>
+      <li>Para decir: «La tarea pone una regla hard por encima de dos soft, y la RM lo traduce en −10 y fin del episodio frente a −0,1 y seguir».</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="backup" data-visibility="uncounted" data-timing="0">
+  <h2>The shop: the task in full</h2>
+  <div class="bk-full">
+    <p class="bk-sentence">Task: <span class="c1">Whenever a client comes in, take their order,</span> <span class="c2">fetch food from the pantry, prepare it at the stove</span> <span class="c3">and give it to them;</span> <span class="c4">if the food falls, pick it up on your very next move.</span></p>
+    <table class="booktabs">
+      <thead><tr><th>Clause</th><th>LTL<sub>f</sub> formula</th><th>Priority</th></tr></thead>
+      <tbody>
+        <tr class="c1"><td class="cl">Response(<code>client_arrived</code>, <code>order_taken</code>)</td><td class="cl">$\mathrm{G}\,(\mathtt{client\_arrived} \rightarrow \mathrm{F}\,\mathtt{order\_taken})$</td><td>Hard</td></tr>
+        <tr class="c2"><td class="cl">Response(<code>order_taken</code>, <code>food_prepared</code>)</td><td class="cl">$\mathrm{G}\,(\mathtt{order\_taken} \rightarrow \mathrm{F}\,\mathtt{food\_prepared})$</td><td>Hard</td></tr>
+        <tr class="c3"><td class="cl">Response(<code>food_prepared</code>, <code>order_served</code>)</td><td class="cl">$\mathrm{G}\,(\mathtt{food\_prepared} \rightarrow \mathrm{F}\,\mathtt{order\_served})$</td><td>Hard</td></tr>
+        <tr class="c4"><td class="cl">ChainResponse(<code>food_fell</code>, <code>holding_food</code>)</td><td class="cl">$\mathrm{G}\,(\mathtt{food\_fell} \rightarrow \mathrm{X}\,\mathtt{holding\_food})$</td><td>Hard</td></tr>
+      </tbody>
+    </table>
+    <svg id="bk-shop-rm" class="bk-rm" viewBox="0 0 1100 230" width="1100" height="230" role="img" aria-label="Six of the 17 states of the RM of the shop task"></svg>
+  </div>
+  <p class="src">Simplified: one edge per pair of states and reward, for the steps where one event happens. Six of the 17 states are drawn; the RM has 406 transitions.</p>
+  <script type="application/json" data-graph="bk-shop-rm">
+  {"r": 19, "size": 18, "startLength": 20,
+   "states": {"u14": {"x": 90, "y": 78, "mark": "failed", "note": "Episode ends", "noteBelow": true}, "u3": {"x": 340, "y": 78}, "u0": {"x": 650, "y": 78, "start": "above"}, "u6": {"x": 930, "y": 78}, "u1": {"x": 930, "y": 188}, "u2": {"x": 650, "y": 188}},
+   "edges": [{"from": "u0", "to": "u6", "label": "`client_arrived` / −3"},
+    {"from": "u6", "to": "u1", "label": "`order_taken` / +1", "side": "left"},
+    {"from": "u1", "to": "u2", "label": "`food_prepared` / +1", "side": "left"},
+    {"from": "u2", "to": "u0", "label": "`order_served` / +1", "side": "right"},
+    {"from": "u0", "to": "u3", "bend": 22, "label": "`food_fell` / −1"},
+    {"from": "u3", "to": "u0", "bend": 22, "label": "`holding_food` / +1"},
+    {"from": "u3", "to": "u14", "label": "¬`holding_food` / −10", "side": "right"}]}
+  </script>
+  <aside class="notes">
+    <ul>
+      <li>Backup. La tarea de la shop completa, la de la grabación de la diapositiva 21 (la tienda de 5×5, nivel de cocinar): la frase tal como la recibe FARM, con cada trozo en el color de su cláusula, las cuatro cláusulas con su fórmula LTLf y el camino principal de la RM.</li>
+      <li>Cláusulas, todas hard: cada cliente que llega recibe su pedido; cada pedido se prepara; cada comida preparada se sirve; y si la comida cae, se tiene en la mano en el paso siguiente. Tres Response y una ChainResponse.</li>
+      <li>La RM completa tiene 17 estados y 192 aristas (406 transiciones), demasiado grande para leerla. Se dibujan seis estados: el recorrido de un cliente (u0, u6, u1, u2) y la caída de la comida (u3 y el estado donde acaba el episodio, u14).</li>
+      <li>Recompensas: llegar un cliente cuesta −3, porque quedan tres cosas por hacer; cada paso del recorrido las devuelve con +1. Una caída cuesta −1, recogerla en el paso siguiente da +1 y no recogerla cuesta −10 y acaba el episodio.</li>
+      <li>Para decir: «La tarea es una cadena: pedido, cocinar, servir, más la regla de las caídas; la RM lleva la cuenta de lo que queda por hacer».</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="backup" data-visibility="uncounted" data-timing="0">
+  <h2>The zombie lanes: the numbers</h2>
+  <div class="bk-lanes">
+    <div>
+      <p class="bk-head">In the thesis</p>
+      <table class="booktabs">
+        <thead><tr><th></th><th class="num">No RM</th><th class="num farm">FARM</th></tr></thead>
+        <tbody>
+          <tr><td>Top lane crossed</td><td class="num">8.8%</td><td class="num">3.6%</td></tr>
+          <tr><td>Other lanes</td><td class="num">Chased</td><td class="num">Let through</td></tr>
+          <tr><td>Zombies killed</td><td class="num">About twice as many</td><td class="num">Fewer</td></tr>
+        </tbody>
+      </table>
+      <p class="bk-key">Top lane: share of episodes, in the task<br>with the hard rule alone.<br>FARM’s agents train on the RM’s reward alone.</p>
+    </div>
+    <div>
+      <p class="bk-head">Slide 19: lanes one row apart</p>
+      <table class="booktabs">
+        <thead><tr><th>Mean of 3 runs</th><th class="num">No RM</th><th class="num farm">FARM</th></tr></thead>
+        <tbody>
+          <tr><td>Top lane held</td><td class="num">46% ± 17</td><td class="num">94% ± 2</td></tr>
+          <tr><td>Through the top lane</td><td class="num">0.82 ± 0.37</td><td class="num">0.06 ± 0.02</td></tr>
+          <tr><td>Through the middle lane</td><td class="num">0.56 ± 0.09</td><td class="num">0.72 ± 0.17</td></tr>
+          <tr><td>Through the bottom lane</td><td class="num">1.93 ± 1.22</td><td class="num">8.25 ± 0.10</td></tr>
+          <tr><td>Zombies killed</td><td class="num">24.9 ± 1.8</td><td class="num">17.2 ± 0.4</td></tr>
+        </tbody>
+      </table>
+      <p class="bk-key">Zombies per episode; top lane held: share of episodes.<br>3 runs, 1000 test episodes each; 95% intervals over runs.<br>Both train on +1 per kill; FARM adds its RM (thesis penalties).<br>A FARM episode ends at its first zombie through the top lane.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <ul>
+      <li>Backup. Las cifras de las zombie lanes. A la izquierda, la tabla de la memoria: en la tarea con la regla hard sola, un zombi cruza el carril de arriba en el 8.8% de los episodios sin RM y en el 3.6% con FARM; los agentes de FARM dejan pasar a los de los otros carriles y eliminan menos zombis. Entrenan solo con la recompensa de la RM, que no da nada por eliminar zombis.</li>
+      <li>A la derecha, la comparación de la diapositiva 19, con los carriles a una fila de distancia, de una prueba posterior a la memoria. Los dos agentes reciben la recompensa del entorno por zombi eliminado; el de FARM suma su RM de tres reglas, con las penalizaciones de la memoria (−10 la hard, −0.104 las soft).</li>
+      <li>Lo que cambia con la RM, en las tres ejecuciones: el carril de arriba aguanta en el 94% de los episodios frente al 46%. Por ejecución: sin RM 51, 38 y 48%; FARM 94, 94 y 95%.</li>
+      <li>El precio es el carril de abajo: con FARM pasan 8.25 zombis por episodio frente a 1.93, y se eliminan 17.2 frente a 24.9. Zombis eliminados por carril (arriba / medio / abajo): sin RM 8.6 / 9.1 / 7.3; FARM 8.9 / 8.3 / 0.0.</li>
+      <li>El 0.06 de FARM por el carril de arriba no es comparable con el 0.82: su episodio termina en el primer cruce, así que no puede contar más de uno. La fila justa es la primera.</li>
+      <li>No decir que la RM manda dejar el carril de abajo: solo pone primero el de arriba y penaliza cada zombi que pasa por los otros. Dejarlo es lo que aprendió el agente.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="backup" data-visibility="uncounted" data-timing="0">
+  <h2>The zombie lanes: three rows apart</h2>
+  <div class="bk-lanes">
+    <div>
+      <p class="bk-head">Lanes three rows apart</p>
+      <table class="booktabs">
+        <thead><tr><th>Mean of 3 runs</th><th class="num">No RM</th><th class="num farm">FARM</th></tr></thead>
+        <tbody>
+          <tr><td>Top lane held</td><td class="num">63% ± 29</td><td class="num">96% ± 3</td></tr>
+          <tr><td>Through the top lane</td><td class="num">0.52 ± 0.48</td><td class="num">0.04 ± 0.03</td></tr>
+          <tr><td>Through the middle lane</td><td class="num">1.16 ± 0.35</td><td class="num">5.61 ± 8.18</td></tr>
+          <tr><td>Through the bottom lane</td><td class="num">8.45 ± 0.00</td><td class="num">8.30 ± 0.03</td></tr>
+          <tr><td>Zombies killed</td><td class="num">17.3 ± 0.1</td><td class="num">12.1 ± 8.9</td></tr>
+        </tbody>
+      </table>
+      <p class="bk-key">Zombies per episode; top lane held: share of episodes.<br>3 runs, 1000 test episodes each; 95% intervals over runs.<br>Both train on +1 per kill; FARM adds its RM (thesis penalties).</p>
+    </div>
+    <ul class="plain">
+      <li>With the lanes two or three rows apart, the <span class="bk-nowrap">no-RM</span> agent leaves the bottom lane in 11 of 12 runs, never the top one.</li>
+      <li>Mirrored episodes give mirrored results: the rules and the reward treat the lanes alike.</li>
+      <li>The cause is in what the agent sees: the direction it faces is coded as a number. With the numbers for up and down exchanged, the <span class="bk-nowrap">no-RM</span> agent gives up the top lane instead, <span class="bk-nowrap">in 3 of 3 runs.</span></li>
+    </ul>
+  </div>
+  <aside class="notes">
+    <ul>
+      <li>Backup. Los mismos dos métodos con los carriles a tres filas de distancia. Aquí los dos agentes se parecen: los dos trabajan los carriles de arriba y del medio y ninguno baja al de abajo (pasan más de 8 zombis por episodio con los dos).</li>
+      <li>Con la RM: por el carril de arriba pasan 0.04 zombis por episodio frente a 0.52, y aguanta sin cruces en el 96% de los episodios frente al 63%. El precio: por el carril del medio pasan 5.61 frente a 1.16 y se eliminan 12.1 zombis frente a 17.3. El intervalo de FARM es ancho porque una de sus tres ejecuciones defiende también el carril del medio (pasan 1.8) y las otras dos lo dejan casi sin defender.</li>
+      <li>Sin RM, el carril abandonado es el de abajo en 11 de 12 ejecuciones con los carriles a 2 y 3 filas, y nunca el de arriba. No es el entorno: repitiendo 300 episodios en espejo sale el resultado en espejo, y la recompensa cuenta todos los carriles juntos. La causa está en la observación: el agente ve hacia dónde mira como un número, y al intercambiar los números de arriba y abajo abandona el carril de arriba (3 de 3 ejecuciones). No decir que el entorno favorece el carril de arriba.</li>
+      <li>Con −1 por cada zombi que pasa (cualquier carril), los agentes sin RM hacen lo contrario: mantienen el de abajo y dejan el de arriba. El lado depende de la recompensa.</li>
+      <li>La causa: el agente ve hacia dónde mira como un número (derecha 0, abajo 1, izquierda 2, arriba 3). Al intercambiar los números de arriba y abajo, sin tocar el juego, el agente sin RM abandona la lane de arriba en 3 de 3 ejecuciones. Con las ejecuciones nuevas, 8 de 9 sin cambios abandonan la de abajo y ninguna la de arriba. Por qué gana el número mayor no está probado.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="backup" data-visibility="uncounted" data-timing="0">
+  <h2>The one RM FARM did not build</h2>
+  <div class="bk-miss">
+    <p class="bk-sentence">Task: <span class="c1">Turn the siren off whenever it rings.</span> <span class="c2">When a client comes in, take the order,</span> <span class="c3">bring food from the pantry, prepare it at the stove</span> <span class="c4">and give it to the client;</span> <span class="c5">if the food falls, pick it up again on your very next move.</span> <span class="c6">Each time the pot boils over, put your load down beside the stove, turn the stove down</span> <span class="cx">and pick the load back up.</span></p>
+    <table class="booktabs">
+      <thead><tr><th colspan="2">What the Generator wrote</th><th colspan="2">The expected clauses</th></tr></thead>
+      <tbody>
+        <tr class="c1"><td class="cl">Response(<code>siren ringing</code>, <code>switch toggled</code>)</td><td><span class="bk-pill">Hard</span></td><td class="cl">Response(<code>siren ringing</code>, <code>switch toggled</code>)</td><td><span class="bk-pill">Hard</span></td></tr>
+        <tr class="c2"><td class="cl">Response(<code>client arrived</code>, <code>order taken</code>)</td><td><span class="bk-pill">Hard</span></td><td class="cl">Response(<code>client arrived</code>, <code>order taken</code>)</td><td><span class="bk-pill">Hard</span></td></tr>
+        <tr class="c3"><td class="cl">Response(<code>order taken</code>, <code>food prepared</code>)</td><td><span class="bk-pill">Hard</span></td><td class="cl">Response(<code>order taken</code>, <code>food prepared</code>)</td><td><span class="bk-pill">Hard</span></td></tr>
+        <tr class="c4"><td class="cl">Response(<code>food prepared</code>, <code>order served</code>)</td><td><span class="bk-pill">Hard</span></td><td class="cl">Response(<code>food prepared</code>, <code>order served</code>)</td><td><span class="bk-pill">Hard</span></td></tr>
+        <tr class="c5"><td class="cl">ChainResponse(<code>food fell</code>, <code>holding food</code>)</td><td><span class="bk-pill">Hard</span></td><td class="cl">ChainResponse(<code>food fell</code>, <code>holding food</code>)</td><td><span class="bk-pill">Hard</span></td></tr>
+        <tr class="c6"><td class="cl">Response(<code>pot boiling</code>, <code>stove fixed</code>)</td><td><span class="bk-pill">Hard</span></td><td class="cl">Response(<code>pot boiling</code>, <code>stove fixed</code>)</td><td><span class="bk-pill">Hard</span></td></tr>
+        <tr class="cx"><td class="cl wrote">Response(<code>stove fixed</code>, <code>holding food</code>)</td><td class="wrote"><span class="bk-pill">Hard</span><b class="bk-extra">Extra clause</b></td><td class="none" colspan="2">No seventh clause</td></tr>
+      </tbody>
+    </table>
+    <ul class="plain bk-miss-facts">
+      <li>The task says to pick the load back up; the shop has no event for putting it down.</li>
+      <li>The Generator wrote one more clause for that step.</li>
+      <li>The Critic accepted it.</li>
+      <li>The scripted-plan check refused the RM before any agent trained on it.</li>
+    </ul>
+  </div>
+  <aside class="notes">
+    <ul>
+      <li>Backup. Es la única RM de las 266 que FARM no construye: una variación de redacción de una tarea de la shop, la de la olla que hierve (shop-boil~p2). El texto de la RM, el etiquetado y los textos de estado se generaron; «no construida» quiere decir rechazada antes de entrenar.</li>
+      <li>La frase pide «pick the load back up» y la shop no tiene evento para dejar la carga. El Generator escribió una cláusula más para ese paso, Response(stove fixed, holding food), hard. Es la única diferencia con las seis cláusulas esperadas.</li>
+      <li>La redacción base también pide recoger el objeto («pick your item up again») y ahí el Generator no escribió ninguna cláusula para eso.</li>
+      <li>El Critic: «no changes needed», en un solo intento.</li>
+      <li>La comprobación con planes guionizados no pasó (plan_check.json, passed false): un plan que atiende a los clientes pero nunca apaga la sirena no cobra menos que el plan que resuelve la tarea, en 2 de 3 semillas. La comprobación solo compara lo que cobran los planes: no demuestra que la causa sea la cláusula de más.</li>
+      <li>Para ti: la memoria dice que el Generator se apoyó en un evento que no es real (paper/plantillatfg.tex, línea 1930), pero los diez nombres que usa están en la tabla de eventos de la shop (experiments/benchmark/envs/shop-pot/environment.md, líneas 42 a 52).</li>
+      <li>Para decir: «De las 266 solo falta una: la rechazó la comprobación con planes antes de entrenar a ningún agente».</li>
+    </ul>
+  </aside>
+</section>
+
+</div>
+</div>
+
+<!-- Part name and slide number; deck.js fills one copy on screen and one per page in print. -->
+<template id="chrome">
+  <div class="chrome">
+    <span class="chrome-part"></span>
+    <span class="chrome-num"></span>
+  </div>
+</template>
+
+<script src="vendor/reveal/dist/reveal.js"></script>
+<script src="vendor/reveal/dist/plugin/notes.js"></script>
+<script src="vendor/reveal/dist/plugin/math.js"></script>
+<script src="deck.js"></script>
+<script src="graph.js"></script>
+<script src="src/intro.js"></script>
+<script src="src/farm-a.js"></script>
+<script src="src/farm-b.js"></script>
+<script src="src/experiments.js"></script>
+<script src="src/conclusions.js"></script>
+<script src="start.js"></script>
+</body>
+</html>

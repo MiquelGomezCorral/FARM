@@ -1,0 +1,421 @@
+/* Style C "Part colour": one muted thesis colour per part, a slim band on the left, the part name above the title,
+   a soft shape top right, automaton states filled by their mark. Colours are those of the thesis figures.
+   Slide size 1280 x 720, no text under 22 px. */
+:root {
+  --ink: #1a1a1a;
+  --muted: #5c5c5c;
+  --part: #4d4d4d;
+  --accent: var(--part);
+  --focus: var(--part);
+  --focus-width: 3px;
+  --stroke: 1.6px;
+
+  --gain: #008c00; /* plotPos */
+  --cost: #bf0000; /* plotNeg */
+  --pending: #0068a3;
+  --satisfied: #008060;
+  --violated: #c82323;
+  --llm: #e8d1e8; /* farmLLM */
+  --tool: #e0e0ff; /* farmTool */
+  --text-data: #ededed; /* farmText */
+  --item: #ffe6cc; /* farmItem */
+  --rm-data: #d6ffff; /* farmRM */
+  --farm: #2b6f8c; /* plotFarm a shade darker, so the text reads */
+  --armfm: #932693; /* plotArm */
+  --norm: #5f5f5f; /* "no RM" as text */
+  --goal: #0000a6; /* cGoal */
+  --key: #a85400; /* cKey, a shade darker so the text reads */
+  --clause: #8c4600; /* clauseInk */
+  --plot-farm: #3e8aab;
+  --plot-arm: #932693;
+  --plot-norm: #808080;
+
+  --fill-state: #fff;
+  --fill-pending: #eef0f2;
+  --fill-satisfied: #d9efe2;
+  --fill-violated: #f6dcda;
+  --rm-rest: 0.5;
+  --rm-flash-width: 4.4px;
+
+  --math: KaTeX_Main, "Times New Roman", serif;
+  --mono: KaTeX_Typewriter, monospace;
+  --font-text: "Source Sans Pro", "Source Sans 3", Helvetica, sans-serif;
+  --pad-x: 70px;
+  --pad-top: 56px;
+}
+
+.part-intro { --part: #6a3d8f; } /* violet, the language model boxes */
+.part-farm { --part: #006d75; } /* cyan, the machines */
+.part-exp { --part: #8c4600; } /* orange, the clauses */
+.part-concl { --part: #274b8f; } /* blue, the deterministic steps */
+
+/* The part colour is the focus colour of its drawings and tables */
+.reveal section, .chrome { --accent: var(--part); --focus: var(--part); --row-focus: color-mix(in srgb, var(--part) 10%, transparent); }
+
+.reveal {
+  --r-main-font-size: 30px;
+  --r-main-font: var(--font-text);
+  --r-heading-font: var(--font-text);
+  --r-main-color: var(--ink);
+  --r-heading-color: var(--ink);
+  --r-heading-text-transform: none;
+  --r-heading-letter-spacing: normal;
+  --r-heading-line-height: 1.2;
+  --r-heading-font-weight: 600;
+  --r-heading1-size: 46px;
+  --r-heading2-size: 40px;
+  font-family: var(--font-text);
+}
+
+.reveal .slides { text-align: left; }
+.reveal .slides > section { box-sizing: border-box; height: 100%; padding: var(--pad-top) var(--pad-x) 0; }
+/* The print view wraps every slide in a page, zeroes its padding with !important and lets it shrink to its
+   content: put padding and full height back, or the footer lands on the content. */
+html.reveal-print .reveal .slides section { height: 720px !important; padding: var(--pad-top) var(--pad-x) 0 !important; }
+.reveal h1, .reveal h2 { text-shadow: none; overflow-wrap: normal; hyphens: manual; }
+.reveal h2 { margin: 0 0 10px; }
+.reveal p { margin: 0; line-height: 1.3; }
+.reveal figure { margin: 0; }
+.reveal ul, .reveal ol { display: block; margin: 0; padding: 0; list-style: none; }
+.reveal code { font-family: var(--mono); }
+.reveal img, .reveal video { max-width: none; max-height: none; margin: 0; }
+.reveal .katex { font-size: 1.08em; }
+.defs { position: absolute; overflow: hidden; }
+.env { font-style: italic; }
+.muted { color: var(--muted); }
+.small { font-size: 22px; }
+
+/* ---- Part name and slide number: one overlay of the slide's size */
+.chrome { position: absolute; inset: 0; pointer-events: none; font-size: 22px; line-height: 1.2; color: var(--muted); text-align: left; }
+.reveal.overview .chrome, .chrome.on-title { display: none; }
+.chrome-part { position: absolute; left: var(--pad-x); top: 20px; color: var(--part); font-size: 28px; font-weight: 600; font-variant-caps: all-small-caps; letter-spacing: 0.04em; }
+.chrome-num { position: absolute; right: 36px; bottom: 10px; color: var(--part); font-weight: 600; font-variant-numeric: tabular-nums; }
+.chrome.no-part .chrome-num { color: var(--muted); font-weight: 400; }
+
+/* ---- Backgrounds: the band and the soft shape live in reveal's background elements, so they print too */
+.slide-background-content { overflow: hidden; }
+.slide-background[class*="part-"] .slide-background-content::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 12px; background: var(--part); }
+.bg-shape { position: absolute; right: -5%; top: var(--shape-top); width: 18%; height: 32%; color: var(--part); opacity: 0.075; }
+.bg-shape.corner { right: auto; top: auto; left: -3.6%; bottom: -7.5%; width: 8.4%; height: 15%; }
+.slide-background.part-exp .bg-shape.corner { left: -2%; bottom: -3%; }  /* so that the steps show */
+/* The emblem has one place on every slide: never move it per part. Each part's top right shape is placed around it
+   instead (on the steps of Experiments it sits in the middle of the tall step). */
+.bg-mark { position: absolute; left: 91.8%; top: 4%; width: 5.2%; height: 9.2%; background: center / contain no-repeat; opacity: 0.32; }
+.part-intro { --shape-top: -11.4%; }
+.part-farm { --shape-top: -9.7%; }
+.part-concl { --shape-top: -11.5%; }
+/* The symbol's steps are too narrow for the emblem, so the top right ones are cut here: x 1134 to 1280 and y 0 to 124
+   on the 1280 x 720 screen; low step, tall step with the emblem 11px inside it, lowest step. */
+.slide-background.part-exp .bg-shape:not(.corner) { right: 0; top: 0; width: 11.41%; height: 17.22%; background: currentColor; clip-path: polygon(0 36%, 20.5% 36%, 20.5% 0, 81.2% 0, 81.2% 53%, 100% 53%, 100% 100%, 0 100%); }
+.slide-background.part-exp .bg-shape:not(.corner) use { display: none; }
+.slide-background.part-intro .bg-mark { background-image: url("media/logo-upv-emblem-intro.svg"); }
+.slide-background.part-farm .bg-mark { background-image: url("media/logo-upv-emblem-farm.svg"); }
+.slide-background.part-exp .bg-mark { background-image: url("media/logo-upv-emblem-exp.svg"); }
+.slide-background.part-concl .bg-mark { background-image: url("media/logo-upv-emblem-concl.svg"); }
+/* Title and index: a band made of the four part colours */
+.slide-background:not([class*="part-"], .backup) .slide-background-content::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 12px;
+  background: linear-gradient(#6a3d8f 25%, #006d75 25% 50%, #8c4600 50% 75%, #274b8f 75%);
+}
+
+/* ---- Title and index. The title's top padding centres the block from title to logos on the slide. */
+.reveal .slides section.title-slide { padding-top: 128px; text-align: center; }
+html.reveal-print .reveal .slides section.title-slide { padding-top: 128px !important; }
+.reveal .title-slide h1 { margin: 0 auto 52px; max-width: 1120px; font-size: 52px; }
+.title-slide .author { font-size: 36px; }
+.reveal .title-slide .tutor { margin-top: 8px; font-size: 30px; }
+.title-slide .logos { display: flex; justify-content: center; align-items: center; gap: 80px; margin-top: 64px; }
+.reveal .title-slide .logos img { height: 116px; width: auto; }
+/* The four parts' shapes, one per corner, clockwise in the order of the index, all of one size and each showing about
+   as much of itself: larger than the content slides' small shape, which reads as a crumb on this open slide. */
+/* Their box covers the screen, not the slide, so they stay in its corners on a 4:3 or 16:10 projector too. */
+.title-slide .corners { position: absolute; z-index: -1; inset: calc((var(--slide-height) - var(--viewport-height) / var(--slide-scale)) / 2) calc((var(--slide-width) - var(--viewport-width) / var(--slide-scale)) / 2); }
+/* In print the page is the slide, and reveal gives what hangs below it a second page. */
+html.reveal-print .title-slide .corners { inset: 0; overflow: hidden; }
+.title-slide .bg-shape.corner { left: -2.3%; bottom: -7.6%; width: 13%; height: 23%; } /* the colour bar hides their left edge */
+.title-slide .bg-shape.tl { top: -7.6%; bottom: auto; }
+.title-slide .bg-shape.tr { left: auto; right: -2.8%; top: -6.2%; bottom: auto; }
+.title-slide .bg-shape.br { left: auto; right: -1.5%; bottom: -2%; }
+
+.reveal .index-slide h2 { margin-top: -12px; }
+.reveal .index-slide ol.parts { width: 740px; margin: 58px auto 0; }
+.parts li { display: grid; grid-template-columns: 70px 1fr 140px; align-items: center; height: 124px; border-bottom: 1px solid #d5d5d5; font-size: 40px; }
+.parts li:last-child { border-bottom: 0; }
+.parts .num { color: var(--muted); font-variant-numeric: tabular-nums; }
+.parts .name { color: var(--part); font-weight: 600; }
+.parts svg { width: 72px; height: 72px; justify-self: center; color: var(--part); opacity: 0.45; }
+
+/* ---- Placeholders: something still to produce */
+.ph { box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 10px 14px; border: 2px dashed color-mix(in srgb, var(--part) 65%, #fff); border-radius: 8px; background: color-mix(in srgb, var(--part) 4%, #fff); color: var(--muted); font-size: 22px; line-height: 1.25; text-align: center; text-wrap: balance; }
+.ph b { color: var(--part); font-weight: 600; }
+
+/* ---- Drawings: thin strokes, KaTeX fonts, small plain arrowheads */
+.reveal .drawing { display: block; margin: 0 auto; overflow: visible; }
+.drawing text { font: 22px var(--math); fill: var(--ink); text-anchor: middle; dominant-baseline: middle; }
+.drawing text.big { font-size: 26px; }
+.drawing text.start { text-anchor: start; }
+.drawing text.end { text-anchor: end; }
+.drawing .tt, .drawing text.tt { font-family: var(--mono); }
+.drawing text.sans { font-family: var(--font-text); }
+.drawing text.head { font-weight: bold; }
+.drawing text.ital { font-style: italic; fill: var(--muted); }
+.drawing .box { fill: var(--fill-state); stroke: var(--ink); stroke-width: var(--stroke); }
+.drawing .box.llm { fill: var(--llm); }
+.drawing .box.tool { fill: var(--tool); }
+.drawing .box.text-data { fill: var(--text-data); }
+.drawing .box.item { fill: var(--item); }
+.drawing .box.rm-data { fill: var(--rm-data); }
+.drawing .box.final { fill: #b3ffb3; }
+.drawing .group { fill: #f8f8f8; stroke: #bbb; stroke-width: 1; }
+.drawing .badge { fill: #333; }
+.drawing text.badge-text { font: bold 22px var(--math); fill: #fff; }
+.drawing .edge { fill: none; stroke: var(--ink); stroke-width: var(--stroke); marker-end: url(#tip); }
+.drawing .rule { fill: none; stroke: #999; stroke-width: 1.4; }
+.drawing .edge.plain { marker-end: none; }
+.drawing .edge.dashed { stroke-dasharray: 7 5; }
+.drawing .state { fill: var(--fill-state); stroke: var(--ink); stroke-width: var(--stroke); }
+.drawing .state[data-mark="pending"] { fill: var(--fill-pending); }
+.drawing .state[data-mark="satisfied"] { fill: var(--fill-satisfied); }
+.drawing .state[data-mark="violated"] { fill: var(--fill-violated); }
+.drawing .state.inner { fill: none; }
+.drawing .state.merged { stroke-dasharray: 6 5; }
+.drawing .edge.broken { stroke: var(--violated); }
+.drawing .edge.pays { stroke: #008000; }
+.drawing .edge.costs { stroke: #b20000; }
+.drawing text.pays { fill: #006600; }
+.drawing text.costs { fill: #990000; }
+.drawing text.goal { fill: var(--goal); }
+.drawing text.key { fill: var(--key); }
+.drawing text.mark-name { font-style: italic; }
+.drawing .mk { font-family: KaTeX_SansSerif, sans-serif; font-weight: bold; font-style: normal; }
+.drawing .mk-p { fill: var(--pending); }
+.drawing .mk-s { fill: var(--satisfied); }
+.drawing .mk-v { fill: var(--violated); }
+
+.takeaway { text-align: center; }
+
+/* ---- Tables. "separate" with no spacing: collapsed borders leave notches in the rules when the slide is scaled. */
+.reveal table.booktabs { margin: 0 auto; border-collapse: separate; border-spacing: 0; border-top: 2.5px solid var(--part); border-bottom: 2.5px solid var(--part); }
+.reveal table.booktabs th,
+.reveal table.booktabs td { padding: 10px 18px; border: 0; vertical-align: baseline; line-height: 1.3; }
+.reveal table.booktabs thead th { background: color-mix(in srgb, var(--part) 11%, transparent); border-bottom: 1px solid var(--part); font-weight: 600; }
+.reveal table.booktabs tbody tr { transition: opacity 0.4s ease-in-out, background-color 0.4s ease-in-out; }
+.reveal table.booktabs .num { text-align: right; }
+.reveal table.booktabs td.num { font-family: var(--math); }
+.reveal table.booktabs th.farm, .reveal .farm-name { color: var(--farm); }
+.reveal table.booktabs th.armfm, .reveal .armfm-name { color: var(--armfm); }
+.reveal table.booktabs tr.sep td { border-top: 1px solid #999; }
+
+/* ---- Views: one click replaces what is under the title (data-view on the fragment that brings a view) */
+.views { display: grid; }
+.views > .view { grid-area: 1 / 1; }
+.view.fragment.fade-in { transition: opacity 0.4s ease-in-out; }
+
+/* ---- Backup slides: plain, no part */
+.reveal .slides > section.backup { padding-top: 36px; }
+html.reveal-print .reveal .slides section.backup { padding-top: 36px !important; }
+.reveal .backup h2 { margin-bottom: 18px; font-size: 36px; }
+.reveal .backup .src { max-width: 1040px; margin-top: 12px; color: var(--muted); font-size: 22px; line-height: 1.25; text-align: left; }
+.reveal .backup table.booktabs { margin: 0; font-size: 22px; }
+.reveal .backup > table.booktabs { width: 100%; }
+.reveal .backup table.booktabs th, .reveal .backup table.booktabs td { padding: 5px 10px; }
+.reveal .backup p { font-size: 24px; }
+.reveal .backup h3 { margin: 0 0 8px; font-size: 26px; font-weight: 600; text-transform: none; text-shadow: none; }
+.backup .cols { display: flex; gap: 36px; align-items: flex-start; }
+.backup .cols > * { min-width: 0; }
+.backup .fig img { display: block; margin: 0 auto; }
+.reveal .backup .fig figcaption { margin-top: 4px; color: var(--muted); font-size: 22px; text-align: center; }
+.backup .mono { padding: 8px 18px; border: 1px solid #999; background: #f7f7f7; font: 22px/1.18 var(--mono); }
+.reveal .backup .mono p { margin-bottom: 3px; font: inherit; }
+.backup .armfm-two { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; align-items: start; margin-top: 24px; }
+.reveal .backup .armfm-two table.booktabs, .reveal .backup .armfm-paper table.booktabs { width: 100%; white-space: nowrap; }
+.reveal .backup .armfm-two table.booktabs { font-size: 24px; }
+.reveal .backup .armfm-two table.booktabs th, .reveal .backup .armfm-two table.booktabs td { padding-block: 13px; }
+.reveal .backup .armfm-two p { margin: 24px 0 0; line-height: 1.35; text-align: left; }
+.reveal .backup .armfm-paper table.booktabs th, .reveal .backup .armfm-paper table.booktabs td { padding-block: 2px; padding-inline: 16px; }
+.reveal .backup .armfm-paper th.armfm-both { text-align: center; }
+.reveal .backup .armfm-paper thead th { vertical-align: bottom; }
+.reveal .backup .armfm-reading { margin: 10px 0 0; color: var(--muted); font-size: 22px; text-align: left; }
+.backup .plain li { position: relative; padding-left: 22px; line-height: 1.3; }
+.backup .plain li::before { content: ""; position: absolute; left: 2px; top: 0.55em; width: 9px; height: 9px; border-radius: 50%; background: var(--part); }
+.reveal .backup .big-number { display: block; font-size: 56px; font-weight: 700; line-height: 1.2; }
+.reveal .backup .pays { color: #006600; }
+.reveal .backup .costs { color: #990000; }
+.backup td.c-both { background: #c4efc4; }
+.backup td.c-farm { background: #c9dee7; }
+.backup td.c-arm { background: #e4c9e4; }
+.backup td.c-none { background: #fbd0d0; }
+
+/* Backup pieces (bk-): they lean on no class of the part files. */
+.backup .fig svg { display: block; margin: 0 auto; }
+
+/* Example RMs: one row per task, ARM-FM, FARM, the clauses */
+.backup .bk-rms { display: grid; grid-template-columns: 360px 360px 1fr; column-gap: 20px; row-gap: 4px; align-items: center; }
+.backup .bk-rms svg { display: block; width: 100%; height: auto; }
+.reveal .backup .bk-rms p { margin: 0; font-size: 24px; line-height: 1.3; }
+.reveal .backup .bk-rms .bk-head { padding-bottom: 2px; border-bottom: 1.5px solid #333; font-size: 24px; font-weight: 600; text-align: center; }
+.backup .bk-rms .bk-line { grid-column: 1 / -1; border-top: 1px solid #d4d4d4; }
+
+/* A whole file, zoomed out */
+.backup .bk-pages { display: flex; gap: 18px; }
+.backup .bk-page { flex: 1; min-width: 0; height: 546px; box-sizing: border-box; padding: 18px 20px; overflow: hidden; border: 1px solid #c9c9c9; background: #fdfdfd; box-shadow: 0 3px 12px rgb(0 0 0 / 0.11); color: #666; font-size: 9px; line-height: 1.55; text-align: left; }
+.reveal .backup .bk-page p { margin: 0 0 7px; font-size: 9px; line-height: 1.55; }
+.reveal .backup .bk-page h4, .reveal .backup .bk-page h5 { margin: 0; color: var(--part); font-weight: 600; line-height: 1.25; text-transform: none; text-shadow: none; }
+.reveal .backup .bk-page h4 { margin-bottom: 8px; font-size: 22px; }
+.reveal .backup .bk-page h5 { margin: 10px 0 5px; font-size: 16px; }
+.reveal .backup .bk-page h4 + h5, .reveal .backup .bk-page h5:first-child { margin-top: 0; }
+.reveal .backup .bk-page ul, .reveal .backup .bk-page ol { display: block; margin: 0 0 7px; padding-left: 13px; }
+.reveal .backup .bk-page ul { list-style: disc; }
+.reveal .backup .bk-page ol { list-style: decimal; }
+.reveal .backup .bk-page li { margin-bottom: 1px; font-size: 9px; line-height: 1.48; }
+.reveal .backup .bk-page li::before { content: none; }
+.reveal .backup .bk-page table { width: 100%; margin: 0 0 8px; border-collapse: collapse; font-size: 9px; line-height: 1.4; }
+.reveal .backup .bk-page th, .reveal .backup .bk-page td { padding: 2px 4px; border: 1px solid #d4d4d4; text-align: left; vertical-align: top; }
+.reveal .backup .bk-page code { padding: 0 2px; border-radius: 2px; background: #ececee; font-family: var(--mono); font-size: 8.6px; }
+
+/* The Generator prompt plot */
+.backup .bk-plot { display: block; margin: 0 auto; }
+.bk-plot text { fill: #333; font-size: 20px; }
+.bk-plot .grid { stroke: #e2e2e2; stroke-width: 1; }
+.bk-plot .axis { fill: none; stroke: #777; stroke-width: 1.2; }
+.bk-plot .whisker { fill: none; stroke: #bbb; stroke-width: 1.3; }
+.bk-plot .trend { fill: none; stroke: #6f8f9f; stroke-width: 2; }
+.bk-plot .point { fill: #6f8f9f; }
+.bk-plot .point.small { fill: #a6bac4; }
+.bk-plot .whisker.kept { stroke: var(--farm); stroke-width: 2.4; }
+.bk-plot .point.kept { fill: var(--farm); }
+.bk-plot .ring { fill: none; stroke: var(--farm); stroke-width: 1.5; }
+.bk-plot text.kept, .bk-plot .kept-name { fill: var(--farm); font-weight: 700; }
+
+/* The Critic: clue cards, two bars, the repair as a flow */
+.backup .bk-critic { display: grid; grid-template-columns: 270px 330px 500px; column-gap: 20px; align-items: start; margin: 26px 0 8px; }
+.reveal .backup .bk-critic p { margin: 0; font-size: 22px; line-height: 1.28; }
+.reveal .backup .bk-critic h3 { min-height: 66px; margin-bottom: 10px; line-height: 1.25; }
+.backup .bk-card { box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; min-height: 96px; margin-bottom: 22px; padding: 12px 18px; border: 1.5px solid color-mix(in srgb, var(--farm) 50%, #fff); border-radius: 8px; background: #fff; color: var(--farm); font-size: 24px; font-weight: 600; line-height: 1.25; text-align: left; }
+.reveal .backup .bk-critic .bk-warnings { margin-top: 30px; color: var(--muted); text-align: left; }
+.backup .bk-nowrap { white-space: nowrap; }
+/* The heading stays level with its neighbours; the chart sits in the middle of what is left of the row. */
+.backup .bk-bars { align-self: stretch; display: flex; flex-direction: column; }
+.backup .bk-bars svg { display: block; flex: none; margin: auto 0; }
+.bk-bars text { fill: #222; font-size: 22px; }
+.backup .bk-flow { display: flex; flex-direction: column; align-items: stretch; text-align: left; }
+.backup .bk-step { padding: 12px 14px; border: 1.2px solid #bbb; border-radius: 8px; background: #f6f6f6; }
+.backup .bk-arrow { align-self: center; width: 2px; height: 16px; margin: 6px 0 12px; background: #888; position: relative; }
+.reveal .backup .bk-step i { font-style: italic; }
+.backup .bk-arrow::after { content: ""; position: absolute; left: -5px; bottom: -8px; border: 6px solid transparent; border-top: 8px solid #888; border-bottom: 0; }
+.reveal .backup .bk-flow .bk-label { color: var(--muted); font-weight: 600; }
+.backup .bk-chip { margin-top: 8px; padding: 6px 10px; border: 1.2px solid color-mix(in srgb, var(--farm) 55%, #fff); border-radius: 6px; background: #fff; font-size: 22px; line-height: 1.25; }
+.backup .bk-chip.new { border: 2px solid var(--farm); background: color-mix(in srgb, var(--farm) 16%, #fff); }
+.backup .bk-comment { padding: 12px 14px; border-left: 5px solid #b36b00; border-radius: 4px; background: #fdf6ec; }
+
+/* The falling box in detail */
+.backup .bk-box { display: grid; grid-template-columns: 680px 1fr; column-gap: 40px; align-items: start; }
+.reveal .backup .bk-box p { margin: 0; font-size: 22px; line-height: 1.28; }
+.reveal .backup .bk-box table.booktabs { width: 100%; table-layout: fixed; }
+.backup .bk-box col.bk-setup { width: 100px; }
+.reveal .backup .bk-box table.booktabs th, .reveal .backup .bk-box table.booktabs td { padding: 4px 6px; text-align: center; white-space: nowrap; }
+.backup .bk-box .yes { color: #006600; font-weight: 700; }
+.backup .bk-box .no { color: #990000; font-weight: 700; }
+.backup .bk-videos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; }
+.reveal .backup .bk-videos figure { margin: 0; color: var(--muted); font-size: 22px; line-height: 1.4; text-align: center; }
+.reveal .backup .bk-videos video { display: block; width: 100%; max-width: none; max-height: none; aspect-ratio: 1; margin: 0 0 2px; }
+.reveal .backup .bk-box .bk-key { margin-top: 12px; color: var(--muted); }
+.backup .bk-why { align-self: center; }
+.reveal .backup .bk-why p { margin-bottom: 24px; }
+.reveal .backup .bk-box .bk-judge { margin: 36px 0 0; color: var(--muted); }
+/* The zombie lanes numbers: the thesis table beside slide 19's runs; then the runs three rows apart beside their facts */
+.backup .bk-lanes { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 40px; align-items: start; margin-top: 40px; }
+.reveal .backup .bk-lanes p { margin: 0; font-size: 22px; line-height: 1.28; text-align: left; }
+.reveal .backup .bk-lanes .bk-head { margin-bottom: 12px; color: var(--part); font-size: 26px; font-weight: 600; }
+.reveal .backup .bk-lanes table.booktabs { width: 100%; }
+.reveal .backup .bk-lanes table.booktabs :is(th, td) { padding-block: 10px; white-space: nowrap; }
+.reveal .backup .bk-lanes .bk-key { margin-top: 12px; color: var(--muted); }
+.reveal .backup .bk-lanes .plain { align-self: center; text-align: left; }
+.reveal .backup .bk-lanes .plain li { margin-bottom: 28px; font-size: 26px; }
+/* ARM-FM in detail: the RMs slide sits lower, the paper table is as wide as its content. */
+.reveal .backup .bk-lower { margin-top: 96px; }
+.reveal .backup .bk-fit table.booktabs { width: auto; margin: 0 auto; }
+
+/* The falling box: the task in full. "try to" grows inside the sentence, so the words after it glide right once. */
+.reveal .slides section .bk-try.fragment { display: inline-block; width: 0; overflow: clip; white-space: pre; opacity: 0; interpolate-size: allow-keywords; transition: width 0.4s ease-in-out, opacity 0.4s ease-in-out; }
+.reveal .slides section .bk-try.fragment.visible { width: max-content; opacity: 1; }
+
+/* The task in full (zombie lanes, falling box, shop): the task in the colours of its clauses (c1 to c4, the first two
+   those of the Experiments slides), a table of the clauses with their LTLf, and the RM. On the falling box the click
+   that brings "try to" also turns the third priority from Hard to Soft (bk-swap). */
+.backup .bk-full { --bk-c1: var(--goal); --bk-c2: var(--key); --bk-c3: #00704f; --bk-c4: #9a1f6a; }
+.backup .bk-full :is(.c1, tr.c1 td) { color: var(--bk-c1); }
+.backup .bk-full :is(.c2, tr.c2 td) { color: var(--bk-c2); }
+.backup .bk-full :is(.c3, tr.c3 td) { color: var(--bk-c3); }
+.backup .bk-full :is(.c4, tr.c4 td) { color: var(--bk-c4); }
+.reveal .backup .bk-full .bk-sentence { margin: 0 0 16px; font-size: 24px; line-height: 1.35; text-align: left; }
+.reveal .backup .bk-full table.booktabs { width: 100%; }
+.reveal .backup .bk-full table.booktabs th, .reveal .backup .bk-full table.booktabs td { padding: 4px 14px; text-align: left; white-space: nowrap; }
+.reveal .backup .bk-full table.booktabs td.cl { font-family: var(--math); }
+.reveal .backup .bk-full.reserve .bk-sentence { min-height: 2.7em; }
+.reveal .backup .bk-full.roomy .bk-sentence { margin-bottom: 20px; font-size: 28px; }
+.reveal .backup .bk-full.roomy table.booktabs { font-size: 28px; }
+.reveal .backup .bk-full.roomy table.booktabs th, .reveal .backup .bk-full.roomy table.booktabs td { padding-block: 8px; }
+.backup .bk-full .bk-rm { display: block; margin: 8px auto 0; }
+/* Zombie lanes: the third clause in the colour of the main slide, and three rows and two loops fit. */
+.backup .bk-full.cacti { --bk-c3: #6a3d8f; }
+.reveal .backup .bk-full.roomy.cacti .bk-sentence { margin-bottom: 10px; }
+.reveal .backup .bk-full.roomy.cacti table.booktabs th, .reveal .backup .bk-full.roomy.cacti table.booktabs td { padding-block: 4px; }
+.backup .bk-full.cacti .bk-rm { margin-top: 4px; }
+/* The falling box: one RM per slide, drawn as in its file, under a tight table of the clauses (bk-box-rm); ARM-FM's
+   two RMs side by side (bk-box-arm). */
+.reveal .backup .bk-full.bk-box-rm .bk-sentence { margin: 0 0 6px; font-size: 22px; line-height: 1.3; }
+.reveal .backup .bk-full.bk-box-rm table.booktabs { font-size: 22px; }
+.reveal .backup .bk-full.bk-box-rm table.booktabs td { padding: 0 14px; line-height: 1.25; }
+.backup .bk-full.bk-box-rm .bk-rm { margin-top: 4px; }
+.reveal .backup .bk-full.bk-box-rm .bk-gamble { margin: 0; font-size: 22px; line-height: 1.2; text-align: left; text-wrap: pretty; }
+.reveal .backup .bk-box-rm + .src { max-width: 1140px; margin-top: 5px; line-height: 1.2; }
+.backup .bk-box-arm { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; margin-top: 8px; }
+.reveal .backup .bk-box-arm > p { margin: 0 0 8px; padding-bottom: 2px; border-bottom: 1.5px solid #333; font-size: 24px; font-weight: 600; text-align: center; }
+.backup .bk-box-arm svg { display: block; margin: 0 auto; }
+.reveal .backup .bk-arm-task { margin: 0 0 14px; font-size: 24px; line-height: 1.3; text-align: left; }
+.backup .bk-swap { display: inline-grid; }
+.backup .bk-swap > span { grid-area: 1 / 1; transition: opacity 0.4s ease-in-out; }
+.backup .bk-swap > span + span { opacity: 0; }
+.backup:has(.bk-try.visible) .bk-swap > span:first-child { opacity: 0; }
+.backup:has(.bk-try.visible) .bk-swap > span + span { opacity: 1; }
+
+/* What a fall leaves the agent (bk-odds): one row per setup, the episodes lost at the first fall ruled off, the
+   average of carrying on set apart; under the table the sum of the last row and three facts. */
+.reveal .backup .bk-odds .bk-lead { margin: 0 0 16px; font-size: 28px; text-align: left; }
+.reveal .backup .bk-odds table.booktabs { width: 100%; font-size: 26px; }
+.reveal .backup .bk-odds table.booktabs :is(th, td) { padding: 11px 8px; text-align: center; vertical-align: bottom; }
+.reveal .backup .bk-odds table.booktabs .bk-first { border-right: 1px solid #999; }
+.reveal .backup .bk-odds table.booktabs td.bk-carry { background: color-mix(in srgb, var(--part) 9%, transparent); font-weight: 700; }
+.reveal .backup .bk-odds .bk-sum { margin: 24px 0 28px; font-size: 28px; text-align: center; }
+.reveal .backup .bk-odds .plain { display: block; margin: 0; text-align: left; }
+.reveal .backup .bk-odds .plain li { margin-bottom: 14px; font-size: 26px; }
+.reveal .backup .bk-odds + .src { max-width: 1140px; }
+
+/* Space sweep of round 12: a backup slide that left an empty band under its content gets a larger table or more air. */
+.backup.bk-big table.booktabs { font-size: 24px; }
+.backup.bk-big table.booktabs th, .backup.bk-big table.booktabs td { padding-block: 8px; }
+.reveal .backup .bk-full.roomy.airy { margin-top: 44px; }
+.reveal .backup .bk-full.roomy.airy .bk-sentence { margin-bottom: 40px; }
+.reveal .backup .bk-full.roomy.airy table.booktabs th, .reveal .backup .bk-full.roomy.airy table.booktabs td { padding-block: 24px; }
+
+/* The one RM not built: what the Generator wrote beside the expected clauses, row for row in the clause colours, the
+   extra clause in the red of a break; under them, what happened to the RM in four bullets. */
+.backup .bk-miss { --bk-c1: var(--goal); --bk-c2: var(--key); --bk-c3: #00704f; --bk-c4: #9a1f6a; --bk-c5: #6b6400; --bk-c6: #6a3d8f; --bk-break: #b3302a; }
+.backup .bk-miss :is(.c1, tr.c1 td.cl) { color: var(--bk-c1); }
+.backup .bk-miss :is(.c2, tr.c2 td.cl) { color: var(--bk-c2); }
+.backup .bk-miss :is(.c3, tr.c3 td.cl) { color: var(--bk-c3); }
+.backup .bk-miss :is(.c4, tr.c4 td.cl) { color: var(--bk-c4); }
+.backup .bk-miss :is(.c5, tr.c5 td.cl) { color: var(--bk-c5); }
+.backup .bk-miss :is(.c6, tr.c6 td.cl) { color: var(--bk-c6); }
+.backup .bk-miss :is(.cx, tr.cx td.wrote) { color: var(--bk-break); }
+.reveal .backup .bk-miss .bk-sentence { margin: 0 0 18px; font-size: 24px; line-height: 1.35; text-align: left; }
+.reveal .backup .bk-miss table.booktabs { width: 100%; }
+.reveal .backup .bk-miss table.booktabs th, .reveal .backup .bk-miss table.booktabs td { padding: 4px 3px; text-align: left; white-space: nowrap; }
+.reveal .backup .bk-miss table.booktabs td.cl { font-family: var(--math); }
+.reveal .backup .bk-miss table.booktabs td.wrote { background: #fbe9e8; }
+.reveal .backup .bk-miss table.booktabs td.none { background: color-mix(in srgb, var(--farm) 12%, #fff); color: var(--farm); font-weight: 600; }
+.backup .bk-miss .bk-pill { display: inline-block; width: 62px; border-radius: 999px; background: var(--part); color: #fff; font: 600 22px/1.3 var(--font-text); text-align: center; }
+.backup .bk-miss .bk-extra { margin-left: 8px; margin-right: 14px; color: var(--bk-break); font-weight: 700; }
+.reveal .backup .bk-miss .bk-miss-facts { margin-top: 22px; text-align: left; }
+.reveal .backup .bk-miss .bk-miss-facts li { font-size: 24px; }

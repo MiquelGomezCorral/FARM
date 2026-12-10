@@ -1,0 +1,120 @@
+{
+  "source": {
+    "run": "bench__complex__cx-goal-many-rules__farm__ppo",
+    "seed": "seed1-20261122T010107-515779",
+    "episode": 1,
+    "method": "farm",
+    "judged": "pass"
+  },
+  "fps": 5.5556,
+  "seconds_per_step": 0.18,
+  "steps": 19,
+  "episode_steps": 19,
+  "first_step": 0,
+  "hold_seconds": 1.5,
+  "video_seconds": 5.04,
+  "step_convention": "step = number of actions taken in the episode; the video frame that shows the result of step s is on screen from t = (s - first_step) * seconds_per_step. Frame 0 is the state after first_step steps (the reset state when first_step is 0). The agent trace list index of step s is s - 1.",
+  "event_label": "propositions that turned true at that step in the trace's reference labels",
+  "reward_note": "reward = the RM reward of that step (info['rm_reward'] of the run's RM wrapper, end charge included), recomputed by replaying the policy; its episode sum equals judge.json rm_return.",
+  "events": [
+    {
+      "step": 2,
+      "t": 0.36,
+      "event": "blocker_moved",
+      "rm_from": "u0",
+      "rm_to": "u2",
+      "reward": 1.0,
+      "reward_from": "rm",
+      "rm_labels_true": [
+        "blocker_moved"
+      ],
+      "last_step": false
+    },
+    {
+      "step": 9,
+      "t": 1.62,
+      "event": "has_door_key",
+      "rm_from": "u2",
+      "rm_to": "u3",
+      "reward": 0.0,
+      "reward_from": "rm",
+      "rm_labels_true": [
+        "blocker_moved",
+        "has_door_key"
+      ],
+      "last_step": false
+    },
+    {
+      "step": 14,
+      "t": 2.52,
+      "event": "door_open",
+      "rm_from": "u3",
+      "rm_to": "u4",
+      "reward": 2.0,
+      "reward_from": "rm",
+      "rm_labels_true": [
+        "blocker_moved",
+        "door_open",
+        "has_door_key"
+      ],
+      "last_step": false
+    },
+    {
+      "step": 19,
+      "t": 3.42,
+      "event": "target_picked_up",
+      "rm_from": "u4",
+      "rm_to": "u5",
+      "reward": 11.0,
+      "reward_from": "rm",
+      "rm_labels_true": [
+        "blocker_moved",
+        "door_open",
+        "target_picked_up"
+      ],
+      "last_step": true
+    }
+  ],
+  "label_changes": [
+    {
+      "step": 2,
+      "t": 0.36,
+      "true": [
+        "blocker_moved"
+      ],
+      "false": []
+    },
+    {
+      "step": 9,
+      "t": 1.62,
+      "true": [
+        "has_door_key"
+      ],
+      "false": []
+    },
+    {
+      "step": 14,
+      "t": 2.52,
+      "true": [
+        "door_open"
+      ],
+      "false": []
+    },
+    {
+      "step": 17,
+      "t": 3.06,
+      "true": [],
+      "false": [
+        "has_door_key"
+      ]
+    },
+    {
+      "step": 19,
+      "t": 3.42,
+      "true": [
+        "target_picked_up"
+      ],
+      "false": []
+    }
+  ]
+}

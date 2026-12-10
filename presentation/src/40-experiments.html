@@ -1,0 +1,270 @@
+<!-- 16 ==================================================================== Experiments -->
+<section class="x-tested" data-part="exp" data-timing="35">
+  <h2>How we tested</h2>
+  <ol class="x-questions">
+    <li><span class="x-tag">Qualitative</span>Does FARM build right RMs with no human?</li>
+    <li><span class="x-tag">Empirical</span>Do agents learn with them?</li>
+  </ol>
+  <div class="x-methods">
+    <div class="x-method" style="--m: var(--plot-norm)"><div class="x-name">No RM</div><p>The environment’s own reward</p></div>
+    <div class="x-method" style="--m: var(--armfm)"><div class="x-name">ARM-FM</div><p>Rebuilt from its paper</p></div>
+    <div class="x-method" style="--m: var(--plot-farm)"><div class="x-name">FARM</div><p>Our method</p></div>
+  </div>
+  <ul class="x-list x-facts">
+    <li>Same language models, learner and training.</li>
+    <li>A different set of tasks for each experiment.</li>
+    <li>A program judges the trained agents.</li>
+  </ul>
+  <div class="x-strip">
+    <figure><img src="media/exp-doorkey.png" width="160" height="160" alt="A key level: the agent, a key, a locked door and the goal"><figcaption class="env">Key levels</figcaption><p>Pick up the key, open the door, then reach the goal or pick up an object.</p></figure>
+    <figure><img src="media/env-lanes.png" width="160" height="160" alt="The zombie lanes environment"><figcaption class="env">Zombie lanes</figcaption><p>Stop the zombies before they cross. The top lane must never be crossed.</p></figure>
+    <figure><img src="media/exp-room.png" width="160" height="160" alt="The service room: the agent, a fallen box, the exit and the siren switch"><figcaption class="env">Service room</figcaption><p>Carry a box to the exit while things happen: the box falls, a siren rings.</p></figure>
+    <figure><img src="media/env-shop.png" width="160" height="160" alt="The shop environment"><figcaption class="env">Shop</figcaption><p>Take the order, cook, deliver.</p></figure>
+  </div>
+  <p class="x-cite">ARM-FM: Creus Castanyer et al., ICLR 2026</p>
+  <span class="fragment x-at1" data-fragment-index="0"></span>
+  <span class="fragment x-at3" data-fragment-index="1"></span>
+  <aside class="notes">
+    <ul>
+      <li>Dos preguntas: ¿construye FARM RM correctas sin intervención humana? ¿Y aprenden los agentes con ellas?</li>
+      <li>La primera es la evaluación cualitativa, sobre las RM; la segunda, la empírica, con agentes entrenados.</li>
+      <li>Clic 1: tres métodos, primero la línea base. Sin RM, el agente entrena con la recompensa propia del entorno.</li>
+      <li>ARM-FM, visto en la introducción: un modelo de lenguaje escribe la RM como texto libre. Su artículo no publica código, así que lo reconstruimos a partir de sus apéndices y de un repositorio público de quien lo firma en primer lugar, y lo comprobamos en las tareas de su artículo.</li>
+      <li>Después, FARM, nuestro método.</li>
+      <li>En el mismo clic, debajo: los mismos modelos de lenguaje, el mismo algoritmo de aprendizaje y el mismo entrenamiento para todos; solo cambia la RM.</li>
+      <li>Cada experimento usa su propio conjunto de tareas; por eso los totales cambian de una diapositiva a otra. A los agentes entrenados los juzga un programa, nunca un modelo de lenguaje.</li>
+      <li>Si preguntan por los totales: el banco tiene 126 tareas. El cualitativo pide 266 RMs a cada método: una por cada una de las 111 tareas distintas, más 155 variaciones de redacción de 52 de ellas. El empírico entrena 60 tareas, elegidas para representar al resto. La caja, los carriles y la tienda son pruebas aparte.</li>
+      <li>Clic 2, los entornos. Los key levels son las tareas del propio ARM-FM.</li>
+      <li>Los demás son cuatro entornos pequeños hechos para este TFM, donde pasan cosas solas: las zombie lanes, la service room, KeyGift y la shop. Aquí se ven tres de ellos.</li>
+      <li>Opcional: en su artículo, una persona corrigió la RM en 3 de 7 escenarios.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 17: the chart is drawn by experiments.js from paper/images/results/fig-res-built.tex -->
+<section class="x-built" data-part="exp" data-timing="40">
+  <h2>Qualitative: does FARM build the RMs?</h2>
+  <svg class="x-chart" data-chart="built" viewBox="0 0 1140 318" width="1140" height="318"role="img" aria-label="RMs built, of 266 asked per method: no RM uses none, ARM-FM 152, FARM 265"></svg>
+  <div class="x-panel">
+    <table class="booktabs">
+      <thead>
+        <tr><th></th><th class="num armfm">ARM-FM</th><th class="num farm">FARM</th></tr>
+      </thead>
+      <tbody>
+        <tr class="r1"><td>RMs built</td><td class="num">152 of 266</td><td class="num">265 of 266, all right</td></tr>
+        <tr class="r2"><td>Rewarding loops</td><td class="num">24 of 152</td><td class="num">0 of 265</td></tr>
+        <tr class="r3"><td>Same RM whatever the wording</td><td class="num">3 of 29 tasks</td><td class="num">47 of 52 tasks</td></tr>
+        <tr class="r4 sep"><td>Size (median)</td><td class="num">4 states, 4 edges</td><td class="num">4 states, 6.5 edges</td></tr>
+        <tr class="r4"><td>What the RM pays for</td><td class="num">Adds extra steps</td><td class="num">Only what the task names</td></tr>
+        <tr class="r4"><td>Rules and preferences</td><td class="num">Not built</td><td class="num">Built</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <span class="fragment" data-fragment-index="0" data-focus="r1"></span>
+  <span class="fragment" data-fragment-index="1" data-focus="r2"></span>
+  <span class="fragment" data-fragment-index="2" data-focus="r3"></span>
+  <span class="fragment" data-fragment-index="3" data-focus="r4"></span>
+  <p class="x-take fragment" data-fragment-index="4">For the Zombie Lanes and the Shop, ARM-FM builds no RM.</p>
+  <aside class="notes">
+    <ul>
+      <li>A cada método le pedimos 266 RM: cada tarea y sus reformulaciones. Sin RM no construye ninguna, porque no usa RM.</li>
+      <li>Clic 1, la tabla; RM construidas: ARM-FM construye 152, algo más de la mitad. FARM construye 265, todas correctas y ninguna editada a mano.</li>
+      <li>ARM-FM falla sobre todo en las tareas sin objetivo.</li>
+      <li>Clic 2, bucles de recompensa: un bucle que da recompensa en cada vuelta hace que el agente repita en lugar de terminar. Lo tienen 24 de las 152 RM de ARM-FM y ninguna de las 265 de FARM, porque el compilador los rechaza.</li>
+      <li>Clic 3, la misma RM se redacte como se redacte la tarea: ARM-FM, en 3 de las 29 tareas en las que construyó al menos dos; FARM, en 47 de 52 tareas.</li>
+      <li>Clic 4, cómo son las RM construidas: tamaño, qué recompensan y reglas.</li>
+      <li>Tamaños: medianas sobre las 152 RM que construyeron los dos métodos. Una arista lleva a un estado distinto y cuenta una vez.</li>
+      <li>Con tres cláusulas o más, la mediana de FARM es de 11 aristas frente a 5.</li>
+      <li>Fila «What the RM pays for», ARM-FM «Adds extra steps», FARM «Only what the task names». Frase de la tesis: “When the task names only some of the steps, ARM-FM writes in the rest, while FARM's compiler adds nothing beyond the chosen clauses.” Es decir: ARM-FM escribe los pasos que la tarea no nombra; FARM no añade nada fuera de las cláusulas elegidas.</li>
+      <li>Fila «Rules and preferences», ARM-FM «Not built», FARM «Built». Frase de la tesis: “the chain holds steps, not rules. Some of its RMs penalise an event, such as losing the key, but none makes any difference between a preference and a requirement”. Es decir: no que ARM-FM no construya RM, sino que sus RM no llevan reglas ni preferencias, solo pasos. FARM sí construye las reglas duras y las preferencias (blandas).</li>
+      <li>Clic 5: para las zombie lanes y la shop, ARM-FM no construye ninguna RM. Recuérdalo para las diapositivas 19 y 21.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 18: the chart is drawn by experiments.js from paper/images/results/fig-res-learned.tex -->
+<section class="x-learned" data-part="exp" data-timing="40">
+  <h2>Empirical: do agents learn with them?</h2>
+  <svg class="x-chart" data-chart="learned" viewBox="0 0 1140 465" width="1140" height="465" role="img" aria-label="Tasks learned per task group by no RM, ARM-FM and FARM; over all 60 tasks: no RM 23, ARM-FM 29, FARM 43"></svg>
+  <ul class="x-list x-lines">
+    <li class="fragment" data-fragment-index="0" data-focus="all">All 60 tasks: no RM learns 23, ARM-FM 29 of the 33 RMs it builds, FARM 43.</li>
+    <li class="fragment" data-fragment-index="1" data-focus="nogoal">No goal: most of FARM’s lead; ARM-FM could not build most of those RMs.</li>
+    <li class="fragment" data-fragment-index="2" data-focus="goal">With a goal: ARM-FM learns a few more.</li>
+  </ul>
+  <aside class="notes">
+    <ul>
+      <li>Al entrar: «Entrenamos 60 tareas con los tres métodos.»</li>
+      <li>Clic 1, las 60 tareas: «En total, sin RM se aprenden 23, con ARM-FM 29 y con FARM 43. Pero ARM-FM solo construye la RM de 33 de las 60, lo rayado, y de esas aprende 29: donde construye, funciona.»</li>
+      <li>Clic 2, sin objetivo: «Donde pierde es en las tareas sin objetivo: construye 4 de 15, y FARM aprende 14.»</li>
+      <li>Clic 3, con objetivo: «Y en las tareas con objetivo gana por poco, 17 frente a 15, porque sus RM añaden pasos intermedios que la tarea no nombra.»</li>
+      <li>Son 40 segundos. Si vas largo, quita la razón del clic 3 y di solo «gana por poco, 17 frente a 15».</li>
+      <li>No lo digas, guárdalo para preguntas: las tareas paso a paso, el tipo para el que se hizo ARM-FM (FARM aprende las 11; ARM-FM construye 10 y aprende 8), la shop (nadie aprende a servir; vuelve en la diapositiva 21) y los intervalos.</li>
+      <li>Si preguntan: las 7 tareas que solo aprende ARM-FM están en un mismo nivel, BlockedUnlockPickup. La RM de FARM solo da recompensa en los pasos que la tarea nombra, así que en ella el camino hasta la caja tiene poca recompensa o ninguna.</li>
+      <li>Si preguntan si está demostrado: todo apunta a que esa es la causa, pero ningún experimento la aísla.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 19: thesis results lines 2330-2372 and the environment lines 1819-1841; the task is that of bundle lanes-rules-scaled of experiments/benchmark/lanes-kill-scaled -->
+<section class="x-lanes" data-part="exp" data-timing="40">
+  <h2>Hard rule first: the zombie lanes</h2>
+  <!-- Video slots: experiments.js (RECORDED) fills in the sources and the posters. Lanes one row apart: the same
+       episode with the same zombies, no RM on the left and FARM on the right, cut to the 10 seconds in which the two
+       differ. experiments.js plays the pair in step, so neither video has `loop`. -->
+  <div class="x-pair">
+    <figure class="x-frame" data-rec="rec-lanes-norm-gap1">
+      <p class="x-who norm">No RM</p>
+      <video width="720" height="458" muted playsinline></video>
+    </figure>
+    <figure class="x-frame" data-rec="rec-lanes-farm-gap1">
+      <p class="x-who farm">FARM</p>
+      <video width="720" height="458" muted playsinline></video>
+    </figure>
+  </div>
+  <p class="x-note x-same">One episode, the same zombies for both agents.</p>
+  <!-- The task as one group: label, brace, the three clauses, each in its clause colour with its tag. It waits under
+       the clips and moves up on each click (experiments.css). -->
+  <div class="x-task">
+    <span class="x-task-label">Task</span>
+    <span class="x-brace"><svg viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M14 1 C5 1 10 47 2 50 C10 53 5 99 14 99"/></svg></span>
+    <div class="x-task-lines">
+      <p class="x-clause x-g"><span>Never let a zombie through the top lane.</span><b class="x-pill">Hard</b></p>
+      <p class="x-clause x-k"><span>Try not to let zombies through the other lanes.</span><b class="x-pill">Soft</b></p>
+      <p class="x-clause x-c"><span>Try not to step on the cacti.</span><b class="x-pill">Soft</b></p>
+    </div>
+  </div>
+  <!-- Click 1: the three points, all at once. -->
+  <ul class="x-list">
+    <li class="fragment" data-fragment-index="0">With and without an RM, the agents learn to kill zombies.</li>
+    <li class="fragment" data-fragment-index="0">With no RM, every kill pays the same, whatever the lane.</li>
+    <li class="fragment" data-fragment-index="0">With the RM, the top lane comes first, at the cost of the bottom lane.</li>
+  </ul>
+  <!-- Click 2: No RM against FARM, the mean of the three runs of each. -->
+  <div class="x-numbers fragment" data-fragment-index="1">
+    <table class="booktabs">
+      <thead>
+        <tr><th>Mean of 3 runs</th><th class="num norm">No RM</th><th class="num farm">FARM</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Episodes with the top lane held</td><td class="num">46%</td><td class="num">94%</td></tr>
+        <tr><td>Zombies through the other lanes</td><td class="num">2.5</td><td class="num">9.0</td></tr>
+        <tr><td>Zombies killed</td><td class="num">24.9</td><td class="num">17.2</td></tr>
+      </tbody>
+    </table>
+    <p class="x-note">Zombie counts are per episode. Each run is tested on 1000 episodes.</p>
+  </div>
+  <p class="x-take fragment" data-fragment-index="1" style="--d: 0.6s">The hard rule comes first: the agent gives up kills to hold the top lane.</p>
+  <aside class="notes">
+    <ul>
+      <li>Los zombis avanzan por tres carriles. La tarea: una regla hard, que ningún zombi pase por el carril de arriba, y dos preferencias, parar también a los de los otros carriles y no pisar los cactus.</li>
+      <li>Al entrar: «Los dos agentes reciben +1 por zombi eliminado; FARM añade su RM. Fijaos en cómo se mueven: sin RM el agente recorre los tres carriles; con FARM se queda en los dos de arriba.»</li>
+      <li>El vídeo, 10 segundos, el mismo episodio con los mismos zombis: a los 7 s entra un zombi por el carril de arriba. FARM lo elimina (8,4 s). Sin RM el agente está en el carril de abajo, junto a otro zombi, y el de arriba pasa (9 s, destello rojo). «Sin RM cada zombi vale lo mismo, así que va a por los de abajo mientras se le escapa el de arriba.»</li>
+      <li>Clic 1, las tres ideas a la vez.</li>
+      <li>Clic 2, la tabla, media de 3 ejecuciones de cada método: «Con la RM el carril de arriba aguanta en el 94% de los episodios, frente al 46% sin RM. El precio es el carril de abajo: pasan unos 6 zombis más por episodio y se eliminan unos 8 menos.» Por ejecución: sin RM 51, 38 y 48%; FARM 94, 94 y 95%. Cada ejecución se prueba en 1000 episodios. Dicho de otra forma: sin RM se pierde el carril de arriba en más de 1 de cada 2 episodios; con FARM, en 1 de cada 18.</li>
+      <li>Por el carril de arriba pasan 0.82 zombis por episodio sin RM y 0.06 con FARM. No está en la tabla porque no es una comparación justa: el episodio de FARM termina en el primer cruce por arriba y no puede contar más de uno; sin RM el episodio sigue.</li>
+      <li>Sin RM el agente solo recibe +1 por zombi eliminado: ni penalización cuando pasa uno por arriba, ni fin del episodio. Con FARM el episodio termina ahí, porque la RM da la tarea por fallada.</li>
+      <li>No decir que FARM defiende todos los carriles: abandona el de abajo en sus 3 ejecuciones (0 zombis eliminados allí). No decir que la RM le manda dejarlo: la RM solo pone primero el carril de arriba y penaliza cada zombi que pasa por los otros; dejar el de abajo es lo que aprendió el agente, y no hemos demostrado que haga falta. Por qué deja el de abajo y no el del medio está abierto.</li>
+      <li>Si preguntan por los carriles más separados (2 y 3 filas): allí los dos agentes se parecen. El agente sin RM deja el carril de abajo en 11 de 12 ejecuciones y nunca el de arriba, aunque nada en las reglas ni en la recompensa distingue los carriles (un episodio en espejo da el resultado en espejo); la causa está en la observación: el agente ve hacia dónde mira como un número, y al intercambiar los números de arriba y abajo abandona el carril de arriba (3 de 3 ejecuciones). Aun así deja pasar un zombi por arriba en 1 de cada 3 episodios, frente a 1 de cada 25 con la RM. No decir que el entorno favorece un carril. Esas cifras están en la diapositiva de backup «The zombie lanes: the numbers».</li>
+      <li>Si preguntan: es una prueba posterior a la memoria. Allí FARM entrena solo con la RM, defiende el carril de arriba (3.6% de episodios con cruce frente a 8.8%) y casi ignora la preferencia.</li>
+      <li>ARM-FM no construye ninguna RM para estas tareas; ya se vio en la diapositiva 17.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 20: thesis Table 6.8 and the paragraph "What is happening" (lines 2289-2330) -->
+<section class="x-box" data-part="exp" data-timing="40">
+  <h2>The task must be doable: the falling box</h2>
+  <ul class="x-list">
+    <li>The agent carries a box to the exit, and the box falls by itself.</li>
+    <li>Hard rule: pick it up again on the very next move, which is not always possible.</li>
+    <li class="fragment" data-fragment-index="1">Soft rule: a miss costs at most a small penalty and the episode goes on, so the agent can recover.</li>
+  </ul>
+  <!-- First click: the table and the recording come together; experiments.js starts the recording from its first frame.
+       Second click: the table grows by the soft columns (.x-soft, zero wide until then) and the recording shrinks. -->
+  <div class="x-row fragment" data-fragment-index="0">
+    <figure>
+      <table class="x-grid">
+        <colgroup><col class="x-setup"><col span="3"><col class="x-sep"><col class="x-soft" span="3"></colgroup>
+        <tr><th class="corner" rowspan="2">% of possible<br>pickups</th><th colspan="3"><span class="x-pill">Hard rule</span></th><td class="x-sep x-soft" rowspan="6"></td><th class="x-soft" colspan="3"><span class="x-pill">Soft rule</span></th></tr>
+        <tr><th class="m-norm">No RM</th><th class="m-arm">ARM-FM</th><th class="m-farm">FARM</th><th class="m-norm x-soft">No RM</th><th class="m-arm x-soft">ARM-FM</th><th class="m-farm x-soft">FARM</th></tr>
+        <tr><th class="row">100%</th><td class="yes"></td><td class="yes"></td><td class="yes"></td><td class="yes x-soft"></td><td class="yes x-soft"></td><td class="yes x-soft"></td></tr>
+        <tr><th class="row">75%</th><td class="yes"></td><td class="yes"></td><td class="yes"></td><td class="yes x-soft"></td><td class="yes x-soft"></td><td class="yes x-soft"></td></tr>
+        <tr><th class="row">50%</th><td class="yes"></td><td class="yes"></td><td class="no"></td><td class="yes x-soft"></td><td class="yes x-soft"></td><td class="yes x-soft"></td></tr>
+        <tr><th class="row">25%</th><td class="yes"></td><td class="no"></td><td class="no"></td><td class="yes x-soft"></td><td class="yes x-soft"></td><td class="yes x-soft"></td></tr>
+      </table>
+      <figcaption>Who learns the rule, by the share of falls that the next move can pick up</figcaption>
+    </figure>
+    <!-- Video slot "rec-box-hard": experiments.js (RECORDED) fills in the source and the poster; slowed to 0.6 by deck.js. -->
+    <figure data-rec="rec-box-hard">
+      <video width="300" height="300" muted loop playsinline data-rate="0.6"></video>
+      <figcaption>Hard rule: FARM’s agent puts the box down and leaves without it</figcaption>
+    </figure>
+  </div>
+  <p class="x-take fragment" data-fragment-index="1" style="--d: 0.4s">FARM assumes the task can be done.</p>
+  <aside class="notes">
+    <ul>
+      <li>El agente lleva una caja a la salida y la caja se cae sola. Regla hard: recogerla en el movimiento siguiente; no siempre es posible, porque puede caer fuera de su alcance.</li>
+      <li>Clic 1: aparecen la tabla y el vídeo, y el vídeo empieza en su primer fotograma.</li>
+      <li>La tabla es con la regla hard. Cuatro escenarios según la proporción de caídas que se pueden recoger en el movimiento siguiente, del 100% al 25%.</li>
+      <li>Cuantas menos caídas se pueden recoger, menos métodos aprenden: sin RM aprende los cuatro, ARM-FM tres y FARM dos.</li>
+      <li>Una ejecución aprueba cuando resuelve al menos el 80% de los episodios que se pueden resolver.</li>
+      <li>El vídeo muestra el agente de FARM en el escenario del 25%: recoge la caja, la deja y va a la salida sin ella. En el backup hay cuatro vídeos, uno por escenario.</li>
+      <li>Clic 2: la tabla crece con la regla soft: los tres métodos aprenden los cuatro escenarios. Con soft, un fallo cuesta como mucho una pequeña penalización y el episodio sigue, así que el agente puede recuperarse: vuelve a coger la caja y sale con ella.</li>
+      <li>Por qué falla la regla hard: un solo fallo acaba el episodio, sin nada más que ganar en la RM de ARM-FM y con una penalización en la de FARM. Ante eso, los agentes de FARM dejan la caja.</li>
+      <li>Sin RM nunca ve la regla: solo recibe recompensa al salir con la caja y fallar no le cuesta nada, así que siempre la lleva.</li>
+      <li>Los agentes de ARM-FM esperan hasta que se acaba el tiempo; los de FARM dejan la caja y van a la salida.</li>
+      <li>La idea de esta diapositiva y de la siguiente: la RM sola no basta; el agente puede fallar por el entorno. Aquí el entorno le deja terminar de otra forma.</li>
+      <li>Qué hacen los agentes de FARM: recogen la caja tras la caída y, casi siempre en el paso siguiente, la dejan en el suelo y van a la salida. En las ejecuciones que fallan pasa en todos los episodios que se podían resolver: 53 de 53 con el 50%, 29 de 29 con el 25%. Sin RM, ningún agente deja la caja.</li>
+      <li>Por qué el entorno lo permite: dejar la caja no es una caída, así que no rompe la regla, y la caja solo se cae mientras se lleva. Con la caja en el suelo la regla ya no se puede romper.</li>
+      <li>Si preguntan por qué el agente deja la caja: «La RM no hace que rendirse salga mejor: contando todos los episodios, seguir con la caja da de media −2,3 y dejarla −5,2 (con el 50%). Pero perder la caja cuesta 11, pasa pronto y a menudo, y el +12 está lejos. Dejar la caja no es una caída: quita el riesgo en el acto. El agente aprende esa costumbre segura.» Lo hemos comprobado aparte: si la salida sin caja no paga nada, la dejan igual; con una penalización pequeña, la mitad de las ejecuciones saca la caja. El porqué es nuestra lectura.</li>
+      <li>Si preguntan qué pasa si el episodio no acaba al llegar a la salida sin la caja: lo probamos. Los agentes dejan la caja, tocan la salida, vuelven y la recogen, y la RM termina, porque la regla dice «una vez en la salida, tener la caja entonces o después». Cuenta como resuelto en todos los episodios que se podían resolver (53% y 29% del total, en las 3 ejecuciones), pero la caja casi nunca llega a la salida. Con la regla soft, resuelto en el 100%.</li>
+      <li>Idea clave: FARM da por hecho que la tarea se puede hacer.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 21: thesis Table 6.10 (line 2395) and lines 2405-2412 -->
+<section class="x-shop" data-part="exp" data-timing="45">
+  <h2>A right RM is not enough: the shop</h2>
+  <ul class="x-list">
+    <li>The agent takes the order, cooks and delivers.</li>
+    <li>A siren must be turned off, and food can fall.</li>
+    <li class="fragment" data-fragment-index="0">A right RM for all 60 tasks, and 17 are still not learned.</li>
+    <li class="fragment" data-fragment-index="0" style="--d: 0.4s">The more the task asks and the larger the shop, the less is learned, with or without an RM.</li>
+  </ul>
+  <div class="x-row">
+    <!-- Video slot "rec-shop": experiments.js (RECORDED) fills in the source and the poster. -->
+    <figure data-rec="rec-shop">
+      <video width="290" height="290" muted loop playsinline></video>
+      <figcaption>An agent in the shop</figcaption>
+    </figure>
+    <figure>
+      <table class="x-grid">
+        <tr><th class="corner">Shop size</th><th class="group" colspan="2">3×3</th><th class="group gap" colspan="2">5×5</th><th class="group gap" colspan="2">7×7</th></tr>
+        <tr><th class="corner">Task</th><th class="m-norm">No RM</th><th class="m-farm">FARM</th><th class="m-norm gap">No RM</th><th class="m-farm">FARM</th><th class="m-norm gap">No RM</th><th class="m-farm">FARM</th></tr>
+        <tr><th class="row">Deliver the food</th><td class="yes"></td><td class="yes"></td><td class="yes gap"></td><td class="yes"></td><td class="yes gap"></td><td class="yes"></td></tr>
+        <tr><th class="row">+ Take the order first</th><td class="yes"></td><td class="yes"></td><td class="yes gap"></td><td class="yes"></td><td class="yes gap"></td><td class="yes"></td></tr>
+        <tr><th class="row">+ Cook it</th><td class="yes"></td><td class="yes"></td><td class="yes gap"></td><td class="yes"></td><td class="no gap"></td><td class="yes star"></td></tr>
+        <tr><th class="row">+ Turn off the siren</th><td class="no"></td><td class="no"></td><td class="no gap"></td><td class="no"></td><td class="no gap"></td><td class="no"></td></tr>
+        <tr><th class="row">+ Food can fall</th><td class="no"></td><td class="no"></td><td class="no gap"></td><td class="no"></td><td class="no gap"></td><td class="no"></td></tr>
+      </table>
+      <figcaption>
+        <p>* When the shop grows during training (3×3, then 5×5, then 7×7)</p>
+      </figcaption>
+    </figure>
+  </div>
+  <p class="x-take fragment" data-fragment-index="0" style="--d: 0.8s">A right RM is not enough: other techniques are needed.</p>
+  <aside class="notes">
+    <ul>
+      <li>El agente lleva una tienda, la shop: toma el pedido, cocina y entrega. Suena una sirena que hay que apagar, y la comida se puede caer.</li>
+      <li>La tabla: cinco niveles, cada uno pide una cosa más, en tres shops. ARM-FM no construye ninguna RM para la shop (ya se vio en la diapositiva 17, en su última frase), así que comparamos sin RM con FARM.</li>
+      <li>Clic: de las 60 tareas, FARM construye una RM correcta para todas, y aun así sus agentes no aprenden 17.</li>
+      <li>Cuanto más pide la tarea, menos se aprende. Cocinar se aprende hasta 5×5, y la sirena y las caídas no se aprenden nunca. Con una RM correcta o sin RM, los agentes se quedan en el mismo nivel.</li>
+      <li>El tamaño de la shop también importa: cocinar se aprende en 3×3 y 5×5, no en 7×7.</li>
+      <li>El asterisco: cuando la shop crece durante el entrenamiento, los agentes de FARM aprenden a cocinar en 7×7. Aquí una RM correcta añade ese caso, el único en que los dos métodos difieren.</li>
+      <li>Idea clave: una RM correcta no basta; hacen falta otras técnicas.</li>
+      <li>Si preguntan qué probamos: una shop que crece, eventos añadidos más tarde y un currículo de tareas. Añadir los eventos más tarde ayudó a los dos métodos (entregar con las caídas en las cuatro shops, cocinar con la sirena en 3×3). La shop que crece permitió a FARM aprender a cocinar en 7×7. El currículo fue el que más lejos llegó, y aun así no hasta la tarea entera.</li>
+      <li>Si preguntan por otras razones por las que una RM correcta no basta: en las 60 tareas, la recompensa por el camino hasta el objetivo (la RM de FARM solo da recompensa en los pasos que la tarea nombra), el tiempo de entrenamiento (con el triple de pasos se aprende una tarea más) y el tamaño del entorno (KeyCorridor se aprende con habitaciones de tamaño 3 y 4, no 5 ni 6).</li>
+    </ul>
+  </aside>
+</section>

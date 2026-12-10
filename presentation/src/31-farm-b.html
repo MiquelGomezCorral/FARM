@@ -1,0 +1,233 @@
+<!-- 12 -->
+<section class="lacks" data-part="farm" data-timing="20">
+  <h2>Step 3 (1/2): an automaton is not yet an RM</h2>
+  <!-- A piece of the chain of FARM: the tool's automaton goes in, the RM comes out. -->
+  <div class="chain small">
+    <div class="item first" style="--bw:180px"><div class="box k-rm"><span class="in">One automaton</span></div></div>
+    <div class="item" style="--bw:200px"><span class="link ours"></span><div class="box k-tool added"><span class="in">RM refinement<br>(FARM)</span></div></div>
+    <div class="item" style="--bw:100px"><span class="link ours"></span><div class="box k-rm added"><span class="in">RM</span></div></div>
+  </div>
+  <!-- Entry: only the chain, larger, in the middle. One click (farm-b.css): it goes up to its place and the rest comes
+       in at once: the automaton of the running example with the numbers of the points that show on it, the example line
+       above it, the four points beside it, and the closing line. -->
+  <span class="fragment custom" data-fragment-index="0" data-st="1" hidden></span>
+  <div class="stage">
+    <p class="eg">Example: <span class="g">Reach the goal,</span> <span class="k">ideally without ever losing the key.</span></p>
+    <figure class="panel">
+      <svg class="drawing" data-skeleton viewBox="23 3 400 155" role="img" aria-label="The automaton as Step 2 leaves it: goal reached leads from p1 to p2, and each of the two states has a loop for key kept and one for key lost; no rewards. Mark 1 is on the edge to the goal, mark 4 on a key lost loop"></svg>
+      <figcaption>Step 2 output</figcaption>
+    </figure>
+    <ol class="gaps">
+      <li><span class="num">1</span>No reward yet.</li>
+      <li><span class="num">2</span>Nothing says the agent is getting closer.</li>
+      <li><span class="num">3</span>A broken rule and a broken preference look the same.</li>
+      <li><span class="num">4</span>Nothing stops a rewarding loop.</li>
+    </ol>
+  </div>
+  <p class="takeaway">Step 3 decides what every edge pays.</p>
+  <aside class="notes">
+    <ul>
+      <li>Un autómata entra, el refinamiento de la RM (FARM) lo procesa y sale una RM.</li>
+      <li>Clic: el mismo ejemplo de antes: llegar al objetivo, idealmente sin perder nunca la llave. Este es el autómata que deja el paso 2.</li>
+      <li>Aún no es una RM, por cuatro cosas: no hay recompensas, nada dice que el agente se acerque, romper una regla y romper una preferencia se ven igual, y nada impide un bucle de recompensa.</li>
+      <li>En el autómata se ven la 1 (la arista al objetivo no da recompensa) y la 4 (el bucle de key lost, si diera recompensa, la daría sin fin). Por eso el paso 3 decide la recompensa de cada arista.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 13 -->
+<section class="rewards" data-part="farm" data-timing="80" data-shot-t="3900">
+  <h2>Step 3 (2/2): the rewards</h2>
+
+  <!-- graph.css "g-lift": the order of the five endings is shown large; at the first click it shrinks to a strip under the title and stays there while the views below take the freed space. "--i" is the turn of each ending on entry (a sign comes with the ending after it). -->
+  <div class="g-lift" style="--g-lift-h: 600px; --g-lift-scale: 0.82">
+  <div class="order">
+    <ol class="ladder">
+      <li class="l0" style="--i:0">Finished</li><li class="sign" style="--i:1">&gt;</li>
+      <li class="l1" style="--i:1">Started</li><li class="sign" style="--i:2">&gt;</li>
+      <li class="l2" style="--i:2">Not started</li><li class="sign" style="--i:3">≥</li>
+      <li class="l3" style="--i:3">Soft break</li><li class="sign" style="--i:4">&gt;</li>
+      <li class="l4" style="--i:4">Hard break</li>
+    </ol>
+    <ul class="order-notes">
+      <li style="--i:0">Goal reached</li>
+      <li style="--i:1">Gets closer, does not finish</li>
+      <li style="--i:2">Nothing happens</li>
+      <li style="--i:3">Breaks a preference at every step</li>
+      <li style="--i:4">Breaks a rule, the episode ends</li>
+    </ul>
+    <p class="order-line" style="--i:5">Every reward is set to keep this order.</p>
+  </div>
+
+    <!-- Click 1: how the order is kept. -->
+    <div class="view view-rules fragment" data-fragment-index="0">
+      <div class="way">
+        <p style="--i:0">The way to implement it</p>
+        <!-- Two lists of three, side by side (farm-b.css, .way-cols). -->
+        <div class="way-cols">
+          <ul>
+            <li style="--i:1">Getting closer pays.</li>
+            <li style="--i:2">Finishing pays most.</li>
+            <li style="--i:3">Stepping back costs.</li>
+          </ul>
+          <ul>
+            <li style="--i:4">Breaking a soft rule cost.</li>
+            <li style="--i:5">Breaking a hard break costs much more.</li>
+            <li style="--i:6">No loop pays.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Clicks 2 and 3: the same rule, soft (click 2) and then hard (click 3), on the same episode: the example the
+         audience already knows. The hard half keeps its place, empty, until its click. -->
+    <div class="view view-twins fragment" data-fragment-index="1" data-view="1" data-twins>
+      <div class="twin">
+        <p class="task">Soft break:<br><span class="g">Reach the goal,</span> <span class="k"><u>ideally</u> without ever losing the key</span></p>
+        <figure class="panel">
+          <svg class="drawing" data-twin="soft" viewBox="0 0 540 250" width="540" height="250" role="img" aria-label="Soft version: key lost costs 1 and the episode goes on; goal reached pays 11"></svg>
+          <figcaption>A break costs, and the episode goes on</figcaption>
+        </figure>
+      </div>
+      <div class="twin fragment custom" data-fragment-index="2">
+        <p class="task">Hard break:<br><span class="g">Reach the goal</span> <span class="k">and never lose the key</span></p>
+        <figure class="panel">
+          <svg class="drawing" data-twin="hard" viewBox="0 0 540 250" width="540" height="250" role="img" aria-label="Hard version: key lost costs 10 and leads to task failed, the episode ends; goal reached pays 11"></svg>
+          <figcaption>A break costs much more and ends the episode</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- Click 4: a task with steps, to show progress over several steps. -->
+    <div class="view view-steps fragment" data-fragment-index="3" data-view="2" data-seq>
+      <p class="eg">Example: <span class="s-key">Pick up the key,</span> <span class="s-door">then open the door,</span> <span class="g">then reach the goal</span></p>
+      <figure class="panel">
+        <svg class="drawing" viewBox="0 0 900 330" width="900" height="330" role="img" aria-label="Reward Machine of the sequence task: key picked up, door opened, goal reached; a wrong order leads to task failed"></svg>
+        <figcaption>Progress pays at each step, breaking the order costs more</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <aside class="notes">
+    <ul>
+      <li>Todas las recompensas mantienen un orden entre cinco formas en que puede acabar un episodio: finished, started, not started, soft break, hard break.</li>
+      <li>Para mantenerlo: acercarse da recompensa; retroceder resta y romper tiene penalización, mucho mayor si es hard que si es soft. Terminar es lo que más recompensa da, y ningún bucle da recompensa.</li>
+      <li>Soft: cada vez que se pierde la llave hay una penalización de 1 y el episodio sigue, total +10. Hard: la penalización es de 10 y el episodio acaba, total −10; al final se fusionan los estados que se comportan igual, y eso no se enseña.</li>
+      <li>En la tarea con pasos, llave, puerta y objetivo dan +1, +1 y +11. En el episodio malo se rompe el orden: la tarea falla y el episodio acaba en −10.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 14 -->
+<section class="critic" data-part="farm" data-timing="25">
+  <h2>Step 4: the Critic</h2>
+  <!-- Entry: the piece of the chain (RM, Critic, Final RM) under the title, as on the slides before, and the points under
+       it, which come in one after the other on their own. One click (the list is the fragment): the points shrink and move
+       down, and the chain opens into the thesis figure "critic" (farm-b.css places every box in both states). -->
+  <div class="chain small map">
+    <div class="inputs"></div>
+    <svg class="wires" viewBox="0 0 1140 440" width="1140" height="440" aria-hidden="true">
+      <defs><marker id="critic-tip" markerWidth="11" markerHeight="9" refX="10" refY="4.5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L11,4.5 L0,9 z"/></marker></defs>
+      <path class="in-wire"/>
+      <path class="ok-wire"/>
+      <path class="no-wire" d="M707,130 L857,176"/>
+      <text class="ok-name" transform="translate(782 107) rotate(-17)" y="-15">Accepted</text>
+      <text class="no-name" transform="translate(782 153) rotate(17)" y="17">Rejected</text>
+    </svg>
+    <div class="box k-text added in env" style="--i:0"><span>Environment<br>description</span></div>
+    <div class="box k-text in task" style="--i:1"><span>Task</span></div>
+    <div class="box k-items multi in clauses" style="--i:2"><span>Clauses</span></div>
+    <div class="box k-rm rm"><span>RM</span></div>
+    <div class="box k-text in clues" style="--i:3"><span>Compiler clues</span></div>
+    <div class="box k-text in warnings" style="--i:4"><span>Warnings</span></div>
+    <div class="box k-llm added judge"><span>Critic (FARM)</span></div>
+    <span class="number">4</span>
+    <div class="box k-final added done"><span>Final RM</span></div>
+    <div class="box k-text back"><span>Comments to Step 1</span></div>
+  </div>
+  <ul class="points fragment custom" data-fragment-index="0">
+    <li style="--i:0">The Generator is a language model, so its clauses need a review.</li>
+    <li style="--i:1">A second language model, the Critic, checks them against the task.</li>
+    <li style="--i:2">It replaces the human review.</li>
+    <li style="--i:3">The compiler gives it exact facts: clues and warnings.</li>
+    <li style="--i:4">Both prompts were tuned over many rounds, and several language models were tried.</li>
+  </ul>
+  <aside class="notes">
+    <ul>
+      <li>Antes de salir, la RM pasa por un segundo modelo de lenguaje, el Critic, que da la RM final.</li>
+      <li>Como el Generator es un modelo de lenguaje, sus cláusulas necesitan una revisión: el Critic las comprueba contra la tarea y sustituye la revisión humana. El compilador le da hechos exactos: pistas y avisos. Los prompts se iteraron en muchas rondas, probamos varios modelos y cantidades de razonamiento, y por defecto usamos dos pequeños.</li>
+      <li>Clic: el Critic recibe seis entradas (descripción del entorno, tarea, cláusulas, RM, pistas del compilador y avisos) y tiene dos salidas posibles: si acepta, sale la RM final; si rechaza, devuelve comentarios al paso 1. Nunca edita la RM.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 15 -->
+<section class="whole" data-part="farm" data-timing="10">
+  <h2>FARM: the whole pipeline</h2>
+  <!-- The thesis figure "pipeline": Steps 1 to 3 in three columns read from top to bottom, then the Critic and the Final
+       RM below. Step 3 shows only the reward assignment; the full figure is a backup slide. "--s" is the turn a part
+       comes in with on entry. Positions are px of the 1180 x 580 map, the same as the arrows': column centres 190, 590
+       and 990; blocks 280 x 48 (a stack counts its shadows), rows 67 or 68 apart. The frames of Steps 2 and 3 are the
+       same, starting at y 25, clear of the corner shape of the slide; Step 3's two blocks sit in its first two rows. -->
+  <!-- What FARM adds ("added") is marked in one of three ways, chosen by "?mark=badge|fill|dim" in the address
+       (farm-b.js sets data-mark; farm-b.css). -->
+  <div class="chain map">
+    <svg class="wires" viewBox="0 0 1180 580" width="1180" height="580" aria-hidden="true">
+      <defs><marker id="whole-tip" markerWidth="10" markerHeight="8" refX="9" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,4 L0,8 z"/></marker></defs>
+      <rect class="frame part" style="--s:0" x="25" y="93" width="330" height="309" rx="16"/>
+      <rect class="frame part" style="--s:1" x="425" y="25" width="330" height="377" rx="16"/>
+      <rect class="frame part" style="--s:2" x="825" y="25" width="330" height="377" rx="16"/>
+      <g class="part" style="--s:0">
+        <text x="190" y="118"><tspan class="step">Step 1</tspan> · NL2LTL (IBM)</text>
+        <path class="flow" d="M68,60 V141"/>
+        <path class="flow" d="M312,60 V141"/>
+        <path class="flow" d="M190,190 V208"/>
+        <path class="flow" d="M190,257 V276"/>
+        <path class="flow" d="M190,325 V343"/>
+      </g>
+      <g class="part" style="--s:1">
+        <text x="590" y="50"><tspan class="step">Step 2</tspan> · FL-AT</text>
+        <path class="flow" d="M330,368 H390 V98 H449"/>
+        <path class="flow" d="M590,122 V141"/>
+        <path class="flow" d="M590,190 V208"/>
+        <path class="flow" d="M590,257 V276"/>
+        <path class="flow" d="M590,325 V343"/>
+      </g>
+      <g class="part" style="--s:2">
+        <text x="990" y="50"><tspan class="step">Step 3</tspan> · RM refinement</text>
+        <path class="flow" d="M730,368 H790 V98 H849"/>
+        <path class="flow" d="M990,122 V141"/>
+      </g>
+      <g class="part" style="--s:3">
+        <text class="step" x="590" y="427">Step 4</text>
+        <path class="flow" d="M990,190 V473 H731"/>
+        <path class="flow" d="M590,497 V528"/>
+        <text class="beside" x="604" y="513">Accepted</text>
+        <path class="flow rejected" d="M450,473 H8 V166 H49"/>
+        <text x="229" y="450">Rejected</text>
+      </g>
+    </svg>
+    <div class="box k-text" style="--s:0; left:50px; top:6px; --bw:135px; --bh:54px"><span>Task</span></div>
+    <div class="box k-text added" style="--s:0; left:195px; top:6px; --bw:135px; --bh:54px"><span>Environment<br>description</span></div>
+    <div class="box k-llm" style="--s:0; left:50px; top:142px"><span>Generator, a language model</span></div>
+    <div class="box k-items multi" style="--s:0; left:50px; top:209px"><span>Clauses <em>hard/soft</em></span></div>
+    <div class="box k-tool" style="--s:0; left:50px; top:277px"><span>Template mapping</span></div>
+    <div class="box k-items multi" style="--s:0; left:50px; top:344px"><span class="in">LTL<sub>f</sub> formulas</span></div>
+    <div class="box k-tool" style="--s:1; left:450px; top:74px"><span>MONA</span></div>
+    <div class="box k-items multi" style="--s:1; left:450px; top:142px"><span>One automaton per clause</span></div>
+    <div class="box k-tool added" style="--s:1; left:450px; top:209px"><span>Preparation</span></div>
+    <div class="box k-tool" style="--s:1; left:450px; top:277px"><span>Intersection</span></div>
+    <div class="box k-rm" style="--s:1; left:450px; top:344px"><span>One automaton</span></div>
+    <div class="box k-tool added" style="--s:2; left:850px; top:74px"><span>Reward assignment</span></div>
+    <div class="box k-rm" style="--s:2; left:850px; top:142px"><span>RM</span></div>
+    <div class="box k-llm added" style="--s:3; left:450px; top:449px"><span>Critic</span></div>
+    <div class="box k-final" style="--s:3; left:450px; top:529px"><span>Final RM</span></div>
+    <p class="key" style="--s:3"><i></i><span class="plain">Added by FARM</span><span class="dim-only">In full colour: added by FARM</span></p>
+  </div>
+  <aside class="notes">
+    <ul>
+      <li>Esto es todo FARM en una sola imagen: entran la tarea y la descripción del entorno, y tras cuatro pasos sale la RM final.</li>
+      <li>Con borde, y la marca hard/soft en color, va lo que FARM añade a las dos herramientas que ya existen: la descripción del entorno y la prioridad, la preparación de los autómatas, el refinamiento de la RM y el Critic.</li>
+    </ul>
+  </aside>
+</section>

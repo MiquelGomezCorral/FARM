@@ -1,0 +1,89 @@
+{
+  "source": {
+    "run": "bench__base__base-doorkey__farm__ppo",
+    "seed": "seed1-20261122T010654-517666",
+    "episode": 12,
+    "method": "farm",
+    "judged": "pass"
+  },
+  "fps": 5.5556,
+  "seconds_per_step": 0.18,
+  "steps": 18,
+  "episode_steps": 18,
+  "first_step": 0,
+  "hold_seconds": 1.5,
+  "video_seconds": 4.86,
+  "step_convention": "step = number of actions taken in the episode; the video frame that shows the result of step s is on screen from t = (s - first_step) * seconds_per_step. Frame 0 is the state after first_step steps (the reset state when first_step is 0). The agent trace list index of step s is s - 1.",
+  "event_label": "propositions that turned true at that step in the trace's reference labels",
+  "reward_note": "reward = the RM reward of that step (info['rm_reward'] of the run's RM wrapper, end charge included), recomputed by replaying the policy; its episode sum equals judge.json rm_return.",
+  "events": [
+    {
+      "step": 5,
+      "t": 0.9,
+      "event": "has_key",
+      "rm_from": "u0",
+      "rm_to": "u1",
+      "reward": 1.0,
+      "reward_from": "rm",
+      "rm_labels_true": [
+        "has_key"
+      ],
+      "last_step": false
+    },
+    {
+      "step": 11,
+      "t": 1.98,
+      "event": "door_open",
+      "rm_from": "u1",
+      "rm_to": "u3",
+      "reward": 1.0,
+      "reward_from": "rm",
+      "rm_labels_true": [
+        "door_open",
+        "has_key"
+      ],
+      "last_step": false
+    },
+    {
+      "step": 18,
+      "t": 3.24,
+      "event": "at_goal",
+      "rm_from": "u3",
+      "rm_to": "u4",
+      "reward": 11.0,
+      "reward_from": "rm",
+      "rm_labels_true": [
+        "at_goal",
+        "door_open",
+        "has_key"
+      ],
+      "last_step": true
+    }
+  ],
+  "label_changes": [
+    {
+      "step": 5,
+      "t": 0.9,
+      "true": [
+        "has_key"
+      ],
+      "false": []
+    },
+    {
+      "step": 11,
+      "t": 1.98,
+      "true": [
+        "door_open"
+      ],
+      "false": []
+    },
+    {
+      "step": 18,
+      "t": 3.24,
+      "true": [
+        "at_goal"
+      ],
+      "false": []
+    }
+  ]
+}

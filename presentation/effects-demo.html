@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deck effects demo: graph.js and graph.css</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="vendor/reveal/dist/reset.css">
+<link rel="stylesheet" href="vendor/reveal/dist/reveal.css">
+<link rel="stylesheet" href="vendor/reveal/dist/theme/white.css">
+<link rel="stylesheet" href="vendor/katex/dist/katex.min.css">
+<link rel="stylesheet" href="deck.css">
+<link rel="stylesheet" href="graph.css">
+<style>
+  .reveal .demo-note { margin-top: 8px; color: var(--muted); font-size: 22px; text-align: center; }
+  /* These animations set each label's opacity frame by frame; the labels' own CSS fade would hold them back. */
+  .reveal #merge text, .reveal #absence text, .reveal #absence-old text { transition: none; }
+  /* As a part would highlight an edge of its own drawing: only a colour and a width */
+  .reveal .demo-deck .edge.on { stroke: var(--focus); stroke-width: var(--focus-width); }
+  .reveal .demo-deck .edge.wide { stroke: var(--gain); stroke-width: var(--rm-flash-width); }
+  .demo-panels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+  .demo-panels > div { padding: 26px 20px; border-radius: 10px; background: color-mix(in srgb, var(--part) 5%, #fff); text-align: center; font-size: 24px; line-height: 1.3; }
+  .reveal .demo-panels b { display: block; margin-bottom: 8px; color: var(--part); }
+</style>
+</head>
+<body>
+
+<svg class="defs" width="0" height="0" aria-hidden="true">
+  <defs>
+    <marker id="tip" markerWidth="11" markerHeight="9" refX="10.5" refY="4.5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L11,4.5 L0,9 z" fill="context-stroke"/></marker>
+  </defs>
+  <symbol id="shape-farm" viewBox="0 0 100 100"><rect x="6" y="16" width="88" height="68" rx="16" fill="currentColor"/></symbol>
+</svg>
+
+<div class="reveal">
+<div class="slides">
+
+<section data-part="farm" data-timing="30">
+  <h2>A state that merges into another</h2>
+  <svg id="merge" viewBox="0 0 640 420" width="800" height="525" role="img" aria-label="The RM of a falling box: u2 behaves as u0 and merges into it"></svg>
+  <p class="demo-note">Thesis figure of the simplification (the falling box): u0 and u2 behave alike, three states become two.</p>
+</section>
+
+<section data-part="farm" data-timing="30">
+  <h2>An added edge draws itself</h2>
+  <svg id="added" viewBox="0 0 540 340" width="800" height="504" role="img" aria-label="Edge insertion for the rule never lose the key: S3 takes the two edges of the start"></svg>
+  <p class="demo-note">Edge insertion: S3 takes the two edges of the start S1.</p>
+</section>
+
+<section data-part="farm" data-timing="30">
+  <h2>Absence: merge, add the edge, merge</h2>
+  <svg id="absence" viewBox="0 0 600 340" width="800" height="453" role="img" aria-label="Rule never lose the key: S1 merges into S2, S3 takes two edges and merges into S2, one state is left"></svg>
+  <p class="demo-note">Two states merge, two edges are added, and the automaton ends with one state.</p>
+</section>
+
+<section data-part="farm" data-timing="30">
+  <h2>A highlighted arrow keeps its head and fades out</h2>
+  <svg id="flash" viewBox="0 0 640 200" width="960" height="300" role="img" aria-label="Reward Machine with a pointer and flashing edges"></svg>
+  <svg id="own" class="drawing demo-deck" viewBox="0 0 700 90" width="1050" height="135" role="img" aria-label="Two arrows of an ordinary drawing, highlighted in turns">
+    <path class="edge" data-edge="a" d="M40,45 C130,5 220,5 310,45"/>
+    <path class="edge" data-edge="b" d="M390,45 H660"/>
+  </svg>
+  <p class="demo-note">Above: an RM drawn by the helper. Below: an ordinary drawing that only sets a colour and a width.</p>
+</section>
+
+<section data-part="farm" data-timing="30">
+  <h2>First one thing, then another</h2>
+  <div class="g-lift" style="--g-lift-h: 530px; --g-lift-scale: 0.55">
+    <div>
+      <svg id="lifted" viewBox="0 0 640 220" width="1100" height="378" role="img" aria-label="Reward Machine shown large, then smaller at the top"></svg>
+    </div>
+    <div class="fragment">
+      <div class="demo-panels">
+        <div><b>one</b>the first panel</div>
+        <div><b>two</b>the second panel</div>
+        <div><b>three</b>the third panel</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-part="farm" data-timing="30">
+  <h2>Absence, earlier version</h2>
+  <svg id="absence-old" viewBox="0 0 600 360" width="800" height="480" role="img" aria-label="Rule never lose the key: S1 merges into S2, S3 takes two edges and merges into S2, one state is left"></svg>
+  <p class="demo-note">Two merges with the edge insertion in between.</p>
+</section>
+
+</div>
+</div>
+
+<template id="chrome">
+  <div class="chrome">
+    <span class="chrome-part"></span>
+    <span class="chrome-num"></span>
+  </div>
+</template>
+
+<script src="vendor/reveal/dist/reveal.js"></script>
+<script src="vendor/reveal/dist/plugin/notes.js"></script>
+<script src="vendor/reveal/dist/plugin/math.js"></script>
+<script src="deck.js"></script>
+<script src="graph.js"></script>
+<script>
+(() => {
+  const ramp = (t, from, to) => Math.min(Math.max((t - from) / (to - from), 0), 1);
+  // No label travels across the drawing during a merge (p from 0 to 1): the labels of the edges that collapse and
+  // of those that move are out in the first third, and those of the edges that stay are back in the last third.
+  const quietLabels = (handle, p, collapsed, moved) => {
+    const out = 1 - ramp(p, 0, 1 / 3);
+    for (const id of collapsed) handle.edges[id].label.style.opacity = out;
+    for (const id of moved) handle.edges[id].label.style.opacity = Math.max(out, ramp(p, 2 / 3, 1));
+  };
+
+  // ---- 1. Merge. Content of the thesis figure rm-simplification.
+  const before = {
+    size: 18, panel: true,
+    states: { u0: { x: 190, y: 140, r: 24, start: "left" }, u1: { x: 480, y: 140, r: 24 }, u2: { x: 190, y: 330, r: 24 } },
+    edges: [
+      { id: "e00", from: "u0", to: "u0", loop: 90, label: "no fall 0" },
+      { id: "e01", from: "u0", to: "u1", bend: 18, label: "box fell −1" },
+      { id: "e10", from: "u1", to: "u0", bend: 18, label: "picked up +1", side: "right", gap: 3 },
+      { id: "e12", from: "u1", to: "u2", bend: 14, label: "not picked up −1" },
+      { id: "e21", from: "u2", to: "u1", bend: 14, label: "box fell −1", t: 0.46 },
+      { id: "e20", from: "u2", to: "u0", bend: 18, label: "no fall 0" },
+    ],
+  };
+  const after = {
+    size: 18,
+    states: { u0: before.states.u0, u1: before.states.u1 },
+    edges: [
+      { id: "e00", from: "u0", to: "u0", loop: 90, label: "no fall 0" },
+      { id: "e01", from: "u0", to: "u1", bend: 18, label: "box fell −1" },
+      { id: "e10", from: "u1", to: "u0", bend: 18, label: "picked up +1", side: "right", gap: 3 },
+      { id: "e12", from: "u1", to: "u0", bend: 52, label: "not picked up −1" },
+    ],
+    mergeInto: { u2: "u0" },
+    into: { e21: "e01", e20: "e00" },
+  };
+  const merge = document.getElementById("merge");
+  const merged = Graph.draw(merge, before);
+  ANIMATIONS.push({
+    view: merge,
+    cycle: 7200,
+    still: 6000,
+    render(t) {
+      const p = ramp(t, 1700, 3700);
+      Graph.mergeState(merged, after, p, t >= 700);
+      // Only what goes fades: a label that stays is never hidden, even while e21 sweeps behind "picked up".
+      quietLabels(merged, p, ["e21", "e20"], []);
+      merge.style.opacity = Math.min(ramp(t, 0, 350), 1 - ramp(t, 6850, 7200));
+    },
+  });
+
+  // ---- 2. Added edges. Absence(key_lost) before and after the edge insertion.
+  const added = document.getElementById("added");
+  const walk = Graph.draw(added, {
+    size: 19, panel: true,
+    states: {
+      S1: { x: 180, y: 80, r: 36, label: "S1", start: "left" },
+      S2: { x: 180, y: 260, r: 36, label: "S2", accept: true },
+      S3: { x: 390, y: 170, r: 36, label: "S3" },
+    },
+    edges: [
+      { id: "e12", from: "S1", to: "S2", label: "key kept", side: "right" },
+      { id: "e13", from: "S1", to: "S3", label: "key lost" },
+      { id: "e23", from: "S2", to: "S3", bend: -14, label: "key lost" },
+      { id: "e22", from: "S2", to: "S2", loop: 180, label: "key kept", gap: 3 },
+      { id: "e32", from: "S3", to: "S2", bend: -16, label: "key kept", side: "right", gap: 8 },
+      { id: "e33", from: "S3", to: "S3", loop: 90, label: "key lost" },
+    ],
+  });
+  ANIMATIONS.push({
+    view: added,
+    cycle: 7000,
+    still: 5600,
+    render(t) {
+      Graph.drawIn(walk.edges.e32.path, ramp(t, 1500, 2500), 1 - ramp(t, 4000, 4800));
+      Graph.drawIn(walk.edges.e33.path, ramp(t, 2500, 3400), 1 - ramp(t, 4000, 4800));
+      added.style.opacity = Math.min(ramp(t, 0, 300), 1 - ramp(t, 6700, 7000));
+    },
+  });
+
+  // ---- 2b. The whole walk for Absence(key_lost): S1 merges into S2, S3 gets its edges, S3 merges into S2.
+  // S2 and S3 never move, and every edge that stays keeps its side: S2's loop below, the "key lost" ones above.
+  const absence = document.getElementById("absence");
+  const named = (x, y) => ({ x, y, r: 36 });
+  const full = {
+    size: 19, panel: true,
+    states: { S1: { ...named(210, 60), label: "S1" }, S2: { ...named(210, 215), label: "S2" }, S3: { ...named(460, 135), label: "S3" } },
+    edges: [
+      { id: "e12", from: "S1", to: "S2", label: "key kept", side: "right" },
+      { id: "e13", from: "S1", to: "S3", label: "key lost" },
+      { id: "e22", from: "S2", to: "S2", loop: 270, label: "key kept" },
+      // Its label sits under its line: above, the folding "S1 to S3" would sweep through it.
+      { id: "e23", from: "S2", to: "S3", bend: 18, label: "key lost", side: "right", t: 0.65, gap: 9 },
+      { id: "e32", from: "S3", to: "S2", bend: 18, label: "key kept", t: 0.65, gap: 7 },
+      { id: "e33", from: "S3", to: "S3", loop: 90, label: "key lost" },
+    ],
+  };
+  // The "after" specs carry the size too: a loop's shape depends on it, and S2's loop must not change.
+  const two = {
+    size: full.size,
+    states: { S2: full.states.S2, S3: full.states.S3 },
+    edges: full.edges.slice(2),
+    mergeInto: { S1: "S2" },
+    into: { e12: "e22", e13: "e23" },
+  };
+  // S3's loop stays and rides with S3 onto S2.
+  const one = {
+    size: full.size,
+    states: { S2: full.states.S2 },
+    edges: [full.edges[2], { ...full.edges[5], from: "S2", to: "S2" }],
+    mergeInto: { S3: "S2" },
+    into: { e32: "e22", e23: "e33" },
+  };
+  const rule = Graph.draw(absence, full);
+  // One start arrow for the whole walk, outside S1's group so that it does not fade with S1.
+  const arrow = document.createElementNS(SVG_NS, "path");
+  arrow.setAttribute("class", "edge g-start");
+  arrow.setAttribute("d", `M${full.states.S1.x - 60},${full.states.S1.y} H${full.states.S1.x - 36.5}`);
+  absence.insertBefore(arrow, rule.states.S1.group);
+  ANIMATIONS.push({
+    view: absence,
+    cycle: 14000,
+    still: 12000,
+    render(t) {
+      // drawIn comes after mergeState: both set a label's opacity and the added edges' labels wait for their edge.
+      if (t < 8400) {
+        const p = ramp(t, 2600, 4100);
+        Graph.mergeState(rule, two, p, t >= 1600);
+        // "key kept" crosses S2 on its way to the loop below, so both leaving labels are out before it gets there.
+        for (const id of ["e12", "e13"]) rule.edges[id].label.style.opacity = 1 - ramp(p, 0, 1 / 3);
+        Graph.drawIn(rule.edges.e32.path, ramp(t, 5400, 6400), 1 - ramp(t, 7300, 7900));
+        Graph.drawIn(rule.edges.e33.path, ramp(t, 6400, 7300), 1 - ramp(t, 7300, 7900));
+      } else {
+        for (const { path } of [rule.edges.e32, rule.edges.e33]) path.removeAttribute("data-drawing");
+        Graph.mergeState(rule, two, 1);
+        Graph.mergeState(rule, one, ramp(t, 9400, 10900), true, two);
+      }
+      arrow.setAttribute("transform", rule.states.S1.group.getAttribute("transform")); // glued to S1
+      absence.style.opacity = Math.min(ramp(t, 0, 350), 1 - ramp(t, 13600, 14000));
+    },
+  });
+
+  // ---- 3. Flash. The sequence task's first two steps and its failed state, labels in plain words.
+  const chain = (extra) => ({
+    size: 18, panel: true,
+    states: {
+      u0: { x: 90, y: 130, r: 22, start: "left" },
+      u1: { x: 300, y: 130, r: 22 },
+      u2: { x: 530, y: 130, r: 22, mark: "goal", note: "goal", noteBelow: true },
+    },
+    edges: [
+      { id: "a", from: "u0", to: "u1", label: "key picked up +1" },
+      { id: "b", from: "u1", to: "u2", label: "door opened +1" },
+      { id: "c", from: "u1", to: "u1", loop: 90, label: "key lost −1" },
+    ],
+    ...extra,
+  });
+  const flash = document.getElementById("flash");
+  const rm = Graph.draw(flash, chain({ token: "u0" }));
+  const steps = [
+    { at: 800, from: "u0", to: "u1", edge: "a", cls: "gain" },
+    { at: 3200, from: "u1", to: "u1", edge: "c", cls: "cost" },
+    { at: 5600, from: "u1", to: "u2", edge: "b", cls: "gain" },
+  ];
+  ANIMATIONS.push({
+    view: flash,
+    cycle: 8400,
+    still: 1600,
+    render(t) {
+      moveToken(flash, rm.docks, "u0", steps, t);
+      const now = flashing(steps, t);
+      for (const element of flash.querySelectorAll("[data-edge], [data-label]")) {
+        const on = now && (element.dataset.edge ?? element.dataset.label) === now.edge;
+        element.classList.toggle("gain", Boolean(on && now.cls === "gain"));
+        element.classList.toggle("cost", Boolean(on && now.cls === "cost"));
+      }
+    },
+  });
+  const own = document.getElementById("own");
+  ANIMATIONS.push({
+    view: own,
+    cycle: 4800,
+    still: 1000,
+    render(t) {
+      own.querySelector('[data-edge="a"]').classList.toggle("on", t >= 600 && t < 1900);
+      own.querySelector('[data-edge="b"]').classList.toggle("wide", t >= 2800 && t < 4100);
+    },
+  });
+
+  Graph.draw(document.getElementById("lifted"), chain({}));
+
+  // ---- Absence, earlier version: slide 3 as it was, kept for one review.
+  {
+    const absence = document.getElementById("absence-old");
+    const named = (x, y) => ({ x, y, r: 36 });
+    const full = {
+      size: 19, panel: true,
+      states: { S1: { ...named(170, 90), label: "S1", start: "left" }, S2: { ...named(170, 255), label: "S2" }, S3: { ...named(440, 172), label: "S3" } },
+      edges: [
+        { id: "e12", from: "S1", to: "S2", label: "key kept", side: "right" },
+        { id: "e13", from: "S1", to: "S3", label: "key lost" },
+        { id: "e22", from: "S2", to: "S2", loop: 180, label: "key kept", gap: 3 },
+        { id: "e23", from: "S2", to: "S3", bend: -14, label: "key lost" },
+        { id: "e32", from: "S3", to: "S2", bend: 22, label: "key kept" },
+        { id: "e33", from: "S3", to: "S3", loop: 90, label: "key lost" },
+      ],
+    };
+    const two = {
+      states: { S2: named(180, 190), S3: named(430, 190) },
+      edges: [
+        { id: "e22", from: "S2", to: "S2", loop: 90, label: "key kept" },
+        { id: "e23", from: "S2", to: "S3", bend: 22, label: "key lost" },
+        full.edges[4],
+        full.edges[5],
+      ],
+      mergeInto: { S1: "S2" },
+      into: { e12: "e22", e13: "e23" },
+    };
+    const one = {
+      states: { S2: named(300, 185) },
+      edges: [two.edges[0], { id: "e23", from: "S2", to: "S2", loop: 270, label: "key lost" }],
+      mergeInto: { S3: "S2" },
+      into: { e32: "e22", e33: "e23" },
+    };
+    const rule = Graph.draw(absence, full);
+    // S2 becomes the start state: its own arrow takes the place of the one that leaves with S1.
+    const start = document.createElementNS(SVG_NS, "path");
+    start.setAttribute("class", "edge g-start");
+    start.setAttribute("d", `M${full.states.S2.x - 60},${full.states.S2.y} H${full.states.S2.x - 36.5}`);
+    rule.states.S2.group.prepend(start);
+    const oldStart = rule.states.S1.group.querySelector(".g-start");
+    ANIMATIONS.push({
+      view: absence,
+      cycle: 14000,
+      still: 12000,
+      render(t) {
+        // drawIn comes after mergeState: both set a label's opacity and the added edges' labels wait for their edge.
+        if (t < 8400) {
+          const p = ramp(t, 2600, 4100);
+          Graph.mergeState(rule, two, p, t >= 1600);
+          quietLabels(rule, p, ["e12", "e13"], ["e22", "e23"]);
+          Graph.drawIn(rule.edges.e32.path, ramp(t, 5200, 6200), 1 - ramp(t, 7100, 7700));
+          Graph.drawIn(rule.edges.e33.path, ramp(t, 6200, 7100), 1 - ramp(t, 7100, 7700));
+        } else {
+          for (const { path } of [rule.edges.e32, rule.edges.e33]) path.removeAttribute("data-drawing");
+          Graph.mergeState(rule, two, 1);
+          const p = ramp(t, 9400, 10900);
+          Graph.mergeState(rule, one, p, true, two);
+          quietLabels(rule, p, ["e32", "e33"], ["e22", "e23"]);
+        }
+        // S1's start arrow is gone before S2's own shows, so there are never two.
+        oldStart.style.opacity = 1 - ramp(t, 2600, 3100);
+        start.style.opacity = ramp(t, 3600, 4100);
+        absence.style.opacity = Math.min(ramp(t, 0, 350), 1 - ramp(t, 13600, 14000));
+      },
+    });
+  }
+})();
+</script>
+<script src="start.js"></script>
+</body>
+</html>

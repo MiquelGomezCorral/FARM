@@ -1,0 +1,144 @@
+{
+  "source": {
+    "run": "bench__shop-grid-s1__shop-grid-cook-5x5__farm__ppo",
+    "seed": "seed1-20261124T122556-3121030",
+    "episode": 0,
+    "method": "farm",
+    "judged": "pass"
+  },
+  "fps": 5.5556,
+  "seconds_per_step": 0.18,
+  "steps": 35,
+  "episode_steps": 600,
+  "first_step": 0,
+  "hold_seconds": 1.5,
+  "video_seconds": 7.92,
+  "step_convention": "step = number of actions taken in the episode; the video frame that shows the result of step s is on screen from t = (s - first_step) * seconds_per_step. Frame 0 is the state after first_step steps (the reset state when first_step is 0). The agent trace list index of step s is s - 1.",
+  "event_label": "propositions that turned true at that step in the trace's reference labels",
+  "reward_note": "reward = the RM reward of that step (info['rm_reward'] of the run's RM wrapper, end charge included), recomputed by replaying the policy; its episode sum equals judge.json rm_return.",
+  "events": [
+    {
+      "step": 5,
+      "t": 0.9,
+      "event": "client_arrived",
+      "rm_from": "u0",
+      "rm_to": "u6",
+      "reward": -3.0,
+      "reward_from": "rm",
+      "rm_labels_true": [
+        "client_arrived"
+      ],
+      "last_step": false
+    },
+    {
+      "step": 6,
+      "t": 1.08,
+      "event": "order_taken",
+      "rm_from": "u6",
+      "rm_to": "u1",
+      "reward": 1.0,
+      "reward_from": "rm",
+      "rm_labels_true": [
+        "order_taken"
+      ],
+      "last_step": false
+    },
+    {
+      "step": 18,
+      "t": 3.24,
+      "event": "food_prepared",
+      "rm_from": "u1",
+      "rm_to": "u2",
+      "reward": 1.0,
+      "reward_from": "rm",
+      "rm_labels_true": [
+        "food_prepared",
+        "holding_food"
+      ],
+      "last_step": false
+    },
+    {
+      "step": 25,
+      "t": 4.5,
+      "event": "order_served",
+      "rm_from": "u2",
+      "rm_to": "u0",
+      "reward": 1.0,
+      "reward_from": "rm",
+      "rm_labels_true": [
+        "order_served"
+      ],
+      "last_step": false
+    }
+  ],
+  "label_changes": [
+    {
+      "step": 5,
+      "t": 0.9,
+      "true": [
+        "client_arrived"
+      ],
+      "false": []
+    },
+    {
+      "step": 6,
+      "t": 1.08,
+      "true": [
+        "order_taken"
+      ],
+      "false": [
+        "client_arrived"
+      ]
+    },
+    {
+      "step": 7,
+      "t": 1.26,
+      "true": [],
+      "false": [
+        "order_taken"
+      ]
+    },
+    {
+      "step": 11,
+      "t": 1.98,
+      "true": [
+        "holding_food"
+      ],
+      "false": []
+    },
+    {
+      "step": 18,
+      "t": 3.24,
+      "true": [
+        "food_prepared"
+      ],
+      "false": []
+    },
+    {
+      "step": 19,
+      "t": 3.42,
+      "true": [],
+      "false": [
+        "food_prepared"
+      ]
+    },
+    {
+      "step": 25,
+      "t": 4.5,
+      "true": [
+        "order_served"
+      ],
+      "false": [
+        "holding_food"
+      ]
+    },
+    {
+      "step": 26,
+      "t": 4.68,
+      "true": [],
+      "false": [
+        "order_served"
+      ]
+    }
+  ]
+}

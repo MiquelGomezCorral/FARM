@@ -1,0 +1,99 @@
+{
+  "source": {
+    "run": "bench__box-carry__tpl-chain-response-1-goal-carry-p75__farm__ppo",
+    "seed": "seed1-20261203T085041-75606",
+    "episode": 0,
+    "method": "farm",
+    "judged": "pass"
+  },
+  "fps": 5.5556,
+  "seconds_per_step": 0.18,
+  "steps": 14,
+  "episode_steps": 14,
+  "first_step": 0,
+  "hold_seconds": 1.5,
+  "video_seconds": 4.14,
+  "step_convention": "step = number of actions taken in the episode; the video frame that shows the result of step s is on screen from t = (s - first_step) * seconds_per_step. Frame 0 is the state after first_step steps (the reset state when first_step is 0). The agent trace list index of step s is s - 1.",
+  "event_label": "propositions that turned true at that step in the trace's reference labels",
+  "reward_note": "reward = the RM reward of that step (info['rm_reward'] of the run's RM wrapper, end charge included), recomputed by replaying the policy; its episode sum equals judge.json rm_return.",
+  "events": [
+    {
+      "step": 3,
+      "t": 0.54,
+      "event": "box_fell",
+      "rm_from": "u0",
+      "rm_to": "u1",
+      "reward": 0.0,
+      "reward_from": "rm",
+      "rm_labels_true": [
+        "box_fell"
+      ],
+      "last_step": false
+    },
+    {
+      "step": 4,
+      "t": 0.72,
+      "event": "holding_box",
+      "rm_from": "u1",
+      "rm_to": "u0",
+      "reward": 0.0,
+      "reward_from": "rm",
+      "rm_labels_true": [
+        "holding_box"
+      ],
+      "last_step": false
+    },
+    {
+      "step": 14,
+      "t": 2.52,
+      "event": "at_exit",
+      "rm_from": "u0",
+      "rm_to": "u3",
+      "reward": 12.0,
+      "reward_from": "rm",
+      "rm_labels_true": [
+        "at_exit",
+        "holding_box"
+      ],
+      "last_step": true
+    }
+  ],
+  "label_changes": [
+    {
+      "step": 1,
+      "t": 0.18,
+      "true": [
+        "holding_box"
+      ],
+      "false": []
+    },
+    {
+      "step": 3,
+      "t": 0.54,
+      "true": [
+        "box_fell"
+      ],
+      "false": [
+        "holding_box"
+      ]
+    },
+    {
+      "step": 4,
+      "t": 0.72,
+      "true": [
+        "holding_box"
+      ],
+      "false": [
+        "box_fell"
+      ]
+    },
+    {
+      "step": 14,
+      "t": 2.52,
+      "true": [
+        "at_exit"
+      ],
+      "false": []
+    }
+  ]
+}

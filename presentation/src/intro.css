@@ -1,0 +1,134 @@
+/* Slides of the part "intro". Loaded after deck.css and graph.css. */
+/* Citation line at the foot of a slide */
+.reveal .cite { position: absolute; left: var(--pad-x); bottom: 17px; margin: 0; color: var(--muted); font-size: 22px; line-height: 1.2; }
+
+/* ---- 3: the loop that runs by itself; one click puts the reward in focus. Drawn like the chain blocks of farm-a.css:
+   rounded grey blocks (the "k-text" kind), arrows in the arrow grey with small heads. Each word and its icon are
+   dark at rest; the reward's turn green and bold with the highlight, and only its dot is always green. */
+/* Before the click the row sits 30px lower, centred in the room under the title; the click lifts it to make room for the
+   caption, which fades in once the row has risen (going back runs the other way round). */
+.rl-row { display: flex; align-items: center; justify-content: space-between; margin-top: 30px; transform: translateY(30px); transition: transform 0.65s ease-in-out; }
+.rl:has(.fragment.visible) .rl-row { transform: none; }
+.reveal .slides section.rl .rl-caption.visible { transition: opacity 0.4s ease-in-out 0.35s; }
+.reveal .rl-row .drawing { flex: none; margin: 0 0 0 -10px; } /* the Agent box starts 10 units into the drawing */
+.rl .drawing .box { fill: var(--text-data); stroke: #a9a9a9; stroke-width: 1.3px; }
+.rl .drawing text.big { font-size: 30px; fill: #262626; }
+.rl .drawing text.note { font-size: 24px; } /* "Something happens" keeps 9px to its box at the top of the pulse */
+.reveal .rl .drawing text.note { transition: none; } /* the script sets its opacity each frame; graph.css would lag it */
+.rl .drawing .arrow { fill: none; stroke: #9c9c9c; stroke-width: 1.4px; }
+.rl .drawing .tip { fill: #9c9c9c; }
+.rl .dot-action, .rl .dot-observation { fill: var(--ink); }
+.rl .dot-reward { fill: var(--gain); }
+.rl .part { transition: opacity 0.8s ease-in-out; }
+/* A word and its icon: 30 px words, 25 px icons (the capitals are 19.6 px high), both in the colour of the tag */
+.rl .tag { color: #262626; transition: color 0.8s ease-in-out; }
+.rl .tag:not([data-placed]) { visibility: hidden; } /* until intro.js has measured the word */
+.rl .drawing .tag text.label { font: 30px var(--font-text); fill: currentColor; text-anchor: start; dominant-baseline: alphabetic; }
+.rl .tag .icon { fill: none; stroke: currentColor; stroke-width: 1.8px; stroke-linecap: round; stroke-linejoin: round; }
+.rl:has(.fragment.visible) .part { opacity: 0.4; } /* the grey blocks and arrows need more than the old black ones (0.22) to stay readable */
+.rl:has(.fragment.visible) .part.reward { opacity: 1; }
+.rl:has(.fragment.visible) .part.reward .tag { color: var(--gain); transition-duration: 0.15s; }
+.rl:has(.fragment.visible) .part.reward text.label { font-weight: 700; }
+/* The highlight appears at once and fades out softly */
+.rl .focus-layer { opacity: 0; transition: opacity 0.8s ease-in-out; }
+.rl:has(.fragment.visible) .focus-layer { opacity: 1; transition-duration: 0.15s; }
+.rl .focus-layer .thick { fill: none; stroke: var(--gain); stroke-width: 4px; stroke-linejoin: round; }
+.rl .focus-layer .head { fill: var(--gain); }
+.rl-video { flex: none; } /* as wide as the video with its border, so the row ends on the content's right edge */
+.rl-video video { display: block; width: 470px; height: 470px; border: 1.5px solid #bbb; border-radius: 4px; box-sizing: content-box; }
+.reveal .rl .rl-caption { margin-top: 14px; text-align: center; font-size: 36px; }
+.rl-caption b { color: var(--gain); font-weight: 600; }
+
+/* ---- 4: why the reward is hard. */
+.why-hard .why-intro, .why-hard h3, .why-hard li, .why-hard .ways { position: absolute; left: var(--pad-x); margin: 0; }
+/* Entry: the four points sit in the middle of the slide; the click moves them up to the left and shrinks them to 24 px,
+   then "Why it is hard", its three points in a row and their drawings fade in under them. */
+.why-hard .why-intro { left: 50%; top: 320px; transform: translateX(-50%) scale(1); transform-origin: 0 0; white-space: nowrap; transition: left 0.75s ease-in-out, top 0.75s ease-in-out, transform 0.75s ease-in-out; }
+.reveal .why-hard .why-intro p { position: relative; margin: 0; padding-left: 30px; font-size: 32px; line-height: 1.4; }
+.why-hard .why-intro p::before { content: ""; position: absolute; left: 3px; top: 17px; width: 11px; height: 11px; border-radius: 50%; background: var(--part); }
+.why-hard:has(.ways.visible) .why-intro { left: var(--pad-x); top: 145px; transform: translateX(0) scale(0.75); }
+.why-hard h3, .why-hard ul { opacity: 0; transition: opacity 0.3s ease-in-out; }
+.why-hard:has(.ways.visible) :is(h3, ul) { opacity: 1; transition: opacity 0.5s ease-in-out 0.55s; }
+.reveal .why-hard h3 { top: 312px; color: var(--part); font-size: 34px; font-weight: 600; text-shadow: none; text-transform: none; }
+.why-hard li { left: calc(var(--pad-x) + var(--dx)); top: 396px; padding-left: 22px; font-size: 22px; line-height: 29px; white-space: nowrap; }
+.why-hard li::before { content: ""; position: absolute; left: 2px; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--part); }
+/* Where each column of the row starts, for the point and for its drawing: equal gaps between the three texts */
+.why-hard li:nth-child(1), .why-hard .way-a { --dx: 0px; }
+.why-hard li:nth-child(2), .why-hard .way-b { --dx: 431.4px; }
+.why-hard li:nth-child(3), .why-hard .way-c { --dx: 819.5px; }
+.why-hard .ways { top: 451px; }
+/* The drawings are 1.1 times their content, which the viewBox (x 22 to 306 of 340) hugs: the first state's left edge
+   goes on the left edge of the bullet's dot, so the first column starts at x 70 and the third ends at 1202. */
+.reveal .why-hard .ways .drawing { position: absolute; top: 0; left: var(--dx); width: 312.4px; height: 143px; margin: 0; overflow: visible; }
+.reveal .slides section.why-hard .ways { transition: opacity 0.3s, visibility 0.3s; }
+/* In with the heading and the points, once the opening lines have cleared the room */
+.reveal .slides section.why-hard .ways.visible { transition: opacity 0.5s ease-in-out 0.55s; }
+/* The three drawings: a token walks the steps of the task and a plus flashes when it is paid */
+.why-hard .drawing .edge { stroke: #9a9a9a; stroke-width: 1.4; }
+.why-hard .dot { fill: #fff; stroke: #8f8f8f; stroke-width: 1.4; }
+.why-hard .goal-dot { fill: var(--fill-satisfied); stroke: var(--satisfied); }
+.why-hard .goal-mark { fill: none; stroke: var(--satisfied); stroke-width: 1.4; }
+.why-hard .glyph { fill: none; stroke: var(--key); stroke-width: 1.8; stroke-linecap: round; }
+.why-hard .rest { opacity: 0.35; }
+.why-hard .drawing .edge.costs { stroke: #c46a6a; stroke-width: 1.6; }
+.why-hard .p-token { fill: var(--accent); stroke: #fff; stroke-width: 1.5; }
+.why-hard .drawing text.coin { fill: var(--gain); font-weight: bold; font-size: 28px; transform-box: fill-box; transform-origin: center; }
+.reveal .slides .why-hard .drawing text.coin { transition: transform 1s ease-in-out; }
+.why-hard .drawing text.coin.gain { transform: scale(1.35); }
+.reveal .slides .why-hard .drawing text.coin.gain { transition-duration: 0.15s; }
+
+/* ---- 5: Reward Machines. The recording and its RM; at the click they move up and the uses take the room below. */
+.rm-intro .rm-lead, .rm-intro .pair, .rm-intro .rm-use { position: absolute; left: var(--pad-x); width: 1140px; margin: 0; text-align: center; }
+/* The line leaves before the pair rises into it and, going back, returns only once the pair is out of its way */
+.reveal .rm-intro .rm-lead { top: 214px; font-size: 40px; text-align: left; transition: opacity 0.25s ease-in-out 0.45s; }
+.rm-intro .pair { top: 296px; display: flex; align-items: center; gap: 47px; transition: transform 0.6s ease-in-out; }
+.rm-intro .pair video { flex: none; width: 290px; height: 290px; border: 1.5px solid #bbb; border-radius: 4px; }
+.reveal .rm-intro .pair .drawing { flex: none; margin: 0; }
+/* This RM follows a recording, so its lit edge goes out sooner than the deck's 0.6 s */
+.rm-intro .g-flash { transition-duration: 0.3s; }
+.reveal .rm-intro:has(.rm-use.visible) .rm-lead { opacity: 0; transition-delay: 0s; transition-duration: 0.15s; }
+.rm-intro:has(.rm-use.visible) .pair { transform: translateY(-176px); }
+.reveal .slides section.rm-intro .rm-use { top: 440px; transition: opacity 0.2s, visibility 0.2s; }
+.reveal .slides section.rm-intro .rm-use.visible { transition: opacity 0.4s ease-in-out 0.3s; }
+.rm-uses { display: flex; justify-content: center; gap: 130px; text-align: left; }
+.reveal .rm-use h3 { margin: 0 0 6px; color: var(--part); font-size: 34px; font-weight: 600; text-shadow: none; text-transform: none; }
+.rm-use li { position: relative; padding-left: 30px; font-size: 30px; line-height: 40px; }
+.rm-use li::before { content: ""; position: absolute; left: 3px; top: 15px; width: 11px; height: 11px; border-radius: 50%; background: var(--part); }
+/* Under the graph (the pair's right part: 293px video and 47px gap before it), so it travels with the pair. It fades
+   in once the pair has stopped and, going back, is gone first. */
+.reveal .rm-intro .rm-moves { position: absolute; left: 340px; top: 214px; width: 800px; margin: 0; font-size: 25px; text-align: center; }
+.reveal .slides section.rm-intro .rm-moves { transition: opacity 0.15s, visibility 0.15s; }
+.reveal .slides section.rm-intro .rm-moves.visible { transition: opacity 0.3s ease-in-out 0.6s; }
+
+/* ---- 6: who writes the RM. Two equal cards: "By hand" alone on entry, "ARM-FM" fades in beside it at click 1 with
+   its citation. Click 2, one move after the other: "By hand" shrinks away into the
+   left edge, then "ARM-FM" slides to the left, then FARM grows out of the right edge, so no card leaves the content
+   width; going back runs the other way round. */
+.who-row { position: absolute; left: var(--pad-x); top: 160px; width: 1140px; }
+.who-track { display: grid; grid-template-columns: repeat(2, 550px); column-gap: 40px; }
+.who-card { box-sizing: border-box; grid-row: 1; min-height: 452px; padding: 34px 24px 36px; border-radius: 18px; background: #f3f2f6; }
+/* FARM waits in the cell of ARM-FM, which crosses the room of both other cards while they are invisible */
+.who-card.w-arm, .who-card.w-farm { grid-column: 2; }
+.who-card.w-arm { position: relative; z-index: 1; }
+/* opacity and visibility: its own entry at click 1; translate: the slide to the left at click 2 */
+.reveal .slides section.who .w-arm { transition: opacity 0.4s ease-in-out, visibility 0.4s, translate 0.6s ease-in-out 0.4s; }
+/* Every heading keeps the room of two lines (ARM-FM's), so the bullets of the cards start level */
+.reveal .who-card h3 { min-height: 72px; margin: 0 0 26px; font-size: 30px; line-height: 36px; font-weight: 600; text-shadow: none; text-transform: none; white-space: nowrap; }
+.who-card li { position: relative; padding-left: 26px; font-size: 28px; line-height: 1.3; text-wrap: balance; }
+.who-card li + li { margin-top: 22px; }
+.who-card li::before { content: ""; position: absolute; left: 2px; top: 0.52em; width: 9px; height: 9px; border-radius: 50%; background: #8a8a8a; }
+.who-card.w-farm { background: color-mix(in srgb, var(--part) 10%, #fff); }
+.reveal .who-card.w-farm h3 { color: var(--part); }
+.who-card.w-farm li::before { background: var(--part); }
+/* An arrow inside a sentence: the long arrow of the formulas, not the short one of the text font */
+.who-card .to { font-family: var(--math); }
+/* Click 2 takes 1.3s. Forward: By hand 0-0.3s, ARM-FM 0.3-0.9s, FARM 0.9-1.3s. Each base rule times the way back (FARM
+   0-0.4s, ARM-FM 0.4-1s, By hand 1-1.3s), each rule of the clicked state the way forward. */
+.who-card.w-hand { transform-origin: 0 50%; transition: opacity 0.3s ease-in-out 1s, transform 0.3s ease-in-out 1s; }
+.who:has(.w-farm.visible) .w-hand { opacity: 0; transform: scale(0.8); transition-delay: 0s; }
+.reveal .slides section.who:has(.w-farm.visible) .w-arm { translate: -590px 0; transition-delay: 0s, 0s, 0.3s; }
+.reveal .slides section.who .w-farm { transform-origin: 100% 50%; transform: scale(0.8); transition: opacity 0.4s ease-in-out, visibility 0.4s, transform 0.4s ease-in-out; }
+.reveal .slides section.who .w-farm.visible { transform: none; transition: opacity 0.4s ease-in-out 0.9s, transform 0.4s ease-in-out 0.9s; }
+
+/* The PDF has one page per click state and no motion */
+html.reveal-print .rl *, html.reveal-print .why-hard *, html.reveal-print .rm-intro *, html.reveal-print .who * { transition: none !important; }

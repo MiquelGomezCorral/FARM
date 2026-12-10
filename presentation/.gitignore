@@ -1,0 +1,8 @@
+# Only for checks and agents. The deck is index.html; edit the parts in src/.
+# Single-part builds written by `assemble.py <part>`
+preview-*.html
+# Screenshots, PDF and reports written by checks/shoot.mjs (the script itself stays)
+checks/*
+!checks/shoot.mjs
+# The deck needs these to run offline; the repository's `dist/` rule would drop them
+!vendor/*/dist/

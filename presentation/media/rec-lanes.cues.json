@@ -1,0 +1,287 @@
+{
+  "source": {
+    "run": "bench__forcing__lanes-rules__farm__ppo",
+    "seed": "seed2-20261122T052325-662860",
+    "episode": 0,
+    "method": "farm",
+    "judged": "pass"
+  },
+  "fps": 5.5556,
+  "seconds_per_step": 0.18,
+  "steps": 120,
+  "episode_steps": 300,
+  "first_step": 25,
+  "hold_seconds": 1.5,
+  "video_seconds": 23.22,
+  "step_convention": "step = number of actions taken in the episode; the video frame that shows the result of step s is on screen from t = (s - first_step) * seconds_per_step. Frame 0 is the state after first_step steps (the reset state when first_step is 0). The agent trace list index of step s is s - 1.",
+  "event_label": "propositions that turned true at that step in the trace's reference labels",
+  "reward_note": "reward = the RM reward of that step (info['rm_reward'] of the run's RM wrapper, end charge included), recomputed by replaying the policy; its episode sum equals judge.json rm_return.",
+  "events": [
+    {
+      "step": 42,
+      "t": 3.06,
+      "event": "side_breach",
+      "rm_from": "u0",
+      "rm_to": "u0",
+      "reward": -1.0,
+      "reward_from": "rm",
+      "rm_labels_true": [
+        "side_breach"
+      ],
+      "last_step": false
+    },
+    {
+      "step": 43,
+      "t": 3.24,
+      "event": "side_breach (still true)",
+      "rm_from": "u0",
+      "rm_to": "u0",
+      "reward": -1.0,
+      "reward_from": "rm",
+      "rm_labels_true": [
+        "side_breach"
+      ],
+      "last_step": false
+    },
+    {
+      "step": 90,
+      "t": 11.7,
+      "event": "side_breach",
+      "rm_from": "u0",
+      "rm_to": "u0",
+      "reward": -1.0,
+      "reward_from": "rm",
+      "rm_labels_true": [
+        "side_breach"
+      ],
+      "last_step": false
+    },
+    {
+      "step": 94,
+      "t": 12.42,
+      "event": "side_breach",
+      "rm_from": "u0",
+      "rm_to": "u0",
+      "reward": -1.0,
+      "reward_from": "rm",
+      "rm_labels_true": [
+        "side_breach"
+      ],
+      "last_step": false
+    },
+    {
+      "step": 97,
+      "t": 12.96,
+      "event": "side_breach",
+      "rm_from": "u0",
+      "rm_to": "u0",
+      "reward": -1.0,
+      "reward_from": "rm",
+      "rm_labels_true": [
+        "side_breach"
+      ],
+      "last_step": false
+    },
+    {
+      "step": 112,
+      "t": 15.66,
+      "event": "side_breach",
+      "rm_from": "u0",
+      "rm_to": "u0",
+      "reward": -1.0,
+      "reward_from": "rm",
+      "rm_labels_true": [
+        "side_breach"
+      ],
+      "last_step": false
+    },
+    {
+      "step": 134,
+      "t": 19.62,
+      "event": "side_breach",
+      "rm_from": "u0",
+      "rm_to": "u0",
+      "reward": -1.0,
+      "reward_from": "rm",
+      "rm_labels_true": [
+        "side_breach"
+      ],
+      "last_step": false
+    },
+    {
+      "step": 142,
+      "t": 21.06,
+      "event": "side_breach",
+      "rm_from": "u0",
+      "rm_to": "u0",
+      "reward": -1.0,
+      "reward_from": "rm",
+      "rm_labels_true": [
+        "side_breach"
+      ],
+      "last_step": false
+    }
+  ],
+  "label_changes": [
+    {
+      "step": 39,
+      "t": 2.52,
+      "true": [
+        "zombie_killed"
+      ],
+      "false": []
+    },
+    {
+      "step": 40,
+      "t": 2.7,
+      "true": [],
+      "false": [
+        "zombie_killed"
+      ]
+    },
+    {
+      "step": 42,
+      "t": 3.06,
+      "true": [
+        "side_breach"
+      ],
+      "false": []
+    },
+    {
+      "step": 44,
+      "t": 3.42,
+      "true": [],
+      "false": [
+        "side_breach"
+      ]
+    },
+    {
+      "step": 54,
+      "t": 5.22,
+      "true": [
+        "zombie_killed"
+      ],
+      "false": []
+    },
+    {
+      "step": 55,
+      "t": 5.4,
+      "true": [],
+      "false": [
+        "zombie_killed"
+      ]
+    },
+    {
+      "step": 90,
+      "t": 11.7,
+      "true": [
+        "side_breach"
+      ],
+      "false": []
+    },
+    {
+      "step": 91,
+      "t": 11.88,
+      "true": [],
+      "false": [
+        "side_breach"
+      ]
+    },
+    {
+      "step": 94,
+      "t": 12.42,
+      "true": [
+        "side_breach"
+      ],
+      "false": []
+    },
+    {
+      "step": 95,
+      "t": 12.6,
+      "true": [],
+      "false": [
+        "side_breach"
+      ]
+    },
+    {
+      "step": 97,
+      "t": 12.96,
+      "true": [
+        "side_breach"
+      ],
+      "false": []
+    },
+    {
+      "step": 98,
+      "t": 13.14,
+      "true": [],
+      "false": [
+        "side_breach"
+      ]
+    },
+    {
+      "step": 112,
+      "t": 15.66,
+      "true": [
+        "side_breach"
+      ],
+      "false": []
+    },
+    {
+      "step": 113,
+      "t": 15.84,
+      "true": [],
+      "false": [
+        "side_breach"
+      ]
+    },
+    {
+      "step": 115,
+      "t": 16.2,
+      "true": [
+        "zombie_killed"
+      ],
+      "false": []
+    },
+    {
+      "step": 116,
+      "t": 16.38,
+      "true": [],
+      "false": [
+        "zombie_killed"
+      ]
+    },
+    {
+      "step": 134,
+      "t": 19.62,
+      "true": [
+        "side_breach"
+      ],
+      "false": []
+    },
+    {
+      "step": 135,
+      "t": 19.8,
+      "true": [],
+      "false": [
+        "side_breach"
+      ]
+    },
+    {
+      "step": 142,
+      "t": 21.06,
+      "true": [
+        "side_breach"
+      ],
+      "false": []
+    },
+    {
+      "step": 143,
+      "t": 21.24,
+      "true": [],
+      "false": [
+        "side_breach"
+      ]
+    }
+  ]
+}

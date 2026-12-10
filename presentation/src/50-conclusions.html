@@ -1,0 +1,139 @@
+<!-- 22 ==================================================================== Conclusions -->
+<section class="conclusions" data-part="concl" data-timing="60">
+  <h2>Conclusions</h2>
+  <div class="columns">
+    <div>
+      <p class="sub achieved">Achieved</p>
+      <ul class="points">
+        <li>RMs from plain language, no human expert, with guarantees</li>
+        <li>Rules and preferences in one task</li>
+        <li>The same RM under rewording, on 47 of 52 tasks</li>
+        <li>More RMs built than ARM-FM; more tasks learned than no RM and than ARM-FM</li>
+        <li>Not tied to one language model</li>
+      </ul>
+    </div>
+    <div>
+      <p class="sub open">Open</p>
+      <ul class="points">
+        <li>Language is ambiguous; a model still reads it</li>
+        <li>The RM pays only what the task names</li>
+        <li>RMs grow with the number of clauses</li>
+        <li>A right RM is not always enough to learn</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <ul>
+      <li>Conseguido: RM a partir de lenguaje natural, sin experto humano y con garantías (nada más allá de la tarea, ningún bucle de recompensa); reglas y preferencias en una sola tarea; la misma RM al reformular la tarea, en 47 de 52 tareas; más RM construidas que ARM-FM y más tareas aprendidas que sin RM y que ARM-FM (sin RM no construye ninguna); no depende de un único modelo de lenguaje.</li>
+      <li>Abierto: el lenguaje es ambiguo y su lectura se sigue dejando a un modelo; la RM solo da recompensa por lo que la tarea nombra; las RM crecen con el número de cláusulas; una RM correcta no siempre basta para aprender.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 23 -->
+<section class="future-work" data-part="concl" data-timing="25" data-shot-t="3000">
+  <h2>Future work</h2>
+  <div class="future-grid">
+    <p class="point i1">A language model that writes the formulas itself</p>
+    <!-- the blocks of slide 7 (farm-a.css); the arc that skips the templates is drawn over them -->
+    <div class="formulas-fig" role="img" aria-label="Task, language model, formulas: the language model writes any formula and skips the templates">
+      <div class="chain">
+        <div class="item first" style="--bw:100px">
+          <div class="box k-text"><span class="in">Task</span></div>
+        </div>
+        <div class="item" style="--bw:150px">
+          <span class="link"></span>
+          <div class="box k-llm"><span class="in">Language<br>model</span></div>
+        </div>
+        <div class="item" style="--bw:150px">
+          <span class="link skipped"></span>
+          <div class="box off"><span class="in">Templates</span></div>
+        </div>
+        <div class="item" style="--bw:140px">
+          <span class="link skipped"></span>
+          <div class="box k-items multi"><span class="in">LTL<sub>f</sub><br>formulas</span></div>
+        </div>
+      </div>
+      <svg class="drawing ltlf" viewBox="0 0 630 176" width="630" height="176" aria-hidden="true">
+        <path class="edge new" data-path="bypass" d="M205,76 C205,24 555,24 555,78"/>
+        <text class="label-new" x="380" y="16">Any formula, not only the templates</text>
+        <circle class="token ltlf-token" cx="102" cy="128" r="6" opacity="0"/>
+      </svg>
+    </div>
+    <p class="point i2">Smaller RMs</p>
+    <svg class="drawing sizes" viewBox="5 -30 630 206" width="630" height="206" role="img" aria-label="The same task as an RM of 8 states and as an RM of 4 states">
+      <text class="sans pair-title" x="327.5" y="-14">The same task</text>
+      <g class="small-rm">
+        <path class="edge" data-e="0a" d="M25,75 L80,22"/><path class="edge" data-e="0b" d="M25,75 L80,75"/><path class="edge" data-e="0c" d="M25,75 L80,128"/>
+        <path class="edge" data-e="1aab" d="M100,20 L155,20"/><path class="edge" data-e="1aac" d="M100,20 L155,72"/>
+        <path class="edge" data-e="1bab" d="M100,75 L155,24"/><path class="edge" data-e="1bbc" d="M100,75 L155,126"/>
+        <path class="edge" data-e="1cac" d="M100,130 L155,78"/><path class="edge" data-e="1cbc" d="M100,130 L155,130"/>
+        <path class="edge" data-e="2ab" d="M175,20 L230,72"/><path class="edge" data-e="2ac" d="M175,75 L230,75"/><path class="edge" data-e="2bc" d="M175,130 L230,78"/>
+        <circle class="state" data-s="x0" cx="15" cy="75" r="10"/>
+        <circle class="state" data-s="x1a" cx="90" cy="20" r="10"/><circle class="state" cx="90" cy="75" r="10"/><circle class="state" cx="90" cy="130" r="10"/>
+        <circle class="state" data-s="x2ab" cx="165" cy="20" r="10"/><circle class="state" cx="165" cy="75" r="10"/><circle class="state" cx="165" cy="130" r="10"/>
+        <circle class="state" data-s="x3" cx="240" cy="75" r="10"/>
+        <text x="127" y="164">8 states</text>
+      </g>
+      <path class="edge new" d="M272,75 H383"/>
+      <g class="small-rm" transform="translate(15,0)">
+        <path class="edge" data-e="y0" d="M411,75 H459"/><path class="edge" data-e="y1" d="M481,75 H529"/><path class="edge" data-e="y2" d="M551,75 H599"/>
+        <circle class="state" data-s="y0" cx="400" cy="75" r="10"/><circle class="state" data-s="y1" cx="470" cy="75" r="10"/>
+        <circle class="state" data-s="y2" cx="540" cy="75" r="10"/><circle class="state" data-s="y3" cx="610" cy="75" r="10"/>
+        <text x="505" y="164">4 states</text>
+      </g>
+      <circle class="token big-token" cx="15" cy="75" r="5" opacity="0"/>
+      <circle class="token small-token" cx="415" cy="75" r="5" opacity="0"/>
+    </svg>
+    <p class="point i3">Counting</p>
+    <p class="point i4">A way for the model to refuse a task</p>
+  </div>
+  <aside class="notes">
+    <ul>
+      <li>Un modelo que escriba él mismo las fórmulas en LTLf, no solo a través de las plantillas. Podría expresar condiciones negadas, alternativas y condiciones anidadas, pero entonces una cláusula ya no tiene un significado conocido ni un autómata conocido. El resto del pipeline debería aguantar, pero hay que probarlo.</li>
+      <li>RM más pequeñas. Una forma de conseguirlas es que el modelo escriba él mismo las fórmulas en LTLf (la figura de arriba). La misma tarea puede tener una RM más pequeña: en la shop, a un cliente que llega se le toma el pedido, se le prepara la comida y se le sirve el pedido. Las plantillas expresan la cadena eslabón a eslabón y la RM tiene 8 estados y 55 transiciones; escrita como una sola fórmula anidada tiene 4 estados y 15 transiciones.</li>
+      <li>Contar.</li>
+      <li>Una forma de que el modelo rechace una tarea.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- 24 -->
+<!-- 24 and 25 show one recording: reveal's auto-animate glides it from here to its place on 25 (data-id), conclusions.js carries its moment over. -->
+<section class="close" data-part="concl" data-title="Close" data-timing="5" data-auto-animate>
+  <h2>Close</h2>
+  <div class="close-text">
+    <p class="thanks">Thank you</p>
+    <p class="repo">https://github.com/MiquelGomezCorral/FARM</p>
+  </div>
+  <video class="close-video" data-id="rec-shop" src="media/rec-shop.mp4" poster="media/rec-shop.png" width="440" height="440" muted loop playsinline preload="auto" data-autoplay></video>
+  <aside class="notes">
+    <ul><li>Las gracias y el repositorio. El vídeo, un agente llevando la shop, se repite en bucle mientras el tribunal se prepara.</li></ul>
+  </aside>
+</section>
+
+<!-- 25: after the 15 minutes -->
+<section class="questions" data-part="concl" data-timing="0" data-auto-animate>
+  <h2>Questions</h2>
+  <div class="summary">
+    <div>
+      <h3>FARM, four steps</h3>
+      <ol><li>From the task to formal statements</li><li>From formulas to one automaton</li><li>The rewards</li><li>The Critic</li></ol>
+      <ul class="extra"><li>Hard and soft rules</li></ul>
+    </div>
+    <div>
+      <h3>Results</h3>
+      <ul><li>265 of 266 RMs built</li><li>23, 29 and 43 of 60 tasks learned (no RM, ARM-FM, FARM)</li><li>Same RM for every wording on 47 of 52 tasks</li><li>Hard rule first in the zombie lanes</li></ul>
+    </div>
+    <div>
+      <h3>Still open</h3>
+      <ul><li>Ambiguous language</li><li>The size of the RMs</li><li>The falling box</li><li>The shop</li></ul>
+      <h3 class="after">Future work</h3>
+      <ul><li>A model that writes the formulas</li><li>Smaller RMs</li><li>Counting</li><li>A way to refuse a task</li></ul>
+    </div>
+  </div>
+  <video class="bottom-video" data-id="rec-shop" src="media/rec-shop.mp4" poster="media/rec-shop.png" width="230" height="230" muted loop playsinline preload="auto" data-autoplay></video>
+  <aside class="notes">
+    <ul><li>Nada que contar: se queda en pantalla mientras el tribunal pregunta.</li></ul>
+  </aside>
+</section>
