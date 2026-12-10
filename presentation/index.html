@@ -33,7 +33,6 @@
 
 <div class="reveal">
 <div class="slides">
-
 <!-- 1 ===================================================================== Opening -->
 <section class="title-slide" data-title="Title" data-timing="10">
   <h1>FARM: A Formal Approach to Reward Machine Generation in Reinforcement Learning</h1>
@@ -67,7 +66,6 @@
     <ul><li>Las cuatro partes de un tirón: introducción, FARM, experimentos y conclusión.</li></ul>
   </aside>
 </section>
-
 <!-- 3 ===================================================================== Introduction -->
 <section class="rl" data-part="intro" data-timing="25" data-shot-t="2900">
   <h2>Reinforcement learning</h2>
@@ -277,7 +275,6 @@
     </ul>
   </aside>
 </section>
-
 <!-- 7 ===================================================================== FARM, in levels -->
 <section class="farm-intro" data-part="farm" data-timing="70">
   <h2>FARM: a Formal Approach to Reward Machine generation</h2>
@@ -638,10 +635,11 @@
     <div class="item" style="--bw:200px"><span class="link ours"></span><div class="box k-tool added"><span class="in">RM refinement<br>(FARM)</span></div></div>
     <div class="item" style="--bw:100px"><span class="link ours"></span><div class="box k-rm added"><span class="in">RM</span></div></div>
   </div>
-  <!-- Entry: only the chain, larger, in the middle. One click (farm-b.css): it goes up to its place and the rest comes
-       in at once: the automaton of the running example with the numbers of the points that show on it, the example line
-       above it, the four points beside it, and the closing line. -->
+  <!-- Entry: only the chain, larger, in the middle. Click 1 (farm-b.css): it goes up to its place, and the automaton of
+       the running example comes in with the example line above it. Click 2: the numbers of the points that show on it,
+       the four points beside it, and the closing line. -->
   <span class="fragment custom" data-fragment-index="0" data-st="1" hidden></span>
+  <span class="fragment custom" data-fragment-index="1" data-st="2" hidden></span>
   <div class="stage">
     <p class="eg">Example: <span class="g">Reach the goal,</span> <span class="k">ideally without ever losing the key.</span></p>
     <figure class="panel">
@@ -660,7 +658,7 @@
     <ul>
       <li>Un autómata entra, el refinamiento de la RM (FARM) lo procesa y sale una RM.</li>
       <li>Clic: el mismo ejemplo de antes: llegar al objetivo, idealmente sin perder nunca la llave. Este es el autómata que deja el paso 2.</li>
-      <li>Aún no es una RM, por cuatro cosas: no hay recompensas, nada dice que el agente se acerque, romper una regla y romper una preferencia se ven igual, y nada impide un bucle de recompensa.</li>
+      <li>Clic: aún no es una RM, por cuatro cosas: no hay recompensas, nada dice que el agente se acerque, romper una regla y romper una preferencia se ven igual, y nada impide un bucle de recompensa.</li>
       <li>En el autómata se ven la 1 (la arista al objetivo no da recompensa) y la 4 (el bucle de key lost, si diera recompensa, la daría sin fin). Por eso el paso 3 decide la recompensa de cada arista.</li>
     </ul>
   </aside>
@@ -1132,7 +1130,6 @@
     </ul>
   </aside>
 </section>
-
 <!-- 22 ==================================================================== Conclusions -->
 <section class="conclusions" data-part="concl" data-timing="60">
   <h2>Conclusions</h2>

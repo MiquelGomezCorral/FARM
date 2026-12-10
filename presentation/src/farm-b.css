@@ -35,8 +35,9 @@
 .reveal .rewards .drawing.g-calm tspan.tt { font-family: inherit; font-size: 100%; }
 
 /* ---- 12: what the automaton lacks */
-/* On entry only the chain, 1.5 times its size, in the middle of the room under the title (256 px below its place). The
-   click: it goes up and shrinks to its place, then the rest fades in at once; going back, the rest leaves first. */
+/* On entry only the chain, 1.5 times its size, in the middle of the room under the title (256 px below its place). Click
+   1: it goes up and shrinks to its place, then the example and the automaton fade in; going back, they leave first.
+   Click 2: the marks, the points and the closing line fade in, each already at its place. */
 .lacks .chain { justify-content: center; margin-top: 10px; transform: translateY(256px) scale(1.5); transition: transform 0.65s ease-in-out 0.3s; }
 .lacks:has([data-st="1"].visible) .chain { transform: none; transition-delay: 0s; }
 /* The panel and the points share the 1140 px; the longest point sets the 592 of the panel. The example line is one line,
@@ -44,8 +45,9 @@
 .lacks .stage { position: relative; height: 362px; margin-top: 60px; }
 .reveal .lacks .eg { position: absolute; left: 0; bottom: 330px; margin: 0; font-size: 23px; white-space: nowrap; }
 .lacks .panel { position: absolute; left: 0; top: 40px; box-sizing: border-box; width: 592px; padding-inline: 6px; }
-.lacks :is(.eg, .panel, .gaps, .takeaway) { opacity: 0; transition: opacity 0.3s ease-in-out; }
-.lacks:has([data-st="1"].visible) :is(.eg, .panel, .gaps, .takeaway) { opacity: 1; transition: opacity 0.5s ease-in-out 0.65s; }
+.lacks :is(.eg, .panel, .mk, .gaps, .takeaway) { opacity: 0; transition: opacity 0.3s ease-in-out; }
+.lacks:has([data-st="1"].visible) :is(.eg, .panel) { opacity: 1; transition: opacity 0.5s ease-in-out 0.65s; }
+.lacks:has([data-st="2"].visible) :is(.mk, .gaps, .takeaway) { opacity: 1; transition: opacity 0.5s ease-in-out; }
 .reveal .lacks .panel svg { width: 100%; height: auto; margin: 0; }
 .reveal .lacks ol.gaps { position: absolute; left: 606px; right: 0; top: 74px; }
 .gaps li { display: flex; align-items: center; gap: 12px; margin-bottom: 30px; font-size: 22px; line-height: 1.3; white-space: nowrap; }
