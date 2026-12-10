@@ -702,7 +702,7 @@
           <ul>
             <li style="--i:4">Breaking a soft rule cost.</li>
             <li style="--i:5">Breaking a hard break costs much more.</li>
-            <li style="--i:6">No loop pays.</li>
+            <li style="--i:6">No reward exploit.</li>
           </ul>
         </div>
       </div>
@@ -737,12 +737,17 @@
     </div>
   </div>
 
+  <!-- Click 5 (farm-b.css): the RM of the task with steps shrinks and moves up, and the closing line comes in below it. -->
+  <span class="fragment custom" data-fragment-index="4" data-last hidden></span>
+  <p class="takeaway">With this we get a reliable RM.</p>
+
   <aside class="notes">
     <ul>
       <li>Todas las recompensas mantienen un orden entre cinco formas en que puede acabar un episodio: finished, started, not started, soft break, hard break.</li>
       <li>Para mantenerlo: acercarse da recompensa; retroceder resta y romper tiene penalización, mucho mayor si es hard que si es soft. Terminar es lo que más recompensa da, y ningún bucle da recompensa.</li>
       <li>Soft: cada vez que se pierde la llave hay una penalización de 1 y el episodio sigue, total +10. Hard: la penalización es de 10 y el episodio acaba, total −10; al final se fusionan los estados que se comportan igual, y eso no se enseña.</li>
       <li>En la tarea con pasos, llave, puerta y objetivo dan +1, +1 y +11. En el episodio malo se rompe el orden: la tarea falla y el episodio acaba en −10.</li>
+      <li>Clic: la RM sube y queda la frase de cierre.</li>
     </ul>
   </aside>
 </section>
@@ -750,9 +755,9 @@
 <!-- 14 -->
 <section class="critic" data-part="farm" data-timing="25">
   <h2>Step 4: the Critic</h2>
-  <!-- Entry: the piece of the chain (RM, Critic, Final RM) under the title, as on the slides before, and the points under
-       it, which come in one after the other on their own. One click (the list is the fragment): the points shrink and move
-       down, and the chain opens into the thesis figure "critic" (farm-b.css places every box in both states). -->
+  <!-- Entry: the piece of the chain (RM, Critic, Final RM), 1.4 times its size, in the upper middle, and the points under
+       it, which come in one after the other on their own. One click (the list is the fragment): the points move down, and
+       the chain moves up, shrinks and opens into the thesis figure "critic" (farm-b.css places every box in both states). -->
   <div class="chain small map">
     <div class="inputs"></div>
     <svg class="wires" viewBox="0 0 1140 440" width="1140" height="440" aria-hidden="true">
@@ -794,10 +799,11 @@
 <section class="whole" data-part="farm" data-timing="10">
   <h2>FARM: the whole pipeline</h2>
   <!-- The thesis figure "pipeline": Steps 1 to 3 in three columns read from top to bottom, then the Critic and the Final
-       RM below. Step 3 shows only the reward assignment; the full figure is a backup slide. "--s" is the turn a part
-       comes in with on entry. Positions are px of the 1180 x 580 map, the same as the arrows': column centres 190, 590
-       and 990; blocks 280 x 48 (a stack counts its shadows), rows 67 or 68 apart. The frames of Steps 2 and 3 are the
-       same, starting at y 25, clear of the corner shape of the slide; Step 3's two blocks sit in its first two rows. -->
+       RM below. Step 3 shows only the reward assignment, a "…" block for the rest and the RM; the full figure is a backup
+       slide. "--s" is the turn a part comes in with on entry. Positions are px of the 1180 x 580 map, the same as the
+       arrows': column centres 190, 590 and 990; blocks 280 x 48 (a stack counts its shadows), rows 67 or 68 apart. The
+       frames of Steps 2 and 3 are the same, starting at y 25, clear of the corner shape of the slide; Step 3's three
+       blocks sit in its first three rows. -->
   <!-- What FARM adds ("added") is marked in one of three ways, chosen by "?mark=badge|fill|dim" in the address
        (farm-b.js sets data-mark; farm-b.css). -->
   <div class="chain map">
@@ -826,10 +832,11 @@
         <text x="990" y="50"><tspan class="step">Step 3</tspan> · RM refinement</text>
         <path class="flow" d="M730,368 H790 V98 H849"/>
         <path class="flow" d="M990,122 V141"/>
+        <path class="flow" d="M990,190 V208"/>
       </g>
       <g class="part" style="--s:3">
         <text class="step" x="590" y="427">Step 4</text>
-        <path class="flow" d="M990,190 V473 H731"/>
+        <path class="flow" d="M990,257 V473 H731"/>
         <path class="flow" d="M590,497 V528"/>
         <text class="beside" x="604" y="513">Accepted</text>
         <path class="flow rejected" d="M450,473 H8 V166 H49"/>
@@ -848,7 +855,8 @@
     <div class="box k-tool" style="--s:1; left:450px; top:277px"><span>Intersection</span></div>
     <div class="box k-rm" style="--s:1; left:450px; top:344px"><span>One automaton</span></div>
     <div class="box k-tool added" style="--s:2; left:850px; top:74px"><span>Reward assignment</span></div>
-    <div class="box k-rm" style="--s:2; left:850px; top:142px"><span>RM</span></div>
+    <div class="box k-tool added" style="--s:2; left:850px; top:142px"><span>…</span></div>
+    <div class="box k-rm" style="--s:2; left:850px; top:209px"><span>RM</span></div>
     <div class="box k-llm added" style="--s:3; left:450px; top:449px"><span>Critic</span></div>
     <div class="box k-final" style="--s:3; left:450px; top:529px"><span>Final RM</span></div>
     <p class="key" style="--s:3"><i></i><span class="plain">Added by FARM</span><span class="dim-only">In full colour: added by FARM</span></p>

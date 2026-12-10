@@ -97,7 +97,16 @@
 /* The view is as wide as its panel, so the "Example:" line starts at the panel's left edge. */
 .rewards .view-steps { width: fit-content; margin-inline: auto; }
 .rewards .view-steps .panel { width: fit-content; margin: 4px auto 0; }
-.reveal .rewards .view-steps .panel svg { width: 1060px; height: auto; }
+.reveal .rewards .view-steps .panel svg { width: 1060px; height: auto; transition: width 0.6s ease-in-out; }
+/* Click 5: the example line goes, the panel moves up into its place with its drawing at 0.8 (edge labels 16.6 px), and
+   the closing line, in the style of the one of slide 12, comes in below it. */
+.rewards .view-steps .eg { transition: opacity 0.25s ease-in-out 0.35s; }
+.rewards .view-steps .panel { transition: transform 0.6s ease-in-out; }
+.rewards:has([data-last].visible) .view-steps .eg { opacity: 0; transition-delay: 0s; }
+.rewards:has([data-last].visible) .view-steps .panel { transform: translateY(-36px); }
+.reveal .rewards:has([data-last].visible) .view-steps .panel svg { width: 848px; }
+.reveal .rewards .takeaway { position: absolute; left: var(--pad-x); right: var(--pad-x); top: 606px; margin: 0; color: var(--part); font-size: 34px; font-weight: 600; opacity: 0; transition: opacity 0.2s ease-in-out; }
+.reveal .rewards:has([data-last].visible) .takeaway { opacity: 1; transition: opacity 0.5s ease-in-out 0.6s; }
 
 .reveal .slides .rewards .g-lift > .view-twins { top: 132px; }
 .rewards .view-twins { display: flex; align-items: flex-start; gap: 28px; }
@@ -108,13 +117,13 @@
 .rewards .twin .panel { padding: 14px 8px 10px; }
 .reveal .rewards .task { margin: 0 0 10px; font-size: 25px; line-height: 1.3; white-space: nowrap; }
 
-/* ---- 14: the Critic. Every box has two places: in the small chain under the title (the same size and place as the chains of
-   the slides before) and, after the click, in the figure of the thesis. What stays moves (0.9 s), what is new fades in after
-   it. The points are there from the entry; at the click they shrink and move down to make room (0.65 s). */
-/* The map (the chain and the figure, one coordinate system of 1140 x 260) is drawn at scale 1 on entry and 10% larger once the
-   figure is open, from its top centre. */
-.critic .map { position: relative; --bw: 180px; --bh: 64px; display: block; height: 260px; margin-top: 10px; transform-origin: 50% 0; transition: transform 0.9s ease-in-out 0.2s; }
-.critic:has(.points.visible) .map { transform: scale(1.1); transition-delay: 0s; }
+/* ---- 14: the Critic. Every box has two places: in the chain, large, in the upper middle, and, after the click, in the figure
+   of the thesis. What stays moves (0.9 s), what is new fades in after it. The points are there from the entry, at the same
+   size in both states; at the click they move down to make room (0.65 s). */
+/* The map (the chain and the figure, one coordinate system of 1140 x 260) is drawn 1.4 times its size and 70 px lower on entry,
+   and 10% larger than its size once the figure is open, from its top centre. */
+.critic .map { position: relative; --bw: 180px; --bh: 64px; display: block; height: 260px; margin-top: 10px; transform: translateY(70px) scale(1.4); transform-origin: 50% 0; transition: transform 0.9s ease-in-out 0.2s; }
+.critic:has(.points.visible) .map { transform: translateY(0) scale(1.1); transition-delay: 0s; }
 .critic .wires { position: absolute; left: 0; top: 0; margin: 0; overflow: visible; }
 .critic .wires path { fill: none; stroke: var(--part); stroke-width: 1.6; marker-end: url(#critic-tip); transition: d 0.9s ease-in-out 0.2s; }
 .critic .wires marker path { fill: var(--part); stroke: none; marker-end: none; }
@@ -127,7 +136,7 @@
 .critic:has(.points.visible) .wires .ok-wire { d: path("M707,130 L857,84"); }
 
 .critic .map .box { position: absolute; transition: left 0.9s ease-in-out 0.2s, top 0.9s ease-in-out 0.2s, width 0.9s ease-in-out 0.2s, height 0.9s ease-in-out 0.2s; }
-/* On entry: the small chain, 64 px high, centred in the 1140 px of the map (100 + 30 + 200 + 30 + 160 px, as the arrows of the other chains are 30 px). */
+/* On entry: the chain, 64 px high before the map's scale, centred in the 1140 px of the map (100 + 30 + 200 + 30 + 160 px, as the arrows of the other chains are 30 px). */
 .critic .map .rm { left: 310px; top: 0; --bw: 100px; --bh: 64px; }
 .critic .map .judge { left: 440px; top: 0; --bw: 200px; --bh: 64px; }
 .critic .map .done { left: 670px; top: 0; --bw: 160px; --bh: 64px; }
@@ -154,9 +163,9 @@
 .critic .map .in { --at: calc(1s + var(--i) * 0.3s); }
 .critic .map .back, .critic .wires :is(.no-wire, .no-name) { --at: 2.5s; }
 
-/* The points: under the chain on entry (lifted 150 px from their place below the figure), one after the other; at the click
-   they drop below the figure and shrink to 0.8 (24 px) at once, and on the way back they wait for the figure to close. */
-.reveal .critic ul.points { width: fit-content; margin: 17px auto 0; transform: translateY(-150px); transform-origin: 50% 0; transition: transform 0.65s ease-in-out 0.6s; }
+/* The points, at 0.8 (24 px), so that the chain leads: under the chain on entry, one after the other; at the click they drop
+   below the figure at once, and on the way back they wait for the figure to close. */
+.reveal .critic ul.points { width: fit-content; margin: 17px auto 0; transform: translateY(-30px) scale(0.8); transform-origin: 50% 0; transition: transform 0.65s ease-in-out 0.6s; }
 .reveal .critic:has(.points.visible) ul.points { transform: translateY(21px) scale(0.8); transition-delay: 0s; }
 .critic .points li { position: relative; margin-bottom: 34px; padding-left: 34px; font-size: 30px; line-height: 1.3; }
 .critic .points li::before { content: ""; position: absolute; left: 4px; top: 0.55em; width: 11px; height: 11px; border-radius: 50%; background: var(--part); }
