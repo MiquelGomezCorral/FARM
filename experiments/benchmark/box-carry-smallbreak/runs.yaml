@@ -1,0 +1,19 @@
+# Falling box, hard RM with a small break (-1 instead of -10), diagnostic (2026-12-10): FARM's own machine with
+# every reward into the rejecting state raised by 9 (-10 -> -1, -11 -> -2), trained at the 50% and 25% fall setups.
+# Same settings as experiments/benchmark/box-carry/runs-fall-odds.yaml (PPO s07, seeds 1 to 3, 1.5M steps).
+# The cards are box-carry's: the tasks file is the box-carry one. The copies (-half, -p25) train on the base
+# card's bundle through bundle_of, i.e. on the edited machine in bundles/farm of this folder.
+# Run folders: outputs/runs/bench__box-carry-smallbreak__<card>__farm__ppo (new; the box-carry runs stay untouched).
+suite: box-carry-smallbreak
+tasks: experiments/benchmark/box-carry/tasks.json
+bundles: experiments/benchmark/box-carry-smallbreak/bundles   # <bundles>/<arm>/<bundle_of card>/
+learner: ppo            # the learner of the tuning program (setting s07)
+learners:
+  ppo: {config: experiments/benchmark/configs/ppo.yaml, ram_gb: 3}
+arms: [farm]
+seeds: [1, 2, 3]
+total_timesteps: 1500000
+only:
+  - tpl-chain-response-1-goal-carry-half
+  - tpl-chain-response-1-goal-carry-p25
+variants: []
