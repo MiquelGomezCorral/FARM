@@ -1,0 +1,23 @@
+% Figure 3.10 of the thesis, Step 4 (slide 13, to simplify).
+\documentclass[11pt,english]{standalone}
+\input{figstyle}
+\begin{document}
+\begin{tikzpicture}[farm, node distance=7mm]
+% The six inputs in three rows of related pairs: what the Generator read, what was built, what the compiler adds.
+\node[farm text, text width=2.2cm, minimum height=7.5mm] (env)   at (0,1.1)    {Environment description};
+\node[farm text, text width=2.2cm, minimum height=7.5mm] (task)  at (3.1,1.1)  {Task};
+\node[farm items, text width=2.2cm, minimum height=7.5mm] (cl)   at (0,0)      {Clauses};
+\node[farm rm, text width=2.2cm, minimum height=7.5mm]   (rm)    at (3.1,0)    {RM};
+\node[farm text, text width=2.2cm, minimum height=7.5mm] (clues) at (0,-1.1)   {Compiler clues};
+\node[farm text, text width=2.2cm, minimum height=7.5mm] (warn)  at (3.1,-1.1) {Warnings};
+\begin{scope}[on background layer]
+    \node[farm group, inner sep=6pt, fit=(env)(task)(clues)(warn)] (in) {};
+\end{scope}
+\node[farm llm, farm step=4, text width=1.6cm, anchor=west] (crit) at ($(in.east)+(9mm,0)$) {Critic};
+\node[farm final, text width=2.9cm, anchor=west] (ok) at ($(crit.east)+(18mm,5mm)$) {Final RM};
+\node[farm text, text width=2.9cm, anchor=west] (back) at ($(crit.east)+(18mm,-5mm)$) {Comments to Step 1};
+\draw[farm flow] (in.east) -- (crit.west);
+\draw[farm flow] (crit.east) -- node[above, sloped] {Accepted} (ok.west);
+\draw[farm flow, dashed] (crit.east) -- node[below, sloped] {Rejected} (back.west);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,23 @@
+% The drawing of Listing 3.1 of the thesis, the RM of the sequence example (slide 12).
+% Same states, arrows and rewards as the thesis drawing (u2 is the well); only the layout differs: the thesis
+% stacks the states top to bottom, here they run left to right so the drawing fits a slide.
+\documentclass[11pt,english]{standalone}
+\input{figstyle}
+\begin{document}
+\begin{tikzpicture}[farm graph, font=\footnotesize]
+\node[state, initial]       (u0) at (0,0)     {u0};
+\node[state]                (u1) at (3.2,0)   {u1};
+\node[state]                (u3) at (6.4,0)   {u3};
+\node[state, accepting]     (u4) at (9.6,0)   {u4};
+\node[state, fill=gray!25]  (u2) at (1.6,2.2) {u2};
+\path[->]
+    (u0) edge[rm gain] node[above] {$+1$} (u1)
+    (u1) edge[rm gain] node[above] {$+1$} (u3)
+    (u3) edge[rm gain] node[above] {$+11$} (u4)
+    (u0) edge[rm gain, bend right=40] node[below, pos=0.6] {$+2$} (u3)
+    (u0) edge[rm gain, bend right=52] node[below] {$+13$} (u4)
+    (u1) edge[rm gain, bend left=40] node[above] {$+12$} (u4)
+    (u0) edge[rm cost] node[above left, inner sep=1pt] {$-10$ $(\times 4)$} (u2)
+    (u1) edge[rm cost] node[above right, inner sep=1pt] {$-11$} (u2);
+\end{tikzpicture}
+\end{document}

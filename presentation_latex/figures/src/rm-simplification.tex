@@ -1,0 +1,38 @@
+% Figure 3.9 of the thesis, the RM simplification on a task of the benchmark (backup).
+\documentclass[11pt,english]{standalone}
+\input{figstyle}
+\begin{document}
+\begin{minipage}{426pt}
+\begin{minipage}[b]{0.58\linewidth}
+    \centering
+    \begin{tikzpicture}[farm graph]
+    \node[state, initial] (u0) at (0.00,0.00) {u0};
+    \node[state] (u1) at (3.30,0.00) {u1};
+    \node[state, densely dashed] (u2) at (6.60,0.00) {u2};
+    \path[->, font=\scriptsize]
+        (u0) edge[rm cost, bend left=24] node[above] {$\texttt{box\_fell}$ / $-1$} (u1)
+        (u1) edge[rm gain, bend left=24] node[below, align=center] {$\texttt{holding\_box} \land$ \\ $\neg\,\texttt{box\_fell}$ / $+1$} (u0)
+        (u1) edge[rm cost, bend left=24] node[above] {$\neg\,\texttt{holding\_box}$ / $-1$} (u2)
+        (u2) edge[rm cost, bend left=24] node[below] {$\texttt{box\_fell}$ / $-1$} (u1)
+        (u0) edge[loop above] node[above] {$\neg\,\texttt{box\_fell}$ / $0$} (u0)
+        (u2) edge[out=-80, in=-100, looseness=0.7] node[below] {$\neg\,\texttt{box\_fell}$ / $0$} (u0);
+    \end{tikzpicture}
+
+    \small Before the merge: three states
+\end{minipage}\hfill
+\begin{minipage}[b]{0.40\linewidth}
+    \centering
+    \begin{tikzpicture}[farm graph]
+    \node[state, initial] (u0) at (0.00,0.00) {u0};
+    \node[state] (u1) at (4.15,0.00) {u1};
+    \path[->, font=\scriptsize]
+        (u0) edge[loop above] node[above] {$\neg\,\texttt{box\_fell}$ / $0$} (u0)
+        (u0) edge[rm cost, bend left=35] node[above, pos=0.62] {$\texttt{box\_fell}$ / $-1$} (u1)
+        (u1) edge[rm cost] node[fill=white, inner sep=1pt] {$\neg\,\texttt{holding\_box}$ / $-1$} (u0)
+        (u1) edge[rm gain, bend left=35] node[below] {$\texttt{holding\_box} \land \neg\,\texttt{box\_fell}$ / $+1$} (u0);
+    \end{tikzpicture}
+
+    \small After the merge: two states
+\end{minipage}
+\end{minipage}
+\end{document}

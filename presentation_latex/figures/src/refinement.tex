@@ -1,0 +1,23 @@
+% Figure 3.7 of the thesis, Step 3 (slide 11, to simplify).
+\documentclass[11pt,english]{standalone}
+\input{figstyle}
+\begin{document}
+\begin{tikzpicture}[farm]
+\node[farm rm, text width=1.7cm]    (pm)    at (0,0)    {Intersection\\automaton};
+\node[farm tool, text width=1.95cm] (hard)  at (2.8,0)  {Outcome\\marking};
+\node[farm tool, text width=1.95cm] (rew)   at (5.3,0)  {Reward\\assignment};
+\node[farm tool, text width=1.95cm] (merge) at (7.8,0)  {RM\\simplification};
+\node[farm rm, text width=1.0cm]    (rm)    at (10.0,0) {RM};
+\draw[farm flow] (pm) -- (hard);
+% The DFAs sit above the intersection automaton, and their arrow turns down into the outcome marking
+\node[farm items, text width=1.5cm, anchor=south] (dfa) at ([yshift=5mm]pm.north) {DFAs};
+\draw[farm flow] (dfa.east) -| (hard.north);
+\draw[farm flow] (hard) -- (rew);
+\draw[farm flow] (rew) -- (merge);
+\draw[farm flow] (merge) -- (rm);
+\begin{scope}[on background layer]
+    \node[farm group, inner sep=6pt, fit=(hard)(rew)(merge)] (g3) {};
+\end{scope}
+\node[farm number] at (g3.north west) {3};
+\end{tikzpicture}
+\end{document}

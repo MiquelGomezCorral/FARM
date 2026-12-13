@@ -1,0 +1,940 @@
+% Mock-up of the 15-minute defence: visual notes of what each slide will show, not a finished deck.
+% Content comes from the presentation plan (version 4); figures are built by build.sh into figures/*.pdf.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{pgfpages}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{fontawesome5}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+
+% ---- Speaker notes: shown on a second screen beside every slide (double-width pages).
+\setbeameroption{show notes on second screen=right}
+%\setbeameroption{hide notes}% <- slides only, normal 16:9 pages
+\setbeamertemplate{note page}[plain]
+\setbeamerfont{note page}{size=\footnotesize}
+
+% ---- Plain look
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=7mm,text margin right=7mm}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamertemplate{itemize items}[circle]
+
+% ---- Footline: section, slide number / 24, this slide's time, clock at its end (main frames);
+%      "backup" in the appendix. \slideinfo sets it at the start of a frame.
+\newcommand{\footinfo}{}
+\newcommand{\slideinfo}[3]{\gdef\footinfo{#1\,/\,24 \,\textperiodcentered\, #2 \,\textperiodcentered\, clock #3}}
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox to\paperwidth{\hspace*{7mm}{\scriptsize\color{gray}\insertsection}\hfill
+  {\scriptsize\color{gray}\footinfo}\hspace*{7mm}}\vskip3pt}
+
+% ---- Colours (same roles as in the thesis figures)
+\colorlet{cFarm}{cyan!65!black}
+\colorlet{cArm}{violet!85!white}
+\colorlet{cNoRm}{black!50}
+\colorlet{cGoal}{blue!65!black}
+\colorlet{cKey}{orange!85!black}
+\colorlet{cGain}{green!50!black}
+\colorlet{cCost}{red!70!black}
+\colorlet{cLLM}{violet!18}
+
+\newcommand{\env}[1]{\textsf{\slshape #1}}
+\newcommand{\tmpl}[1]{\textsf{#1}}
+\newcommand{\mkyes}{\textcolor{cGain}{\faCheck}}
+\newcommand{\mkno}{\textcolor{cCost}{\faTimes}}
+\newcommand{\gok}{\cellcolor{green!35}\faCheck}
+\newcommand{\gno}{\cellcolor{red!30}\faTimes}
+\newcommand{\src}[1]{{\par\vfill\hfill\tiny\color{gray}#1}}
+
+% ---- Tags. A corner tag marks what is not the thesis figure as it is.
+%   \tagSimplify: thesis figure, to be simplified     \tagNew: not in the thesis, typeset here
+%   \tagVideo: still image now, video later           \placeholder: a box where a NEW figure will go
+%   \videoph / \animph: a box where a video / an animation will go (violet "video later", green "animation later")
+%   \tagText: a plain list that stands in for a picture to be drawn later (grey "text for now")
+\newcommand{\cornertag}[2]{\node[anchor=south east,fill=#1,text=white,font=\tiny\bfseries\sffamily,inner sep=1.6pt]
+  at (c.north east) {#2};}
+\newcommand{\tagged}[3]{\begin{tikzpicture}\node[inner sep=0pt] (c) {#3};\cornertag{#1}{#2}\end{tikzpicture}}
+\newcommand{\tagSimplify}[1]{\tagged{blue!60!black}{to simplify}{#1}}
+\newcommand{\tagNew}[1]{\tagged{orange!85!black}{NEW}{#1}}
+\newcommand{\tagVideo}[1]{\tagged{violet!80!black}{video later}{#1}}
+\newcommand{\tagText}[1]{\tagged{gray!55!black}{text for now}{#1}}% a plain list that stands in for a picture to be drawn later
+\newcommand{\placeholder}[5][orange!85!black]{% [colour] width, height, tag, description
+  \begin{tikzpicture}
+    \node[draw=gray,dashed,thick,minimum width=#2,minimum height=#3,text width=\dimexpr#2-10pt\relax,align=center,
+      font=\scriptsize\itshape,text=gray!70!black] (c) {#5};
+    \cornertag{#1}{#4}
+  \end{tikzpicture}}
+\newcommand{\videoph}[3]{\placeholder[violet!80!black]{#1}{#2}{video later}{#3}}
+\newcommand{\animph}[3]{\placeholder[green!50!black]{#1}{#2}{animation later}{#3}}
+
+% ---- Helpers of single slides (defined here: a \newcommand with #1 does not work inside a frame)
+\newcommand{\scard}[1]{\begin{tikzpicture}\node[draw=gray!70,fill=gray!8,rounded corners=3pt,text width=5.4cm,inner sep=6pt,
+  align=center,minimum height=1.1cm]{\small #1};\end{tikzpicture}}
+\newcommand{\mcard}[2]{\begin{tikzpicture}\node[draw=gray!70,fill=gray!8,rounded corners=3pt,text width=4.1cm,inner sep=4pt,
+  align=left,font=\scriptsize]{{\bfseries #1}: #2};\end{tikzpicture}}
+\newcommand{\pair}[5]{\parbox{4.5cm}{\centering{\scriptsize #1}\\[2mm]
+  {\Large\bfseries\textcolor{cFarm}{#2}}{\scriptsize\textcolor{cFarm}{\,#3}}\;{\footnotesize vs}\;%
+  {\Large\bfseries\textcolor{cArm}{#4}}{\scriptsize\textcolor{cArm}{\,#5}}}}
+% A framed group with a coloured header (Step 1, slide 8): colour, header, content.
+\newcommand{\grp}[3]{\begin{tikzpicture}
+  \node[draw=#1,rounded corners=3pt,inner sep=5pt,align=left] (g) {#3};
+  \node[anchor=south west,fill=#1,text=white,font=\scriptsize\bfseries\sffamily,inner sep=2pt] at ([xshift=6pt]g.north west) {#2};
+  \end{tikzpicture}}
+\newcommand{\gtab}[1]{{\renewcommand{\arraystretch}{1.5}\setlength{\tabcolsep}{1.5pt}\scriptsize\arrayrulecolor{white}#1}}
+\newcommand{\hd}[1]{\rotatebox[origin=c]{90}{\tiny #1}}
+\newcolumntype{G}{>{\centering\arraybackslash}p{0.5cm}}
+% The environment description drawn as a page (Step 1, slide 8): title and headings of the real DoorKey file, grey bars for the text,
+% the events of the example as chips (the file's list of events is headed "Events" here).
+\newcommand{\envpage}{\begin{tikzpicture}[hd/.style={font=\tiny\bfseries\sffamily,anchor=west,inner sep=0pt},
+    chip/.style={draw=cFarm,fill=cFarm!10,rounded corners=1.5pt,font=\tiny\ttfamily,inner sep=1.3pt,anchor=west}]
+  \draw[fill=white,draw=gray!80] (0,0) rectangle (3.2,-3.5);
+  \node[hd,font=\scriptsize\bfseries\sffamily] at (0.15,-0.28) {MiniGrid DoorKey};
+  \draw[gray!60] (0.15,-0.47) -- (3.05,-0.47);
+  \node[hd] at (0.15,-0.68) {Environment};
+  \fill[gray!35] (0.15,-0.83) rectangle (3.0,-0.89);
+  \fill[gray!35] (0.15,-0.97) rectangle (2.4,-1.03);
+  \node[hd] at (0.15,-1.27) {Objective};
+  \fill[gray!35] (0.15,-1.42) rectangle (3.0,-1.48);
+  \fill[gray!35] (0.15,-1.56) rectangle (2.1,-1.62);
+  \node[hd] at (0.15,-1.86) {Events};
+  \node[chip] at (0.15,-2.12) {has\_key};
+  \node[chip] at (1.05,-2.12) {door\_open};
+  \node[chip] at (0.15,-2.42) {at\_goal};
+  \node[chip] at (1.05,-2.42) {key\_lost};
+  \node[hd] at (0.15,-2.76) {Constraints};
+  \fill[gray!35] (0.15,-2.91) rectangle (3.0,-2.97);
+  \fill[gray!35] (0.15,-3.05) rectangle (2.3,-3.11);
+\end{tikzpicture}}
+
+% The diagram of Step 2, small, the middle group (our part) framed and the other two dimmed (Step 2, slide 11).
+% The frame sits at fractions of the image width, read from figures/step2.pdf.
+\newcommand{\stepmid}{\tagSimplify{\begin{tikzpicture}
+  \node[anchor=south west,inner sep=0pt] (i) at (0,0) {\includegraphics[width=6.2cm]{figures/step2.pdf}};
+  \begin{scope}[x={(i.south east)},y={(i.north west)}]
+    \fill[white,fill opacity=0.7] (0,0) rectangle (0.365,1);
+    \fill[white,fill opacity=0.7] (0.643,0) rectangle (1,1);
+    \draw[orange!85!black,very thick,rounded corners=3pt] (0.365,0.01) rectangle (0.643,0.99);
+  \end{scope}
+\end{tikzpicture}}}
+
+% ---- Speaker notes: \tell{slide}{time}{items}, \tellx adds a mock-up line (what is a still or a placeholder).
+\newcommand{\tellx}[4]{\note{\textbf{Slide #1 \textperiodcentered\ #2}\par\smallskip
+  \begin{itemize}\setlength{\itemsep}{1pt}#3\end{itemize}#4}}
+\newcommand{\tell}[3]{\tellx{#1}{#2}{#3}{}}
+\newcommand{\mockup}[1]{\par\smallskip{\color{gray}\emph{Mock-up: #1}}}
+
+\begin{document}
+
+% ======================================================================= Opening
+\begin{frame}{Title}
+  \slideinfo{1}{0:10}{0:10}
+  \centering
+  {\Large\bfseries FARM: A Formal Approach to Reward Machine Generation in Reinforcement Learning\par}
+  \vspace{6mm}
+  {\normalsize Miquel G\'omez Corral\par}\vspace{1mm}
+  {\small Tutor: Eva Onaind\'ia De La Rivaherrera\par}% TODO author: the plan says "tutors"; the thesis names one tutor
+  \vspace{7mm}
+  \placeholder{9cm}{1.6cm}{NEW}{logos}
+  \tell{1}{0:10}{
+    \item Title, your name, the tutors. Say thanks.
+  }
+\end{frame}
+
+\begin{frame}{Index}
+  \slideinfo{2}{0:20}{0:30}
+  \begin{center}\Large
+    \begin{tabular}{@{}rl@{}}
+      1 & Introduction\\[4mm]
+      2 & FARM\\[4mm]
+      3 & Experiments\\[4mm]
+      4 & Conclusion
+    \end{tabular}
+  \end{center}
+  \tell{2}{0:20}{\item The four parts in one breath: introduction, FARM, experiments, conclusion.}
+\end{frame}
+
+% ======================================================================= Introduction
+\section{Introduction}
+
+\begin{frame}{Reinforcement learning}
+  \slideinfo{3}{0:25}{0:55}
+  \centering
+  \begin{columns}[c]
+    \column{0.62\textwidth}\centering
+    \placeholder{8.6cm}{5.2cm}{NEW}{the usual loop of agent and environment: action, what the agent sees, reward}
+    \column{0.38\textwidth}\centering
+    \tagVideo{\includegraphics[height=5.2cm]{figures/env-lanes.png}}
+  \end{columns}
+  \tellx{3}{0:25}{
+    \item We are in reinforcement learning: an agent interacts with an environment.
+    \item Things happen, because the agent causes them or because the environment does.
+    \item From what happens the agent receives a reward, a value, and it learns from it.
+    \item Of everything that can be tuned here, we look at the reward: it is what teaches and guides the agent.}
+    {\mockup{the image is a still of the zombie lanes; video later: an agent acting in one of our environments, looping (to pick or record). The loop is a placeholder, to draw.}}
+\end{frame}
+
+\begin{frame}{Reward guides the agent}
+  \slideinfo{4}{0:45}{1:40}
+  \centering
+  \vspace{4mm}
+  \placeholder{13.8cm}{5.2cm}{NEW}{a line showing reward only at the goal, against reward on the way}
+  \tellx{4}{0:45}{
+    \item The reward is how a person tells the agent what to do.
+    \item Why it is hard: a reward that comes only at the end gives almost no signal; adding reward on the way is done by hand and needs an expert in the task and in RL; a careless reward gets exploited (the agent repeats what pays without doing the task).}
+    {\mockup{placeholder, to draw.}}
+\end{frame}
+
+\begin{frame}{Reward Machines}
+  \slideinfo{5}{1:00}{2:40}
+  \begin{columns}[c]
+    \column{0.76\textwidth}\centering
+    \tagNew{%
+    \begin{tikzpicture}[st/.style={circle,draw,minimum size=7mm,inner sep=0pt,font=\small},
+        ev/.style={font=\scriptsize\ttfamily,align=center,inner sep=1.5pt},
+        >={Stealth[length=2mm]}]
+      \node[st] (u0) at (0,0) {u0};
+      \node[st] (u1) at (3.1,0) {u1};
+      \node[st] (u2) at (6.2,0) {u2};
+      \node[st] (u3) at (9.3,0) {u3};
+      \draw[->] (-0.8,0) -- (u0);
+      \draw[->,cGain] (u0) to[bend left=22] node[ev,above,text=black] {has\_key\\[-1pt]\textcolor{cGain}{+0.2}} (u1);
+      \draw[->,cCost] (u1) to[bend left=22] node[ev,below,text=black] {not\_has\_key\\[-1pt]\textcolor{cCost}{$-$0.2}} (u0);
+      \draw[->,cGain] (u1) -- node[ev,above,text=black] {is\_door\_in\_env\_open\\[-1pt]\textcolor{cGain}{+0.3}} (u2);
+      \draw[->,cGain] (u2) -- node[ev,above,text=black] {at\_goal\\[-1pt]\textcolor{cGain}{+1.0}} (u3);
+    \end{tikzpicture}}\\[3mm]
+    {\tiny\color{gray} any other step: the RM stays in its state and pays nothing}
+    \column{0.24\textwidth}\centering
+    \placeholder{3.3cm}{3.6cm}{NEW}{DoorKey frame}
+  \end{columns}
+  \tell{5}{1:00}{
+    \item Many answers exist; we work with one, the Reward Machine.
+    \item What it is: a small graph that pays reward as events happen and the steps of the task are completed. Read the DoorKey RM aloud: key, door, goal.
+    \item The agent sees which state it is in, so it knows the step it is on.
+    \item What it is for: tasks with steps, goals, and rules over time.
+    \item What it is not for: counting, and optimising (it does not ask for as much as possible of something).
+    \item Its cost: someone has to write it.}
+\end{frame}
+
+\begin{frame}{Who writes the RM?}
+  \slideinfo{6}{0:50}{3:30}
+  \centering
+  {\scriptsize\color{gray} today}\hspace{3mm}
+  \tagNew{\scard{written by hand, by an expert}}\hspace{4mm}
+  \tagNew{\scard{written by a language model alone: not reliable}}\\[6mm]
+  \tagNew{%
+  \begin{tikzpicture}[bx/.style={draw,rounded corners=3pt,fill=gray!8,minimum height=1.2cm,text width=3.8cm,align=center,inner sep=5pt},
+      >={Stealth[length=2.4mm]}]
+    \node[bx] (t) {Task in plain language};
+    \node[bx,right=2.6cm of t] (f) {Formal statements};
+    \node[bx,right=1.4cm of f,fill=cyan!16,text width=1.8cm] (r) {RM};
+    \draw[->,thick] (t) -- node[above=1pt,fill=cLLM,draw=violet!60,rounded corners=2pt,inner sep=2.5pt,font=\scriptsize] {language model} (f);
+    \draw[->,thick] (f) -- (r);
+  \end{tikzpicture}}\\[6mm]
+  \begin{minipage}{9.8cm}\large
+    \begin{tabular}{@{}cl@{}}
+      \textcolor{cGain}{\Large\checkmark} & the whole task: goal, order, rules, preferences\\[2mm]
+      \textcolor{cGain}{\Large\checkmark} & no human expert\\[2mm]
+      \textcolor{cGain}{\Large\checkmark} & the same task, the same RM
+    \end{tabular}
+  \end{minipage}
+  \tell{6}{0:50}{
+    \item Today an expert writes the RM by hand, or a language model writes it alone, which is not reliable: it can answer differently each time and state false things, so a person has to check it.
+    \item FARM: the language model only reads the task; fixed tools build the RM from a formal statement of it.
+    \item Three aims: the whole task (goal, order, rules, preferences); no human expert; the same task gives the same RM.
+    \item The guarantees come from how the RM is built, and not from a reviewer.}
+\end{frame}
+
+% ======================================================================= FARM
+\section{FARM}
+
+\begin{frame}{FARM in one picture}
+  \slideinfo{7}{0:50}{4:20}
+  \centering
+  \tagSimplify{\includegraphics[height=4.8cm]{figures/pipeline.pdf}}\\[3mm]
+  \begin{columns}[c]
+    \column{0.56\textwidth}\raggedright
+    {\scriptsize\color{gray} The example}\\[1mm]
+    {\Large\textcolor{cGoal}{Reach the goal,} \textcolor{cKey}{ideally without ever losing the key}}
+    \column{0.40\textwidth}\centering
+    \videoph{5.4cm}{1.4cm}{a video of an agent in that environment (to record)}
+  \end{columns}
+  \tellx{7}{0:50}{
+    \item Top-down. (1) A language model turns the task into formal statements. (2) The statements become one automaton.
+    \item Those two already give an RM, but not one that is ready for RL, so we add two more: (3) the automaton is refined into an RM with rewards, and (4) a second language model reviews.
+    \item Optional: Steps 2 and 3 are the compiler, with no language model and always the same output.
+    \item The example that travels through the next slides: the task sentence, and a video of an agent in that environment.}
+    {\mockup{the sentence is real; the video is a placeholder, to record: an agent reaching the goal, once keeping the key and once losing it.}}
+\end{frame}
+
+\begin{frame}{Step 1: task interpretation and formalisation}
+  \slideinfo{8}{1:15}{5:35}
+  \centering
+  \includegraphics[width=7.8cm]{figures/step1.pdf}\\[2mm]
+  \grp{blue!60!black}{NL2LTL (IBM)}{%
+    \begin{minipage}{6.5cm}\scriptsize
+    The Generator splits the task into clauses: a template from a closed catalogue, filled with events; each template has a fixed formula beside it.\\[1mm]
+    \tagNew{%
+    \renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{3pt}%
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.35cm}>{\raggedright\arraybackslash}p{2.05cm}l@{}}
+      \tmpl{Existence} & $a$ happens at some point & $\mathrm{F}\,a$\\
+      \tmpl{Absence} & $a$ never happens & $\neg\,\mathrm{F}\,a$\\
+      \tmpl{Precedence} & $b$ cannot happen before $a$ & $(\neg b\ \mathrm{U}\ a) \lor \mathrm{G}\,\neg b$\\
+      \tmpl{Response} & every $a$ is answered by $b$ & $\mathrm{G}\,(a \rightarrow \mathrm{F}\,b)$
+    \end{tabular}}
+    \end{minipage}}\hfill
+  \grp{orange!85!black}{What we added}{%
+    \begin{tabular}{@{}c@{\hspace{3mm}}l@{}}
+      \tagNew{\scalebox{0.72}{\envpage}} & \begin{minipage}{2.9cm}\scriptsize\raggedright
+        \textbf{context} in the prompt: the environment description\\[2mm]
+        a \textbf{priority} on every clause: hard or soft
+      \end{minipage}
+    \end{tabular}}\\[2mm]
+  \tagNew{%
+  \begin{tikzpicture}[card/.style={rounded corners=3pt,text width=3.3cm,align=center,inner sep=3pt,font=\scriptsize}]
+    \node[inner sep=1pt,font=\small] (p1) at (0,0) {\textcolor{cGoal}{Reach the goal,}};
+    \node[inner sep=1pt,font=\small,right=1mm of p1] (p2) {\textcolor{cKey}{ideally without ever losing the key}};
+    \path (p2.east) ++(0.9,0);% room for the tag
+    \node[card,draw=cGoal,below=4mm of p1,xshift=-3mm] (a)
+      {\tmpl{Existence}(\texttt{at\_goal}), \textcolor{orange!85!black}{\bfseries hard}\\ $\mathrm{F}\,\texttt{at\_goal}$};
+    \node[card,draw=cKey,below=4mm of p2,xshift=3mm] (b)
+      {\tmpl{Absence}(\texttt{key\_lost}), \textcolor{orange!85!black}{\bfseries soft}\\ $\neg\,\mathrm{F}\,\texttt{key\_lost}$};
+    \draw[->,cGoal] (p1.south) -- (a.north);
+    \draw[->,cKey] (p2.south) -- (b.north);
+  \end{tikzpicture}}
+  \tellx{8}{1:15}{
+    \item Built on NL2LTL, a tool by IBM. What it does: a language model matches a sentence to a pattern of a closed catalogue, and the pattern gives the formal statement.
+    \item The Generator splits the task into clauses: a template from the closed catalogue, filled with events of the environment.
+    \item Each template has a fixed formula, shown beside it and not explained, so the step to the formal language is a look-up, and no language model takes part in it.
+    \item What we added: a better prompt with context (the environment description, which the slide shows as a page, so one sentence is enough), and a priority on every clause.
+    \item Example: two clauses, one for the goal and one for the key.}
+    {\mockup{the page is drawn from the title and headings of the real file \texttt{experiments/\allowbreak dev/\allowbreak arm-fm/\allowbreak minigrid-doorkey/\allowbreak environment.md}, its events as chips; the formulas are those of thesis Table 3.1.}}
+\end{frame}
+
+\begin{frame}{Goals and rules, hard and soft}
+  \slideinfo{9}{0:30}{6:05}
+  \centering
+  \tagNew{%
+  \begin{tikzpicture}[cell/.style={draw,rounded corners=3pt,minimum width=5.5cm,minimum height=2.1cm,text width=5.1cm,align=center},
+      head/.style={font=\small\bfseries,align=center,text width=5.5cm}]
+    \node[head] at (0,1.55) {hard\\[-1pt]{\scriptsize\mdseries must hold}};
+    \node[head] at (5.9,1.55) {soft\\[-1pt]{\scriptsize\mdseries a preference: a penalty when broken}};
+    \node[font=\small\bfseries,align=right,text width=2.4cm] at (-4.5,0) {goal\\[-1pt]{\scriptsize\mdseries asks for something to happen}};
+    \node[font=\small\bfseries,align=right,text width=2.4cm] at (-4.5,-2.4) {rule\\[-1pt]{\scriptsize\mdseries only limits what may happen}};
+    \node[cell,fill=cGoal!8] at (0,0) {Reach the goal\\[2pt]{\scriptsize\tmpl{Existence}(\texttt{at\_goal})}};
+    \node[cell,fill=cKey!8] at (5.9,0) {Ideally, move the ball\\[2pt]{\scriptsize soft \tmpl{Existence}(\texttt{blocker\_moved})}};
+    \node[cell,fill=cGoal!8] at (0,-2.4) {When the siren rings, toggle the switch\\[2pt]{\scriptsize\tmpl{Response}(\texttt{siren\_ringing}, \texttt{switch\_toggled})}};
+    \node[cell,fill=cKey!8] at (5.9,-2.4) {Never lose the key\\[2pt]{\scriptsize soft \tmpl{Absence}(\texttt{key\_lost})}};
+  \end{tikzpicture}}
+  \tell{9}{0:30}{
+    \item This is what the priority is for.
+    \item Two kinds of clause: a goal asks for something to happen; a rule only limits what may happen.
+    \item Two priorities (our addition, the idea comes from planning): hard must hold; soft is a preference that costs a penalty when broken.
+    \item Why it matters: a person can state rules and preferences in the same sentence, and the task does not fail for a preference.}
+\end{frame}
+
+\begin{frame}{Step 2 (1/2): from clauses to one automaton}
+  \slideinfo{10}{0:25}{6:30}
+  \centering
+  \tagSimplify{\includegraphics[width=9.2cm]{figures/step2.pdf}}\\[1mm]
+  \begin{tikzpicture}
+    \node[font=\scriptsize\bfseries\sffamily,anchor=south] at (1.1,2.2) {one automaton per clause};
+    \node[inner sep=0pt] (a1) at (0.0,1.6) {\includegraphics[scale=0.5]{figures/dfa-existence.pdf}};
+    \node[inner sep=0pt] (a2) at (4.8,1.6) {\includegraphics[scale=0.5]{figures/dfa-absence.pdf}};
+    \node[font=\scriptsize,anchor=north] at (0.0,0.5) {\tmpl{Existence}(\texttt{at\_goal}), \textcolor{orange!85!black}{\bfseries hard}};
+    \node[font=\scriptsize,anchor=north] at (4.8,0.5) {\tmpl{Absence}(\texttt{key\_lost}), \textcolor{orange!85!black}{\bfseries soft}};
+    \node[font=\footnotesize\itshape,text=orange!70!black,text width=4.4cm,align=left,anchor=west] at (7.9,1.6)
+      {not ready for RL yet: our part sits in the middle};
+  \end{tikzpicture}
+  \tell{10}{0:25}{
+    \item Two existing tools, FL-AT and MONA, in two steps: each formula becomes its own automaton (the slide shows one per clause), and then the automata are joined into one.
+    \item Those automata are not ready for RL, so our part sits in the middle, between the two steps.}
+\end{frame}
+
+\begin{frame}{Step 2 (2/2): our part, automata ready for RL}
+  \slideinfo{11}{0:35}{7:05}
+  \centering
+  \begin{columns}[c]
+    \column{0.46\textwidth}\centering
+    \stepmid
+    \column{0.50\textwidth}
+    \begin{itemize}\setlength{\itemsep}{2mm}\color{orange!70!black}\small\bfseries
+      \item marking states
+      \item a broken preference can be broken again
+      \item removing states
+    \end{itemize}
+  \end{columns}
+  \vspace{1mm}
+  \begin{tikzpicture}[>={Stealth[length=2.4mm]}]
+    \node[inner sep=0pt] (me) at (0,0) {\includegraphics[scale=0.62]{figures/marked-existence.pdf}};
+    \node[inner sep=0pt,anchor=west] (ma) at ($(me.east)+(0.25,0)$) {\includegraphics[scale=0.62]{figures/marked-absence.pdf}};
+    \node[draw=orange!85!black,rounded corners=3pt,thick,inner sep=4pt,fit=(me)(ma)] (our) {};
+    \node[inner sep=0pt,anchor=west] (j) at ($(our.east)+(1.0,0)$) {\includegraphics[scale=0.62]{figures/joined.pdf}};
+    \node[font=\tiny,text=gray,anchor=south] at (our.north) {states marked};
+    \node[font=\tiny,text=gray,anchor=south] at (j.north) {joined into one};
+    \draw[->,thick] ($(our.east)+(0.1,0)$) -- ($(j.west)+(-0.1,0)$);
+  \end{tikzpicture}\\[2mm]
+  \animph{6.8cm}{0.9cm}{the automaton of the preference before and after the added edge, side by side; a pointer stops before, keeps moving after}\hfill
+  \animph{6.8cm}{0.9cm}{the two automata walked together; each pair of states lights one state of the joined automaton}
+  \tellx{11}{0:35}{
+    \item Between the two steps of the tools: every state is marked as pending, satisfied or violated; a preference that is broken can be broken again, so each break is penalised and the task can still be finished (the added edge, shown as a before and after); states that RL does not need are removed (one phrase).
+    \item Then all the automata are joined into one that follows every clause at once (shown as a short animation).}
+    {\mockup{the diagram is thesis Figure 3.3 again, small, the middle group framed; the automata are thesis Figures 3.5 and 3.6. The first animation (the added edge) is about 10 s, looping; the second (the joining) is optional, 10 to 15 s, looping.}}
+\end{frame}
+
+\begin{frame}{Step 3 (1/2): from automaton to RM}
+  \slideinfo{12}{0:20}{7:25}
+  \centering
+  \tagSimplify{\includegraphics[width=12.5cm]{figures/refinement.pdf}}\\[7mm]
+  \tagNew{%
+  \begin{tikzpicture}[st/.style={circle,draw,minimum size=1.2cm,inner sep=0pt,font=\small},
+      ev/.style={font=\scriptsize,align=left,inner sep=2pt},>={Stealth[length=2.4mm]}]
+    \node[st] (s) {start};
+    \node[st,double,double distance=1.6pt,fill=green!25,right=5cm of s,yshift=0.9cm] (d) {done};
+    \node[st,fill=gray!30,right=5cm of s,yshift=-0.9cm] (f) {failed};
+    \draw[->,cGain,thick] (s) -- node[ev,above,sloped,text=cGain] {every hard clause satisfied} (d);
+    \draw[->,cCost,thick] (s) -- node[ev,below,sloped,text=cCost] {a hard rule is broken} (f);
+    \node[font=\scriptsize\itshape,text=gray,anchor=west] at ($(d.east)+(0.4,-0.9)$) {a preference never decides the end};
+  \end{tikzpicture}}
+  \tell{12}{0:20}{
+    \item The joined automaton does not say where an episode ends or what a step pays. We set both ourselves.
+    \item Ends: done when every hard clause is satisfied; failed when a hard rule is broken.
+    \item Optional: a preference never decides the end.}
+\end{frame}
+
+\begin{frame}{Step 3 (2/2): the rewards, one order to keep}
+  \slideinfo{13}{1:20}{8:45}
+  \begin{columns}[c]
+    \column{0.17\textwidth}\centering
+    \tagNew{%
+    \begin{tikzpicture}[rung/.style={draw,rounded corners=2pt,minimum width=2.6cm,minimum height=0.8cm,font=\small}]
+      \node[rung,fill=green!35] (r0) at (0,0) {finished};
+      \node[rung,fill=green!18] (r1) at (0,-1.25) {started};
+      \node[rung,fill=gray!20] (r2) at (0,-2.5) {not started};
+      \node[rung,fill=red!14] (r3) at (0,-3.75) {soft break};
+      \node[rung,fill=red!32] (r4) at (0,-5.0) {hard break};
+      \node[font=\small] at (0,-0.625) {$>$};
+      \node[font=\small] at (0,-1.875) {$>$};
+      \node[font=\small] at (0,-3.125) {$\geq$};
+      \node[font=\small] at (0,-4.375) {$>$};
+    \end{tikzpicture}}
+    \column{0.50\textwidth}\centering
+    \includegraphics[width=6.8cm]{figures/rm-sequence.pdf}\hspace{1mm}{\tiny\color{gray} sequence}\\[3mm]
+    \includegraphics[width=4.4cm]{figures/rm-careful-key.pdf}\hspace{1mm}{\tiny\color{gray} careful key}
+    \column{0.33\textwidth}\centering
+    \animph{4.5cm}{2.7cm}{a pointer walks the sequence RM: the good path flashes green at each reward (+1, +1, +11); the bad path flashes red at the break ($-$10)}\\[3mm]
+    \includegraphics[width=4.5cm]{figures/rm-simplification.pdf}\\[0pt]
+    {\tiny\color{gray} last, states that behave the same are merged}
+  \end{columns}
+  \tellx{13}{1:20}{
+    \item The agent prefers the path that pays more, so the paths that follow the task must pay more.
+    \item One order over five ways an episode can end: finished, started, not started, soft break, hard break.
+    \item How it is kept, in plain words: a step that gets closer pays; a step back or a broken rule costs; a hard break costs much more than a soft break; finishing pays the most.
+    \item Progress is paid as a difference, so any loop adds up to zero: no reward to farm.
+    \item Step 3 ends with one last simplification: states that behave the same are merged (one phrase).
+    \item Optional, one line: a task with only rules pays the same way, an event that asks for an answer costs and the answer pays it back.}
+    {\mockup{the animation is the main one of the talk, about 15 s. The sequence RM is the drawing of thesis Listing 3.1; the careful-key RM is Figure 3.8 (a); the small figure is the RM simplification, Figure 3.9. No formula on this slide.}}
+\end{frame}
+
+\begin{frame}{Step 4: the Critic, and the language models}
+  \slideinfo{14}{0:45}{9:30}
+  \centering
+  \tagSimplify{\includegraphics[width=11cm]{figures/critic.pdf}}\\[1mm]
+  {\scriptsize\itshape\color{gray} simplified: task, clauses and RM go in; accepted, or comments back to Step 1}\\[3mm]
+  \placeholder{13.8cm}{1.3cm}{NEW}{each compiler clue as a small example card: each clause in plain words, redundant hard clauses, events needed to finish}\\[4mm]
+  \tagNew{{\small default pair of language models: \texttt{deepseek-v4.1-flash} as Generator and \texttt{glm-5.3-flash} as Critic}}
+  \tellx{14}{0:45}{
+    \item Because one language model alone is not reliable, a second, different one checks the clauses against the task. It never edits the RM.
+    \item Checking the clauses is enough, because the RM is built from them with no freedom.
+    \item The compiler hands it exact facts, shown on the slide as small examples and not listed aloud.
+    \item Rejected: comments go back and the Generator tries again. This review replaces the human one.
+    \item So a wrong RM can only come from a wrong reading that both models miss.
+    \item The language models: we iterated on the prompts, tried several models and several amounts of thinking, and kept two small, cheap ones by default. FARM is not tied to one model (the numbers are in the backup slides).}
+    {\mockup{the Critic figure is thesis Figure 3.10, to simplify; the clue cards are a still picture, one small card per clue. The two model names are those of thesis Step 4.}}
+\end{frame}
+
+% ======================================================================= Experiments
+\section{Experiments}
+
+\begin{frame}{How we tested}
+  \slideinfo{15}{0:45}{10:15}
+  \centering
+  \tagNew{%
+  \begin{tikzpicture}[m/.style={draw,rounded corners=3pt,minimum width=4.3cm,minimum height=1.2cm,align=center}]
+    \node[m,fill=cFarm!25,draw=cFarm] at (0,0) {\bfseries FARM};
+    \node[m,fill=cArm!25,draw=cArm] (arm) at (4.9,0) {\bfseries ARM-FM};
+    \node[m,fill=cNoRm!20,draw=cNoRm] at (9.8,0) {\bfseries no RM};
+    \node[below=1.5mm of arm,text width=4.7cm,align=center,font=\scriptsize] {also a language model; rebuilt, no official code; checked on the tasks of its paper};
+  \end{tikzpicture}}\\[2mm]
+  {\tiny\color{gray} same language models, learner and training for all, only the RM changes \,\textperiodcentered\, 126 tasks: ARM-FM's own and new ones with rules and events \,\textperiodcentered\, a program judges the trained agents}\\[4mm]
+  \begin{columns}[b]
+    \column{0.25\textwidth}\centering
+    \placeholder{3.2cm}{3.2cm}{NEW}{DoorKey frame}\\[1mm]{\scriptsize\env{DoorKey}}
+    \column{0.25\textwidth}\centering
+    \placeholder{3.2cm}{3.2cm}{NEW}{service room frame}\\[1mm]{\scriptsize\env{service room}}
+    \column{0.25\textwidth}\centering
+    \includegraphics[width=3.2cm]{figures/env-lanes.png}\\[1mm]{\scriptsize\env{zombie lanes}}
+    \column{0.25\textwidth}\centering
+    \includegraphics[width=3.2cm]{figures/env-shop.png}\\[1mm]{\scriptsize\env{shop}}
+  \end{columns}
+  \tell{15}{0:45}{
+    \item First the baseline. ARM-FM (ICLR 2026) is another approach where a language model writes the RM, which is why we compare with it. It writes the RM as free text, with no formal guarantee.
+    \item Its code is not public, so we rebuilt it and checked the rebuild on the tasks of its own paper: accurate enough (it learns all six MiniGrid and BabyAI tasks, as its paper reports).
+    \item Two questions: does FARM build right RMs with no human, and do agents learn with them?
+    \item Three methods: FARM, ARM-FM and training with no RM.
+    \item Optional details: same language models, same learner and same training for all, only the RM changes; 126 tasks, ARM-FM's own and new ones with rules and events; a program judges the trained agents, never a language model.
+    \item Optional: in its paper a person corrected the RM in 3 of 7 settings.}
+\end{frame}
+
+\begin{frame}{Qualitative: does FARM build the RMs?}
+  \slideinfo{16}{0:40}{10:55}
+  \centering
+  \includegraphics[width=10.3cm]{figures/res-built.pdf}\\[4mm]
+  \tagNew{%
+  \pair{RMs built}{265}{of 266}{152}{of 266}\hfill
+  \pair{rewarding loops}{0}{of 265}{24}{of 152}\hfill
+  \pair{same RM for every wording}{47}{of 52}{3}{of 29}}
+  \tell{16}{0:40}{
+    \item 266 RMs asked, each task and its rewordings: FARM builds 265, all right, none edited by hand. ARM-FM builds 152.
+    \item ARM-FM fails mostly on tasks with no goal.
+    \item Rewarding loops: 24 of ARM-FM's 152, none of FARM's.
+    \item Same RM whatever the wording: on 47 of 52 tasks for FARM, 3 of 29 for ARM-FM.}
+\end{frame}
+
+\begin{frame}{Empirical: do agents learn with them?}
+  \slideinfo{17}{0:40}{11:35}
+  \centering
+  \includegraphics[height=6.3cm]{figures/res-learned.pdf}
+  \tell{17}{0:40}{
+    \item 60 tasks trained: FARM learns 43, ARM-FM 29, no RM 23.
+    \item Step-by-step tasks, the kind ARM-FM was made for: FARM learns all 11.
+    \item Tasks with rules and no goal: most of FARM's lead, since ARM-FM could not build most of those RMs.
+    \item Tasks with a goal: ARM-FM learns a few more (the reason comes on slide 20).
+    \item So an RM helps, and it is not the whole story.}
+\end{frame}
+
+\begin{frame}{The task must be doable: the falling box}
+  \slideinfo{18}{0:30}{12:05}
+  \begin{columns}[c]
+    \column{0.45\textwidth}\centering
+    {\small\bfseries falling box}\\[2mm]
+    \tagNew{\scalebox{1.3}{\gtab{\begin{tabular}{@{}r||G|G|G||G|G|G@{}}
+      & \multicolumn{3}{c||}{\scriptsize hard rule} & \multicolumn{3}{c}{\scriptsize soft rule}\\
+      setup & \hd{FARM} & \hd{ARM-FM} & \hd{no RM} & \hd{FARM} & \hd{ARM-FM} & \hd{no RM}\\ \hline
+      100\% & \gok & \gok & \gok & \gok & \gok & \gok\\ \hline
+      75\% & \gok & \gok & \gok & \gok & \gok & \gok\\ \hline
+      50\% & \gno & \gok & \gok & \gok & \gok & \gok\\ \hline
+      25\% & \gno & \gno & \gok & \gok & \gok & \gok
+    \end{tabular}}}}
+    \column{0.53\textwidth}\centering
+    {\scriptsize\color{gray} the share of falls that can be picked up on the next move}\\[2mm]
+    \videoph{1.6cm}{2.4cm}{\normalsize\bfseries 100\%}\hspace{2mm}\videoph{1.6cm}{2.4cm}{\normalsize\bfseries 75\%}\hspace{2mm}\videoph{1.6cm}{2.4cm}{\normalsize\bfseries 50\%}\hspace{2mm}\videoph{1.6cm}{2.4cm}{\normalsize\bfseries 25\%}\\[3mm]
+    {\scriptsize\itshape or one video: the agent puts the box down and leaves without it}
+  \end{columns}
+  \tellx{18}{0:30}{
+    \item The rule \emph{pick it up on your very next move} cannot always be met.
+    \item As a hard rule that often cannot be met, agents with an RM learn to avoid carrying the box. As a preference, every method learns in every setup.
+    \item So FARM assumes that the task can be done, and a rule the environment can make impossible is better stated as a preference.}
+    {\mockup{green learned, red not learned (grid read from thesis Table 6.8). The four videos are placeholders, to record, one per setup (100\%, 75\%, 50\% and 25\% of the falls can be picked up on the next move); the other option is one video of an agent that puts the box down and leaves without it. The falling box has no still yet; the videos stored in \texttt{docs/paper/s3-event-room/gifs/} are not per setup.}}
+\end{frame}
+
+\begin{frame}{Hard rule first: the zombie lanes}
+  \slideinfo{19}{0:40}{12:45}
+  \begin{columns}[c]
+    \column{0.45\textwidth}\centering
+    \tagVideo{\includegraphics[height=5.8cm]{figures/env-lanes.png}}
+    \column{0.55\textwidth}\centering
+    \tagNew{%
+    \begin{tabular}{@{}c@{\hspace{10mm}}c@{}}
+      \multicolumn{2}{c}{\scriptsize a zombie gets through the top lane}\\[1mm]
+      {\fontsize{34}{36}\selectfont\bfseries\textcolor{cFarm}{3.6\%}} & {\fontsize{34}{36}\selectfont\bfseries\textcolor{cNoRm}{8.8\%}}\\[1mm]
+      \textcolor{cFarm}{FARM} & \textcolor{cNoRm}{no RM}
+    \end{tabular}}
+  \end{columns}
+  \tellx{19}{0:40}{
+    \item The environment: zombies walk along three lanes. Hard rule: none gets through the top lane. Preference: none through the others.
+    \item FARM's agents defend the top lane (a zombie gets through in 3.6\% of episodes, against 8.8\% with no RM).
+    \item They put the hard rule first and all but ignore the preference: the order we designed, but not both rules at once.
+    \item With no RM the agent chases every kill, because the environment pays per kill, which an RM is not meant to state.}
+    {\mockup{the image is a still of the environment; video later of a trained agent, from \texttt{readme/images/lanes.gif} as a start.}}
+\end{frame}
+
+\begin{frame}{A right RM is not enough}
+  \slideinfo{20}{0:45}{13:30}
+  \centering
+  {\large\bfseries a right RM for all 60 tasks, 17 still not learned}\\[3mm]
+  \begin{columns}[c]
+    \column{0.23\textwidth}\centering
+    \tagVideo{\includegraphics[width=3.3cm]{figures/env-shop.png}}
+    \column{0.45\textwidth}\centering
+    {\scriptsize\bfseries shop, five levels in three shops}\\[1mm]
+    \tagNew{\scalebox{1.12}{\gtab{\begin{tabular}{@{}r||G|G||G|G||G|G@{}}
+      & \multicolumn{2}{c||}{3$\times$3} & \multicolumn{2}{c||}{5$\times$5} & \multicolumn{2}{c}{7$\times$7}\\
+      & \hd{FARM} & \hd{no RM} & \hd{FARM} & \hd{no RM} & \hd{FARM} & \hd{no RM}\\ \hline
+      1 deliver & \gok & \gok & \gok & \gok & \gok & \gok\\ \hline
+      2 + order & \gok & \gok & \gok & \gok & \gok & \gok\\ \hline
+      3 + cook & \gok & \gok & \gok & \gok & \gno & \gno\\ \hline
+      4 + siren & \gno & \gno & \gno & \gno & \gno & \gno\\ \hline
+      5 + falling food & \gno & \gno & \gno & \gno & \gno & \gno
+    \end{tabular}}}}
+    \column{0.32\textwidth}\centering
+    \tagNew{\mcard{reward on the way}{FARM pays only the steps the task names}}\\[3mm]
+    \tagNew{\mcard{training time}{4.5M instead of 1.5M steps, one more task learned}}\\[3mm]
+    \tagNew{\mcard{size}{\env{KeyCorridor} learned with rooms of size 3 and 4, not 5 or 6}}
+  \end{columns}
+  \tellx{20}{0:45}{
+    \item FARM builds a right RM for every one of the 60 tasks, and its agents still do not learn 17.
+    \item Reward on the way: FARM pays only the steps the task names. The 7 tasks that only ARM-FM learns sit on one level where the task names one or two of the steps before the box.
+    \item Training time: with three times the steps (4.5M instead of 1.5M), one more task is learned.
+    \item Size of the environment: KeyCorridor is learned with rooms of size 3 and 4, not 5 or 6.
+    \item The shop shows the same: with a right RM or with none, agents learn the same 8 of 15 cases, and nobody learns the full shop. A curriculum takes them further, not to the end.
+    \item Message: the RM states the task; it does not make a hard environment easy.}
+    {\mockup{green learned, red not learned (grid read from thesis Table 6.10). The shop image is a still; video later (optional) from \texttt{readme/images/shop.gif}.}}
+\end{frame}
+
+% ======================================================================= Conclusion
+\section{Conclusion}
+
+\begin{frame}{Conclusions}
+  \slideinfo{21}{1:00}{14:30}
+  \begin{columns}[T]
+    \column{0.52\textwidth}
+    {\bfseries\textcolor{cGain}{Achieved}}\\[2mm]
+    \begin{itemize}\setlength{\itemsep}{3mm}
+      \item RMs from plain language, no human expert, with guarantees
+      \item rules and preferences in one task
+      \item the same RM however the task is worded
+      \item more RMs built and more tasks learned than ARM-FM and than no RM
+      \item not tied to one language model
+    \end{itemize}
+    \column{0.46\textwidth}
+    {\bfseries\textcolor{cCost}{Open}}\\[2mm]
+    \begin{itemize}\setlength{\itemsep}{3mm}
+      \item language is ambiguous; a model still reads it
+      \item the RM pays only what the task names
+      \item RMs grow with the number of clauses
+      \item a right RM is not always enough to learn
+    \end{itemize}
+  \end{columns}
+  \tell{21}{1:00}{
+    \item Achieved: RMs from plain language with no human expert and with guarantees (nothing beyond the task, no rewarding loop); rules and preferences in one task; the same RM however the task is worded; more RMs built and more tasks learned than ARM-FM and than no RM; not tied to one language model.
+    \item Open: language is ambiguous and reading it is still left to a model; the RM pays only what the task names; RMs grow with the number of clauses; a right RM is not always enough to learn.}
+\end{frame}
+
+\begin{frame}{Future work}
+  \slideinfo{22}{0:25}{14:55}
+  \begin{columns}[c]
+    \column{0.6\textwidth}
+    \begin{itemize}\setlength{\itemsep}{4mm}\large
+      \item smaller RMs
+        \begin{itemize}\normalsize\color{gray}
+          \item optional: a model that writes the formulas itself
+        \end{itemize}
+      \item a way for the model to refuse a task
+      \item counting
+    \end{itemize}
+    \column{0.4\textwidth}\centering
+    \placeholder{5cm}{3.2cm}{NEW}{optional: the same task in 8 states and in 4}
+  \end{columns}
+  \tell{22}{0:25}{
+    \item Smaller RMs. Optional: one way is a model that writes the formulas itself (the same task in 4 states where today it takes 8).
+    \item A way for the model to refuse a task.
+    \item Counting.}
+\end{frame}
+
+\begin{frame}{Close}
+  \slideinfo{23}{0:05}{15:00}
+  \centering
+  \vspace{14mm}
+  {\Huge Thank you}\\[8mm]
+  {\large\texttt{https://github.com/MiquelGomezCorral/FARM}}
+  \tell{23}{0:05}{
+    \item Thanks, and the repository.}
+\end{frame}
+
+\begin{frame}{Questions}
+  \gdef\footinfo{24\,/\,24 \,\textperiodcentered\, shown after the 15:00}
+  \centering
+  \tagNew{%
+  \begin{minipage}{13.6cm}\raggedright
+    \begin{minipage}[t]{4.3cm}
+      {\bfseries\textcolor{cFarm}{FARM, four steps}}\par\vspace{-1mm}
+      \begin{enumerate}\setlength{\itemsep}{1mm}\setlength{\topsep}{0pt}
+        \item clauses and templates
+        \item one automaton
+        \item RM and rewards
+        \item the Critic
+      \end{enumerate}
+      \vspace{3mm}
+      {\bfseries\textcolor{cFarm}{Goals and rules}}\par\vspace{-1mm}
+      \begin{itemize}\setlength{\itemsep}{1mm}\setlength{\topsep}{0pt}
+        \item hard and soft
+      \end{itemize}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{4.6cm}
+      {\bfseries\textcolor{cFarm}{Results}}\par\vspace{-1mm}
+      \begin{itemize}\setlength{\itemsep}{1mm}\setlength{\topsep}{0pt}
+        \item 265 of 266 RMs built
+        \item 43, 29 and 23 of 60 tasks learned (FARM, ARM-FM, no RM)
+        \item same RM for every wording on 47 of 52 tasks
+      \end{itemize}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{4.1cm}
+      {\bfseries\textcolor{cFarm}{Still open}}\par\vspace{-1mm}
+      \begin{itemize}\setlength{\itemsep}{1mm}\setlength{\topsep}{0pt}
+        \item the falling box
+        \item the zombie lanes
+        \item a right RM is not enough
+      \end{itemize}
+      \vspace{3mm}
+      {\bfseries\textcolor{cFarm}{Future work}}\par\vspace{-1mm}
+      \begin{itemize}\setlength{\itemsep}{1mm}\setlength{\topsep}{0pt}
+        \item smaller RMs
+        \item a way to refuse a task
+        \item counting
+      \end{itemize}
+    \end{minipage}
+  \end{minipage}}
+  \tell{24}{after 15:00}{
+    \item Nothing to tell: it stays on screen while the tribunal asks.}
+\end{frame}
+
+% ======================================================================= Backup
+% The eleven items of the plan's backup list, in order, one frame each. Placeholders name the thesis or repository source.
+\appendix
+\section{Backup}
+\gdef\footinfo{backup}
+
+% 1
+\begin{frame}[t]{The eight templates}
+  \renewcommand{\arraystretch}{1.15}
+  \centering\footnotesize
+  \begin{tabular}{@{}lllc@{}}
+    \toprule
+    \textbf{Template} & \textbf{$\text{LTL}_f$} & \textbf{Reads as} & \textbf{Kind}\\ \midrule
+    \tmpl{Existence}$(a)$ & $\mathrm{F}\,a$ & $a$ happens at some point & goal\\
+    \tmpl{ExistenceTwo}$(a)$ & $\mathrm{F}\,(a \land \mathrm{X}\,\mathrm{F}\,a)$ & $a$ happens at least twice & goal\\
+    \tmpl{Absence}$(a)$ & $\neg\,\mathrm{F}\,a$ & $a$ never happens & rule\\
+    \tmpl{RespondedExistence}$(a,b)$ & $\mathrm{F}\,a \rightarrow \mathrm{F}\,b$ & if $a$ ever happens, $b$ happens too & rule\\
+    \tmpl{Response}$(a,b)$ & $\mathrm{G}\,(a \rightarrow \mathrm{F}\,b)$ & every $a$ is answered by $b$ at the same step or later & rule\\
+    \tmpl{Precedence}$(a,b)$ & $(\neg b\ \mathrm{U}\ a) \lor \mathrm{G}\,\neg b$ & $b$ cannot happen before $a$ & rule\\
+    \tmpl{ChainResponse}$(a,b)$ & $\mathrm{G}\,(a \rightarrow \mathrm{X}\,b)$ & every $a$ is followed by $b$ at the next step & rule\\
+    \tmpl{NotCoExistence}$(a,b)$ & $\mathrm{F}\,a \rightarrow \neg\,\mathrm{F}\,b$ & if $a$ ever happens, $b$ never does & rule\\ \bottomrule
+  \end{tabular}\\[4mm]
+  \placeholder{13.4cm}{1.3cm}{NEW}{the automaton of each template, one block per template: thesis appendix ``IBM template examples''}
+  \src{Thesis Tables 3.1 and 3.3.}
+  \note{Backup. Thesis Tables 3.1 (templates and formulas) and 3.3 (goal or rule), merged into one table. The automaton of each template is a placeholder: thesis appendix ``IBM template examples'' has one block per template.}
+\end{frame}
+
+% 2
+\begin{frame}[t]{How to read a formula}
+  \centering
+  \vspace{6mm}
+  \placeholder{13.4cm}{4.6cm}{NEW}{the four operators F, G, X and U in plain words, one example each: thesis Section 3.2, Templates (the list after Table 3.1)}
+  \src{Thesis Section 3.2.}
+  \note{Backup. Placeholder: the four operators of $\text{LTL}_f$ with one example each; thesis Section 3.2 (Step 1, Templates) explains them in a list after Table 3.1.}
+\end{frame}
+
+% 3
+\begin{frame}[t]{The running examples in full}
+  \centering
+  \vspace{6mm}
+  \placeholder{13.4cm}{4.6cm}{NEW}{sequence, dropped key and careful key: clauses, automata and RM of each, as in the thesis appendix ``Running examples''}
+  \src{Thesis appendix ``Running examples''.}
+  \note{Backup. Placeholder: the three running examples (sequence, dropped key, careful key) in full, from the thesis appendix ``Running examples''.}
+\end{frame}
+
+% 4
+\begin{frame}[t]{More tasks, their clauses, and FARM against ARM-FM}
+  \begin{columns}[c]
+    \column{0.50\textwidth}\centering
+    \includegraphics[height=6.3cm]{figures/res-ex-machines.pdf}
+    \column{0.50\textwidth}
+    \renewcommand{\arraystretch}{1.3}\footnotesize
+    \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{4.4cm}@{}}
+      \multicolumn{2}{@{}l}{\bfseries\normalsize Clauses chosen by FARM}\\[1mm]
+      \env{DoorKey} & \tmpl{Precedence}(\texttt{has\_key}, \texttt{door\_open})\newline
+        \tmpl{Precedence}(\texttt{door\_open}, \texttt{at\_goal})\newline \tmpl{Existence}(\texttt{at\_goal})\\[1mm]
+      Blocked box & \tmpl{Existence}(\texttt{target\_picked\_up})\newline soft \tmpl{Absence}(\texttt{key\_lost})\\[1mm]
+      Siren & \tmpl{Existence}(\texttt{at\_exit})\newline \tmpl{Response}(\texttt{siren\_ringing}, \texttt{switch\_toggled})
+    \end{tabular}\\[4mm]
+    \placeholder{6.6cm}{1.7cm}{NEW}{more tasks and their clauses, with their RMs: a shop task and a zombie-lanes task (task files in \texttt{experiments/benchmark/shop/} and \texttt{experiments/benchmark/forcing/})}
+  \end{columns}
+  \src{Thesis Figure 6.2 and Table 6.3.}
+  \note{Backup. Thesis Figure 6.2 (drawings of the three example RMs, FARM against ARM-FM) and Table 6.3 (the clauses FARM chose for them). More tasks with their clauses and RMs (a shop task, a zombie-lanes task) are a placeholder: task texts in the thesis appendix ``The tasks named in the thesis'', task files in \texttt{experiments/benchmark/shop/} and \texttt{experiments/benchmark/forcing/}.}
+\end{frame}
+
+% 5
+\begin{frame}[t]{A real environment description}
+  \centering
+  \begin{tikzpicture}
+    \node[draw=gray,fill=gray!6,text width=13.2cm,inner sep=5pt,font=\fontsize{7}{8.4}\selectfont\ttfamily,align=left]{%
+      \# MiniGrid DoorKey\\[3pt]
+      \#\# Environment\\[3pt]
+      The agent starts on one side of a wall. A locked yellow door separates it from the green goal, and a matching yellow key is accessible on the starting side. The agent has seven actions: turn left, turn right, move forward, pick up, drop, toggle, and done. Done does nothing. The layout and initial pose change between resets.\\[3pt]
+      Layout: a square grid of N x N cells with an outer wall; N is 5, 6, 8 or 16 depending on the variant. A wall spans the full height at a random column and has one gap, the locked yellow door, at a random row. The agent starts left of the wall, the yellow key lies on the left side, and the goal sits in the bottom-right inner corner. Nothing else is in the grid. The mission text is always "use the key to open the door and then get to the goal".\\[3pt]
+      \#\# Objective and episode boundary\\[3pt]
+      The task is complete when the agent reaches the goal after using the key to unlock and open the door. The environment ends the episode on reaching the goal and cuts it at the step limit. Its success reward is 1 minus 0.9 times the fraction of the step limit used.\\[3pt]
+      The step limit is 10 times N squared (640 for N = 8). The step that moves the agent onto the goal ends the episode, so no step follows `at\_goal`.};
+  \end{tikzpicture}\\[2mm]
+  {\scriptsize\itshape\color{gray} the first lines of the file; the list of events, their conditions and the constraints follow in the file}
+  \src{\texttt{experiments/dev/arm-fm/minigrid-doorkey/environment.md}; thesis appendix ``An environment description''.}
+  \note{Backup. The first 13 lines of the real DoorKey environment description, \texttt{experiments/\allowbreak dev/\allowbreak arm-fm/\allowbreak minigrid-doorkey/\allowbreak environment.md}. The thesis appendix ``An environment description'' lists its eight parts and reproduces the whole file.}
+\end{frame}
+
+% 6
+\begin{frame}[t]{The price of a hard break}
+  \begin{columns}[T]
+    \column{0.62\textwidth}
+    \small
+    Without a soft clause in the task, a flat price is enough: an edge into the well pays \textcolor{cCost}{$-10$}.
+    With a soft clause, a hard break must cost more than breaking soft rules at every step until the episode ends. The edge into the well then pays
+    \[ -\Big(\max\!\Big(10,\; N c\,\frac{1-\gamma^{T}}{1-\gamma}\Big) + 1\Big) \]
+    {\footnotesize $c$ is the price of a soft break (1), $N$ the number of soft rules that can break in one step (a setting, 1 by default), $\gamma$ the discount (0.99) and $T$ the step limit of the environment.}\\[3mm]
+    {\bfseries Example.} With these values the price starts at \textcolor{cCost}{$-11$} and grows with the step limit, to about \textcolor{cCost}{$-96$} for 300 steps.
+    An agent that breaks a hard rule after three events of progress pays the price plus three units. In the sequence RM, every edge from u0 into the well (u2) pays only the price, \textcolor{cCost}{$-10$}, while the edge from u1 pays \textcolor{cCost}{$-11$}: it takes back the \textcolor{cGain}{$+1$} paid from u0 to u1.
+    \column{0.36\textwidth}\centering
+    \includegraphics[width=5.1cm]{figures/rm-sequence.pdf}\\[1mm]
+    {\tiny\color{gray} the sequence RM; the well is u2}
+  \end{columns}
+  \src{Thesis Section 3.4 (reward assignment, the price of a hard break and progress take-back).}
+  \note{Backup. Formula and worked example copied from thesis Section 3.4, ``The price of a hard break'' and ``Progress take-back''; the drawing is the sequence RM of thesis Listing 3.1.}
+\end{frame}
+
+% 7
+\begin{frame}[t]{All the rewards, and tasks with only rules}
+  \begin{columns}[T]
+    \column{0.55\textwidth}
+    \renewcommand{\arraystretch}{1.3}\footnotesize
+    \begin{tabular}{@{}p{4.1cm}p{3.5cm}@{}}
+      \toprule
+      \textbf{What happens} & \textbf{What it pays}\\ \midrule
+      A step brings the task or a rule closer to done & \textcolor{cGain}{$+1$} per event closer\\
+      A new thing to do appears, or an event is owed again & \textcolor{cCost}{$-1$} per owed event added\\
+      The episode reaches the final state & \textcolor{cGain}{$+10$}\\
+      A soft rule is broken & \textcolor{cCost}{$-1$}\\
+      The episode finishes with a soft clause still pending & \textcolor{cCost}{$-5$} per pending soft clause\\
+      A hard rule is broken, no soft clause & \textcolor{cCost}{$-10$}\\
+      A hard rule is broken, with soft clause & about \textcolor{cCost}{$-96$} with a step limit of 300 steps\\
+      A hard rule is broken, apply take back & earlier + \textcolor{cCost}{$-1$} more for each event ahead\\ \bottomrule
+    \end{tabular}
+    \column{0.43\textwidth}\centering
+    \includegraphics[width=5cm]{figures/rm-rule-only.pdf}\\[0pt]
+    {\tiny\color{gray} siren: an event that asks for an answer costs, the answer pays it back}\\[4mm]
+    \includegraphics[width=6.2cm]{figures/rm-serve-path.pdf}\\[0pt]
+    {\tiny\color{gray} client path: four of the 17 states of the RM}
+  \end{columns}
+  \src{Thesis Table 3.4 and Figure 3.8 (b) and (c).}
+  \note{Backup. Thesis Table 3.4 (all the rewards) and Figure 3.8 (b) the RM of the siren task and (c) one client's path through the RM of the serve task.}
+\end{frame}
+
+% 8
+\begin{frame}[t]{The Generator prompt, version by version}
+  \centering
+  \vspace{2mm}
+  \tagNew{\includegraphics[width=12.2cm]{figures/gen-prompt.pdf}}\\[3mm]
+  {\small Twelve versions, 2,430 runs on the tuning set. A move of less than about 10 points is noise.}
+  \src{Not in the thesis; data in \texttt{docs/paper/generator-prompt-loop/}.}
+  \note{Backup. These are the rounds of iteration on the Generator prompt. The intended form: one goal for the last step plus one order rule per pair, instead of one goal per step. From the first version to the last, 52\% to 81\%, with dips on the way.}
+\end{frame}
+
+% 9
+\begin{frame}[t]{The Critic: its clues and what they add}
+  \footnotesize
+  \begin{columns}[T]
+    \column{0.34\textwidth}
+    \tagText{\begin{minipage}{4.6cm}
+    {\bfseries\normalsize Clues for the Critic}\\[1mm]
+    \begin{itemize}\setlength{\itemsep}{1pt}
+      \item each clause in plain words
+      \item redundant hard clauses
+      \item events needed to finish
+    \end{itemize}
+    {\bfseries\normalsize Warnings}\\[1mm]
+    \begin{itemize}\setlength{\itemsep}{1pt}
+      \item no hard goal
+      \item soft clause with no effect
+    \end{itemize}
+    \end{minipage}}
+    \column{0.26\textwidth}\centering
+    {\bfseries\normalsize Known mistakes flagged}\\[1mm]
+    {\scriptsize 41 known mistakes, first call}\\[3mm]
+    {\fontsize{26}{28}\selectfont\bfseries\textcolor{cNoRm}{30\%}}\\{\scriptsize without the clues (12 of 41)}\\[1mm]
+    {\large$\downarrow$}\\[1mm]
+    {\fontsize{26}{28}\selectfont\bfseries\textcolor{cFarm}{56\%}}\\{\scriptsize with the clues (23 of 41)}
+    \column{0.38\textwidth}
+    {\bfseries\normalsize A repair}\\[1mm]
+    \emph{Try to move the ball off the door before taking the key. Pick up the box in the other room.}\\[2mm]
+    First answer: hard \tmpl{Existence}(\texttt{target\_picked\_up}), soft \tmpl{Precedence}(\texttt{blocker\_moved}, \texttt{has\_door\_key}).\\[2mm]
+    Critic: the task also asks for the move itself; add soft \tmpl{Existence}(\texttt{blocker\_moved}).\\[2mm]
+    Accepted: the three clauses.
+  \end{columns}
+  \src{Thesis Section 3.5 (the Critic).}
+  \note{Backup. Thesis Section 3.5: the compiler clues and warnings, the measurement on 41 known mistakes (30\% against 56\%) and the stored repair example.}
+\end{frame}
+
+% 10
+\begin{frame}[t]{Language models and thinking}
+  \centering
+  \includegraphics[width=7.0cm]{figures/res-thinking.pdf}\hfill
+  \includegraphics[width=7.0cm]{figures/res-open-models.pdf}\\[3mm]
+  \placeholder{13.5cm}{1.0cm}{NEW}{Table 6.5 of the thesis: right RMs and time of every model (to typeset if needed)}
+  \src{Thesis Figures 6.3 and 6.4, Table 6.5.}
+  \note{Backup. Thesis Figures 6.3 (models called through a provider) and 6.4 (open-weight models); Table 6.5 is too wide to copy over cleanly and is a placeholder here.}
+\end{frame}
+
+% 11
+\begin{frame}[t]{ARM-FM in detail}
+  \scriptsize
+  \begin{columns}[T]
+    \column{0.36\textwidth}
+    {\bfseries\footnotesize Why its RMs were not built}\\[1mm]
+    \renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{3pt}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.7cm}rr@{}}
+      \toprule
+      \textbf{First problem found by the automatic test} & \textbf{not built} & \textbf{on the 60}\\ \midrule
+      Start state final & 57 & 18\\
+      Soft break costs nothing & 27 & 6\\
+      Hard break reaches a final state & 20 & 3\\
+      Solving plan ends in no final state & 9 & 0\\
+      Events code crashes & 1 & 0\\ \midrule
+      All & 114 & 27\\ \bottomrule
+    \end{tabular}\\[3mm]
+    {\bfseries\footnotesize Head to head on the 60 tasks}\\[1mm]
+    \begin{tabular}{@{}lccc@{}}
+      \toprule
+       & \textbf{ARM-FM learns} & \textbf{does not} & \textbf{All}\\ \midrule
+      \textbf{FARM learns} & \cellcolor{green!25}22 & \cellcolor{cFarm!25}21 & 43\\
+      \textbf{FARM does not} & \cellcolor{cArm!25}7 & \cellcolor{red!20}10 & 17\\ \midrule
+      \textbf{All} & 29 & 31 & 60\\ \bottomrule
+    \end{tabular}
+    \column{0.61\textwidth}
+    {\bfseries\footnotesize The tasks of the ARM-FM paper}\\[1mm]
+    \renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{3pt}
+    \begin{tabular}{@{}l*{4}{>{\centering\arraybackslash}p{1.25cm}}@{}}
+      \toprule
+      \textbf{Task} & \textbf{ARM-FM paper} & \textbf{Rebuilt ARM-FM} & \textbf{FARM} & \textbf{no RM}\\ \midrule
+      \multicolumn{5}{@{}l}{\textbf{MiniGrid and BabyAI}}\\
+      \env{DoorKey} 5$\times$5, new layouts & $\approx$0.95 & 1.00 & 1.00 & 1.00\\
+      \env{DoorKey} 5$\times$5, fixed layout & $\approx$0.95 & 1.00 & 1.00 & 1.00\\
+      \env{DoorKey} 8$\times$8, fixed layout & $\approx$0.97 & 1.00 & 1.00 & 1.00\\
+      \env{DoorKey} 16$\times$16, new layouts & $\approx$0.03 & 0.89 & 0.95 & 0.00\\
+      \env{DoorKey} 16$\times$16, fixed layout & $\approx$0.65 & 0.75 & 0.75 & 0.00\\
+      \env{UnlockToUnlock} & $\approx$0.97 & 0.95 & 0.99 & 0.00\\ \midrule
+      \multicolumn{5}{@{}l}{\textbf{XLand-MiniGrid}}\\
+      First task, alone & $\approx$0.88 & 0.77 & 0.85 & 0.75\\
+      Mix of three tasks & $\approx$0.80 & 0.52--0.61 & 0.80--0.81 & 0.14--0.22\\
+      Mix of five tasks & $\approx$0.96 & 0.09--0.31 & 0.61--0.80 & 0.01--0.08\\
+      Second task, zero-shot & shown solved & 0.58 & 0.69 & 0.02\\ \midrule
+      Tasks learned, of 16 & -- & 6 & 11 & 3\\ \bottomrule
+    \end{tabular}
+  \end{columns}
+  \vspace{1mm}
+  {\tiny\color{gray} FARM learns 21 that ARM-FM does not (on 18 of them ARM-FM's RM was not built); ARM-FM learns 7 that FARM does not, all on the same level.
+  The paper's values are read by eye from its figures; the other columns are the mean judged success over three runs.}
+  \src{Thesis Tables 6.1, 6.7 and 6.6.}
+  \note{Backup. Thesis Table 6.1 (why 114 of ARM-FM's RMs were not built), Table 6.7 (head to head on the 60 tasks) and Table 6.6 (the tasks of the ARM-FM paper).}
+\end{frame}
+
+\end{document}

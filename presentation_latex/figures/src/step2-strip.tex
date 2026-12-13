@@ -1,0 +1,23 @@
+% Figures 3.4, 3.5 and 3.6 of the thesis as one strip (slide 10): the two automata of the careful key, the same two
+% marked, and the joined one. Each piece is one of the parts/ files, also built on its own (dfa-*.pdf, marked-*.pdf,
+% joined.pdf). name prefix keeps the state names S1, S2 of the pieces apart.
+\documentclass[11pt,english]{standalone}
+\input{figstyle}
+\begin{document}
+\begin{tikzpicture}[farm graph]
+% Column 1: one automaton per clause (Figure 3.4)
+\begin{scope}[name prefix=a-, shift={(0,2.3)}]\input{parts/dfa-ex2-c1}\end{scope}
+\begin{scope}[name prefix=b-, shift={(0,-1.5)}]\input{parts/dfa-ex3-c2}\end{scope}
+% Column 2: the same two with the label of each state, after the preparation (Figure 3.5)
+\begin{scope}[name prefix=c-, shift={(6.4,2.3)}]\input{parts/marked-existence}\end{scope}
+\begin{scope}[name prefix=d-, shift={(6.4,-1.5)}]\input{parts/marked-absence}\end{scope}
+% Column 3: the automaton that follows both clauses at once (Figure 3.6)
+\begin{scope}[name prefix=e-, shift={(13.0,0.4)}]\input{parts/product-ex3-folded}\end{scope}
+% Headers and arrows
+\node[farm title, font=\small\bfseries] at (2.0,4.6) {one automaton per clause};
+\node[farm title, font=\small\bfseries] at (8.2,4.6) {states marked};
+\node[farm title, font=\small\bfseries] at (17.0,4.6) {joined into one};
+\draw[farm flow, line width=1.2pt] (4.5,0.4) -- (5.3,0.4);
+\draw[farm flow, line width=1.2pt] (10.9,0.4) -- (11.7,0.4);
+\end{tikzpicture}
+\end{document}

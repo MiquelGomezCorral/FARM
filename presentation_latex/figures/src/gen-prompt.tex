@@ -1,0 +1,20 @@
+% Backup slide "The Generator prompt, version by version": share of ordered tasks written in the intended form, per prompt
+% version (v0 to v11). Not in the thesis; data in docs/paper/generator-prompt-loop/. Counts of the first and last point: 22 of 42, 68 of 84.
+\documentclass[11pt,english]{standalone}
+\input{figstyle}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[res axis, width=11.4cm, height=4.7cm,
+    xmin=-0.4, xmax=11.4, ymin=40, ymax=100,
+    xtick={0,1,...,11}, xticklabels={v0,v1,v2,v3,v4,v5,v6,v7,v8,v9,v10,v11},
+    ytick={40,60,80,100}, yticklabels={40,60,80,100},
+    ymajorgrids, grid style={black!12},
+    xlabel={Generator prompt version},
+    ylabel={ordered tasks in\\ the intended form (\%)}, ylabel style={align=center, font=\footnotesize}]
+\addplot[plotFarm, thick, mark=*, mark size=1.7pt] coordinates {
+  (0,52) (1,62) (2,64) (3,67) (4,88) (5,67) (6,76) (7,75) (8,77) (9,65) (10,65) (11,81)};
+\node[anchor=north west, font=\footnotesize, inner sep=2pt] at (axis cs:0,52) {22 of 42};
+\node[anchor=south east, font=\footnotesize, inner sep=2pt] at (axis cs:11,81) {68 of 84};
+\end{axis}
+\end{tikzpicture}
+\end{document}

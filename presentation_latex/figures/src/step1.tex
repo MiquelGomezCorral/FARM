@@ -1,0 +1,26 @@
+% Figure 3.2 of the thesis, Step 1 (slide 8).
+\documentclass[11pt,english]{standalone}
+\input{figstyle}
+\begin{document}
+\begin{tikzpicture}[farm, node distance=7mm,
+    field/.style={shape=farm slant, draw=orange!60!black, fill=orange!40, align=center, text width=1.9cm, minimum height=4mm, inner sep=1pt}]
+\node[farm text, text width=2.1cm, minimum height=7.5mm] (task) at (0,0.55) {Task};
+\node[farm text, text width=2.1cm, minimum height=7.5mm] (env) at (0,-0.55) {Environment description};
+\node[farm llm, farm step=1.1, text width=2cm] (gen) at (3.3,0) {Generator};
+% one clause: a stacked card titled Clause that holds its three fields
+\node[font=\scriptsize\bfseries] (cltitle) at (6.2,0.66) {Clause};
+\node[field] (f1) at (6.2,0.24) {Template};
+\node[field] (f2) at (6.2,-0.2) {Propositions};
+\node[field] (f3) at (6.2,-0.64) {Priority};
+\begin{scope}[on background layer]
+\node[farm items, shape=rectangle, text width=, fit=(cltitle) (f1) (f2) (f3), inner sep=3pt] (cl) {};
+\end{scope}
+\node[farm tool, farm step=1.2, text width=2cm, right=of cl] (ibm) {IBM templates mapping};
+\node[farm items, text width=1.8cm, right=of ibm] (ltl) {$\text{LTL}_f$ formula};
+\draw[farm flow] (task.east) -- (gen.west);
+\draw[farm flow] (env.east) -- (gen.west);
+\draw[farm flow] (gen.east) -- (gen.east -| cl.west);
+\draw[farm flow] (cl) -- (ibm);
+\draw[farm flow] (ibm) -- (ltl);
+\end{tikzpicture}
+\end{document}

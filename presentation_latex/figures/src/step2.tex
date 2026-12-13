@@ -1,0 +1,35 @@
+% Figure 3.3 of the thesis, Step 2 (backup).
+\documentclass[11pt,english]{standalone}
+\input{figstyle}
+\begin{document}
+\begin{tikzpicture}[farm]
+% Three columns, one for each part of the step. Every column reads from top to bottom.
+\node[farm items, text width=2.2cm]               (ltl)  at (0,0)        {$\text{LTL}_f$ formulas};
+\node[farm tool, farm step=2.1, text width=2.8cm] (mona) at (0,-1.35)    {Formula translation\\(MONA)};
+\node[farm items, text width=2.2cm]               (dfa)  at (0,-2.7)     {DFAs};
+\node[farm tool, text width=2.8cm]                (lab)  at (5.0,0)      {Progress marking};
+\node[farm tool, text width=2.8cm]                (prep) at (5.0,-1.35)  {Edge insertion};
+\node[farm tool, text width=2.8cm]                (simp) at (5.0,-2.7)   {DFA simplification};
+\node[farm items, text width=2.2cm]               (out)  at (5.0,-4.05)  {Marked DFAs};
+\node[farm tool, farm step=2.3, text width=2.8cm] (flat) at (10.0,0)     {Intersection of DFAs\\(FL-AT)};
+\node[farm rm, text width=2.2cm]                  (pm)   at (10.0,-1.35) {Intersection\\automaton};
+\draw[farm flow] (ltl) -- (mona);
+\draw[farm flow] (mona) -- (dfa);
+\draw[farm flow] (lab) -- (prep);
+\draw[farm flow] (prep) -- (simp);
+\draw[farm flow] (simp) -- (out);
+\draw[farm flow] (flat) -- (pm);
+% The output at the foot of a column enters the top of the next one.
+\draw[farm flow, rounded corners=3pt] (dfa.east) -| (2.5,-1.35) |- (lab.west);
+\draw[farm flow, rounded corners=3pt] (out.east) -| (7.5,-1.35) |- (flat.west);
+\begin{scope}[on background layer]
+    \node[farm group, inner sep=6pt, fit=(simp)(lab)(prep)] (g22) {};
+\end{scope}
+\node[farm title, above=0pt of g22.north, xshift=2.2mm] (t22) {DFA preparation};
+\node[farm number, left=0pt of t22] {2.2};
+% Who each column belongs to: the two parts of FL-AT, and FARM's stage between them.
+\draw[farm owner] (-1.6,1.2) -- node[farm owner text] {FL-AT, first part} (1.6,1.2);
+\draw[farm owner] (3.3,1.2) -- node[farm owner text, text=black] {\textbf{\upshape FARM (our contribution)}} (6.7,1.2);
+\draw[farm owner] (8.4,1.2) -- node[farm owner text] {FL-AT, second part} (11.6,1.2);
+\end{tikzpicture}
+\end{document}

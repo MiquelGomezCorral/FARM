@@ -1,0 +1,68 @@
+% Shared preamble of the figure sources. Every figures/src/<name>.tex is a standalone document that starts with
+%   \documentclass[11pt,english]{standalone}
+%   \input{figstyle}
+% build.sh runs latexmk with -cd, so \input paths are relative to figures/src/.
+% Everything below is copied from paper/plantillatfg.tex (2026-12-07): packages, TikZ libraries, the farm styles, the
+% progress marks of the automata. parts/farm-slant.tex and parts/fig-palette.tex are copies of the thesis files.
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{babel}
+\usepackage{mathpazo}  % as the thesis class
+\usepackage{amsmath}   % \text in the LTLf labels
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{positioning,arrows.meta,calc,babel,automata,fit,backgrounds,shadows,shapes.multipart}
+% left bottom right top: the shadow of a stacked box does not count in the bounding box
+\standaloneconfig{border={1pt 5pt 1pt 1pt}}
+% the results figures size their axes by the width of the thesis text (426.79 pt)
+\AtBeginDocument{\setlength{\textwidth}{426.79135pt}}
+\input{parts/fig-palette.tex}
+% Shared styles of the FARM pipeline diagrams. Rectangles are processes, slanted boxes are data. One colour per kind of
+% object, the same in every diagram. A stacked card stands for one item per clause.
+\input{parts/farm-slant.tex}
+\colorlet{farmLLM}{violet!18}   % a language model: generator and critic
+\colorlet{farmTool}{blue!12}    % a deterministic step
+\colorlet{farmText}{gray!14}    % plain text: task, environment description, comments
+\colorlet{farmItem}{orange!20}  % per-clause outputs: clauses, LTLf formulas, DFAs
+\colorlet{farmRM}{cyan!16}      % intermediate machines: FL-AT's product, the post-processed machine
+\colorlet{farmFinal}{green!30}  % the final Reward Machine
+\tikzset{
+    farm/.style={font=\scriptsize, >={Latex[length=1.6mm]}},
+    farm number/.style={rectangle, rounded corners=1.5pt, fill=black!80, text=white, font=\tiny\bfseries, inner sep=1.2pt, minimum height=3.4mm, minimum width=4.4mm},
+    farm step/.style={label={[farm number, anchor=center]north west:#1}},
+    farm box/.style={draw, align=center, text width=3.3cm, minimum height=8mm, inner sep=2pt},
+    farm llm/.style={farm box, fill=farmLLM},
+    farm tool/.style={farm box, fill=farmTool},
+    farm data/.style={shape=farm slant, draw, align=center, text width=2.5cm, minimum height=5mm, inner sep=1pt},
+    farm text/.style={farm data, fill=farmText},
+    farm items/.style={farm data, fill=farmItem, double copy shadow={shadow xshift=2pt, shadow yshift=-2pt}},
+    farm rm/.style={farm data, fill=farmRM},
+    farm final/.style={farm data, fill=farmFinal},
+    farm group/.style={draw=gray!60, rounded corners=4pt, fill=gray!6, inner sep=7pt},
+    farm frame/.style={draw=black!55, line width=0.6pt, rounded corners=5pt, inner xsep=5pt, inner ysep=4pt},
+    farm title/.style={font=\scriptsize\bfseries},
+    farm flow/.style={->, semithick},
+    farm owner/.style={{Bar[width=1.6mm]}-{Bar[width=1.6mm]}, gray!70, semithick},
+    farm owner text/.style={above=1pt, font=\scriptsize\itshape, text=gray!40!black},
+    farm graph/.style={>={Latex[length=2mm]}, initial text=, font=\small, every state/.style={minimum size=9mm, inner sep=1pt}},
+    rm gain/.style={draw=green!50!black, text=green!40!black},
+    rm cost/.style={draw=red!70!black, text=red!60!black},
+}
+% Progress labels of a DFA state: p pending, s satisfied, v violated. The same in the text and in the figures;
+% \mkrow gives the labels of the clauses of an intersection state as a tuple.
+\definecolor{markPending}{RGB}{0,104,163}
+\definecolor{markSatisfied}{RGB}{0,128,96}
+\definecolor{markViolated}{RGB}{200,35,35}
+\newcommand{\progmark}[2]{\textcolor{#1}{\sffamily\bfseries\upshape #2}}
+\newcommand{\mkp}{\protect\progmark{markPending}{p}}
+\newcommand{\mks}{\protect\progmark{markSatisfied}{s}}
+\newcommand{\mkv}{\protect\progmark{markViolated}{v}}
+\newcommand{\mkrow}[1]{\mbox{\upshape(#1)}}
+% Template names in the drawings: the colour of the clause boxes of the thesis.
+\colorlet{clauseInk}{orange!55!black}
+\newcommand{\tmpl}[1]{\textsf{\textcolor{clauseInk}{#1}}}
+\newcommand{\hard}[1]{\textsf{\textcolor{clauseInk}{hard #1}}}
+\newcommand{\soft}[1]{\textsf{\textcolor{clauseInk}{soft #1}}}
