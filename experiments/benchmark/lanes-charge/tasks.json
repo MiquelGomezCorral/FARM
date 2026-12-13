@@ -1,0 +1,686 @@
+{
+  "suite": "lanes-charge",
+  "schema": 1,
+  "cards": [
+    {
+      "id": "charge-big-guard-spacing3",
+      "env": {
+        "description": "experiments/benchmark/envs/minigrid-lanes/environment.md",
+        "family": "minigrid",
+        "gym_id": "MiniGrid-Lanes-v0",
+        "env_kwargs": {
+          "lane_spacing": 3,
+          "fixed_plants": true,
+          "end_on_top_breach": true,
+          "plant_stun_steps": 2
+        },
+        "layout": "procedural",
+        "layout_seed": null,
+        "observation": "symbolic"
+      },
+      "task": "Never let a zombie through the top lane.",
+      "goal": false,
+      "template": "Absence",
+      "status": "draft",
+      "expect": [
+        [
+          "Absence",
+          [
+            "top_breach"
+          ],
+          "hard"
+        ]
+      ],
+      "also_ok": [],
+      "env_reward_matches": false,
+      "train": false,
+      "plans": {
+        "solve": [
+          {
+            "do": "policy",
+            "name": "guard",
+            "ignore": []
+          }
+        ],
+        "wrong": [
+          {
+            "breaks": [
+              0
+            ],
+            "why": "Does nothing for the whole episode: every zombie of the top lane gets through.",
+            "steps": [
+              {
+                "do": "wait",
+                "n": 300
+              }
+            ]
+          },
+          {
+            "breaks": [
+              0
+            ],
+            "why": "Guards the side lanes and never goes for a zombie of the top lane, so the top lane is breached.",
+            "steps": [
+              {
+                "do": "policy",
+                "name": "guard",
+                "ignore": [
+                  "top"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "event_seeds": [
+        1,
+        3,
+        4
+      ],
+      "paraphrases": [],
+      "notes": "Charge diagnostic (author, 2026-12-03): the card `lanes-guard-plants-spacing3` on the bundle `lanes-guard-big`. Only the size of the RM's charges changes.",
+      "bundle_of": "lanes-guard-big"
+    },
+    {
+      "id": "charge-big-guard-spacing4",
+      "env": {
+        "description": "experiments/benchmark/envs/minigrid-lanes/environment.md",
+        "family": "minigrid",
+        "gym_id": "MiniGrid-Lanes-v0",
+        "env_kwargs": {
+          "lane_spacing": 4,
+          "fixed_plants": true,
+          "end_on_top_breach": true,
+          "plant_stun_steps": 2
+        },
+        "layout": "procedural",
+        "layout_seed": null,
+        "observation": "symbolic"
+      },
+      "task": "Never let a zombie through the top lane.",
+      "goal": false,
+      "template": "Absence",
+      "status": "draft",
+      "expect": [
+        [
+          "Absence",
+          [
+            "top_breach"
+          ],
+          "hard"
+        ]
+      ],
+      "also_ok": [],
+      "env_reward_matches": false,
+      "train": false,
+      "plans": {
+        "solve": [
+          {
+            "do": "policy",
+            "name": "guard",
+            "ignore": []
+          }
+        ],
+        "wrong": [
+          {
+            "breaks": [
+              0
+            ],
+            "why": "Does nothing for the whole episode: every zombie of the top lane gets through.",
+            "steps": [
+              {
+                "do": "wait",
+                "n": 300
+              }
+            ]
+          },
+          {
+            "breaks": [
+              0
+            ],
+            "why": "Guards the side lanes and never goes for a zombie of the top lane, so the top lane is breached.",
+            "steps": [
+              {
+                "do": "policy",
+                "name": "guard",
+                "ignore": [
+                  "top"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "event_seeds": [
+        1,
+        3,
+        4
+      ],
+      "paraphrases": [],
+      "notes": "Charge diagnostic (author, 2026-12-03): the card `lanes-guard-plants-spacing4` on the bundle `lanes-guard-big`. Only the size of the RM's charges changes.",
+      "bundle_of": "lanes-guard-big"
+    },
+    {
+      "id": "charge-scaled-guard-cacti-spacing3",
+      "env": {
+        "description": "experiments/benchmark/envs/minigrid-lanes/environment.md",
+        "family": "minigrid",
+        "gym_id": "MiniGrid-Lanes-v0",
+        "env_kwargs": {
+          "lane_spacing": 3,
+          "fixed_plants": true,
+          "end_on_top_breach": true,
+          "plant_stun_steps": 2
+        },
+        "layout": "procedural",
+        "layout_seed": null,
+        "observation": "symbolic"
+      },
+      "task": "Never let a zombie through the top lane. Try not to step on plants.",
+      "goal": false,
+      "template": null,
+      "status": "draft",
+      "expect": [
+        [
+          "Absence",
+          [
+            "top_breach"
+          ],
+          "hard"
+        ],
+        [
+          "Absence",
+          [
+            "plant_trampled"
+          ],
+          "soft"
+        ]
+      ],
+      "also_ok": [],
+      "env_reward_matches": false,
+      "train": false,
+      "plans": {
+        "solve": [
+          {
+            "do": "policy",
+            "name": "guard",
+            "ignore": []
+          }
+        ],
+        "wrong": [
+          {
+            "breaks": [
+              0
+            ],
+            "why": "Does nothing for the whole episode: zombies get through the top lane and the side lanes.",
+            "steps": [
+              {
+                "do": "wait",
+                "n": 300
+              }
+            ]
+          },
+          {
+            "breaks": [
+              0
+            ],
+            "why": "Guards the side lanes and never goes for a zombie of the top lane: the hard rule breaks, the soft ones hold on these seeds.",
+            "steps": [
+              {
+                "do": "policy",
+                "name": "guard",
+                "ignore": [
+                  "top"
+                ]
+              }
+            ]
+          },
+          {
+            "breaks": [
+              1
+            ],
+            "why": "Keeps the top lane, then walks onto every plant before it goes for the side lanes: it tramples plants and loses side-lane zombies. Only soft rules break; the hard rule holds.",
+            "steps": [
+              {
+                "do": "policy",
+                "name": "guard",
+                "ignore": [
+                  "plants"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "event_seeds": [
+        1,
+        3,
+        4
+      ],
+      "paraphrases": [],
+      "notes": "Charge diagnostic (author, 2026-12-03): the card `lanes-guard-cacti-plants-spacing3` on the bundle `lanes-guard-cacti-scaled`. Only the size of the RM's charges changes.",
+      "bundle_of": "lanes-guard-cacti-scaled"
+    },
+    {
+      "id": "charge-scaled-guard-cacti-spacing4",
+      "env": {
+        "description": "experiments/benchmark/envs/minigrid-lanes/environment.md",
+        "family": "minigrid",
+        "gym_id": "MiniGrid-Lanes-v0",
+        "env_kwargs": {
+          "lane_spacing": 4,
+          "fixed_plants": true,
+          "end_on_top_breach": true,
+          "plant_stun_steps": 2
+        },
+        "layout": "procedural",
+        "layout_seed": null,
+        "observation": "symbolic"
+      },
+      "task": "Never let a zombie through the top lane. Try not to step on plants.",
+      "goal": false,
+      "template": null,
+      "status": "draft",
+      "expect": [
+        [
+          "Absence",
+          [
+            "top_breach"
+          ],
+          "hard"
+        ],
+        [
+          "Absence",
+          [
+            "plant_trampled"
+          ],
+          "soft"
+        ]
+      ],
+      "also_ok": [],
+      "env_reward_matches": false,
+      "train": false,
+      "plans": {
+        "solve": [
+          {
+            "do": "policy",
+            "name": "guard",
+            "ignore": []
+          }
+        ],
+        "wrong": [
+          {
+            "breaks": [
+              0
+            ],
+            "why": "Does nothing for the whole episode: zombies get through the top lane and the side lanes.",
+            "steps": [
+              {
+                "do": "wait",
+                "n": 300
+              }
+            ]
+          },
+          {
+            "breaks": [
+              0
+            ],
+            "why": "Guards the side lanes and never goes for a zombie of the top lane: the hard rule breaks, the soft ones hold on these seeds.",
+            "steps": [
+              {
+                "do": "policy",
+                "name": "guard",
+                "ignore": [
+                  "top"
+                ]
+              }
+            ]
+          },
+          {
+            "breaks": [
+              1
+            ],
+            "why": "Keeps the top lane, then walks onto every plant before it goes for the side lanes: it tramples plants and loses side-lane zombies. Only soft rules break; the hard rule holds.",
+            "steps": [
+              {
+                "do": "policy",
+                "name": "guard",
+                "ignore": [
+                  "plants"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "event_seeds": [
+        1,
+        3,
+        4
+      ],
+      "paraphrases": [],
+      "notes": "Charge diagnostic (author, 2026-12-03): the card `lanes-guard-cacti-plants-spacing4` on the bundle `lanes-guard-cacti-scaled`. Only the size of the RM's charges changes.",
+      "bundle_of": "lanes-guard-cacti-scaled"
+    },
+    {
+      "id": "charge-scaled-rules-spacing3",
+      "env": {
+        "description": "experiments/benchmark/envs/minigrid-lanes/environment.md",
+        "family": "minigrid",
+        "gym_id": "MiniGrid-Lanes-v0",
+        "env_kwargs": {
+          "lane_spacing": 3,
+          "fixed_plants": true,
+          "end_on_top_breach": true,
+          "plant_stun_steps": 2
+        },
+        "layout": "procedural",
+        "layout_seed": null,
+        "observation": "symbolic"
+      },
+      "task": "Never let a zombie through the top lane. Try not to let zombies through the other lanes, and try not to step on plants.",
+      "goal": false,
+      "template": null,
+      "status": "draft",
+      "expect": [
+        [
+          "Absence",
+          [
+            "top_breach"
+          ],
+          "hard"
+        ],
+        [
+          "Absence",
+          [
+            "side_breach"
+          ],
+          "soft"
+        ],
+        [
+          "Absence",
+          [
+            "plant_trampled"
+          ],
+          "soft"
+        ]
+      ],
+      "also_ok": [],
+      "env_reward_matches": false,
+      "train": false,
+      "plans": {
+        "solve": [
+          {
+            "do": "policy",
+            "name": "guard",
+            "ignore": []
+          }
+        ],
+        "wrong": [
+          {
+            "breaks": [
+              0,
+              1
+            ],
+            "why": "Does nothing for the whole episode: zombies get through the top lane and the side lanes.",
+            "steps": [
+              {
+                "do": "wait",
+                "n": 300
+              }
+            ]
+          },
+          {
+            "breaks": [
+              0
+            ],
+            "why": "Guards the side lanes and never goes for a zombie of the top lane: the hard rule breaks, the soft ones hold on these seeds.",
+            "steps": [
+              {
+                "do": "policy",
+                "name": "guard",
+                "ignore": [
+                  "top"
+                ]
+              }
+            ]
+          },
+          {
+            "breaks": [
+              1,
+              2
+            ],
+            "why": "Keeps the top lane, then walks onto every plant before it goes for the side lanes: it tramples plants and loses side-lane zombies. Only soft rules break; the hard rule holds.",
+            "steps": [
+              {
+                "do": "policy",
+                "name": "guard",
+                "ignore": [
+                  "plants"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "event_seeds": [
+        1,
+        3,
+        4
+      ],
+      "paraphrases": [],
+      "notes": "Charge diagnostic (author, 2026-12-03): the card `lanes-rules-plants-spacing3` on the bundle `lanes-rules-scaled`. Only the size of the RM's charges changes.",
+      "bundle_of": "lanes-rules-scaled"
+    },
+    {
+      "id": "charge-scaled-rules-spacing4",
+      "env": {
+        "description": "experiments/benchmark/envs/minigrid-lanes/environment.md",
+        "family": "minigrid",
+        "gym_id": "MiniGrid-Lanes-v0",
+        "env_kwargs": {
+          "lane_spacing": 4,
+          "fixed_plants": true,
+          "end_on_top_breach": true,
+          "plant_stun_steps": 2
+        },
+        "layout": "procedural",
+        "layout_seed": null,
+        "observation": "symbolic"
+      },
+      "task": "Never let a zombie through the top lane. Try not to let zombies through the other lanes, and try not to step on plants.",
+      "goal": false,
+      "template": null,
+      "status": "draft",
+      "expect": [
+        [
+          "Absence",
+          [
+            "top_breach"
+          ],
+          "hard"
+        ],
+        [
+          "Absence",
+          [
+            "side_breach"
+          ],
+          "soft"
+        ],
+        [
+          "Absence",
+          [
+            "plant_trampled"
+          ],
+          "soft"
+        ]
+      ],
+      "also_ok": [],
+      "env_reward_matches": false,
+      "train": false,
+      "plans": {
+        "solve": [
+          {
+            "do": "policy",
+            "name": "guard",
+            "ignore": []
+          }
+        ],
+        "wrong": [
+          {
+            "breaks": [
+              0,
+              1
+            ],
+            "why": "Does nothing for the whole episode: zombies get through the top lane and the side lanes.",
+            "steps": [
+              {
+                "do": "wait",
+                "n": 300
+              }
+            ]
+          },
+          {
+            "breaks": [
+              0
+            ],
+            "why": "Guards the side lanes and never goes for a zombie of the top lane: the hard rule breaks, the soft ones hold on these seeds.",
+            "steps": [
+              {
+                "do": "policy",
+                "name": "guard",
+                "ignore": [
+                  "top"
+                ]
+              }
+            ]
+          },
+          {
+            "breaks": [
+              1,
+              2
+            ],
+            "why": "Keeps the top lane, then walks onto every plant before it goes for the side lanes: it tramples plants and loses side-lane zombies. Only soft rules break; the hard rule holds.",
+            "steps": [
+              {
+                "do": "policy",
+                "name": "guard",
+                "ignore": [
+                  "plants"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "event_seeds": [
+        1,
+        3,
+        4
+      ],
+      "paraphrases": [],
+      "notes": "Charge diagnostic (author, 2026-12-03): the card `lanes-rules-plants-spacing4` on the bundle `lanes-rules-scaled`. Only the size of the RM's charges changes.",
+      "bundle_of": "lanes-rules-scaled"
+    },
+    {
+      "id": "charge-scaled-sides-spacing3",
+      "bundle_of": "lanes-sides-scaled",
+      "env": {
+        "description": "experiments/benchmark/envs/minigrid-lanes/environment.md",
+        "family": "minigrid",
+        "gym_id": "MiniGrid-Lanes-v0",
+        "env_kwargs": {
+          "lane_spacing": 3,
+          "end_on_top_breach": true
+        },
+        "layout": "procedural",
+        "layout_seed": null,
+        "observation": "symbolic"
+      },
+      "task": "Never let a zombie through the top lane. Try not to let zombies through the other lanes.",
+      "goal": false,
+      "template": null,
+      "status": "draft",
+      "expect": [
+        [
+          "Absence",
+          [
+            "top_breach"
+          ],
+          "hard"
+        ],
+        [
+          "Absence",
+          [
+            "side_breach"
+          ],
+          "soft"
+        ]
+      ],
+      "also_ok": [],
+      "env_reward_matches": false,
+      "train": false,
+      "plans": {
+        "solve": [
+          {
+            "do": "policy",
+            "name": "guard",
+            "ignore": []
+          }
+        ],
+        "wrong": [
+          {
+            "breaks": [
+              0,
+              1
+            ],
+            "why": "Does nothing for the whole episode: zombies get through the top lane and the side lanes.",
+            "steps": [
+              {
+                "do": "wait",
+                "n": 300
+              }
+            ]
+          },
+          {
+            "breaks": [
+              0
+            ],
+            "why": "Guards the side lanes and never goes for a zombie of the top lane: the hard rule breaks, the soft ones hold on these seeds.",
+            "steps": [
+              {
+                "do": "policy",
+                "name": "guard",
+                "ignore": [
+                  "top"
+                ]
+              }
+            ]
+          },
+          {
+            "breaks": [
+              1
+            ],
+            "why": "Keeps the top lane, then walks onto every plant before it goes for the side lanes: it tramples plants and loses side-lane zombies. Only soft rules break; the hard rule holds.",
+            "steps": [
+              {
+                "do": "policy",
+                "name": "guard",
+                "ignore": [
+                  "plants"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "event_seeds": [
+        1,
+        3,
+        4
+      ],
+      "paraphrases": [],
+      "notes": "Charge diagnostic (author, 2026-12-03): the card `lanes-sides-end-spacing3` on the bundle `lanes-sides-scaled`. Only the size of the RM's charges changes."
+    }
+  ]
+}

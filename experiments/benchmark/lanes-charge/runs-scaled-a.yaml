@@ -1,0 +1,15 @@
+# Every charge of FARM's RM divided by 9.61 (hard -10, soft -0.104): the cells FARM does not learn with the full charge.
+# Bundles and cards built by .git/agent-memory/plans/lanes-charge-20261203/setup.py.
+suite: lanes-scaled-a
+tasks: experiments/benchmark/lanes-charge/tasks.json
+bundles: experiments/benchmark/lanes-charge/bundles
+learner: ppo
+learners:
+  dqn: {config: experiments/benchmark/configs/dqn.yaml, ram_gb: 9}
+  ppo: {config: experiments/benchmark/configs/ppo.yaml, ram_gb: 3}
+arms: [farm]
+seeds: [1, 2, 3]
+total_timesteps: 1500000
+only:
+  - charge-scaled-sides-spacing3
+variants: []

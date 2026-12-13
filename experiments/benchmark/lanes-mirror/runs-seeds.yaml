@@ -1,0 +1,14 @@
+# Zombie lanes, test E: the reported no-RM setting of the forcing suite (card lanes-rules, PPO,
+# 1.5M steps) on six new training seeds, to see whether the reported lane choice survives other seeds.
+suite: lanes-seeds
+tasks: experiments/benchmark/forcing/tasks.json
+bundles: experiments/benchmark/forcing/bundles  # <bundles>/<arm>/<card-id>/ for farm (no-rm needs none)
+learner: ppo            # the learner of the tuning program (setting s07)
+learners:
+  dqn: {config: experiments/benchmark/configs/dqn.yaml, ram_gb: 9}
+  ppo: {config: experiments/benchmark/configs/ppo.yaml, ram_gb: 3}
+arms: [no-rm]
+seeds: [4, 5, 6, 7, 8, 9]
+total_timesteps: 1500000
+only: [lanes-rules]
+variants: []

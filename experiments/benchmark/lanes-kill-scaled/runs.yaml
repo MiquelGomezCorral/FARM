@@ -1,0 +1,19 @@
+# Lanes with the kill reward and the divided charges (user, 2026-12-09): FARM's three-rule RM (top lane hard, other lanes and cacti soft) with every charge divided by 9.61 (hard -10), trained with the world's +1 per zombie killed added (reward_source: both).
+# The cards are the four `lanes-rules` cards of `lanes-both` (lane spacing 4 to 1, a gap of 3 to 0 free rows), only `bundle_of` points to the divided bundle `lanes-rules-scaled`; 4 cards x 3 seeds = 12 runs. Nothing else differs from `lanes-both`.
+suite: lanes-kill-scaled
+tasks: experiments/benchmark/lanes-kill-scaled/tasks.json
+bundles: experiments/benchmark/lanes-kill-scaled/bundles   # the copy of lanes-charge's `lanes-rules-scaled` with a corrected manifest (see README.md)
+learner: ppo            # the learner of the tuning program (setting s07); every thesis run used it
+learners:
+  dqn: {config: experiments/benchmark/configs/dqn.yaml, ram_gb: 9}
+  ppo: {config: experiments/benchmark/configs/ppo.yaml, ram_gb: 3}
+arms: [farm]
+seeds: [1, 2, 3]        # every training test runs 3 seeds
+total_timesteps: 1500000
+reward_source: both
+only:
+  - kill-scaled-rules-spacing1
+  - kill-scaled-rules-spacing2
+  - kill-scaled-rules-spacing3
+  - kill-scaled-rules-spacing4
+variants: []

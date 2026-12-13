@@ -1,0 +1,18 @@
+# Charge diagnostic (author, 2026-12-03): does the size of the hard charge stop FARM from learning the top lane?
+# Bundles and cards built by .git/agent-memory/plans/lanes-charge-20261203/setup.py. Same settings as lanes-plants/runs-farm-cacti.yaml.
+suite: lanes-charge
+tasks: experiments/benchmark/lanes-charge/tasks.json
+bundles: experiments/benchmark/lanes-charge/bundles
+learner: ppo
+learners:
+  dqn: {config: experiments/benchmark/configs/dqn.yaml, ram_gb: 9}
+  ppo: {config: experiments/benchmark/configs/ppo.yaml, ram_gb: 3}
+arms: [farm]
+seeds: [1, 2, 3]
+total_timesteps: 1500000
+only:
+  - charge-scaled-rules-spacing3
+  - charge-scaled-rules-spacing4
+  - charge-scaled-sides-spacing3
+  - charge-big-guard-spacing4
+variants: []

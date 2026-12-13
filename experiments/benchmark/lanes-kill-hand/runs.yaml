@@ -1,0 +1,27 @@
+# Lanes with the kill reward and hand-set penalties (user, 2026-12-09): FARM's three-rule RM (top lane hard, other lanes and cacti soft) with the penalties set by hand instead of FARM's pricing formula (hard -10 or -20, soft -1), trained with the world's +1 per zombie killed added (reward_source: both).
+# Three variants of the four `lanes-kill-scaled` cards (lane spacing 4 to 1): h10 (hard -10), h20 (hard -20), h20-breach (hard -20 and an environment reward of -1 per zombie that gets through, `breach_reward`); 12 cards x 3 seeds = 36 runs. Nothing else differs from `lanes-kill-scaled`.
+suite: lanes-kill-hand
+tasks: experiments/benchmark/lanes-kill-hand/tasks.json
+bundles: experiments/benchmark/lanes-kill-hand/bundles   # copies of lanes-charge's `lanes-rules-hard10` and `lanes-rules-hard20` with the recorded pay_order refreshed (see README.md)
+learner: ppo            # the learner of the tuning program (setting s07); every thesis run used it
+learners:
+  dqn: {config: experiments/benchmark/configs/dqn.yaml, ram_gb: 9}
+  ppo: {config: experiments/benchmark/configs/ppo.yaml, ram_gb: 3}
+arms: [farm]
+seeds: [1, 2, 3]        # every training test runs 3 seeds
+total_timesteps: 1500000
+reward_source: both
+only:                   # slowest first: the widest grid (spacing 4) trains slowest
+  - kill-h10-rules-spacing4
+  - kill-h20-rules-spacing4
+  - kill-h20-breach-rules-spacing4
+  - kill-h10-rules-spacing3
+  - kill-h20-rules-spacing3
+  - kill-h20-breach-rules-spacing3
+  - kill-h10-rules-spacing2
+  - kill-h20-rules-spacing2
+  - kill-h20-breach-rules-spacing2
+  - kill-h10-rules-spacing1
+  - kill-h20-rules-spacing1
+  - kill-h20-breach-rules-spacing1
+variants: []
