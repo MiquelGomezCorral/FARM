@@ -1,0 +1,41 @@
+title:
+  en: "TFM: FARM, Reward Machines from Natural Language"
+  es: "TFM: FARM, Reward Machines desde Lenguaje Natural"
+finished: finished
+descriptionShort:
+  en: "Master's thesis: FARM turns a task written in plain language into a Reward Machine for Reinforcement Learning. An LLM writes formal clauses, IBM NL2LTL, MONA and FL-AT compile them into an automaton, FARM assigns the rewards and a second LLM reviews it. Builds 265 of 266 RMs with no human edit; PPO agents learn 43 of 60 tasks with them."
+  es: "Trabajo de Fin de Máster: FARM convierte una tarea escrita en lenguaje natural en una Reward Machine para Reinforcement Learning. Un LLM escribe cláusulas formales, IBM NL2LTL, MONA y FL-AT las compilan en un autómata, FARM asigna las recompensas y un segundo LLM lo revisa. Construye 265 de 266 RMs sin edición humana; los agentes PPO aprenden 43 de 60 tareas con ellas."
+descriptionLong:
+  en: |
+    Master's thesis 'FARM: A Formal Approach to Reward Machine Generation in Reinforcement Learning'. A Reward Machine (RM) is an automaton that tells an RL agent which step of a task it is in and what each step pays, but writing one needs an expert. FARM builds it from a task in plain language and a description of the environment, in four steps: (1) a Generator LLM splits the task into clauses, each a Declare template from IBM NL2LTL marked hard (must hold) or soft (a preference with a penalty); (2) each clause becomes an LTLf formula, MONA turns it into an automaton and FL-AT intersects them; (3) FARM refines the result into an RM: final and failure states, merged states, rewards for progress, no rewarding loops; (4) a Critic LLM checks the RM against the task and can send it back. Steps 2 and 3 use no language model. Compared with a reconstruction of ARM-FM on MiniGrid, BabyAI and XLand-MiniGrid levels plus four custom environments (zombie lanes, shop, service room, KeyGift): FARM builds 265 of 266 RMs, all right and none edited by hand (ARM-FM: 152), and PPO agents learn 43 of 60 tasks with FARM, 29 with ARM-FM and 23 with no RM. Includes a CLI, a web UI to compile and inspect RMs, the benchmark, the thesis in LaTeX and the defence slides in reveal.js.
+  es: |
+    Trabajo de Fin de Máster 'FARM: A Formal Approach to Reward Machine Generation in Reinforcement Learning'. Una Reward Machine (RM) es un autómata que indica a un agente de RL en qué paso de la tarea está y qué recompensa da cada paso, pero escribirla requiere un experto. FARM la construye a partir de una tarea en lenguaje natural y una descripción del entorno, en cuatro pasos: (1) un LLM Generador divide la tarea en cláusulas, cada una una plantilla Declare de IBM NL2LTL marcada como hard (debe cumplirse) o soft (una preferencia con penalización); (2) cada cláusula pasa a una fórmula LTLf, MONA la convierte en un autómata y FL-AT hace su intersección; (3) FARM refina el resultado hasta una RM: estados finales y de fallo, fusión de estados, recompensas por progreso, ningún bucle con recompensa; (4) un LLM Crítico comprueba la RM frente a la tarea y puede devolverla. Los pasos 2 y 3 no usan ningún modelo de lenguaje. Se compara con una reconstrucción de ARM-FM en niveles de MiniGrid, BabyAI y XLand-MiniGrid y en cuatro entornos propios (zombie lanes, shop, service room, KeyGift): FARM construye 265 de 266 RMs, todas correctas y ninguna editada a mano (ARM-FM: 152), y los agentes PPO aprenden 43 de 60 tareas con FARM, 29 con ARM-FM y 23 sin RM. Incluye una CLI, una interfaz web para compilar e inspeccionar RMs, el benchmark, la memoria en LaTeX y las diapositivas de la defensa en reveal.js.
+technologies: [ai, docker, javascript, jupyter, latex, numpy, pandas, plotly, prompt-engineering, python, pytorch, reinforcement-learning, tailwind]
+tags: [class]
+logo: presentation/media/thumbs/07.png
+gif: readme/images/rollouts_169.gif
+screenShoots:
+  - presentation/media/thumbs/07.png
+  - presentation/media/thumbs/05.png
+  - presentation/media/thumbs/08.png
+  - presentation/media/thumbs/13.png
+  - presentation/media/thumbs/14.png
+  - presentation/media/thumbs/15.png
+  - presentation/media/thumbs/16.png
+  - presentation/media/thumbs/17.png
+  - presentation/media/thumbs/18.png
+  - presentation/media/thumbs/19.png
+  - presentation/media/thumbs/21.png
+  - readme/images/web-form_169.png
+  - readme/images/web-result_169.png
+  - readme/images/rollouts_169.gif
+date:
+  en: Dec 2026
+  es: Dic 2026
+keywords:
+  en: [reward machines, reinforcement learning, natural language to reward, LTLf, NL2LTL, Declare templates, MONA, FL-AT, LLM generator and critic, automata, reward design, ARM-FM, MiniGrid, PPO, master thesis]
+  es: [reward machines, reinforcement learning, lenguaje natural a recompensa, LTLf, NL2LTL, plantillas Declare, MONA, FL-AT, LLM generador y crítico, autómatas, diseño de recompensas, ARM-FM, MiniGrid, PPO, TFM]
+slug: FARM
+relevancy: 92
+featured: false
+hide: false
