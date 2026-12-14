@@ -2,14 +2,36 @@
 /* Citation line at the foot of a slide */
 .reveal .cite { position: absolute; left: var(--pad-x); bottom: 17px; margin: 0; color: var(--muted); font-size: 22px; line-height: 1.2; }
 
+/* ---- 3 and 5: a tuple, each symbol over its word, set in KaTeX like the other formulas. A lit symbol and its word take
+   the colour of the thing they name and a thin stroke: the weight grows and nothing moves. */
+.tuple { display: flex; justify-content: center; align-items: baseline; font-size: 34px; line-height: 1.2; white-space: nowrap; }
+.tuple > span { margin: 0 4px; }
+.tuple .br { font-size: 40px; }
+.tuple .cell { display: flex; flex-direction: column; align-items: center; min-width: 62px; margin: 0 8px; }
+.tuple .word { color: var(--muted); font-size: 22px; line-height: 1.2; }
+.tuple :is(.sym, .word) { -webkit-text-stroke: 0 currentColor; transition: color 0.25s ease-in-out, -webkit-text-stroke-width 0.25s ease-in-out; }
+.tuple .cell.lit :is(.sym, .word) { color: var(--lit, var(--part)); -webkit-text-stroke-width: 0.7px; }
+.tuple .cell:is([data-s="R"], [data-s="dr"]) { --lit: var(--gain); }
+
 /* ---- 3: the loop that runs by itself; one click puts the reward in focus. Drawn like the chain blocks of farm-a.css:
    rounded grey blocks (the "k-text" kind), arrows in the arrow grey with small heads. Each word and its icon are
    dark at rest; the reward's turn green and bold with the highlight, and only its dot is always green. */
-/* Before the click the row sits 30px lower, centred in the room under the title; the click lifts it to make room for the
-   caption, which fades in once the row has risen (going back runs the other way round). */
-.rl-row { display: flex; align-items: center; justify-content: space-between; margin-top: 30px; transform: translateY(30px); transition: transform 0.65s ease-in-out; }
-.rl:has(.fragment.visible) .rl-row { transform: none; }
-.reveal .slides section.rl .rl-caption.visible { transition: opacity 0.4s ease-in-out 0.35s; }
+/* The MDP tuple sits under the title and the row under it. The click shrinks the row towards its top and brings the
+   caption and the three bullets, which fade in once the row has shrunk (going back runs the other way round). */
+.rl .tuple { position: absolute; left: var(--pad-x); top: 110px; width: 1140px; }
+.rl-row { position: absolute; left: var(--pad-x); top: 196px; width: 1140px; display: flex; align-items: center; justify-content: space-between; transform-origin: 50% 0; transition: transform 0.65s ease-in-out; }
+.rl:has(.fragment.visible) .rl-row { transform: scale(0.735); }
+.rl-more { position: absolute; left: var(--pad-x); top: 548px; width: 1140px; }
+.reveal .slides section.rl .rl-more { transition: opacity 0.2s, visibility 0.2s; }
+.reveal .slides section.rl .rl-more.visible { transition: opacity 0.4s ease-in-out 0.45s; }
+.reveal .rl-more ul { width: max-content; margin: 8px auto 0; }
+.rl-more li { position: relative; padding-left: 26px; font-size: 25px; line-height: 34px; white-space: nowrap; }
+.rl-more li::before { content: ""; position: absolute; left: 2px; top: 13px; width: 9px; height: 9px; border-radius: 50%; background: var(--part); }
+/* While the click is on, only R stays lit, whatever the loop is doing */
+.rl:has(.fragment.visible) .tuple .cell:not([data-s="R"]) :is(.sym, .word) { -webkit-text-stroke-width: 0; }
+.rl:has(.fragment.visible) .tuple .cell:not([data-s="R"]) .sym { color: var(--ink); }
+.rl:has(.fragment.visible) .tuple .cell:not([data-s="R"]) .word { color: var(--muted); }
+.rl:has(.fragment.visible) .tuple .cell[data-s="R"] :is(.sym, .word) { color: var(--gain); -webkit-text-stroke-width: 0.7px; }
 .reveal .rl-row .drawing { flex: none; margin: 0 0 0 -10px; } /* the Agent box starts 10 units into the drawing */
 .rl .drawing .box { fill: var(--text-data); stroke: #a9a9a9; stroke-width: 1.3px; }
 .rl .drawing text.big { font-size: 30px; fill: #262626; }
@@ -36,33 +58,17 @@
 .rl .focus-layer .head { fill: var(--gain); }
 .rl-video { flex: none; } /* as wide as the video with its border, so the row ends on the content's right edge */
 .rl-video video { display: block; width: 470px; height: 470px; border: 1.5px solid #bbb; border-radius: 4px; box-sizing: content-box; }
-.reveal .rl .rl-caption { margin-top: 14px; text-align: center; font-size: 36px; }
+.reveal .rl .rl-caption { text-align: center; font-size: 30px; }
 .rl-caption b { color: var(--gain); font-weight: 600; }
 
-/* ---- 4: why the reward is hard. */
-.why-hard .why-intro, .why-hard h3, .why-hard li, .why-hard .ways { position: absolute; left: var(--pad-x); margin: 0; }
-/* Entry: the four points sit in the middle of the slide; the click moves them up to the left and shrinks them to 24 px,
-   then "Why it is hard", its three points in a row and their drawings fade in under them. */
-.why-hard .why-intro { left: 50%; top: 320px; transform: translateX(-50%) scale(1); transform-origin: 0 0; white-space: nowrap; transition: left 0.75s ease-in-out, top 0.75s ease-in-out, transform 0.75s ease-in-out; }
-.reveal .why-hard .why-intro p { position: relative; margin: 0; padding-left: 30px; font-size: 32px; line-height: 1.4; }
-.why-hard .why-intro p::before { content: ""; position: absolute; left: 3px; top: 17px; width: 11px; height: 11px; border-radius: 50%; background: var(--part); }
-.why-hard:has(.ways.visible) .why-intro { left: var(--pad-x); top: 145px; transform: translateX(0) scale(0.75); }
-.why-hard h3, .why-hard ul { opacity: 0; transition: opacity 0.3s ease-in-out; }
-.why-hard:has(.ways.visible) :is(h3, ul) { opacity: 1; transition: opacity 0.5s ease-in-out 0.55s; }
-.reveal .why-hard h3 { top: 312px; color: var(--part); font-size: 34px; font-weight: 600; text-shadow: none; text-transform: none; }
-.why-hard li { left: calc(var(--pad-x) + var(--dx)); top: 396px; padding-left: 22px; font-size: 22px; line-height: 29px; white-space: nowrap; }
-.why-hard li::before { content: ""; position: absolute; left: 2px; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--part); }
-/* Where each column of the row starts, for the point and for its drawing: equal gaps between the three texts */
-.why-hard li:nth-child(1), .why-hard .way-a { --dx: 0px; }
-.why-hard li:nth-child(2), .why-hard .way-b { --dx: 431.4px; }
-.why-hard li:nth-child(3), .why-hard .way-c { --dx: 819.5px; }
-.why-hard .ways { top: 451px; }
-/* The drawings are 1.1 times their content, which the viewBox (x 22 to 306 of 340) hugs: the first state's left edge
-   goes on the left edge of the bullet's dot, so the first column starts at x 70 and the third ends at 1202. */
-.reveal .why-hard .ways .drawing { position: absolute; top: 0; left: var(--dx); width: 312.4px; height: 143px; margin: 0; overflow: visible; }
-.reveal .slides section.why-hard .ways { transition: opacity 0.3s, visibility 0.3s; }
-/* In with the heading and the points, once the opening lines have cleared the room */
-.reveal .slides section.why-hard .ways.visible { transition: opacity 0.5s ease-in-out 0.55s; }
+/* ---- 4: why defining the reward function is hard: three columns, each a heading, one line and its drawing. */
+.why-hard .ways { position: absolute; left: var(--pad-x); top: 222px; width: 1140px; display: grid; grid-template-columns: repeat(3, 360px); column-gap: 30px; text-align: center; }
+.reveal .why-hard h3 { margin: 0 0 18px; color: var(--part); font-size: 34px; font-weight: 600; text-shadow: none; text-transform: none; }
+/* Room for two lines in every column, so the three drawings start level */
+.reveal .why-hard p { min-height: 68px; font-size: 26px; line-height: 34px; text-wrap: balance; }
+/* The middle line is the long one: it may reach into the gaps, so that all three lines take two rows */
+.reveal .why-hard .ways > div:nth-child(2) p { margin-inline: -30px; }
+.reveal .why-hard .ways .drawing { width: 360px; height: 165px; margin: 40px auto 0; overflow: visible; }
 /* The three drawings: a token walks the steps of the task and a plus flashes when it is paid */
 .why-hard .drawing .edge { stroke: #9a9a9a; stroke-width: 1.4; }
 .why-hard .dot { fill: #fff; stroke: #8f8f8f; stroke-width: 1.4; }
@@ -76,29 +82,46 @@
 .reveal .slides .why-hard .drawing text.coin { transition: transform 1s ease-in-out; }
 .why-hard .drawing text.coin.gain { transform: scale(1.35); }
 .reveal .slides .why-hard .drawing text.coin.gain { transition-duration: 0.15s; }
+/* The fourth drawing: what is lost and what a loss costs, in the cost colour */
+.why-hard .drawing text.coin.costs { fill: var(--cost); }
+.why-hard .glyph.lost { stroke: var(--cost); }
 
-/* ---- 5: Reward Machines. The recording and its RM; at the click they move up and the uses take the room below. */
-.rm-intro .rm-lead, .rm-intro .pair, .rm-intro .rm-use { position: absolute; left: var(--pad-x); width: 1140px; margin: 0; text-align: center; }
-/* The line leaves before the pair rises into it and, going back, returns only once the pair is out of its way */
-.reveal .rm-intro .rm-lead { top: 214px; font-size: 40px; text-align: left; transition: opacity 0.25s ease-in-out 0.45s; }
-.rm-intro .pair { top: 296px; display: flex; align-items: center; gap: 47px; transition: transform 0.6s ease-in-out; }
+/* ---- 5: Reward Machines. The tuple over the recording and its RM; at the click they move up, the pair (s, u) is named on
+   the drawing and the line, the bullets and the product's tuple take the room below. */
+.rm-intro .rm-lead, .rm-intro .rm-tuple, .rm-intro .pair { position: absolute; left: var(--pad-x); width: 1140px; margin: 0; }
+/* The line leaves before the tuple rises into it and, going back, returns only once the tuple is out of its way */
+.reveal .rm-intro .rm-lead { top: 135px; font-size: 40px; text-align: left; transition: opacity 0.25s ease-in-out 0.45s; }
+.rm-intro .rm-tuple { top: 215px; transition: transform 0.65s ease-in-out; }
+.rm-intro .pair { top: 320px; display: flex; align-items: center; gap: 47px; transform-origin: 50% 0; transition: transform 0.65s ease-in-out; }
 .rm-intro .pair video { flex: none; width: 290px; height: 290px; border: 1.5px solid #bbb; border-radius: 4px; }
 .reveal .rm-intro .pair .drawing { flex: none; margin: 0; }
 /* This RM follows a recording, so its lit edge goes out sooner than the deck's 0.6 s */
 .rm-intro .g-flash { transition-duration: 0.3s; }
-.reveal .rm-intro:has(.rm-use.visible) .rm-lead { opacity: 0; transition-delay: 0s; transition-duration: 0.15s; }
-.rm-intro:has(.rm-use.visible) .pair { transform: translateY(-176px); }
-.reveal .slides section.rm-intro .rm-use { top: 440px; transition: opacity 0.2s, visibility 0.2s; }
-.reveal .slides section.rm-intro .rm-use.visible { transition: opacity 0.4s ease-in-out 0.3s; }
+.reveal .rm-intro:has(.rm-click.visible) .rm-lead { opacity: 0; transition-delay: 0s; transition-duration: 0.15s; }
+.rm-intro:has(.rm-click.visible) .rm-tuple { transform: translateY(-105px); }
+.rm-intro:has(.rm-click.visible) .pair { transform: translateY(-130px) scale(0.78); }
+/* The click's block, placed in slide pixels around the pair's final place. It fades in once the pair has stopped and,
+   going back, is gone first. */
+.reveal .slides section.rm-intro .rm-click { position: absolute; inset: 0; transition: opacity 0.15s, visibility 0.15s; }
+.reveal .slides section.rm-intro .rm-click.visible { transition: opacity 0.4s ease-in-out 0.5s; }
+.rm-click .rm-brace { position: absolute; left: 0; top: 0; fill: none; stroke: #9c9c9c; stroke-width: 1.4px; }
+.rm-click :is(.rm-s, .rm-u, .rm-sees) { position: absolute; transform: translate(-50%, -50%); font-size: 26px; line-height: 1.2; white-space: nowrap; }
+.rm-click .rm-s { left: 310px; top: 434px; }
+.rm-click .rm-u { left: 782px; top: 354px; }
+.reveal .rm-click .rm-sees { left: 546px; top: 462px; }
+/* The note on the drawing, muted so that it does not read as one of the bullets under it */
+.reveal .rm-click .rm-moves { position: absolute; left: var(--pad-x); top: 484px; width: 1140px; color: var(--muted); font-size: 24px; text-align: center; }
+.rm-points { position: absolute; left: 50%; top: 524px; width: max-content; transform: translateX(-50%); }
+.rm-points li { position: relative; padding-left: 26px; font-size: 25px; line-height: 34px; white-space: nowrap; }
+.rm-points li::before { content: ""; position: absolute; left: 2px; top: 13px; width: 9px; height: 9px; border-radius: 50%; background: var(--part); }
+.rm-points .tuple { margin: 4px 0; font-size: 32px; }
+
+/* The two lists of the backup slide "Reward Machines: good for, not for", in the look and colour of the introduction */
+.backup .rm-use { --part: #6a3d8f; margin-top: 150px; }
 .rm-uses { display: flex; justify-content: center; gap: 130px; text-align: left; }
 .reveal .rm-use h3 { margin: 0 0 6px; color: var(--part); font-size: 34px; font-weight: 600; text-shadow: none; text-transform: none; }
 .rm-use li { position: relative; padding-left: 30px; font-size: 30px; line-height: 40px; }
 .rm-use li::before { content: ""; position: absolute; left: 3px; top: 15px; width: 11px; height: 11px; border-radius: 50%; background: var(--part); }
-/* Under the graph (the pair's right part: 293px video and 47px gap before it), so it travels with the pair. It fades
-   in once the pair has stopped and, going back, is gone first. */
-.reveal .rm-intro .rm-moves { position: absolute; left: 340px; top: 214px; width: 800px; margin: 0; font-size: 25px; text-align: center; }
-.reveal .slides section.rm-intro .rm-moves { transition: opacity 0.15s, visibility 0.15s; }
-.reveal .slides section.rm-intro .rm-moves.visible { transition: opacity 0.3s ease-in-out 0.6s; }
 
 /* ---- 6: who writes the RM. Two equal cards: "By hand" alone on entry, "ARM-FM" fades in beside it at click 1 with
    its citation. Click 2, one move after the other: "By hand" shrinks away into the

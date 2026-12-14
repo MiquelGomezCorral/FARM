@@ -1,11 +1,16 @@
 // Slides of the part "intro": the loop of slide 3, the three small drawings of slide 4 and, on slide 5, the recording
-// of the key level with its RM. Does nothing when its slides are absent.
+// of the key level with its RM; slides 3 and 5 also light their tuple's symbols. Does nothing when its slides are absent.
 (() => {
   const span = (t, from, to) => Math.min(Math.max((t - from) / (to - from), 0), 1);
   // 0 to 1 and back to 0 between two moments, 0 outside them.
   const bump = (t, from, to) => (t > from && t < to ? Math.sin((Math.PI * (t - from)) / (to - from)) : 0);
   const lerp = (a, b, p) => a + (b - a) * p;
   const fadeEnds = (t, cycle) => Math.min(Math.min(t, cycle - t) / 300, 1);
+  // The symbols of a tuple by their data-s, and whether each one is lit (intro.css colours it).
+  const lighter = (selector) => {
+    const cells = [...document.querySelectorAll(`${selector} .cell`)];
+    return (name, on) => cells.filter((cell) => cell.dataset.s === name).forEach((cell) => cell.classList.toggle("lit", on));
+  };
 
   // ---- Slide 3: a dot leaves the agent as "action", the environment answers, the dot returns as observation and reward, the agent learns.
   const loop = document.querySelector(".rl .loop");
@@ -49,8 +54,17 @@
     for (const event of ["ready", "slidechanged", "pdf-ready"]) Reveal.on(event, placeTags);
     document.fonts?.ready.then(placeTags);
 
+    const lightMdp = lighter(".rl .tuple");
+
     function renderLoop(t) {
       const lap = t % LAP;
+      // The tuple lights with the loop: A while the action rides, P while the environment pulses, S and R while the
+      // state and the reward ride back.
+      const riding = ({ from, to }) => lap > from && lap < to;
+      lightMdp("A", riding(rides[0]));
+      lightMdp("P", lap > 1500 && lap < 2300);
+      lightMdp("S", riding(rides[1]));
+      lightMdp("R", riding(rides[2]));
       for (const { dot, path: edge, from, to } of rides) {
         const p = span(lap, from, to);
         const point = edge.getPointAtLength(ease(p) * edge.getTotalLength());
@@ -70,7 +84,7 @@
   const ways = document.querySelector(".why-hard .ways");
   if (ways) {
     const CYCLE = 9000;
-    const [a, b, c] = [".way-a", ".way-b", ".way-c"].map((name) => ways.querySelector(name));
+    const [a, c, d] = [".way-a", ".way-c", ".way-d"].map((name) => ways.querySelector(name));
     const token = (svg) => svg.querySelector(".p-token");
     const light = (svg, id, from, t) => svg.querySelector(`[data-p="${id}"]`).classList.toggle("gain", t >= from && t < from + 900);
     const loopPath = c.querySelector('[data-path="loop"]');
@@ -82,11 +96,6 @@
       token(a).setAttribute("cx", 30 + 255 * ease(span(t, 600, 4200)));
       token(a).setAttribute("opacity", fade);
       light(a, "a", 4200, t);
-      // (b) on the way
-      const xb = t < 2400 ? lerp(30, 110, ease(span(t, 600, 1600))) : t < 4200 ? lerp(110, 195, ease(span(t, 2400, 3400))) : lerp(195, 285, ease(span(t, 4200, 5200)));
-      token(b).setAttribute("cx", xb);
-      token(b).setAttribute("opacity", fade);
-      light(b, "b1", 1600, t); light(b, "b2", 3400, t); light(b, "b3", 5200, t);
       // (c) a loop that pays on every lap
       const lap = Math.min(Math.max(Math.floor((t - 2200) / 1800), 0), 2);
       const q = span(t, 2200 + 1800 * lap, 4000 + 1800 * lap);
@@ -102,9 +111,24 @@
       token(c).setAttribute("cy", y);
       token(c).setAttribute("opacity", fade);
       light(c, "c1", 4000, t); light(c, "c2", 5800, t); light(c, "c3", 7600, t);
+      // (d) two episodes with the same end: first key then goal; then the key is lost and picked up again on the way
+      const second = t >= 4000;
+      const legs = second
+        ? [[4500, 5200, [92, 102]], [5400, 5900, [160, 102]], [6100, 6600, [228, 102]], [6800, 7600, [285, 70]]]
+        : [[600, 1600, [160, 30]], [1900, 2900, [285, 70]]];
+      let [dx, dy] = [30, 70];
+      for (const [from, to, [toX, toY]] of legs) {
+        const p = ease(span(t, from, to));
+        [dx, dy] = [lerp(dx, toX, p), lerp(dy, toY, p)];
+      }
+      token(d).setAttribute("cx", dx);
+      token(d).setAttribute("cy", dy);
+      // Between the two episodes the token leaves the goal and shows again at the start.
+      token(d).setAttribute("opacity", fade * (second ? span(t, 4100, 4400) : 1 - span(t, 3600, 3900)));
+      light(d, "d1", 2900, t); light(d, "d2", 7600, t);
     }
     const SLOW = 1.25; // the times above are played this much slower
-    ANIMATIONS.push({ view: ways, render: (t) => renderWays(t / SLOW), cycle: CYCLE * SLOW, still: 5400 * SLOW });
+    ANIMATIONS.push({ view: ways, render: (t) => renderWays(t / SLOW), cycle: CYCLE * SLOW, still: 7800 * SLOW });
   }
 
   // ---- Slide 5: the recording of the key level and its RM. The video is the only clock: the pointer, the flash of
@@ -149,6 +173,8 @@
     // A frozen moment or the PDF shows the video paused at t, so the picture and the RM agree.
     if (still) recording.removeAttribute("data-autoplay");
 
+    const lightRm = lighter(".rm-intro .rm-tuple");
+
     function renderPair(t) {
       if (still && t < LENGTH) recording.currentTime = t / 1000;
       const time = still ? t : recording.currentTime * 1000;
@@ -157,6 +183,12 @@
       const taken = EVENTS.findLast((event) => event.at <= time);
       const since = taken ? time - taken.at : Infinity;
       mark(svg, since < GLOW ? taken.edge : null, "gain");
+      // The tuple lights with the RM: u0 while the pointer sits on the start state, δu while an edge is lit, δr while a
+      // reward can still be read (its pop, not drawn on paper), F once the pointer is on the final state.
+      lightRm("u0", time < EVENTS[0].at);
+      lightRm("du", since < GLOW);
+      lightRm("dr", since < 0.6 * FLASH && !printing);
+      lightRm("F", time >= EVENTS.at(-1).at + HOP);
       if (since < FLASH && !printing) {
         const path = rm.edges[taken.edge].path;
         const middle = path.getPointAtLength(path.getTotalLength() / 2);
