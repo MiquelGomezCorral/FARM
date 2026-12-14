@@ -5,6 +5,8 @@
 //                                              screenshots and report in checks/farm-a/; add slide numbers of the
 //                                              preview to take only those
 //   --wait 3500                                add to any of these: wait that long after each click (default 750)
+//   --query ex=siren                           add to any of these: that in the address; screenshots and report in a
+//                                              folder of its own, checks/ex-siren/, and no thumbnails
 // A slide with data-shot-t="6000" is photographed with its animations frozen at that millisecond.
 import { spawn } from "node:child_process";
 import { mkdirSync, writeFileSync, rmSync, readdirSync } from "node:fs";
@@ -18,9 +20,11 @@ const part = partAt >= 0 ? args.splice(partAt, 2)[1] : "";
 // Milliseconds to wait after each click before the photograph: a slow chain or a fade needs 3500, a quick look 750.
 const waitAt = args.indexOf("--wait");
 const wait = waitAt >= 0 ? Number(args.splice(waitAt, 2)[1]) : 750;
+const queryAt = args.indexOf("--query");
+const query = queryAt >= 0 ? args.splice(queryAt, 2)[1] : "";
 const deckFile = part ? `preview-${part}.html` : "index.html";
 const deck = pathToFileURL(resolve(here, "..", deckFile)).href;
-const out = part ? resolve(here, part) : here;
+const out = resolve(part ? resolve(here, part) : here, query.replace(/\W+/g, "-"));
 mkdirSync(out, { recursive: true });
 const profile = `/tmp/reveal-deck-scratch/chrome-profile${part ? `-${part}` : ""}`;
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
@@ -175,7 +179,8 @@ for (const { n, states, shotT } of info) {
   if (only.length && !only.includes(n)) continue;
   const nn = String(n).padStart(2, "0");
   // The pointers of a slide are frozen at the moment its data-shot-t names.
-  await open(shotT ? `?t=${shotT}` : "", `#/${n}`);
+  const asked = [query, shotT && `t=${shotT}`].filter(Boolean).join("&");
+  await open(asked ? `?${asked}` : "", `#/${n}`);
   for (let click = 0; click <= states; click++) {
     await page.evaluate(`Reveal.slide(${n - 1}, 0, ${click - 1})`);
     await sleep(wait);
@@ -183,7 +188,7 @@ for (const { n, states, shotT } of info) {
     const found = await page.evaluate(MEASURE);
     await page.shot(`${nn}-c${click}.png`);
     // The final state is also the thumbnail of overview.html.
-    if (click === states && !part) await page.shot(`../media/thumbs/${nn}.png`);
+    if (click === states && !part && !query) await page.shot(`../media/thumbs/${nn}.png`);
     const problems = ["small", "outside", "overlap"].filter((k) => found[k].length).map((k) => `${k}: ${found[k].join("; ")}`);
     report.push(`${nn} click ${click}/${states} x=${found.leftmost}..${found.rightmost} lowest=${found.lowest}${problems.length ? "\n    " + problems.join("\n    ") : " ok"}`);
   }

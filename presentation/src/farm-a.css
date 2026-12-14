@@ -94,53 +94,83 @@
 .reveal .caps > .cap:has(~ .cap.visible) { opacity: 0; visibility: hidden; transition-delay: 0s; }
 
 /* ======================================================================================================
-   7: FARM seen from above. Task and RM stay; FARM gives its place to the two tools that exist; then what
-   FARM adds comes in at both ends; last, the Critic's line returns below.
+   7: FARM shown with an example. Three blocks share the room under the title: the chain of three boxes; the
+   shop, its task and, one click later, its RM; the smaller task with the four steps. The hidden markers of
+   the slide (data-st) swap them, and back. farm-a.js holds the recording and the RM.
    ====================================================================================================== */
-.farm-intro .chain:not(.critic-block) { --lw: 38px; height: 96px; margin-top: 96px; }
+/* The parts of the task, one colour each in the sentence, its row and its arrows; "break" is an arrow into the
+   rejecting state. --part stays the colour of the FARM box and of the Hard and Soft tags. */
+.farm-intro { --c-goal: var(--goal); --c-order: #6a3d8f; --c-pref: var(--key); --c-rule: #00704f; --c-break: #c5392f; }
+.farm-intro .p-goal { color: var(--c-goal); }
+.farm-intro .p-order { color: var(--c-order); }
+.farm-intro .p-pref { color: var(--c-pref); }
+.farm-intro .p-rule { color: var(--c-rule); }
+.farm-intro:not([data-ex="siren"]) .siren-only { display: none; }
 
-/* "mid" is as wide as what it shows; its middle does not move when it widens, so neither does what is in it. */
-.farm-intro .mid { position: relative; flex: none; width: 278px; height: var(--bh); transition: width 0.8s ease-in-out 0.3s; }
-.farm-intro:has([data-st="1"].visible) .mid { width: 478px; transition-delay: 0s; }
-.farm-intro .chain .mid .whole { position: absolute; left: calc(50% - 139px); top: 0; transition: opacity 0.5s ease-in-out 0.6s; }
-.farm-intro:has([data-st="1"].visible) .chain .mid .whole { opacity: 0; transition-delay: 0s; }
-.farm-intro .parts { position: absolute; left: calc(50% - 239px); top: 0; display: flex; width: 478px; height: 100%; align-items: center; }
+.farm-intro :is(.fi-first, .fi-example, .fi-next) { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transition: opacity 0.35s ease-in-out, visibility 0.35s; }
+.farm-intro :is(.fi-example, .fi-next) { opacity: 0; visibility: hidden; }
+.farm-intro:has([data-st="1"].visible) .fi-first { opacity: 0; visibility: hidden; }
+.farm-intro:has([data-st="1"].visible) .fi-example { opacity: 1; visibility: visible; transition-delay: 0.35s; }
+.farm-intro:has([data-st="3"].visible) .fi-example { opacity: 0; visibility: hidden; transition-delay: 0s; }
+.farm-intro:has([data-st="3"].visible) .fi-next { opacity: 1; visibility: visible; transition-delay: 0.35s; }
 
-/* The three tools come in reading order: the arrow, then its box. */
-.farm-intro .parts .link::before { transform: scaleX(0); transition: transform 0.25s ease-in-out; }
-.farm-intro .parts .link::after { opacity: 0; transition: opacity 0.2s ease-in-out; }
-.farm-intro .parts .box { opacity: 0; transition: opacity 0.3s ease-in-out; }
-.farm-intro:has([data-st="1"].visible) .parts .link::before { transform: none; transition: transform 0.35s ease-out calc(0.6s + var(--i) * 0.45s); }
-.farm-intro:has([data-st="1"].visible) .parts .link::after { opacity: 1; transition: opacity 0.15s linear calc(0.9s + var(--i) * 0.45s); }
-.farm-intro:has([data-st="1"].visible) .parts .box { opacity: 1; transition: opacity 0.5s ease-in-out calc(0.9s + var(--i) * 0.45s); }
-
-.farm-intro .rm1 .box { position: relative; overflow: visible; }
-.farm-intro .rm1 .box::after { content: ""; position: absolute; inset: -2px; border: 2px dashed #3f7f7f; border-radius: 12px; opacity: 0; transition: opacity 0.6s ease-in-out; }
-.farm-intro:has([data-st="2"].visible) .rm1 .box { border-color: transparent; }
-.farm-intro:has([data-st="2"].visible) .rm1 .box::after { opacity: 1; }
-.farm-intro .rm1 .nrt { position: absolute; left: var(--lw); bottom: calc(50% + var(--bh) / 2 + 10px); display: flex; width: var(--bw); justify-content: center; opacity: 0; color: #666; font: italic 22px/1.2 var(--font-text); white-space: nowrap; transition: opacity 0.4s ease-in-out; }
-.farm-intro:has([data-st="2"].visible) .rm1 .nrt { opacity: 1; transition: opacity 0.7s ease-in-out 0.3s; }
-
-.farm-intro .chain:not(.critic-block) .step { opacity: 0; }
-.farm-intro:has([data-st="3"].visible) .chain:not(.critic-block) .step { opacity: 1; transition: opacity 0.6s ease-in-out 0.9s; }
-
-/* The Critic: its line leaves the final RM, passes through the block and returns into NL2LTL. */
-.farm-intro .loop { position: relative; height: 160px; }
-.reveal .farm-intro svg.loop-svg { width: 1140px; height: 160px; margin: 0; }
-.loop-svg .draw { fill: none; stroke: var(--part); stroke-width: 1.8; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: opacity 0.4s ease-in-out, stroke-dashoffset 0s linear 0.4s; }
-.farm-intro:has([data-st="4"].visible) .loop-svg .draw { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset 0.8s ease-in-out, opacity 0.1s linear; }
-.farm-intro:has([data-st="4"].visible) .loop-svg .draw.d2 { transition-delay: 1.2s; }
-.loop-svg .head { fill: var(--part); opacity: 0; transition: opacity 0.4s ease-in-out; }
-.farm-intro:has([data-st="4"].visible) .loop-svg .head { opacity: 1; transition: opacity 0.3s ease-in-out 0.7s; }
-.farm-intro:has([data-st="4"].visible) .loop-svg .head.h2 { transition-delay: 1.9s; }
-.farm-intro .critic-block { --bh: 64px; position: absolute; left: 505px; top: 53px; width: 140px; opacity: 0; transition: opacity 0.4s ease-in-out; }
-.farm-intro:has([data-st="4"].visible) .critic-block { opacity: 1; transition: opacity 0.6s ease-in-out 0.6s; }
-
-.reveal .farm-intro .pts { width: fit-content; margin: 10px auto 0; text-align: left; } /* ends above the reference line */
-.farm-intro .pts li { position: relative; padding-left: 32px; font-size: 28px; line-height: 1.38; }
+/* On entry: Task, FARM, RM, big and in the middle, and the one line under them. */
+.farm-intro .fi-first .chain { --lw: 110px; --bh: 150px; position: absolute; left: 70px; top: 250px; width: 1140px; justify-content: center; }
+.farm-intro .fi-first .box { font-size: 42px; }
+.farm-intro .fi-first .in.big { font-size: 60px; }
+.reveal .farm-intro .pts { position: absolute; left: 70px; top: 486px; width: 1140px; display: flex; justify-content: center; }
+.farm-intro .pts li { position: relative; padding-left: 32px; font-size: 32px; line-height: 1.38; }
 .farm-intro .pts li::before { content: ""; position: absolute; left: 4px; top: 0.6em; width: 10px; height: 10px; border-radius: 50%; background: var(--part); }
-.reveal .farm-intro .pts li.fragment { transition: opacity 0.6s ease-in-out, visibility 0.6s; }
-.reveal .farm-intro .pts li.fragment.visible { transition-delay: 0.3s; }
+
+/* The shop and its task side by side, then the arrow with FARM and the RM under them. */
+.reveal .farm-intro .fi-shop { position: absolute; left: 150px; top: 116px; width: 250px; margin: 0; text-align: center; }
+.reveal .farm-intro .fi-shop video { display: block; width: 250px; height: 250px; border: 1.5px solid #bbb; border-radius: 4px; }
+.farm-intro .fi-shop figcaption { margin-top: 2px; color: var(--muted); font-size: 22px; line-height: 1.2; }
+.farm-intro .fi-task { position: absolute; left: 448px; top: 110px; width: 760px; }
+.reveal .farm-intro .fi-cap, .reveal .farm-intro .fi-rm-cap { color: var(--muted); font: 600 22px/1.2 var(--font-text); }
+.reveal .farm-intro .fi-sentence { margin: 0 0 8px; font-size: 29px; line-height: 1.24; }
+.farm-intro .fi-parts li { display: grid; grid-template-columns: 148px 396px auto; align-items: center; font-size: 24px; line-height: 29px; }
+.farm-intro .fi-parts li b { font-weight: 600; }
+.farm-intro .fi-parts .pill.fixed { justify-self: start; }
+/* With the siren the task has one line and one row more, and its RM needs all the room there is. */
+.farm-intro[data-ex="siren"] .fi-task { top: 104px; }
+.farm-intro[data-ex="siren"] .fi-sentence { font-size: 28px; line-height: 1.12; margin-bottom: 4px; }
+.farm-intro[data-ex="siren"] .fi-parts li { line-height: 26px; }
+
+/* The arrow that goes down through FARM, a smaller box of the first view's. */
+.farm-intro .fi-arrow { position: absolute; left: 575px; top: 354px; }
+.farm-intro .fi-arrow .chain { --bh: 32px; min-height: 32px; }
+.farm-intro .fi-arrow::before, .farm-intro .fi-arrow::after { content: ""; position: absolute; left: 64px; background: #9c9c9c; }
+.farm-intro .fi-arrow::before { bottom: 100%; width: 1.4px; height: 9px; }
+.farm-intro .fi-arrow::after { top: 100%; width: 11px; height: 11px; margin: 0 0 0 -4.8px; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.farm-intro[data-ex="siren"] .fi-arrow { top: 370px; }
+.farm-intro[data-ex="siren"] .fi-arrow::before { display: none; }
+.reveal .farm-intro .fi-rm-cap { position: absolute; left: 70px; top: 404px; }
+.farm-intro[data-ex="siren"] .fi-rm-cap { top: 392px; }
+.reveal .farm-intro svg.fi-rm { position: absolute; left: 70px; top: 406px; margin: 0; }
+.reveal .farm-intro[data-ex="siren"] svg.fi-rm { top: 404px; }
+.farm-intro :is(.fi-arrow, .fi-rm-cap, svg.fi-rm) { opacity: 0; transition: opacity 0.4s ease-in-out; }
+.farm-intro:has([data-st="2"].visible) :is(.fi-arrow, .fi-rm-cap, svg.fi-rm) { opacity: 1; }
+/* The RM: every arrow in the colour of its part. The flash of the pointer (graph.css) is stronger than these. */
+.farm-intro .drawing.g-calm path.edge.p-goal { stroke: var(--c-goal); }
+.farm-intro .drawing.g-calm path.edge.p-order { stroke: var(--c-order); }
+.farm-intro .drawing.g-calm path.edge.p-pref { stroke: var(--c-pref); }
+.farm-intro .drawing.g-calm path.edge.p-rule { stroke: var(--c-rule); }
+.farm-intro .drawing.g-calm path.edge.p-break { stroke: var(--c-break); }
+.reveal .farm-intro .drawing.g-calm text[data-label].p-goal { fill: var(--c-goal); }
+.reveal .farm-intro .drawing.g-calm text[data-label].p-order { fill: var(--c-order); }
+.reveal .farm-intro .drawing.g-calm text[data-label].p-pref { fill: var(--c-pref); }
+.reveal .farm-intro .drawing.g-calm text[data-label].p-rule { fill: var(--c-rule); }
+.reveal .farm-intro .drawing.g-calm text[data-label].p-break { fill: var(--c-break); }
+/* Follows a recording: the lit edge goes out sooner than the deck's 0.6 s. */
+.farm-intro .g-flash { transition-duration: 0.3s; }
+
+/* The smaller task of the steps, its level, and the four steps in one row. */
+.reveal .farm-intro .fi-step { position: absolute; left: 70px; top: 150px; width: 1140px; font-size: 30px; font-weight: 600; text-align: center; }
+.farm-intro .fi-small { position: absolute; left: 70px; top: 222px; width: 1140px; display: flex; align-items: center; justify-content: center; gap: 40px; }
+.reveal .farm-intro .fi-small-task { font-size: 30px; white-space: nowrap; }
+.reveal .farm-intro .fi-small img { border: 1.5px solid #bbb; border-radius: 4px; }
+.farm-intro .fi-next .chain { --bh: 84px; --lw: 40px; position: absolute; left: 70px; top: 522px; width: 1140px; justify-content: center; }
 
 /* ======================================================================================================
    8, 10 and 11: the tool's own diagram, then our additions in the part colour. When the example comes in,
@@ -300,7 +330,7 @@
 .reveal .auto1:has([data-st="3"].visible) .ex10 > .both { opacity: 1; transition: opacity 0.9s ease-in-out 1.3s; }
 .reveal .auto1:has([data-st="3"].visible) .ex10 > .five { opacity: 1; transition: opacity 0.7s ease-in-out 2.1s; }
 
-/* The FL-AT box opens into its tools, as the FARM box of slide 7 does. "group" is as wide as what it shows and keeps its
+/* The FL-AT box opens into its tools. "group" is as wide as what it shows and keeps its
    middle when it widens, so the boxes at both ends move apart and none jumps. Its box fades out, the bracket draws
    itself, the tools come in reading order: the arrow, then the box. The Preparation click widens it once more. */
 .auto1 .chain .group { width: 180px; justify-content: center; transition: width 0.9s ease-in-out 0.3s; }

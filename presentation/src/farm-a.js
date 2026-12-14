@@ -1,3 +1,193 @@
+// Slide 7 of the part "farm-a": the shop example, its recording and its RM. The task is in the HTML; the recording,
+// its events and the two RMs are here. The RMs are the compiler's, every state and arrow of their reward_machine.txt
+// (plans/presentation-20261207/demo-example/flat/demo-v0, and demo-v1 with the siren, "?ex=siren" in the address);
+// arrows with the same source and destination are one. The video is the only clock of the pointer.
+(() => {
+  const section = document.querySelector("section.farm-intro");
+  if (!section) return;
+  const siren = new URLSearchParams(location.search).get("ex") === "siren";
+  section.dataset.ex = siren ? "siren" : "food";
+
+  // ---- The recording: all that depends on it is here. Times are those of the video, whatever its speed.
+  // Events and rewards: media/rec-shop-demo.cues.json (demo-v0; with the siren the state names differ and no pointer
+  // runs). 0.36 s a step, steps 0 to 15: the agent takes the order (4), gets the food (7), cooks it (10), the food falls
+  // (11), is picked up (12) and served (15); ordering and cooking move no state of this RM.
+  const REC = {
+    name: "rec-shop-demo", // media/<name>.mp4 and .png
+    rate: 1, // playback speed
+    length: 7200, // ms of video, the held frame included
+    events: [
+      { at: 2520, from: "u0", to: "u2", reward: 1 }, // step 7, holding food
+      { at: 3960, from: "u2", to: "u5", reward: -1 }, // step 11, food fell
+      { at: 4320, from: "u5", to: "u2", reward: 1 }, // step 12, holding food
+      { at: 5400, from: "u2", to: "u3", reward: 11 }, // step 15, order served
+    ],
+  };
+
+  // ---- The RMs. "part" colours an arrow (farm-a.css): goal, order, preference, rule, or "break" into the rejecting state.
+  const at = (x, y, more) => ({ x, y, ...more });
+  const edge = (from, to, part, label, more) => ({ id: `${from}-${to}`, from, to, part, label, ...more });
+  // Example: 6 states, 11 arrows (17 transitions). viewBox 1140 x 298, no two arrows cross. "pop" is where the reward
+  // of a followed arrow rises from, clear of the labels; those of the fall and the pick-up are far apart.
+  const FOOD = {
+    r: 22, size: 22, token: "u0",
+    states: {
+      u0: at(80, 176, { start: "left" }),
+      u2: at(470, 176),
+      u3: at(1070, 176, { mark: "goal" }),
+      u5: at(600, 46),
+      u1: at(80, 272, { mark: "failed" }),
+      u4: at(470, 272),
+    },
+    edges: [
+      edge("u0", "u1", "break", "order served,\nno food −10", { t: 0.66, gap: 8 }),
+      edge("u0", "u2", "order", "holding food +1", { pop: [275, 134] }),
+      edge("u0", "u3", "goal", "holding food, order served +12", { bend: 35, t: 0.28, anchor: "end" }),
+      edge("u0", "u4", "pref", "food fell −1", { t: 0.45 }),
+      edge("u2", "u3", "goal", "order served +11\nserved as food falls +6", { side: "right", pop: [940, 216] }),
+      edge("u2", "u5", "pref", "food fell −1", { bend: 16, pop: [400, 98] }),
+      edge("u5", "u2", "pref", "holding food +1", { bend: 16, pop: [645, 108] }),
+      edge("u4", "u1", "break", "order served, no food −10"),
+      edge("u4", "u2", "pref", "holding food +2", { side: "right", gap: 8 }),
+      edge("u4", "u3", "goal", "holding food, order served +13", { bend: -16, t: 0.7, anchor: "start" }),
+      edge("u5", "u3", "goal", "served, no food +7\nserved with food +12", { side: "right", t: 0.6, anchor: "end" }),
+    ],
+  };
+
+  // With the siren: 12 states, 56 arrows (102 transitions). viewBox 1140 x 300. Columns are how far the food has got,
+  // the upper row is the siren quiet and the lower one ringing. Labels only where they can be read.
+  const SERVED = ["u5", "u6", "u11"];
+  const FOOD_STAGE = { u0: 0, u1: 0, u3: 1, u4: 1, u7: 2, u8: 2, u9: 3, u10: 3 };
+  const sirenPart = (from, to) => {
+    if (to === "u2") return "break";
+    if (SERVED.includes(to)) return !SERVED.includes(from) ? "goal" : to === "u5" ? "rule" : "pref";
+    if (FOOD_STAGE[from] === FOOD_STAGE[to]) return "rule"; // only the siren changes
+    return FOOD_STAGE[from] === 0 && FOOD_STAGE[to] === 1 ? "order" : "pref";
+  };
+  const arrow = (from, to, label, more) => edge(from, to, sirenPart(from, to), label, more);
+  const [UP, DOWN] = [88, 226];
+  const SIREN = {
+    r: 19, size: 19,
+    states: {
+      u7: at(110, UP), u0: at(330, UP, { start: "above" }), u3: at(560, UP), u9: at(790, UP), u5: at(1080, UP, { mark: "goal" }),
+      u8: at(110, DOWN), u1: at(330, DOWN), u4: at(560, DOWN), u10: at(790, DOWN), u11: at(935, DOWN), u6: at(1080, DOWN),
+      u2: at(220, 157, { mark: "failed" }),
+    },
+    edges: [
+      // The siren starts or is switched off: up and down in each column, and the last switch into the final state.
+      arrow("u0", "u1", "siren −1", { bend: 12, t: 0.28 }),
+      arrow("u1", "u0", "switch +1", { bend: 12, t: 0.72 }),
+      arrow("u3", "u4", "siren −1", { bend: 12, t: 0.28 }),
+      arrow("u4", "u3", "switch +1", { bend: 12, t: 0.72 }),
+      arrow("u7", "u8", "siren −1", { bend: 12, t: 0.28 }),
+      arrow("u8", "u7", "switch +1", { bend: 12, t: 0.72 }),
+      arrow("u9", "u10", "siren −1", { bend: 12, t: 0.28 }),
+      arrow("u10", "u9", "switch +1", { bend: 12, t: 0.72 }),
+      arrow("u6", "u5", "switch +11, +6", { t: 0.75 }),
+      arrow("u11", "u5", "switch +7, +12", { t: 0.3, anchor: "end" }),
+      // Served before holding the food, ever: one label over u2 and one under it, between the two arrows that carry it.
+      arrow("u0", "u2"), arrow("u1", "u2"),
+      arrow("u7", "u2", "served −10", { dx: 52, anchor: "middle" }),
+      arrow("u8", "u2", "served −10", { dx: 52, dy: 7, anchor: "middle" }),
+      // Next column: the food is held, falls or is picked up.
+      arrow("u0", "u3", "holding food +1"),
+      arrow("u1", "u4", "holding food +1", { side: "right" }),
+      arrow("u0", "u7", "food fell −1", { side: "right" }),
+      arrow("u1", "u8", "food fell −1"),
+      arrow("u3", "u9", "food fell −1", { bend: 9, t: 0.38 }),
+      arrow("u9", "u3", "holding food +1", { bend: 9, t: 0.34 }),
+      arrow("u4", "u10", "food fell −1", { bend: 9 }),
+      arrow("u10", "u4", "holding food +1", { bend: 9 }),
+      arrow("u10", "u11", "served +1", { side: "right" }),
+      arrow("u11", "u6", "food +1", { bend: 14 }),
+      arrow("u6", "u11", "fell −1", { bend: 14 }),
+      arrow("u9", "u5", "served +7, +12"),
+      // Long ones, above the upper row and below the lower one.
+      arrow("u7", "u3", "holding food +2", { bend: 15, t: 0.76 }),
+      arrow("u3", "u5", "served +11, +6", { bend: 14, t: 0.3 }),
+      arrow("u0", "u5", "food, served +12", { bend: 15, t: 0.4 }),
+      arrow("u7", "u5", "food, served +13", { bend: 16, t: 0.17 }),
+      arrow("u8", "u4", "holding food +2", { bend: -14, t: 0.76 }),
+      arrow("u4", "u6", "served +1", { bend: -10, t: 0.62 }),
+      arrow("u1", "u6", "food, served +2", { bend: -13, t: 0.44 }),
+      arrow("u8", "u6", "food, served +3", { bend: -14, t: 0.17 }),
+      // Across the two rows.
+      arrow("u0", "u4"), arrow("u1", "u3"), arrow("u0", "u8"), arrow("u1", "u7"), arrow("u7", "u4"), arrow("u8", "u3"),
+      arrow("u3", "u10"), arrow("u4", "u9"), arrow("u9", "u4"), arrow("u10", "u3"),
+      arrow("u0", "u6"), arrow("u1", "u5"), arrow("u3", "u6"), arrow("u4", "u5"), arrow("u7", "u6", undefined, { bend: 4 }),
+      arrow("u8", "u5"), arrow("u3", "u11"), arrow("u4", "u11", undefined, { bend: -10 }), arrow("u9", "u6"),
+      arrow("u9", "u11"), arrow("u10", "u5"), arrow("u10", "u6", undefined, { bend: -24 }),
+    ],
+  };
+
+  const video = section.querySelector("video");
+  const svg = section.querySelector("svg.fi-rm");
+  const still = frozen !== null || printing;
+  video.src = `media/${REC.name}.mp4`;
+  video.poster = `media/${REC.name}.png`;
+  video.defaultPlaybackRate = video.playbackRate = REC.rate;
+  // A frozen moment or the PDF shows the video paused at t, so the picture and the RM agree.
+  if (still) video.removeAttribute("data-autoplay");
+
+  const spec = siren ? SIREN : FOOD;
+  if (siren) {
+    svg.setAttribute("viewBox", "0 0 1140 300");
+    svg.setAttribute("height", 300);
+  }
+  svg.setAttribute("aria-label", "Reward Machine of the shop example");
+  const rm = Graph.draw(svg, spec);
+  for (const { id, part } of spec.edges) {
+    rm.edges[id].path.classList.add(`p-${part}`);
+    rm.edges[id].label?.classList.add(`p-${part}`);
+  }
+
+  // The pointer crosses well before the next event can come (the fall and the pick-up are one step, 360 ms, apart), so it
+  // rests on u5 before it goes back. The lit edge goes out soon and every reward rises from its own edge and stays
+  // readable for a while, so two that come close can both be read. With the siren there is no pointer.
+  const [HOP, GLOW, POP] = [200, 340, 1100];
+  const steps = siren ? [] : REC.events.map((event) => ({ ...event, edge: `${event.from}-${event.to}` }));
+  const pops = steps.map((step) => {
+    const pop = document.createElementNS(SVG_NS, "text");
+    pop.setAttribute("class", `pop ${step.reward > 0 ? "gain" : "cost"}`);
+    pop.setAttribute("opacity", 0);
+    pop.textContent = step.reward > 0 ? `+${step.reward}` : `−${-step.reward}`;
+    svg.append(pop);
+    return pop;
+  });
+  const span = (t, from, to) => Math.min(Math.max((t - from) / (to - from), 0), 1);
+
+  function render(t) {
+    if (still && t < REC.length) video.currentTime = t / 1000;
+    if (siren) return;
+    const time = still ? t : video.currentTime * 1000;
+    const token = moveToken(svg, rm.docks, spec.token, steps, time, HOP);
+    token.setAttribute("opacity", Math.min(span(time, 0, 300), 1 - span(time, REC.length - 300, REC.length)));
+    const taken = steps.findLast((step) => step.at <= time);
+    const lit = taken && time - taken.at < GLOW ? taken : null;
+    mark(svg, lit && lit.reward > 0 ? lit.edge : null, "gain");
+    mark(svg, lit && lit.reward < 0 ? lit.edge : null, "cost");
+    steps.forEach((step, i) => {
+      const p = (time - step.at) / POP;
+      if (p < 0 || p >= 1 || printing) {
+        pops[i].setAttribute("opacity", 0);
+        return;
+      }
+      const [x, y] = spec.edges.find(({ id }) => id === step.edge).pop;
+      pops[i].setAttribute("x", x);
+      pops[i].setAttribute("y", y - 16 * p);
+      pops[i].setAttribute("opacity", 1 - span(p, 0.6, 1));
+    });
+  }
+  const STILL = REC.events.at(-1).at + 200; // the last edge lit
+  ANIMATIONS.push({ view: section.querySelector(".fi-example"), render, cycle: REC.length, still: STILL });
+  // The recording starts again when the click that shows it, or its RM, arrives.
+  Reveal.on("fragmentshown", ({ fragment }) => {
+    if (!still && section.contains(fragment) && fragment.dataset.st !== "3") video.currentTime = 0;
+  });
+  // The PDF copies the slide for each click state, and a copied video falls back to its first frame.
+  if (printing) document.addEventListener("pdf-ready", () => document.querySelectorAll(".farm-intro video").forEach((copy) => { copy.currentTime = STILL / 1000; }));
+})();
+
 // Slides 10 and 11 of the part "farm-a": the automata of the careful key (Existence(goal) hard, Absence(key lost) soft)
 // and the Absence automaton of slide 11 that is prepared in front of the audience. Drawn with graph.js; every picture
 // is a pure function of the time.

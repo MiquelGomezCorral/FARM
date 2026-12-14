@@ -72,19 +72,19 @@
   <table class="booktabs">
     <thead><tr><th>Template</th><th>LTL<sub>f</sub></th><th>Reads as</th><th>Kind</th></tr></thead>
     <tbody>
-      <tr><td>Existence$(a)$</td><td>$\mathrm{F}\,a$</td><td>$a$ happens at some point</td><td>Goal</td></tr>
-      <tr><td>ExistenceTwo$(a)$</td><td>$\mathrm{F}\,(a \land \mathrm{X}\,\mathrm{F}\,a)$</td><td>$a$ happens at least twice</td><td>Goal</td></tr>
-      <tr><td>Absence$(a)$</td><td>$\neg\,\mathrm{F}\,a$</td><td>$a$ never happens</td><td>Rule</td></tr>
-      <tr><td>RespondedExistence$(a,b)$</td><td>$\mathrm{F}\,a \rightarrow \mathrm{F}\,b$</td><td>If $a$ ever happens, $b$ happens too</td><td>Rule</td></tr>
-      <tr><td>Response$(a,b)$</td><td>$\mathrm{G}\,(a \rightarrow \mathrm{F}\,b)$</td><td>Every $a$ is answered by $b$ at the same step or later</td><td>Rule</td></tr>
-      <tr><td>Precedence$(a,b)$</td><td>$(\neg b\ \mathrm{U}\ a) \lor \mathrm{G}\,\neg b$</td><td>$b$ cannot happen before $a$</td><td>Rule</td></tr>
-      <tr><td>ChainResponse$(a,b)$</td><td>$\mathrm{G}\,(a \rightarrow \mathrm{X}\,b)$</td><td>Every $a$ is followed by $b$ at the next step</td><td>Rule</td></tr>
-      <tr><td>NotCoExistence$(a,b)$</td><td>$\mathrm{F}\,a \rightarrow \neg\,\mathrm{F}\,b$</td><td>If $a$ ever happens, $b$ never does</td><td>Rule</td></tr>
+      <tr><td><a href="#/tpl-existence">Existence</a>$(a)$</td><td>$\mathrm{F}\,a$</td><td>$a$ happens at some point</td><td>Goal</td></tr>
+      <tr><td><a href="#/tpl-existence-two">ExistenceTwo</a>$(a)$</td><td>$\mathrm{F}\,(a \land \mathrm{X}\,\mathrm{F}\,a)$</td><td>$a$ happens at least twice</td><td>Goal</td></tr>
+      <tr><td><a href="#/tpl-absence">Absence</a>$(a)$</td><td>$\neg\,\mathrm{F}\,a$</td><td>$a$ never happens</td><td>Rule</td></tr>
+      <tr><td><a href="#/tpl-responded-existence">RespondedExistence</a>$(a,b)$</td><td>$\mathrm{F}\,a \rightarrow \mathrm{F}\,b$</td><td>If $a$ ever happens, $b$ happens too</td><td>Rule</td></tr>
+      <tr><td><a href="#/tpl-response">Response</a>$(a,b)$</td><td>$\mathrm{G}\,(a \rightarrow \mathrm{F}\,b)$</td><td>Every $a$ is answered by $b$ at the same step or later</td><td>Rule</td></tr>
+      <tr><td><a href="#/tpl-precedence">Precedence</a>$(a,b)$</td><td>$(\neg b\ \mathrm{U}\ a) \lor \mathrm{G}\,\neg b$</td><td>$b$ cannot happen before $a$</td><td>Rule</td></tr>
+      <tr><td><a href="#/tpl-chain-response">ChainResponse</a>$(a,b)$</td><td>$\mathrm{G}\,(a \rightarrow \mathrm{X}\,b)$</td><td>Every $a$ is followed by $b$ at the next step</td><td>Rule</td></tr>
+      <tr><td><a href="#/tpl-not-co-existence">NotCoExistence</a>$(a,b)$</td><td>$\mathrm{F}\,a \rightarrow \neg\,\mathrm{F}\,b$</td><td>If $a$ ever happens, $b$ never does</td><td>Rule</td></tr>
     </tbody>
   </table>
-  <div class="ph" style="margin-top:22px; height:96px">The automaton of each template, one block per template: thesis appendix “IBM template examples”</div>
+  <p class="src">Each name opens its automaton and RM.</p>
   <p class="src">Thesis Tables 3.1 and 3.3.</p>
-  <aside class="notes">Backup. Tablas 3.1 (plantillas y fórmulas) y 3.3 (objetivo o regla) de la memoria, unidas en una sola. El autómata de cada plantilla es un hueco por rellenar.</aside>
+  <aside class="notes">Backup. Tablas 3.1 (plantillas y fórmulas) y 3.3 (objetivo o regla) de la memoria, unidas en una sola. Cada nombre abre la diapositiva con su autómata y su RM (52 a 59).</aside>
 </section>
 
 <section class="backup" data-visibility="uncounted" data-timing="0">
@@ -902,4 +902,319 @@
       <li>Backup. Una RM sirve para tareas con pasos, objetivos y reglas a lo largo del tiempo. No sirve para contar y no optimiza: no puede pedir la mayor cantidad posible de algo.</li>
     </ul>
   </aside>
+</section>
+
+<!-- One backup slide per template, linked from "The eight templates". Every state and every transition of the compiler's
+     files, one edge per transition: the automaton MONA returns and the final RM, hard and soft (one drawing when the two
+     texts are the same). -->
+<section id="tpl-existence" class="backup" data-visibility="uncounted" data-timing="0">
+  <h2>The eight templates: Existence</h2>
+  <div class="bk-tpl-head">
+    <p>Existence$(a)$<span class="bk-tpl-ltl">$\mathrm{F}\,a$</span></p>
+    <p>Reads as: $a$ happens at some point</p>
+    <p>Kind: Goal</p>
+  </div>
+  <div class="bk-tpl">
+    <figure><figcaption>Automaton from MONA</figcaption><svg id="bk-tpl-existence-dfa" viewBox="0 0 360 400" width="360" height="400" role="img" aria-label="The automaton of Existence(a) from MONA"></svg></figure>
+    <figure><figcaption>RM, hard</figcaption><svg id="bk-tpl-existence-hard" viewBox="0 0 360 400" width="360" height="400" role="img" aria-label="The hard RM of Existence(a)"></svg></figure>
+    <figure><figcaption>RM, soft</figcaption><svg id="bk-tpl-existence-soft" viewBox="0 0 360 400" width="360" height="400" role="img" aria-label="The soft RM of Existence(a)"></svg></figure>
+  </div>
+  <p class="src">Soft: the RM has no final state and pays +1 where the hard one pays +11.</p>
+  <script type="application/json" data-graph="bk-tpl-existence-dfa">
+  {"r": 24, "size": 22, "startLength": 24, "panel": true,
+   "states": {"S1": {"x": 140, "y": 90, "start": "left"}, "S2": {"x": 140, "y": 310, "accept": true}},
+   "edges": [{"from": "S1", "to": "S1", "loop": 0, "label": "not `a`"},
+    {"from": "S1", "to": "S2", "label": "`a`", "side": "right", "gap": 8},
+    {"from": "S2", "to": "S2", "loop": 0, "label": "anything"}]}
+  </script>
+  <script type="application/json" data-graph="bk-tpl-existence-hard">
+  {"r": 24, "size": 22, "startLength": 24, "panel": true,
+   "states": {"u0": {"x": 160, "y": 90, "start": "left"}, "u1": {"x": 160, "y": 310, "mark": "goal"}},
+   "edges": [{"from": "u0", "to": "u1", "label": "`a` / +11", "gap": 8}]}
+  </script>
+  <script type="application/json" data-graph="bk-tpl-existence-soft">
+  {"r": 24, "size": 22, "startLength": 24, "panel": true,
+   "states": {"u0": {"x": 160, "y": 90, "start": "left"}, "u1": {"x": 160, "y": 310}},
+   "edges": [{"from": "u0", "to": "u1", "label": "`a` / +1", "gap": 8}]}
+  </script>
+  <aside class="notes">Backup. Existence(a) pide que a ocurra alguna vez. El autómata de MONA tiene 2 estados. La RM hard paga +11 cuando ocurre a y llega al estado final; la soft paga +1 y no tiene estado final.</aside>
+</section>
+
+<section id="tpl-existence-two" class="backup" data-visibility="uncounted" data-timing="0">
+  <h2>The eight templates: ExistenceTwo</h2>
+  <div class="bk-tpl-head">
+    <p>ExistenceTwo$(a)$<span class="bk-tpl-ltl">$\mathrm{F}\,(a \land \mathrm{X}\,\mathrm{F}\,a)$</span></p>
+    <p>Reads as: $a$ happens at least twice</p>
+    <p>Kind: Goal</p>
+  </div>
+  <div class="bk-tpl">
+    <figure><figcaption>Automaton from MONA</figcaption><svg id="bk-tpl-existence-two-dfa" viewBox="0 0 360 400" width="360" height="400" role="img" aria-label="The automaton of ExistenceTwo(a) from MONA"></svg></figure>
+    <figure><figcaption>RM, hard</figcaption><svg id="bk-tpl-existence-two-hard" viewBox="0 0 360 400" width="360" height="400" role="img" aria-label="The hard RM of ExistenceTwo(a)"></svg></figure>
+    <figure><figcaption>RM, soft</figcaption><svg id="bk-tpl-existence-two-soft" viewBox="0 0 360 400" width="360" height="400" role="img" aria-label="The soft RM of ExistenceTwo(a)"></svg></figure>
+  </div>
+  <p class="src">Soft: the RM has no final state and pays +1 where the hard one pays +11.</p>
+  <script type="application/json" data-graph="bk-tpl-existence-two-dfa">
+  {"r": 24, "size": 22, "startLength": 24, "panel": true,
+   "states": {"S1": {"x": 140, "y": 55, "start": "left"}, "S2": {"x": 140, "y": 200}, "S3": {"x": 140, "y": 345, "accept": true}},
+   "edges": [{"from": "S1", "to": "S1", "loop": 0, "label": "not `a`"},
+    {"from": "S1", "to": "S2", "label": "`a`", "side": "right", "gap": 8},
+    {"from": "S2", "to": "S2", "loop": 0, "label": "not `a`"},
+    {"from": "S2", "to": "S3", "label": "`a`", "side": "right", "gap": 8},
+    {"from": "S3", "to": "S3", "loop": 0, "label": "anything"}]}
+  </script>
+  <script type="application/json" data-graph="bk-tpl-existence-two-hard">
+  {"r": 24, "size": 22, "startLength": 24, "panel": true,
+   "states": {"u0": {"x": 160, "y": 55, "start": "left"}, "u1": {"x": 160, "y": 200}, "u2": {"x": 160, "y": 345, "mark": "goal"}},
+   "edges": [{"from": "u0", "to": "u1", "label": "`a` / +1", "gap": 8},
+    {"from": "u1", "to": "u2", "label": "`a` / +11", "gap": 8}]}
+  </script>
+  <script type="application/json" data-graph="bk-tpl-existence-two-soft">
+  {"r": 24, "size": 22, "startLength": 24, "panel": true,
+   "states": {"u0": {"x": 160, "y": 55, "start": "left"}, "u1": {"x": 160, "y": 200}, "u2": {"x": 160, "y": 345}},
+   "edges": [{"from": "u0", "to": "u1", "label": "`a` / +1", "gap": 8},
+    {"from": "u1", "to": "u2", "label": "`a` / +1", "gap": 8}]}
+  </script>
+  <aside class="notes">Backup. ExistenceTwo(a) pide que a ocurra al menos dos veces. El autómata de MONA tiene 3 estados. La RM hard paga +1 la primera vez y +11 la segunda, que llega al estado final; la soft paga +1 cada vez y no tiene estado final.</aside>
+</section>
+
+<section id="tpl-absence" class="backup" data-visibility="uncounted" data-timing="0">
+  <h2>The eight templates: Absence</h2>
+  <div class="bk-tpl-head">
+    <p>Absence$(a)$<span class="bk-tpl-ltl">$\neg\,\mathrm{F}\,a$</span></p>
+    <p>Reads as: $a$ never happens</p>
+    <p>Kind: Rule</p>
+  </div>
+  <div class="bk-tpl">
+    <figure><figcaption>Automaton from MONA</figcaption><svg id="bk-tpl-absence-dfa" viewBox="0 0 440 400" width="440" height="400" role="img" aria-label="The automaton of Absence(a) from MONA"></svg></figure>
+    <figure><figcaption>RM, hard</figcaption><svg id="bk-tpl-absence-hard" viewBox="0 0 360 400" width="360" height="400" role="img" aria-label="The hard RM of Absence(a)"></svg></figure>
+    <figure><figcaption>RM, soft</figcaption><svg id="bk-tpl-absence-soft" viewBox="0 0 280 400" width="280" height="400" role="img" aria-label="The soft RM of Absence(a)"></svg></figure>
+  </div>
+  <p class="src">Soft: one state, and every break costs 1.</p>
+  <script type="application/json" data-graph="bk-tpl-absence-dfa">
+  {"r": 24, "size": 22, "startLength": 24, "panel": true,
+   "states": {"S1": {"x": 115, "y": 70, "start": "left"}, "S2": {"x": 115, "y": 300, "accept": true}, "S3": {"x": 335, "y": 185}},
+   "edges": [{"from": "S1", "to": "S2", "label": "not `a`", "side": "right", "gap": 8},
+    {"from": "S1", "to": "S3", "label": "`a`", "gap": 9},
+    {"from": "S2", "to": "S2", "loop": 270, "label": "not `a`"},
+    {"from": "S2", "to": "S3", "label": "`a`", "side": "right", "gap": 9},
+    {"from": "S3", "to": "S3", "loop": 90, "label": "anything"}]}
+  </script>
+  <script type="application/json" data-graph="bk-tpl-absence-hard">
+  {"r": 24, "size": 22, "startLength": 24, "panel": true,
+   "states": {"u0": {"x": 160, "y": 90, "start": "left"}, "u1": {"x": 160, "y": 310, "mark": "failed"}},
+   "edges": [{"from": "u0", "to": "u1", "label": "`a` / −10", "gap": 8}]}
+  </script>
+  <script type="application/json" data-graph="bk-tpl-absence-soft">
+  {"r": 24, "size": 22, "startLength": 24, "panel": true,
+   "states": {"u0": {"x": 150, "y": 210, "start": "left"}},
+   "edges": [{"from": "u0", "to": "u0", "loop": 90, "size": 56, "label": "`a` / −1"}]}
+  </script>
+  <aside class="notes">Backup. Absence(a) pide que a no ocurra nunca. El autómata de MONA tiene 3 estados. La RM hard paga −10 cuando ocurre a y va al estado de rechazo; la soft tiene un solo estado y paga −1 cada vez que ocurre a.</aside>
+</section>
+
+<section id="tpl-responded-existence" class="backup" data-visibility="uncounted" data-timing="0">
+  <h2>The eight templates: RespondedExistence</h2>
+  <div class="bk-tpl-head">
+    <p>RespondedExistence$(a,b)$<span class="bk-tpl-ltl">$\mathrm{F}\,a \rightarrow \mathrm{F}\,b$</span></p>
+    <p>Reads as: If $a$ ever happens, $b$ happens too</p>
+    <p>Kind: Rule</p>
+  </div>
+  <div class="bk-tpl">
+    <figure><figcaption>Automaton from MONA</figcaption><svg id="bk-tpl-responded-existence-dfa" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="The automaton of RespondedExistence(a, b) from MONA"></svg></figure>
+    <figure><figcaption>RM, hard and soft</figcaption><svg id="bk-tpl-responded-existence-hard" viewBox="0 0 470 400" width="470" height="400" role="img" aria-label="The RM of RespondedExistence(a, b), the same hard and soft"></svg></figure>
+  </div>
+  <p class="src">A rule alone never ends the RM: there is no final state.</p>
+  <script type="application/json" data-graph="bk-tpl-responded-existence-dfa">
+  {"r": 24, "size": 22, "startLength": 24, "panel": true,
+   "states": {"S1": {"x": 75, "y": 100, "start": "left"}, "S2": {"x": 545, "y": 100, "accept": true}, "S3": {"x": 310, "y": 318, "accept": true}, "S4": {"x": 310, "y": 180}},
+   "edges": [{"from": "S1", "to": "S2", "label": "not `a`, not `b`"},
+    {"from": "S1", "to": "S3", "bend": -22, "label": "not `a`, `b`"},
+    {"from": "S1", "to": "S4", "label": "`a`, not `b`"},
+    {"from": "S1", "to": "S3", "bend": 8, "label": "`a`, `b`", "t": 0.55},
+    {"from": "S2", "to": "S2", "loop": 90, "label": "not `a`, not `b`"},
+    {"from": "S2", "to": "S3", "bend": 22, "label": "not `a`, `b`"},
+    {"from": "S2", "to": "S4", "label": "`a`, not `b`", "side": "right"},
+    {"from": "S2", "to": "S3", "bend": -8, "label": "`a`, `b`", "t": 0.55},
+    {"from": "S3", "to": "S3", "loop": 270, "label": "anything"},
+    {"from": "S4", "to": "S4", "loop": 90, "label": "not `b`"},
+    {"from": "S4", "to": "S3", "label": "`b`", "gap": 8}]}
+  </script>
+  <script type="application/json" data-graph="bk-tpl-responded-existence-hard">
+  {"r": 24, "size": 22, "startLength": 24, "panel": true,
+   "states": {"u0": {"x": 105, "y": 100, "start": "left"}, "u1": {"x": 235, "y": 320}, "u2": {"x": 365, "y": 100}},
+   "edges": [{"from": "u0", "to": "u1", "bend": -22, "label": "not `a`, `b`"},
+    {"from": "u0", "to": "u2", "label": "`a`, not `b` / −1"},
+    {"from": "u0", "to": "u1", "bend": 14, "label": "`a`, `b`"},
+    {"from": "u2", "to": "u1", "label": "`b` / +1", "gap": 8}]}
+  </script>
+  <aside class="notes">Backup. RespondedExistence(a, b) pide que, si a ocurre alguna vez, b ocurra también. El autómata de MONA tiene 4 estados. La RM, igual en hard y en soft, paga −1 si a ocurre sin que b haya ocurrido y +1 cuando después llega b; no tiene estado final ni de rechazo.</aside>
+</section>
+
+<section id="tpl-response" class="backup" data-visibility="uncounted" data-timing="0">
+  <h2>The eight templates: Response</h2>
+  <div class="bk-tpl-head">
+    <p>Response$(a,b)$<span class="bk-tpl-ltl">$\mathrm{G}\,(a \rightarrow \mathrm{F}\,b)$</span></p>
+    <p>Reads as: Every $a$ is answered by $b$ at the same step or later</p>
+    <p>Kind: Rule</p>
+  </div>
+  <div class="bk-tpl">
+    <figure><figcaption>Automaton from MONA</figcaption><svg id="bk-tpl-response-dfa" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="The automaton of Response(a, b) from MONA"></svg></figure>
+    <figure><figcaption>RM, hard and soft</figcaption><svg id="bk-tpl-response-hard" viewBox="0 0 470 400" width="470" height="400" role="img" aria-label="The RM of Response(a, b), the same hard and soft"></svg></figure>
+  </div>
+  <p class="src">A rule alone never ends the RM: there is no final state.</p>
+  <script type="application/json" data-graph="bk-tpl-response-dfa">
+  {"r": 24, "size": 22, "startLength": 24, "panel": true,
+   "states": {"S1": {"x": 100, "y": 200, "start": "left"}, "S2": {"x": 455, "y": 92, "accept": true}, "S3": {"x": 455, "y": 322}},
+   "edges": [{"from": "S1", "to": "S2", "bend": 14, "label": "not `a`"},
+    {"from": "S1", "to": "S3", "label": "`a`, not `b`", "side": "right"},
+    {"from": "S1", "to": "S2", "bend": -14, "label": "`a`, `b`"},
+    {"from": "S2", "to": "S2", "loop": 90, "label": "not `a`"},
+    {"from": "S2", "to": "S3", "bend": 20, "label": "`a`, not `b`"},
+    {"from": "S2", "to": "S2", "loop": 0, "label": "`a`, `b`"},
+    {"from": "S3", "to": "S3", "loop": 0, "label": "not `b`"},
+    {"from": "S3", "to": "S2", "bend": 20, "label": "`b`"}]}
+  </script>
+  <script type="application/json" data-graph="bk-tpl-response-hard">
+  {"r": 24, "size": 22, "startLength": 24, "panel": true,
+   "states": {"u0": {"x": 215, "y": 90, "start": "left"}, "u1": {"x": 215, "y": 310}},
+   "edges": [{"from": "u0", "to": "u1", "bend": 26, "label": "`a`, not `b` / −1"},
+    {"from": "u1", "to": "u0", "bend": 26, "label": "`b` / +1"}]}
+  </script>
+  <aside class="notes">Backup. Response(a, b) pide que cada a tenga un b en ese paso o después. El autómata de MONA tiene 3 estados. La RM, igual en hard y en soft, paga −1 cuando ocurre a sin b y +1 cuando llega b; no tiene estado final ni de rechazo.</aside>
+</section>
+
+<section id="tpl-precedence" class="backup" data-visibility="uncounted" data-timing="0">
+  <h2>The eight templates: Precedence</h2>
+  <div class="bk-tpl-head">
+    <p>Precedence$(a,b)$<span class="bk-tpl-ltl">$(\neg b\ \mathrm{U}\ a) \lor \mathrm{G}\,\neg b$</span></p>
+    <p>Reads as: $b$ cannot happen before $a$</p>
+    <p>Kind: Rule</p>
+  </div>
+  <div class="bk-tpl">
+    <figure><figcaption>Automaton from MONA</figcaption><svg id="bk-tpl-precedence-dfa" viewBox="0 0 470 400" width="470" height="400" role="img" aria-label="The automaton of Precedence(a, b) from MONA"></svg></figure>
+    <figure><figcaption>RM, hard</figcaption><svg id="bk-tpl-precedence-hard" viewBox="0 0 350 400" width="350" height="400" role="img" aria-label="The hard RM of Precedence(a, b)"></svg></figure>
+    <figure><figcaption>RM, soft</figcaption><svg id="bk-tpl-precedence-soft" viewBox="0 0 280 400" width="280" height="400" role="img" aria-label="The soft RM of Precedence(a, b)"></svg></figure>
+  </div>
+  <p class="src">A rule alone gives no final state: the hard RM only has a rejecting state.</p>
+  <script type="application/json" data-graph="bk-tpl-precedence-dfa">
+  {"r": 24, "size": 22, "startLength": 24, "panel": true,
+   "states": {"S1": {"x": 110, "y": 90, "start": "left"}, "S2": {"x": 380, "y": 90, "accept": true}, "S3": {"x": 110, "y": 310}, "S4": {"x": 380, "y": 310, "accept": true}},
+   "edges": [{"from": "S1", "to": "S2", "label": "not `a`, not `b`"},
+    {"from": "S1", "to": "S3", "label": "not `a`, `b`", "side": "right", "gap": 8},
+    {"from": "S1", "to": "S4", "label": "`a`", "t": 0.76},
+    {"from": "S2", "to": "S2", "loop": 90, "label": "not `a`, not `b`"},
+    {"from": "S2", "to": "S3", "label": "not `a`, `b`", "side": "left", "t": 0.76},
+    {"from": "S2", "to": "S4", "label": "`a`", "gap": 8},
+    {"from": "S3", "to": "S3", "loop": 270, "label": "anything"},
+    {"from": "S4", "to": "S4", "loop": 270, "label": "anything"}]}
+  </script>
+  <script type="application/json" data-graph="bk-tpl-precedence-hard">
+  {"r": 24, "size": 22, "startLength": 24, "panel": true,
+   "states": {"u0": {"x": 175, "y": 90, "start": "left"}, "u1": {"x": 90, "y": 310, "mark": "failed"}, "u2": {"x": 260, "y": 310}},
+   "edges": [{"from": "u0", "to": "u1", "label": "not `a`, `b`\n/ −10", "side": "right", "gap": 9},
+    {"from": "u0", "to": "u2", "label": "`a`", "gap": 9}]}
+  </script>
+  <script type="application/json" data-graph="bk-tpl-precedence-soft">
+  {"r": 24, "size": 22, "startLength": 24, "panel": true,
+   "states": {"u0": {"x": 140, "y": 130, "start": "left"}, "u1": {"x": 140, "y": 310}},
+   "edges": [{"from": "u0", "to": "u0", "loop": 90, "label": "not `a`, `b` / −1"},
+    {"from": "u0", "to": "u1", "label": "`a`", "gap": 8}]}
+  </script>
+  <aside class="notes">Backup. Precedence(a, b) pide que b no ocurra antes que a. El autómata de MONA tiene 4 estados. La RM hard paga −10 si b llega antes que a y va al estado de rechazo; la soft paga −1 cada vez que b llega antes que a.</aside>
+</section>
+
+<section id="tpl-chain-response" class="backup" data-visibility="uncounted" data-timing="0">
+  <h2>The eight templates: ChainResponse</h2>
+  <div class="bk-tpl-head">
+    <p>ChainResponse$(a,b)$<span class="bk-tpl-ltl">$\mathrm{G}\,(a \rightarrow \mathrm{X}\,b)$</span></p>
+    <p>Reads as: Every $a$ is followed by $b$ at the next step</p>
+    <p>Kind: Rule</p>
+  </div>
+  <div class="bk-tpl">
+    <figure><figcaption>Automaton from MONA</figcaption><svg id="bk-tpl-chain-response-dfa" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="The automaton of ChainResponse(a, b) from MONA"></svg></figure>
+    <figure><figcaption>RM, hard</figcaption><svg id="bk-tpl-chain-response-hard" viewBox="0 0 350 400" width="350" height="400" role="img" aria-label="The hard RM of ChainResponse(a, b)"></svg></figure>
+    <figure><figcaption>RM, soft</figcaption><svg id="bk-tpl-chain-response-soft" viewBox="0 0 360 400" width="360" height="400" role="img" aria-label="The soft RM of ChainResponse(a, b)"></svg></figure>
+  </div>
+  <p class="src">A rule alone gives no final state: the hard RM only has a rejecting state.</p>
+  <script type="application/json" data-graph="bk-tpl-chain-response-dfa">
+  {"r": 24, "size": 22, "startLength": 22, "panel": true,
+   "states": {"S1": {"x": 70, "y": 86, "start": "left"}, "S2": {"x": 300, "y": 86, "accept": true}, "S3": {"x": 195, "y": 214}, "S4": {"x": 195, "y": 348}},
+   "edges": [{"from": "S1", "to": "S2", "label": "not `a`"},
+    {"from": "S1", "to": "S3", "label": "`a`", "side": "right"},
+    {"from": "S2", "to": "S2", "loop": 90, "label": "not `a`"},
+    {"from": "S2", "to": "S3", "bend": -20, "label": "`a`"},
+    {"from": "S3", "to": "S4", "bend": -30, "label": "not `a`,\nnot `b`"},
+    {"from": "S3", "to": "S2", "bend": -20, "label": "not `a`, `b`", "t": 0.4},
+    {"from": "S3", "to": "S4", "bend": 30, "label": "`a`, not `b`"},
+    {"from": "S3", "to": "S3", "loop": 180, "label": "`a`, `b`"},
+    {"from": "S4", "to": "S4", "loop": 0, "label": "anything"}]}
+  </script>
+  <script type="application/json" data-graph="bk-tpl-chain-response-hard">
+  {"r": 24, "size": 22, "startLength": 24, "panel": true,
+   "states": {"u0": {"x": 175, "y": 60, "start": "left"}, "u1": {"x": 175, "y": 200}, "u2": {"x": 175, "y": 345, "mark": "failed"}},
+   "edges": [{"from": "u0", "to": "u1", "bend": 30, "label": "`a` / −1"},
+    {"from": "u1", "to": "u2", "bend": -34, "label": "not `a`,\nnot `b` / −10"},
+    {"from": "u1", "to": "u0", "bend": 30, "label": "not `a`, `b`\n/ +1"},
+    {"from": "u1", "to": "u2", "bend": 34, "label": "`a`, not `b`\n/ −10"}]}
+  </script>
+  <script type="application/json" data-graph="bk-tpl-chain-response-soft">
+  {"r": 24, "size": 22, "startLength": 22, "panel": true,
+   "states": {"u0": {"x": 65, "y": 200, "start": "left"}, "u1": {"x": 295, "y": 200}},
+   "edges": [{"from": "u0", "to": "u1", "bend": 62, "label": "`a` / −1"},
+    {"from": "u1", "to": "u0", "bend": 30, "label": "not `a`, not `b` / −1"},
+    {"from": "u1", "to": "u0", "bend": -14, "label": "not `a`, `b` / +1"},
+    {"from": "u1", "to": "u0", "bend": 75, "label": "`a`, not `b` / −1"}]}
+  </script>
+  <aside class="notes">Backup. ChainResponse(a, b) pide que cada a tenga b en el paso siguiente. El autómata de MONA tiene 4 estados. La RM hard paga −1 con a, +1 si b llega en el paso siguiente y −10 si no llega, y entonces va al estado de rechazo; la soft paga −1 con a, +1 si b llega y otro −1 si no llega, y vuelve a u0.</aside>
+</section>
+
+<section id="tpl-not-co-existence" class="backup" data-visibility="uncounted" data-timing="0">
+  <h2>The eight templates: NotCoExistence</h2>
+  <div class="bk-tpl-head">
+    <p>NotCoExistence$(a,b)$<span class="bk-tpl-ltl">$\mathrm{F}\,a \rightarrow \neg\,\mathrm{F}\,b$</span></p>
+    <p>Reads as: If $a$ ever happens, $b$ never does</p>
+    <p>Kind: Rule</p>
+  </div>
+  <div class="bk-tpl">
+    <figure><figcaption>Automaton from MONA</figcaption><svg id="bk-tpl-not-co-existence-dfa" viewBox="0 0 540 400" width="540" height="400" role="img" aria-label="The automaton of NotCoExistence(a, b) from MONA"></svg></figure>
+    <figure><figcaption>RM, hard</figcaption><svg id="bk-tpl-not-co-existence-hard" viewBox="0 0 300 400" width="300" height="400" role="img" aria-label="The hard RM of NotCoExistence(a, b)"></svg></figure>
+    <figure><figcaption>RM, soft</figcaption><svg id="bk-tpl-not-co-existence-soft" viewBox="0 0 280 400" width="280" height="400" role="img" aria-label="The soft RM of NotCoExistence(a, b)"></svg></figure>
+  </div>
+  <p class="src">A rule alone gives no final state: the hard RM only has a rejecting state.</p>
+  <script type="application/json" data-graph="bk-tpl-not-co-existence-dfa">
+  {"r": 23, "size": 22, "startLength": 22, "panel": true,
+   "states": {"S1": {"x": 70, "y": 80, "start": "left"}, "S2": {"x": 270, "y": 243, "accept": true}, "S3": {"x": 270, "y": 160, "accept": true}, "S4": {"x": 270, "y": 325, "accept": true}, "S5": {"x": 485, "y": 80}},
+   "edges": [{"from": "S1", "to": "S2", "label": "not `a`,\nnot `b`", "side": "right", "t": 0.6},
+    {"from": "S1", "to": "S3", "label": "not `a`, `b`", "t": 0.55},
+    {"from": "S1", "to": "S4", "bend": -38, "label": "`a`, not `b`"},
+    {"from": "S1", "to": "S5", "label": "`a`, `b`"},
+    {"from": "S2", "to": "S2", "loop": 345, "label": "not `a`,\nnot `b`"},
+    {"from": "S2", "to": "S3", "label": "not `a`, `b`", "gap": 7},
+    {"from": "S2", "to": "S4", "label": "`a`, not `b`", "side": "right", "gap": 7},
+    {"from": "S2", "to": "S5", "label": "`a`, `b`", "side": "right"},
+    {"from": "S3", "to": "S3", "loop": 90, "label": "not `a`"},
+    {"from": "S3", "to": "S5", "label": "`a`"},
+    {"from": "S4", "to": "S4", "loop": 270, "label": "not `b`"},
+    {"from": "S4", "to": "S5", "bend": -40, "label": "`b`"},
+    {"from": "S5", "to": "S5", "loop": 90, "label": "anything"}]}
+  </script>
+  <script type="application/json" data-graph="bk-tpl-not-co-existence-hard">
+  {"r": 23, "size": 22, "startLength": 22, "panel": true,
+   "states": {"u0": {"x": 150, "y": 70, "start": "left"}, "u1": {"x": 60, "y": 205}, "u2": {"x": 240, "y": 205}, "u3": {"x": 150, "y": 340, "mark": "failed"}},
+   "edges": [{"from": "u0", "to": "u1", "label": "not `a`, `b`", "side": "right", "gap": 7},
+    {"from": "u0", "to": "u2", "label": "`a`, not `b`", "gap": 7},
+    {"from": "u0", "to": "u3", "label": "`a`, `b`\n/ −10", "t": 0.42},
+    {"from": "u1", "to": "u3", "label": "`a` / −10", "side": "right", "gap": 7},
+    {"from": "u2", "to": "u3", "label": "`b` / −10", "gap": 7}]}
+  </script>
+  <script type="application/json" data-graph="bk-tpl-not-co-existence-soft">
+  {"r": 23, "size": 22, "startLength": 22, "panel": true,
+   "states": {"u0": {"x": 140, "y": 105, "start": "left"}, "u1": {"x": 42, "y": 310}, "u2": {"x": 238, "y": 310}},
+   "edges": [{"from": "u0", "to": "u1", "bend": -18, "label": "not `a`,\n`b`"},
+    {"from": "u0", "to": "u2", "bend": 18, "label": "`a`,\nnot `b`"},
+    {"from": "u0", "to": "u0", "loop": 90, "label": "`a`, `b` / −1"},
+    {"from": "u1", "to": "u0", "bend": -18, "label": "`a` / −1", "t": 0.15},
+    {"from": "u2", "to": "u0", "bend": 18, "label": "`b` / −1", "t": 0.15}]}
+  </script>
+  <aside class="notes">Backup. NotCoExistence(a, b) pide que, si a ocurre alguna vez, b no ocurra nunca. El autómata de MONA tiene 5 estados. La RM hard paga −10 cuando ya han ocurrido a y b y va al estado de rechazo; la soft paga −1 y vuelve a u0.</aside>
 </section>
