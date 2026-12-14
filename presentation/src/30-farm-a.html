@@ -1,54 +1,50 @@
 <!-- 7 ===================================================================== FARM, shown with an example -->
 <section class="farm-intro" data-part="farm" data-timing="70">
   <h2>FARM: a Formal Approach to Reward Machine generation</h2>
-  <!-- On entry: the chain. Click 1: the chain leaves and the shop and its task come. Click 2: the RM comes under them.
-       Click 3: the example leaves and the smaller task of the steps comes. The hidden markers carry data-st (farm-a.css).
-       "?ex=siren" in the address shows the bigger example (farm-a.js, which also holds the recording and the RM). -->
+  <!-- On entry: the chain and its line. Click 1: the chain shrinks into a strip under the title and the shop, its task and
+       its clauses come. Click 2: the RM comes under them. Click 3: the example and the strip leave and the smaller task
+       of the steps comes. The hidden markers carry data-st (farm-a.css); farm-a.js holds the recording and the RM. -->
   <span class="fragment custom" data-fragment-index="0" data-st="1" hidden></span>
   <span class="fragment custom" data-fragment-index="1" data-st="2" hidden></span>
   <span class="fragment custom" data-fragment-index="2" data-st="3" hidden></span>
   <div class="fi-first">
     <div class="chain">
-      <div class="item first" style="--bw:230px">
+      <div class="item first" style="--big:230px; --strip:110px">
         <div class="box k-text"><span class="in">Task</span></div>
       </div>
-      <div class="item" style="--bw:300px">
+      <div class="item" style="--big:300px; --strip:140px">
         <span class="link"></span>
         <div class="box ours"><span class="in big">FARM</span></div>
       </div>
-      <div class="item" style="--bw:180px">
+      <div class="item" style="--big:180px; --strip:90px">
         <span class="link"></span>
         <div class="box k-rm"><span class="in">RM</span></div>
       </div>
     </div>
-    <ul class="pts">
-      <li>FARM is a framework that takes a task and gives an RM.</li>
-    </ul>
+    <p class="fi-line">FARM is a framework that takes a task and gives an RM.</p>
   </div>
   <div class="fi-example">
-    <figure class="fi-shop">
-      <video width="250" height="250" muted loop playsinline preload="auto" data-autoplay></video>
-      <figcaption>Shop</figcaption>
-    </figure>
-    <div class="fi-task">
-      <p class="fi-cap">Task</p>
-      <p class="fi-sentence"><span class="p-goal">Serve the client:</span><br><span class="p-order">get the food, then give it to them.</span><br><span class="p-pref">If the food falls, try to pick it up again.</span><span class="siren-only"><br><span class="p-rule">If the siren rings, switch it off.</span></span></p>
-      <ul class="fi-parts">
-        <li class="p-goal"><b>Goal</b><span>Serve the client</span><span class="pill fixed">Hard</span></li>
-        <li class="p-order"><b>Order</b><span>Get the food first</span><span class="pill fixed">Hard</span></li>
-        <li class="p-pref"><b>Preference</b><span>If the food falls, pick it up again</span><span class="pill fixed">Soft</span></li>
-        <li class="p-rule siren-only"><b>Rule</b><span>If the siren rings, switch it off</span><span class="pill fixed">Hard</span></li>
-      </ul>
-    </div>
-    <div class="fi-arrow">
-      <div class="chain small">
-        <div class="item first" style="--bw:130px">
-          <div class="box ours"><span class="in">FARM</span></div>
-        </div>
+    <!-- One row: the recording, then the task and its clauses as two columns whose three rows line up. -->
+    <div class="fi-row">
+      <figure class="fi-shop">
+        <video width="190" height="190" muted loop playsinline preload="auto" data-autoplay></video>
+        <figcaption>Shop</figcaption>
+      </figure>
+      <div class="fi-col fi-task">
+        <p class="fi-cap">Task</p>
+        <p class="p-goal">Serve the client:</p>
+        <p class="p-order">get the food, then give it to them.</p>
+        <p class="p-pref">If the food falls, try to pick it up again.</p>
+      </div>
+      <div class="fi-col fi-parts">
+        <p class="fi-cap">Clauses</p>
+        <p class="p-goal"><b>Goal</b><span class="pill fixed">Hard</span></p>
+        <p class="p-order"><b>Order</b><span class="pill fixed">Hard</span></p>
+        <p class="p-pref"><b>Preference</b><span class="pill fixed">Soft</span></p>
       </div>
     </div>
     <p class="fi-rm-cap">RM</p>
-    <svg class="fi-rm" viewBox="0 0 1140 298" width="1140" height="298" role="img"></svg>
+    <svg class="fi-rm" viewBox="0 0 1026 272" width="1026" height="272" role="img"></svg>
   </div>
   <div class="fi-next">
     <p class="fi-step">Step by step, on a smaller task</p>
@@ -56,25 +52,26 @@
       <p class="fi-small-task"><span class="g">Reach the goal,</span> <span class="k">ideally without ever losing the key.</span></p>
       <img src="media/rec-doorkey.png" width="220" height="220" alt="The DoorKey level">
     </div>
+    <!-- "data-n" is the number of the look "?steps=line"; the space before each <br> holds the words apart there. -->
     <div class="chain small">
       <div class="item first" style="--bw:230px">
-        <div class="box k-llm"><span class="in">Task to formal<br>statements</span></div>
-        <span class="step">Step 1</span>
+        <div class="box k-llm"><span class="in">Task to formal <br>statements</span></div>
+        <span class="step" data-n="1">Step 1</span>
       </div>
       <div class="item" style="--bw:230px">
         <span class="link"></span>
-        <div class="box k-tool"><span class="in">Formulas to one<br>automaton</span></div>
-        <span class="step">Step 2</span>
+        <div class="box k-tool"><span class="in">Formulas to one <br>automaton</span></div>
+        <span class="step" data-n="2">Step 2</span>
       </div>
       <div class="item" style="--bw:230px">
         <span class="link"></span>
-        <div class="box k-tool"><span class="in">Automaton<br>to RM</span></div>
-        <span class="step">Step 3</span>
+        <div class="box k-tool"><span class="in">Automaton <br>to RM</span></div>
+        <span class="step" data-n="3">Step 3</span>
       </div>
       <div class="item" style="--bw:230px">
         <span class="link"></span>
-        <div class="box k-llm"><span class="in">The Critic<br>reviews</span></div>
-        <span class="step">Step 4</span>
+        <div class="box k-llm"><span class="in">The Critic <br>reviews</span></div>
+        <span class="step" data-n="4">Step 4</span>
       </div>
     </div>
   </div>
@@ -85,7 +82,8 @@
       <li>En esta tarea hay tres cosas distintas: un objetivo, que es servir al cliente; un orden, porque antes hay que coger la comida; y una preferencia, que es recoger la comida si se cae. Las dos primeras son obligatorias y las llamamos hard. La tercera es una preferencia y la llamamos soft.</li>
       <li>Clic: esta es la máquina de recompensas que construye FARM. Cuando el agente coge la comida avanza y recibe recompensa, y cuando sirve al cliente la RM termina. Si la comida se cae pierde un punto y lo recupera al recogerla, y el episodio sigue. En cambio, si sirve sin haber cogido la comida rompe una parte obligatoria: la penalización es grande y la RM acaba ahí.</li>
       <li>Clic: ahora vemos cómo se construye, en cuatro pasos. Para seguirlos usamos una tarea más pequeña: llegar a la meta, idealmente sin perder nunca la llave.</li>
-      <li>Si preguntan por el vídeo: el agente está entrenado con la tarea completa de la tienda, por eso también toma el pedido y cocina. Aquí pasamos su episodio por la RM del ejemplo.</li>
+      <li>Si preguntan por el vídeo: es un agente entrenado con una RM de FARM en una tarea casi igual de la tienda: llevar la comida al cliente y recogerla si se cae. Aquí pasamos su episodio por la RM del ejemplo. El agente coge la comida antes de que llegue el cliente.</li>
+      <li>Si preguntan por las cláusulas y las fórmulas del ejemplo: diapositiva de reserva 60.</li>
     </ul>
   </aside>
 </section>

@@ -83,6 +83,8 @@
   // ---- Slide 4: a token walks each drawing and the plus marks flash when it is paid.
   const ways = document.querySelector(".why-hard .ways");
   if (ways) {
+    // "?lay=rows" in the address: the three reasons as rows instead of columns (intro.css).
+    ways.dataset.lay = new URLSearchParams(location.search).get("lay") === "rows" ? "rows" : "columns";
     const CYCLE = 9000;
     const [a, c, d] = [".way-a", ".way-c", ".way-d"].map((name) => ways.querySelector(name));
     const token = (svg) => svg.querySelector(".p-token");
@@ -151,9 +153,10 @@
         { id: "goal", from: "u2", to: "u3", label: "goal reached +11" },
       ],
     });
-    // The pointer crosses in a third of the deck's time and the edge stays lit briefly (it then fades in 0.3 s: intro.css);
-    // the reward rises above the label for the deck's usual FLASH.
-    const [HOP, GLOW, RISE_FROM] = [200, 350, 46];
+    // One beat per event, in the video's own time (played at 0.3, so 225 is 0.75 s): the edge, its label, δu and δr light
+    // together for GLOW and go out together (0.2 s fade: intro.css); the reward rises for RISE, 1 s. The pointer crosses
+    // in HOP, 0.23 s, and F and u3 light as it arrives and stay until the loop restarts.
+    const [HOP, GLOW, RISE, RISE_FROM] = [70, 225, 300, 46];
     // The three RM events of media/rec-doorkey.cues.json (steps 5, 11 and 18, 0.18 s a step), in the video's own time: the
     // frame that shows each event comes on screen at "at". Everything starts on that frame and nothing before it: the
     // pointer sets off, the edge lights and the reward rises. (A pointer that left earlier read as the RM moving a step
@@ -182,17 +185,20 @@
       token.setAttribute("opacity", Math.min(span(time, 0, 300), 1 - span(time, LENGTH - 300, LENGTH)));
       const taken = EVENTS.findLast((event) => event.at <= time);
       const since = taken ? time - taken.at : Infinity;
-      mark(svg, since < GLOW ? taken.edge : null, "gain");
-      // The tuple lights with the RM: u0 while the pointer sits on the start state, δu while an edge is lit, δr while a
-      // reward can still be read (its pop, not drawn on paper), F once the pointer is on the final state.
+      const lit = since < GLOW;
+      const arrived = time >= EVENTS.at(-1).at + HOP;
+      mark(svg, lit ? taken.edge : null, "gain");
+      // The tuple lights with the RM: u0 while the pointer sits on the start state, δu and δr while an edge is lit, F
+      // (with u3 itself) once the pointer is on the final state.
       lightRm("u0", time < EVENTS[0].at);
-      lightRm("du", since < GLOW);
-      lightRm("dr", since < 0.6 * FLASH && !printing);
-      lightRm("F", time >= EVENTS.at(-1).at + HOP);
-      if (since < FLASH && !printing) {
+      lightRm("du", lit);
+      lightRm("dr", lit);
+      lightRm("F", arrived);
+      rm.states.u3.circle.classList.toggle("g-lit", arrived);
+      if (since < RISE && !printing) {
         const path = rm.edges[taken.edge].path;
         const middle = path.getPointAtLength(path.getTotalLength() / 2);
-        const p = since / FLASH;
+        const p = since / RISE;
         pop.textContent = `+${taken.reward}`;
         pop.setAttribute("x", middle.x);
         pop.setAttribute("y", middle.y - RISE_FROM - 16 * p);
@@ -201,7 +207,7 @@
         pop.setAttribute("opacity", 0);
       }
     }
-    const STILL = 3500; // the goal edge is lit, as the still picture always showed it
+    const STILL = 3400; // the goal edge is lit, as the still picture always showed it
     ANIMATIONS.push({ view: recording.closest(".pair"), render: renderPair, cycle: LENGTH, still: STILL });
     // The PDF copies the slide for each click state, and a copied video falls back to its first frame.
     if (printing) document.addEventListener("pdf-ready", () => document.querySelectorAll(".rm-intro .pair video").forEach((copy) => { copy.currentTime = STILL / 1000; }));

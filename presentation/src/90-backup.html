@@ -1218,3 +1218,20 @@
   </script>
   <aside class="notes">Backup. NotCoExistence(a, b) pide que, si a ocurre alguna vez, b no ocurra nunca. El autómata de MONA tiene 5 estados. La RM hard paga −10 cuando ya han ocurrido a y b y va al estado de rechazo; la soft paga −1 y vuelve a u0.</aside>
 </section>
+
+<!-- The example of slide 7 in full: its clauses, formulas and RM. farm-a.js draws the same RM here, still; farm-a.css
+     holds the colours of the parts and the sizes. -->
+<section id="shop-example" class="backup shop-full" data-visibility="uncounted" data-timing="0">
+  <h2>The shop example in full</h2>
+  <p class="se-task"><span class="p-goal">Serve the client:</span> <span class="p-order">get the food, then give it to them.</span> <span class="p-pref">If the food falls, try to pick it up again.</span></p>
+  <table class="booktabs">
+    <thead><tr><th>Part of the task</th><th>Kind</th><th>Formal statement</th><th>LTL<sub>f</sub></th></tr></thead>
+    <tbody>
+      <tr><td class="p-goal">Serve the client:</td><td class="se-kind">Goal <span class="pill fixed">Hard</span></td><td>Existence$(\mathit{order\ served})$</td><td>$\mathrm{F}\,\mathit{order\ served}$</td></tr>
+      <tr><td class="p-order">get the food, then give it to them.</td><td class="se-kind">Order <span class="pill fixed">Hard</span></td><td>Precedence$(\mathit{holding\ food},$<br>$\mathit{order\ served})$</td><td>$(\neg\,\mathit{order\ served}\ \mathrm{U}\ \mathit{holding\ food})$<br>$\lor\ \mathrm{G}\,\neg\,\mathit{order\ served}$</td></tr>
+      <tr><td class="p-pref">If the food falls, try to pick it up again.</td><td class="se-kind">Preference <span class="pill fixed">Soft</span></td><td>Response$(\mathit{food\ fell},$<br>$\mathit{holding\ food})$</td><td>$\mathrm{G}\,(\mathit{food\ fell} \rightarrow \mathrm{F}\,\mathit{holding\ food})$</td></tr>
+    </tbody>
+  </table>
+  <svg class="se-rm" viewBox="0 0 1026 272" width="1026" height="272" role="img"></svg>
+  <aside class="notes">Backup. El ejemplo de la tienda de la diapositiva 7: sus tres cláusulas, sus fórmulas y la RM final. El precio del hard break se muestra fijo en −10, como en la diapositiva 13. Con los ajustes por defecto, al tener una parte soft, FARM le pone el precio del techo; está en la diapositiva de reserva "The price of a hard break".</aside>
+</section>
