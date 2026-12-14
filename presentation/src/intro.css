@@ -98,15 +98,18 @@
 .why-hard .drawing text.coin.costs { fill: var(--cost); }
 .why-hard .glyph.lost { stroke: var(--cost); }
 
-/* ---- 5: Reward Machines. The tuple over the recording and its RM; at the click they move up, the pair (s, u) is named on
-   the drawing and the line, the bullets and the product's tuple take the room below. */
+/* ---- 5: Reward Machines. The tuple over the recording and its RM; at the click they move, the pair (s, u) is named on
+   the drawing, and the line, the bullets and the product's tuple take the room that frees. Three layouts, data-s5 on the
+   slide (intro.js): "side" (pictures left, text right), "steps" (two clicks), "swap" (the product replaces the tuple). */
 .rm-intro .rm-lead, .rm-intro .rm-tuple, .rm-intro .pair { position: absolute; left: var(--pad-x); width: 1140px; margin: 0; }
 /* The line leaves before the tuple rises into it and, going back, returns only once the tuple is out of its way */
 .reveal .rm-intro .rm-lead { top: 135px; font-size: 40px; text-align: left; transition: opacity 0.25s ease-in-out 0.45s; }
-.rm-intro .rm-tuple { top: 215px; transition: transform 0.65s ease-in-out; }
-.rm-intro .pair { top: 320px; display: flex; align-items: center; gap: 47px; transform-origin: 50% 0; transition: transform 0.65s ease-in-out; }
+.rm-intro .rm-tuple { top: 215px; translate: 0; transition: translate 0.65s ease-in-out, opacity 0.15s; }
+.rm-intro .pair { top: 320px; display: flex; align-items: center; gap: 47px; }
 .rm-intro .pair video { flex: none; width: 290px; height: 290px; border: 1.5px solid #bbb; border-radius: 4px; }
 .reveal .rm-intro .pair .drawing { flex: none; margin: 0; }
+/* The recording and the RM move and shrink one by one, each to its place in the layout */
+.reveal .rm-intro .pair :is(video, .drawing) { transform-origin: 0 0; translate: 0; scale: 1; transition: translate 0.65s ease-in-out, scale 0.65s ease-in-out; }
 /* This RM follows a recording: one beat per event. The edge, its label, δu and δr light at once and go out together,
    sooner than the deck's 0.6 s (u3 and F stay lit until the loop restarts). */
 .rm-intro .g-flash,
@@ -115,28 +118,77 @@
 .rm-intro .rm-tuple .cell.lit :is(.sym, .word) { transition: none; }
 .reveal .slides .rm-intro .rm-graph text[data-label].gain { fill: #1e8e3e; transition: none; }
 .reveal .rm-intro:has(.rm-click.visible) .rm-lead { opacity: 0; transition-delay: 0s; transition-duration: 0.15s; }
-.rm-intro:has(.rm-click.visible) .rm-tuple { transform: translateY(-105px); }
-.rm-intro:has(.rm-click.visible) .pair { transform: translateY(-130px) scale(0.78); }
-/* The click's block, placed in slide pixels around the pair's final place. It fades in once the pair has stopped and,
+.rm-intro:has(.rm-click.visible) .rm-tuple { translate: 0 -105px; }
+/* The click's block, placed in slide pixels around the pictures' final places. It fades in once they have stopped and,
    going back, is gone first. */
 .reveal .slides section.rm-intro .rm-click { position: absolute; inset: 0; transition: opacity 0.15s, visibility 0.15s; }
-.reveal .slides section.rm-intro .rm-click.visible { transition: opacity 0.4s ease-in-out 0.5s; }
+.reveal .slides section.rm-intro .rm-click.visible { transition: opacity 0.4s ease-in-out 0.7s; }
 .rm-click .rm-brace { position: absolute; left: 0; top: 0; fill: none; stroke: #9c9c9c; stroke-width: 1.4px; }
-.rm-click :is(.rm-s, .rm-u, .rm-sees) { position: absolute; transform: translate(-50%, -50%); font-size: 26px; line-height: 1.2; white-space: nowrap; }
-.rm-click .rm-s { left: 310px; top: 434px; }
-.rm-click .rm-u { left: 782px; top: 354px; }
-.reveal .rm-click .rm-sees { left: 546px; top: 462px; }
-/* The note on the drawing, muted so that it does not read as one of the bullets under it: beside the recording, between
-   the RM's tuple and the chain, flush with the chain's start */
-.reveal .rm-click .rm-moves { position: absolute; left: 468px; top: 194px; margin: 0; color: var(--muted); font-size: 24px; line-height: 29px; text-align: left; white-space: nowrap; }
-.rm-points { position: absolute; left: 50%; top: 496px; width: max-content; transform: translateX(-50%); }
-.rm-points li { position: relative; padding-left: 26px; font-size: 25px; line-height: 34px; white-space: nowrap; }
-.rm-points li::before { content: ""; position: absolute; left: 2px; top: 13px; width: 9px; height: 9px; border-radius: 50%; background: var(--part); }
-/* The product's tuple is set smaller than the RM's on top */
-.rm-points .tuple { margin: 15px 0; font-size: 26px; }
-.rm-points .tuple .br { font-size: 32px; }
-.rm-points .tuple .cell { min-width: 52px; margin: 0 7px; }
-.rm-points .tuple .word { font-size: 18px; }
+.rm-click .rm-brace path { display: none; }
+.rm-intro[data-s5="side"] .b-side, .rm-intro[data-s5="steps"] .b-steps, .rm-intro[data-s5="swap"] .b-swap { display: inline; }
+/* Every part of the block is centred on its (left, top) point unless its layout says otherwise */
+.rm-click :is(.rm-s, .rm-u, .rm-sees, .rm-moves, .rm-why, .rm-again, .rm-product) { position: absolute; width: max-content; translate: -50% -50%; }
+.rm-click :is(.rm-s, .rm-u, .rm-sees) { font-size: 26px; line-height: 1.2; white-space: nowrap; }
+/* The note on the drawing, muted so that it does not read as one of the bullets */
+.reveal .rm-click .rm-moves { margin: 0; color: var(--muted); font-size: 24px; line-height: 29px; white-space: nowrap; }
+.rm-click li { position: relative; padding-left: 26px; font-size: 25px; line-height: 34px; white-space: nowrap; }
+.rm-click li::before { content: ""; position: absolute; left: 2px; top: 13px; width: 9px; height: 9px; border-radius: 50%; background: var(--part); }
+
+/* "side": the recording over its RM in a column on the left, joined to the pair line; the texts in a column on the right,
+   level with the recording; the product and its bullet across the foot. The recording leaves first, the RM follows it. */
+.rm-intro[data-s5="side"]:has(.rm-click.visible) .pair video { translate: 0 -112px; scale: 0.853; transition-duration: 0.5s; }
+.reveal .rm-intro[data-s5="side"]:has(.rm-click.visible) .pair .drawing { translate: -347px 66.7px; scale: 0.76; transition-delay: 0.2s; transition-duration: 0.55s; }
+.reveal .rm-intro[data-s5="side"] .pair video { transition-delay: 0.2s; transition-duration: 0.55s; }
+.reveal .rm-intro[data-s5="side"]:has(.rm-click.visible) .pair video { transition-delay: 0s; }
+.reveal .rm-intro[data-s5="side"] .pair .drawing { transition-duration: 0.5s; }
+.rm-intro[data-s5="side"] .rm-s { left: 342px; top: 224px; }
+.rm-intro[data-s5="side"] .rm-u { left: 693px; top: 514px; }
+.rm-intro[data-s5="side"] :is(.rm-sees, .rm-moves, .rm-why) { left: 746px; translate: 0; text-align: left; }
+.rm-intro[data-s5="side"] .rm-sees { top: 224px; translate: 0 -50%; }
+.rm-intro[data-s5="side"] .rm-moves { top: 305px; }
+.rm-intro[data-s5="side"] .rm-why { width: 464px; top: 420px; }
+.rm-intro[data-s5="side"] :is(.rm-why, .rm-again) li { white-space: normal; text-wrap: balance; }
+/* The product's tuple is set smaller than the RM's on top; its bullet beside it */
+.rm-intro[data-s5="side"] .rm-product { left: 70px; top: 581px; translate: 0; font-size: 26px; }
+.rm-intro[data-s5="side"] .rm-product > span { margin: 0 3px; }
+.rm-intro[data-s5="side"] .rm-product .br { font-size: 32px; }
+.rm-intro[data-s5="side"] .rm-product .cell { min-width: 52px; margin: 0 6px; }
+.rm-intro[data-s5="side"] .rm-product .word { font-size: 18px; }
+.rm-intro[data-s5="side"] .rm-again { left: 746px; top: 579px; translate: 0; width: 464px; }
+
+/* "steps": the pictures rise, the recording a little smaller. Click 1 names the pair, the note and the first bullet;
+   click 2 puts the product and its bullet where the note and the bullet were. */
+.rm-intro[data-s5="steps"]:has(.rm-click.visible) .pair video { translate: 0 -125px; scale: 0.87; }
+.reveal .rm-intro[data-s5="steps"]:has(.rm-click.visible) .pair .drawing { translate: 0 -144px; }
+.rm-intro[data-s5="steps"] .rm-s { left: 197px; top: 472px; }
+.rm-intro[data-s5="steps"] .rm-u { left: 705px; top: 400px; }
+.rm-intro[data-s5="steps"] .rm-sees { left: 515px; top: 472px; }
+.rm-intro[data-s5="steps"] .rm-moves { left: 735px; top: 472px; translate: 0 -50%; text-align: left; }
+.rm-intro[data-s5="steps"] .rm-why { left: 640px; top: 576px; }
+.rm-intro[data-s5="steps"] .rm-product { left: 640px; top: 556px; }
+.rm-intro[data-s5="steps"] .rm-again { left: 640px; top: 630px; }
+.reveal .slides section.rm-intro[data-s5="steps"] :is(.rm-moves, .rm-why) { transition: opacity 0.2s ease-in-out 0.15s; }
+.reveal .slides section.rm-intro[data-s5="steps"]:has(.rm-again.visible) :is(.rm-moves, .rm-why) { opacity: 0; transition-delay: 0s; }
+.reveal .slides section.rm-intro[data-s5="steps"] :is(.rm-product, .rm-again) { transition: opacity 0.15s, visibility 0.15s; }
+.reveal .slides section.rm-intro[data-s5="steps"] :is(.rm-product, .rm-again).visible { transition: opacity 0.4s ease-in-out 0.25s; }
+
+/* "swap": the pictures rise at their size. The product's tuple takes the place of the RM's once everything has stopped;
+   one leaves as the other comes, so the two are never read on top of each other. Going back, the same the other way. */
+.rm-intro[data-s5="swap"] .rm-tuple { transition: translate 0.65s ease-in-out, opacity 0.15s ease-in-out 0.15s; }
+.rm-intro[data-s5="swap"]:has(.rm-click.visible) .rm-tuple { opacity: 0; transition: translate 0.65s ease-in-out, opacity 0.2s ease-in-out 0.65s; }
+.rm-intro[data-s5="swap"] .rm-product { opacity: 0; transition: opacity 0.15s; }
+.rm-intro[data-s5="swap"] .rm-click.visible .rm-product { opacity: 1; transition: opacity 0.3s ease-in-out 0.82s; }
+.rm-intro[data-s5="swap"]:has(.rm-click.visible) .pair video { translate: 0 -120px; }
+.reveal .rm-intro[data-s5="swap"]:has(.rm-click.visible) .pair .drawing { translate: 0 -120px; }
+.rm-intro[data-s5="swap"] .rm-product { left: 640px; top: 149.5px; }
+.rm-intro[data-s5="swap"] .rm-s { left: 216px; top: 510px; }
+.rm-intro[data-s5="swap"] .rm-u { left: 705px; top: 425px; }
+.rm-intro[data-s5="swap"] .rm-sees { left: 515px; top: 510px; }
+.rm-intro[data-s5="swap"] .rm-moves { left: 735px; top: 510px; translate: 0 -50%; text-align: left; }
+/* The two bullets on one left edge, as a list */
+.rm-intro[data-s5="swap"] :is(.rm-why, .rm-again) { left: 232px; translate: 0 -50%; }
+.rm-intro[data-s5="swap"] .rm-why { top: 574px; }
+.rm-intro[data-s5="swap"] .rm-again { top: 630px; }
 
 /* The two lists of the backup slide "Reward Machines: good for, not for", in the look and colour of the introduction */
 .backup .rm-use { --part: #6a3d8f; margin-top: 150px; }

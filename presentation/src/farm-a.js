@@ -5,10 +5,6 @@
 (() => {
   const section = document.querySelector("section.farm-intro");
   if (!section) return;
-  // The row of the four steps has three looks, "?steps=line|tools" in the address (farm-a.css).
-  const asked = new URLSearchParams(location.search).get("steps");
-  section.dataset.steps = ["line", "tools"].includes(asked) ? asked : "one";
-
   // ---- The recording: all that depends on it is here. Times are those of the video, whatever its speed.
   // Events and rewards: media/rec-shop-demo.cues.json. 0.36 s a step, steps 0 to 8, in the shop with a 5 x 5 floor: the
   // agent gets the food (2), it falls as the client comes in (4), is picked up (5) and served (8).
@@ -121,6 +117,29 @@
   });
   // The PDF copies the slide for each click state, and a copied video falls back to its first frame.
   if (printing) document.addEventListener("pdf-ready", () => document.querySelectorAll(".farm-intro video").forEach((copy) => { copy.currentTime = STILL / 1000; }));
+})();
+
+// Slide 8: the two templates the example uses glide into its table (farm-a.css). Each pair of cells gets the way between
+// them; offsets are layout pixels, so neither the deck's scale nor a glide under way changes them.
+(() => {
+  const views = document.querySelector(".s1-views");
+  if (!views) return;
+  const from = views.querySelectorAll(".tmpl .mv");
+  const to = views.querySelectorAll(".ex-table .mv");
+  const place = (node) => { // left end, vertical middle
+    let x = 0, y = node.offsetHeight / 2;
+    for (let n = node; n && n !== views; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; }
+    return [x, y];
+  };
+  const measure = () => from.forEach((cell, i) => {
+    if (!cell.offsetParent) return; // the slide is not laid out
+    const [a, b] = [place(cell), place(to[i])];
+    for (const node of [cell, to[i]]) {
+      node.style.setProperty("--dx", `${b[0] - a[0]}px`);
+      node.style.setProperty("--dy", `${b[1] - a[1]}px`);
+    }
+  });
+  for (const event of ["ready", "slidechanged", "fragmentshown"]) Reveal.on(event, measure);
 })();
 
 // Slides 10 and 11 of the part "farm-a": the automata of the careful key (Existence(goal) hard, Absence(key lost) soft)

@@ -169,28 +169,29 @@
     <video src="media/rec-doorkey.mp4" poster="media/rec-doorkey.png" width="290" height="290" muted loop playsinline preload="auto" data-autoplay data-rate="0.3"></video>
     <svg class="drawing rm-graph" viewBox="0 0 800 160" width="800" height="160" role="img" aria-label="Reward Machine with four states: key picked up pays 1, door opened pays 1, goal reached pays 11"></svg>
   </div>
-  <!-- The click: the pair named on the drawing (s under the recording, u under the RM, joined), and what follows. -->
+  <!-- The click: the pair named on the drawing (s by the recording, u by the RM, joined), and what follows. Three
+       layouts, "?s5=" in the address (intro.js, intro.css); each has its own lines joining s and u. -->
   <div class="rm-click fragment" data-fragment-index="0">
     <svg class="rm-brace" viewBox="0 0 1280 720" width="1280" height="720" aria-hidden="true">
-      <path d="M310,450 V454 Q310,462 318,462 H368 M724,462 H774 Q782,462 782,454 V372"/>
+      <path class="b-side" d="M356,224 H732 M706,514 H714 Q722,514 722,506 V232 Q722,224 730,224"/>
+      <path class="b-steps" d="M212,472 H342 M689,472 H697 Q705,472 705,464 V420"/>
+      <path class="b-swap" d="M230,510 H342 M689,510 H697 Q705,510 705,502 V444"/>
     </svg>
     <span class="rm-s">\(s\)</span><span class="rm-u">\(u\)</span>
     <p class="rm-sees">The agent sees the pair \((s, u)\)</p>
     <p class="rm-moves">The agent moves at every step;<br>the RM moves only when an event happens.</p>
-    <!-- Bullet, the product's own tuple (nothing lights in it), bullet. -->
-    <div class="rm-points">
-      <ul><li>The reward depends on \(u\), on what happened before: a non-Markovian task.</li></ul>
-      <div class="tuple">
-        <span>\(\mathrm{MDP} \times \mathrm{RM}\)</span><span class="eq">\(=\)</span><span class="br">\(\langle\)</span>
-        <span class="cell"><span class="sym">\(S \times U\)</span><span class="word">Pairs \((s, u)\)</span></span><span class="sep">,</span>
-        <span class="cell"><span class="sym">\(A\)</span><span class="word">Actions</span></span><span class="sep">,</span>
-        <span class="cell"><span class="sym">\(P'\)</span><span class="word">\(P\) with \(\delta_u\)</span></span><span class="sep">,</span>
-        <span class="cell"><span class="sym">\(R'\)</span><span class="word">\(\delta_r\)</span></span><span class="sep">,</span>
-        <span class="cell"><span class="sym">\(\gamma\)</span><span class="word">Discount</span></span>
-        <span class="br">\(\rangle\)</span>
-      </div>
-      <ul><li>Its reward is Markovian again, so any RL algorithm trains it: \(\pi(a \mid s, u)\)</li></ul>
+    <ul class="rm-why"><li>The reward depends on \(u\), on what happened before: a non-Markovian task.</li></ul>
+    <!-- The product's own tuple: nothing lights in it. -->
+    <div class="tuple rm-product">
+      <span>\(\mathrm{MDP} \times \mathrm{RM}\)</span><span class="eq">\(=\)</span><span class="br">\(\langle\)</span>
+      <span class="cell"><span class="sym">\(S \times U\)</span><span class="word">Pairs \((s, u)\)</span></span><span class="sep">,</span>
+      <span class="cell"><span class="sym">\(A\)</span><span class="word">Actions</span></span><span class="sep">,</span>
+      <span class="cell"><span class="sym">\(P'\)</span><span class="word">\(P\) with \(\delta_u\)</span></span><span class="sep">,</span>
+      <span class="cell"><span class="sym">\(R'\)</span><span class="word">\(\delta_r\)</span></span><span class="sep">,</span>
+      <span class="cell"><span class="sym">\(\gamma\)</span><span class="word">Discount</span></span>
+      <span class="br">\(\rangle\)</span>
     </div>
+    <ul class="rm-again"><li>Its reward is Markovian again, so any RL algorithm trains it: \(\pi(a \mid s, u)\)</li></ul>
   </div>
   <p class="cite">Toro Icarte et al., ICML 2018; JAIR 2022</p>
   <aside class="notes">

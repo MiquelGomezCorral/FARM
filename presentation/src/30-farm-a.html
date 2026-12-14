@@ -2,21 +2,22 @@
 <section class="farm-intro" data-part="farm" data-timing="70">
   <h2>FARM: a Formal Approach to Reward Machine generation</h2>
   <!-- On entry: the chain and its line. Click 1: the chain shrinks into a strip under the title and the shop, its task and
-       its clauses come. Click 2: the RM comes under them. Click 3: the example and the strip leave and the smaller task
-       of the steps comes. The hidden markers carry data-st (farm-a.css); farm-a.js holds the recording and the RM. -->
+       its clauses come. Click 2: the RM comes under them. Click 3: the example leaves, the strip comes down, the FARM box
+       opens into its four steps and the smaller task comes under them. The hidden markers carry data-st (farm-a.css);
+       farm-a.js holds the recording and the RM. -->
   <span class="fragment custom" data-fragment-index="0" data-st="1" hidden></span>
   <span class="fragment custom" data-fragment-index="1" data-st="2" hidden></span>
   <span class="fragment custom" data-fragment-index="2" data-st="3" hidden></span>
   <div class="fi-first">
     <div class="chain">
-      <div class="item first" style="--big:230px; --strip:110px">
+      <div class="item first" style="--big:230px; --strip:110px; --open:86px">
         <div class="box k-text"><span class="in">Task</span></div>
       </div>
-      <div class="item" style="--big:300px; --strip:140px">
+      <div class="item fi-farm" style="--big:300px; --strip:140px; --open:904px">
         <span class="link"></span>
         <div class="box ours"><span class="in big">FARM</span></div>
       </div>
-      <div class="item" style="--big:180px; --strip:90px">
+      <div class="item" style="--big:180px; --strip:90px; --open:86px">
         <span class="link"></span>
         <div class="box k-rm"><span class="in">RM</span></div>
       </div>
@@ -52,26 +53,42 @@
       <p class="fi-small-task"><span class="g">Reach the goal,</span> <span class="k">ideally without ever losing the key.</span></p>
       <img src="media/rec-doorkey.png" width="220" height="220" alt="The DoorKey level">
     </div>
-    <!-- "data-n" is the number of the look "?steps=line"; the space before each <br> holds the words apart there. -->
-    <div class="chain small">
-      <div class="item first" style="--bw:230px">
-        <div class="box k-llm"><span class="in">Task to formal <br>statements</span></div>
-        <span class="step" data-n="1">Step 1</span>
+    <!-- The four steps, drawn inside the opened FARM box; each box keeps the kind it has on its own slide. -->
+    <div class="chain fi-steps">
+      <div class="item first" style="--i:0">
+        <div class="box k-tool">
+          <svg class="ico" viewBox="0 0 26 22" aria-hidden="true"><path d="M3,2 H23 Q25,2 25,4 V14 Q25,16 23,16 H12 L7,20.5 V16 H3 Q1,16 1,14 V4 Q1,2 3,2 Z M6,7 H20 M6,11 H15"/></svg>
+          <span class="in">NL2LTL <span class="by">(IBM)</span></span>
+        </div>
+        <span class="step">Step 1</span>
+        <span class="what">Task to formulas</span>
       </div>
-      <div class="item" style="--bw:230px">
+      <div class="item" style="--i:1">
         <span class="link"></span>
-        <div class="box k-tool"><span class="in">Formulas to one <br>automaton</span></div>
-        <span class="step" data-n="2">Step 2</span>
+        <div class="box k-tool">
+          <svg class="ico" viewBox="0 0 26 22" aria-hidden="true"><circle cx="4" cy="11" r="3"/><circle cx="22" cy="4" r="3"/><circle cx="22" cy="18" r="3"/><path d="M7,9.8 L18.6,5.3 M14.8,4.3 L18.6,5.3 L16.4,8.5 M7,12.2 L18.6,16.7 M16.4,13.5 L18.6,16.7 L14.8,17.7 M22,7.3 V14.4 M19.8,12 L22,14.6 L24.2,12"/></svg>
+          <span class="in">FL-AT</span>
+        </div>
+        <span class="step">Step 2</span>
+        <span class="what">Formulas to automaton</span>
       </div>
-      <div class="item" style="--bw:230px">
+      <div class="item" style="--i:2">
         <span class="link"></span>
-        <div class="box k-tool"><span class="in">Automaton <br>to RM</span></div>
-        <span class="step" data-n="3">Step 3</span>
+        <div class="box k-tool added">
+          <svg class="ico" viewBox="0 0 26 22" aria-hidden="true"><path d="M1,4 H7 M13,4 H25 M1,11 H15 M21,11 H25 M1,18 H5 M11,18 H25"/><circle cx="10" cy="4" r="3"/><circle cx="18" cy="11" r="3"/><circle cx="8" cy="18" r="3"/></svg>
+          <span class="in">RM refinement</span>
+        </div>
+        <span class="step">Step 3</span>
+        <span class="what">Automaton to RM</span>
       </div>
-      <div class="item" style="--bw:230px">
+      <div class="item" style="--i:3">
         <span class="link"></span>
-        <div class="box k-llm"><span class="in">The Critic <br>reviews</span></div>
-        <span class="step" data-n="4">Step 4</span>
+        <div class="box k-llm added">
+          <svg class="ico" viewBox="0 0 26 22" aria-hidden="true"><circle cx="11" cy="9.5" r="8.5"/><path d="M17.2,15.7 L23.5,21 M7,9.5 L10,12.5 L15.5,6.8"/></svg>
+          <span class="in">Critic</span>
+        </div>
+        <span class="step">Step 4</span>
+        <span class="what">Reviews the RM</span>
       </div>
     </div>
   </div>
@@ -93,9 +110,9 @@
   <h2>Step 1: from the task to formal statements</h2>
   <div class="caps lead">
     <p class="cap base">The tool takes plain language and returns a formal statement of the task.</p>
-    <p class="cap fragment" data-fragment-index="2">The model can only pick from a closed set of templates and fill them with events.</p>
-    <p class="cap fragment" data-fragment-index="3">In our example: two clauses, and a fixed formula for each.</p>
-    <p class="cap fragment" data-fragment-index="4">FARM adds the environment description and a priority for each clause.</p>
+    <p class="cap fragment" data-fragment-index="1">The model can only pick from a closed set of templates and fill them with events.</p>
+    <p class="cap fragment" data-fragment-index="2">In our example: two clauses, and a fixed formula for each.</p>
+    <p class="cap fragment" data-fragment-index="3">FARM adds the environment description and a priority for each clause.</p>
   </div>
   <div class="diagram">
     <span class="fragment custom" data-fragment-index="0" data-st="1" hidden></span>
@@ -126,7 +143,7 @@
         <div class="box k-items multi"><span class="in">LTL<sub>f</sub></span></div>
       </div>
     </div>
-    <svg class="drawing adds fragment custom" data-fragment-index="4" viewBox="0 0 1140 130" width="1140" height="130" role="img" aria-label="Added by FARM: the environment description enters the Generator, and each clause carries a priority">
+    <svg class="drawing adds fragment custom" data-fragment-index="3" viewBox="0 0 1140 130" width="1140" height="130" role="img" aria-label="Added by FARM: the environment description enters the Generator, and each clause carries a priority">
       <path class="draw" pathLength="1" d="M11,14 H291 Q301,14 301,24 V112 Q301,122 291,122 H11 Q1,122 1,112 V24 Q1,14 11,14 Z"/>
       <g class="fade page">
         <text class="sans head ours-text" x="151" y="33">Environment description</text>
@@ -148,21 +165,19 @@
     </svg>
   </div>
   <!-- Click 1: the NL2LTL box opens into its parts, as FL-AT does on slide 10 (the hidden marker carries data-st="1").
-       Click 2: the example and a recording of its environment. Click 3: the recording goes, the example moves up and the
-       templates come under it. Click 4: the example's clauses replace the templates. Click 5: what FARM adds. -->
+       Click 2: the templates. Click 3: the example comes and the templates table turns into its table. Click 4: what FARM
+       adds. -->
   <div class="s1-body">
-    <p class="ex-line fragment" data-fragment-index="1"><span class="ex-label">Example:</span> <span class="g">Reach the goal,</span> <span class="k">ideally without ever losing the key.</span></p>
+    <p class="ex-line fragment" data-fragment-index="2"><span class="ex-label">Example:</span> <span class="g">Reach the goal,</span> <span class="k">ideally without ever losing the key.</span></p>
+    <!-- Both tables stay in one place; at click 3 the two rows of the example glide from one into the other (farm-a.css).
+         "custom" keeps reveal from hiding the second one, so that they can glide back. -->
     <div class="views s1-views">
-      <figure class="view clip fragment" data-fragment-index="1">
-        <video src="media/rec-doorkey.mp4" poster="media/rec-doorkey.png" width="200" height="200" muted loop playsinline preload="auto" data-autoplay data-rate="0.3"></video>
-        <figcaption>DoorKey, the environment</figcaption>
-      </figure>
-      <div class="view fragment v-table" data-fragment-index="2">
+      <div class="view fragment v-table" data-fragment-index="1">
         <table class="booktabs tmpl">
           <thead><tr><th>Template</th><th>Reads as</th><th>Formula</th></tr></thead>
           <tbody>
-            <tr><td>Existence($a$)</td><td>$a$ happens at some point</td><td>$\mathrm{F}\,a$</td></tr>
-            <tr><td>Absence($a$)</td><td>$a$ never happens</td><td>$\neg\,\mathrm{F}\,a$</td></tr>
+            <tr><td><span class="mv">Existence($a$)</span></td><td>$a$ happens at some point</td><td><span class="mv">$\mathrm{F}\,a$</span></td></tr>
+            <tr><td><span class="mv">Absence($a$)</span></td><td>$a$ never happens</td><td><span class="mv">$\neg\,\mathrm{F}\,a$</span></td></tr>
             <tr class="other"><td>Precedence($a$, $b$)</td><td>$b$ cannot happen before $a$</td><td>$(\neg b\ \mathrm{U}\ a) \lor \mathrm{G}\,\neg b$</td></tr>
             <tr class="other"><td>Response($a$, $b$)</td><td>Every $a$ is answered by $b$</td><td>$\mathrm{G}\,(a \rightarrow \mathrm{F}\,b)$</td></tr>
             <tr class="more" aria-label="and more templates"><td>…</td><td></td><td></td></tr>
@@ -170,12 +185,12 @@
         </table>
         <p class="tmpl-note">4 of the 8 templates of the catalogue.</p>
       </div>
-      <div class="view fragment v-example" data-fragment-index="3">
+      <div class="view fragment custom v-example" data-fragment-index="2">
         <table class="booktabs ex-table">
-        <thead><tr class="x" style="--d:0"><th>Part of the task</th><th>Clause</th><th>LTL<sub>f</sub> formula</th></tr></thead>
+        <thead><tr><th>Part of the task</th><th>Clause</th><th>LTL<sub>f</sub> formula</th></tr></thead>
         <tbody>
-          <tr class="x" style="--d:1"><td class="g">Reach the goal,</td><td class="clause g">Existence(<code>goal</code>)<span class="pill fragment custom" data-fragment-index="4" style="--d:0">Hard</span></td><td class="formula g">F <code>goal</code></td></tr>
-          <tr class="x" style="--d:2"><td class="k">ideally without ever losing the key.</td><td class="clause k">Absence(<code>key lost</code>)<span class="pill fragment custom" data-fragment-index="4" style="--d:1">Soft</span></td><td class="formula k">¬ F <code>key lost</code></td></tr>
+          <tr><td class="g">Reach the goal,</td><td class="clause g"><span class="mv">Existence(<code>goal</code>)</span><span class="pill fragment custom" data-fragment-index="3" style="--d:0">Hard</span></td><td class="formula g"><span class="mv">F <code>goal</code></span></td></tr>
+          <tr><td class="k">ideally without ever losing the key.</td><td class="clause k"><span class="mv">Absence(<code>key lost</code>)</span><span class="pill fragment custom" data-fragment-index="3" style="--d:1">Soft</span></td><td class="formula k"><span class="mv">¬ F <code>key lost</code></span></td></tr>
         </tbody>
       </table>
       </div>
@@ -186,9 +201,8 @@
     <ul>
       <li>NL2LTL, de IBM, convierte la tarea en fórmulas LTLf.</li>
       <li>Clic: por dentro, un modelo de lenguaje, el Generator, convierte la tarea en cláusulas. El template mapping da a cada cláusula su fórmula LTLf.</li>
-      <li>Clic: nuestro ejemplo, que seguirá toda la parte de FARM: «Reach the goal, ideally without ever losing the key». El vídeo muestra el entorno, DoorKey, no un agente entrenado con esta tarea.</li>
       <li>Clic: las plantillas. El modelo solo puede elegir de un conjunto cerrado de plantillas y rellenarlas con eventos; cada una tiene su fórmula fija. Aquí hay cuatro de las ocho del catálogo.</li>
-      <li>Clic: con esas plantillas se traduce la tarea. Nuestro ejemplo son dos cláusulas, Existence para el objetivo y Absence para la llave, cada una con su fórmula.</li>
+      <li>Clic: nuestro ejemplo, que seguirá toda la parte de FARM: «Reach the goal, ideally without ever losing the key». Con esas plantillas se traduce la tarea. Nuestro ejemplo son dos cláusulas, Existence para el objetivo y Absence para la llave, cada una con su fórmula.</li>
       <li>Clic: FARM añade la descripción del entorno, que entra en el Generator, y una prioridad por cláusula. El objetivo es hard y la llave es soft, por la palabra «ideally».</li>
     </ul>
   </aside>
