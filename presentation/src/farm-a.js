@@ -1,52 +1,60 @@
 // Slide 7 of the part "farm-a": the shop example, its recording and its RM. The task is in the HTML; the recording,
 // its events and the RM are here. The RM is the compiler's, every state and arrow of its reward_machine.txt
-// (plans/presentation-20261207/demo-example/flat/demo-v0); arrows with the same source and destination are one.
+// (plans/presentation-20261207/demo-example/flat/demo-s0); arrows with the same source and destination are one.
 // The video is the only clock of the pointer.
 (() => {
   const section = document.querySelector("section.farm-intro");
   if (!section) return;
   // ---- The recording: all that depends on it is here. Times are those of the video, whatever its speed.
-  // Events and rewards: media/rec-shop-demo.cues.json. 0.36 s a step, steps 0 to 8, in the shop with a 5 x 5 floor: the
-  // agent gets the food (2), it falls as the client comes in (4), is picked up (5) and served (8).
+  // Events and rewards: media/rec-shop-demo.cues.json. It is the 3 x 3 shop, steps 209 to 226 of the episode 0 of the
+  // trained agent (0.36 s a step, the client present from the first frame): the agent gets the food (step 213, t 1.44 s),
+  // the siren starts (218, 3.24 s), the agent switches it off (221, 4.32 s) and serves the client (226, 6.12 s). The video
+  // ends 1.5 s after the last step.
   const REC = {
     name: "rec-shop-demo", // media/<name>.mp4 and .png
     rate: 1, // playback speed
-    length: 4680, // ms of video, the held frame included
+    length: 7920, // ms of video, the held frame included
     events: [
-      { at: 720, from: "u0", to: "u2", reward: 1 }, // step 2, holding food
-      { at: 1440, from: "u2", to: "u5", reward: -1 }, // step 4, food fell
-      { at: 1800, from: "u5", to: "u2", reward: 1 }, // step 5, holding food
-      { at: 2880, from: "u2", to: "u3", reward: 11 }, // step 8, order served
+      { at: 1440, from: "u0", to: "u3", reward: 1 }, // step 213, holding food
+      { at: 3240, from: "u3", to: "u4", reward: -1 }, // step 218, siren ringing
+      { at: 4320, from: "u4", to: "u3", reward: 1 }, // step 221, switch toggled
+      { at: 6120, from: "u3", to: "u5", reward: 11 }, // step 226, order served
     ],
   };
 
   // ---- The RM. "part" colours an arrow (farm-a.css): goal, order, preference, or "break" into the rejecting state.
-  // 6 states, 11 arrows (17 transitions). viewBox 1026 x 272, no two arrows cross. "pop" is where the reward of a
-  // followed arrow rises from, clear of the labels; those of the fall and the pick-up are far apart.
+  // 6 states, 14 arrows (24 transitions; same source and destination are one arrow, its label lists each reward).
+  // viewBox 1140 x 304. The states are two columns of two (u0 and u3 on the top row, u1 and u4 below), the final state u5
+  // on the top row at the right, and the rejecting u2 in the middle at the left. Only one pair of arrows crosses
+  // (u1 to u3 with u0 to u4): u5 touches the four others, so one crossing cannot be avoided. "pop" is where the reward of
+  // a followed arrow rises from, clear of the labels; the siren (-1) and the switch (+1) rise on each side of u3 and u4.
   const at = (x, y, more) => ({ x, y, ...more });
   const edge = (from, to, part, label, more) => ({ id: `${from}-${to}`, from, to, part, label, ...more });
-  const FOOD = {
+  const SHOP_RM = {
     r: 22, size: 22, token: "u0",
     states: {
-      u0: at(112, 156, { start: "left" }),
-      u2: at(444, 156),
-      u3: at(976, 156, { mark: "goal" }),
-      u5: at(556, 36),
-      u1: at(112, 248, { mark: "failed" }),
-      u4: at(444, 248),
+      u0: at(245, 92, { start: "above" }),
+      u3: at(650, 92),
+      u5: at(1090, 92, { mark: "goal" }),
+      u1: at(245, 252),
+      u4: at(650, 252),
+      u2: at(52, 172, { mark: "failed" }),
     },
     edges: [
-      edge("u0", "u1", "break", "order served,\nno food −10", { t: 0.55, side: "right", gap: 8 }),
-      edge("u0", "u2", "order", "holding food +1", { pop: [278, 112] }),
-      edge("u0", "u3", "goal", "holding food, order served +12", { bend: 35, t: 0.28, anchor: "end" }),
-      edge("u0", "u4", "pref", "food fell −1", { t: 0.45, anchor: "start" }),
-      edge("u2", "u3", "goal", "order served +11\nserved as food falls +6", { side: "right", pop: [850, 186] }),
-      edge("u2", "u5", "pref", "food fell −1", { bend: 16, pop: [368, 72] }),
-      edge("u5", "u2", "pref", "holding food +1", { bend: 16, dx: -6, pop: [600, 90] }),
-      edge("u4", "u1", "break", "order served, no food −10"),
-      edge("u4", "u2", "pref", "holding food +2", { side: "right", gap: 8 }),
-      edge("u4", "u3", "goal", "holding food, order served +13", { bend: -16, t: 0.64, anchor: "start" }),
-      edge("u5", "u3", "goal", "served, no food +7\nserved with food +12", { side: "right", t: 0.61, gap: 3, anchor: "end" }),
+      edge("u0", "u3", "order", "holding food +1", { t: 0.22, side: "left", gap: 3, anchor: "start", pop: [590, 84] }),
+      edge("u3", "u5", "goal", "order served +11\nserved as the siren starts +6", { t: 0.3, side: "left", gap: 3, pop: [972, 88] }),
+      edge("u3", "u4", "pref", "siren ringing −1", { bend: -15, t: 0.5, side: "right", gap: 7, pop: [606, 150] }),
+      edge("u4", "u3", "pref", "switch toggled +1", { bend: -15, t: 0.45, side: "right", gap: 7, pop: [694, 140] }),
+      edge("u4", "u5", "goal", "served, siren still on +7\nserved, switch toggled +12", { t: 0.62, side: "left", gap: 3, anchor: "end", dx: 20, dy: -6 }),
+      edge("u0", "u1", "pref", "siren ringing −1", { bend: -15, t: 0.5, side: "right", gap: 7 }),
+      edge("u1", "u0", "pref", "switch toggled +1", { bend: -15, t: 0.5, side: "right", gap: 7 }),
+      edge("u1", "u4", "order", "holding food +1", { t: 0.54, side: "right", gap: 7, anchor: "start" }),
+      edge("u1", "u3", "order", "holding food,\nswitch toggled +2", { t: 0.54, side: "left", gap: 26 }),
+      edge("u0", "u4", "order", "holding food,\nsiren ringing 0", { t: 0.7, side: "right", gap: 7, anchor: "end" }),
+      edge("u0", "u5", "goal", "holding food, order served +12\nas the siren starts +7", { bend: 20, t: 0.15, side: "left", gap: 3, anchor: "end", dx: -8, dy: 6 }),
+      edge("u1", "u5", "goal", "holding food, order served +8\nwith switch toggled +13", { bend: -27, t: 0.78, side: "right", gap: 3, anchor: "start" }),
+      edge("u0", "u2", "break", "order served,\nno food −10", { t: 0.38, side: "right", gap: 18 }),
+      edge("u1", "u2", "break", "order served,\nno food −10", { t: 0.7, side: "left", gap: 7, anchor: "end" }),
     ],
   };
 
@@ -68,14 +76,14 @@
     }
     return drawn;
   };
-  const rm = drawRm(svg, FOOD);
+  const rm = drawRm(svg, SHOP_RM);
   // The backup slide of the example shows the same RM, still and with no pointer.
   const full = document.querySelector("section.shop-full svg.se-rm");
-  if (full) drawRm(full, { ...FOOD, token: undefined });
+  if (full) drawRm(full, { ...SHOP_RM, token: undefined });
 
-  // The pointer crosses well before the next event can come (the fall and the pick-up are one step, 360 ms, apart), so it
-  // rests on u5 before it goes back. The lit edge goes out soon and every reward rises from its own edge and stays
-  // readable for a while, so two that come close can both be read.
+  // The pointer crosses well before the next event can come (the siren and the switch are 1.08 s apart), so it rests on
+  // u4 while the siren rings. The lit edge goes out soon and every reward rises from its own edge and stays readable for
+  // a while, so two that come close can both be read.
   const [HOP, GLOW, POP] = [200, 340, 1100];
   const steps = REC.events.map((event) => ({ ...event, edge: `${event.from}-${event.to}` }));
   const pops = steps.map((step) => {
@@ -91,7 +99,7 @@
   function render(t) {
     if (still && t < REC.length) video.currentTime = t / 1000;
     const time = still ? t : video.currentTime * 1000;
-    const token = moveToken(svg, rm.docks, FOOD.token, steps, time, HOP);
+    const token = moveToken(svg, rm.docks, SHOP_RM.token, steps, time, HOP);
     token.setAttribute("opacity", Math.min(span(time, 0, 300), 1 - span(time, REC.length - 300, REC.length)));
     const taken = steps.findLast((step) => step.at <= time);
     const lit = taken && time - taken.at < GLOW ? taken : null;
@@ -103,7 +111,7 @@
         pops[i].setAttribute("opacity", 0);
         return;
       }
-      const [x, y] = FOOD.edges.find(({ id }) => id === step.edge).pop;
+      const [x, y] = SHOP_RM.edges.find(({ id }) => id === step.edge).pop;
       pops[i].setAttribute("x", x);
       pops[i].setAttribute("y", y - 16 * p);
       pops[i].setAttribute("opacity", 1 - span(p, 0.6, 1));

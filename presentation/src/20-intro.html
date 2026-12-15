@@ -91,7 +91,7 @@
 <!-- 4 -->
 <section class="why-hard" data-part="intro" data-timing="30" data-shot-t="9750">
   <h2>Defining the reward function is hard</h2>
-  <!-- Three reasons side by side, each a heading, one line and its drawing (intro.css). -->
+  <!-- Three reasons as rows, each a heading and one line on the left and its drawing on the right (intro.css). -->
   <div class="ways">
     <div>
     <h3>Sparse rewards</h3>
@@ -171,14 +171,10 @@
   </div>
   <!-- Two clicks. The first (rm-click) names the pair on the drawing, s by the recording and u by the RM, joined by
        lines, with the pair line and the grey sentence; the second (rm-more) brings the first bullet, the product's tuple
-       and the last bullet together, and nothing that is already there moves. Three layouts, "?s5=" in the address
-       (intro.js, intro.css); each has its own lines joining s and u. "swap" has one click only: intro.js gives both the
-       same index. -->
+       and the last bullet together, and nothing that is already there moves (intro.css). -->
   <div class="rm-click fragment" data-fragment-index="0">
     <svg class="rm-brace" viewBox="0 0 1280 720" width="1280" height="720" aria-hidden="true">
-      <path class="b-side" d="M356,224 H732 M706,514 H714 Q722,514 722,506 V232 Q722,224 730,224"/>
-      <path class="b-steps" d="M212,472 H342 M689,472 H697 Q705,472 705,464 V420"/>
-      <path class="b-swap" d="M230,510 H342 M689,510 H697 Q705,510 705,502 V444"/>
+      <path d="M212,472 H342 M689,472 H697 Q705,472 705,464 V420"/>
     </svg>
     <span class="rm-s">\(s\)</span><span class="rm-u">\(u\)</span>
     <p class="rm-sees">The agent sees the pair \((s, u)\)</p>

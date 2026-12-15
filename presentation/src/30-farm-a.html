@@ -38,7 +38,7 @@
         <p class="fi-cap">Task</p>
         <p class="p-goal">Serve the client:</p>
         <p class="p-order">get the food, then give it to them.</p>
-        <p class="p-pref">If the food falls, try to pick it up again.</p>
+        <p class="p-pref">If the siren rings, try to switch it off.</p>
       </div>
       <div class="fi-col fi-parts">
         <p class="fi-cap">Clauses</p>
@@ -48,7 +48,7 @@
       </div>
     </div>
     <p class="fi-rm-cap">RM</p>
-    <svg class="fi-rm" viewBox="0 0 1026 272" width="1026" height="272" role="img"></svg>
+    <svg class="fi-rm" viewBox="0 0 1140 304" width="1140" height="304" role="img"></svg>
   </div>
   <div class="fi-next">
     <p class="fi-step">Step by step, on a smaller task</p>
@@ -98,13 +98,13 @@
   <aside class="notes">
     <ul>
       <li>FARM es un framework que coge una tarea escrita en lenguaje natural y devuelve una máquina de recompensas.</li>
-      <li>Clic: lo vemos con un ejemplo. Tenemos una tienda en la que el agente atiende a un cliente. La tarea es servir al cliente, para lo que primero tiene que coger la comida, y, si la comida se cae, intentar recogerla.</li>
-      <li>En esta tarea hay tres cosas distintas: un objetivo, que es servir al cliente; un orden, porque antes hay que coger la comida; y una preferencia, que es recoger la comida si se cae. Las dos primeras son obligatorias y las llamamos hard. La tercera es una preferencia y la llamamos soft.</li>
-      <li>Clic: esta es la máquina de recompensas que construye FARM. Cuando el agente coge la comida avanza y recibe recompensa, y cuando sirve al cliente la RM termina. Si la comida se cae pierde un punto y lo recupera al recogerla, y el episodio sigue. En cambio, si sirve sin haber cogido la comida rompe una parte obligatoria: la penalización es grande y la RM acaba ahí.</li>
+      <li>Clic: lo vemos con un ejemplo. Tenemos una tienda en la que el agente atiende a un cliente. La tarea es servir al cliente, para lo que primero tiene que coger la comida, y, si suena la sirena, intentar apagarla.</li>
+      <li>En esta tarea hay tres cosas distintas: un objetivo, que es servir al cliente; un orden, porque antes hay que coger la comida; y una preferencia, que es apagar la sirena si suena. Las dos primeras son obligatorias y las llamamos hard. La tercera es una preferencia y la llamamos soft.</li>
+      <li>Clic: esta es la máquina de recompensas que construye FARM. Cuando el agente coge la comida avanza y recibe recompensa, y cuando sirve al cliente la RM termina. Si suena la sirena pierde un punto y lo recupera al apagarla, y el episodio sigue. Si sirve con la sirena todavía sonando, la tarea termina igual, pero recibe menos recompensa. En cambio, si sirve sin haber cogido la comida rompe una parte obligatoria: la penalización es grande y la RM acaba ahí.</li>
       <li>Clic: ahora vemos cómo se construye.</li>
       <li>Clic: FARM lo hace en cuatro pasos.</li>
       <li>Clic: para seguirlos usamos una tarea más pequeña: llegar a la meta, idealmente sin perder nunca la llave.</li>
-      <li>Si preguntan por el vídeo: es un agente entrenado con una RM de FARM en una tarea casi igual de la tienda: llevar la comida al cliente y recogerla si se cae. Aquí pasamos su episodio por la RM del ejemplo. El agente coge la comida antes de que llegue el cliente.</li>
+      <li>Si preguntan por el vídeo: es un agente entrenado con una RM de FARM en la tarea completa de la tienda: apagar la sirena cuando suena y, cuando entra un cliente, tomar nota, coger la comida, cocinarla y servirla. Por eso también toma nota y cocina. Aquí pasamos un tramo de su episodio por la RM del ejemplo, que solo mira la comida, el servicio y la sirena.</li>
       <li>Si preguntan por las cláusulas y las fórmulas del ejemplo: diapositiva de reserva 60.</li>
     </ul>
   </aside>

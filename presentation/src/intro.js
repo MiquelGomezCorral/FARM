@@ -83,8 +83,6 @@
   // ---- Slide 4: a token walks each drawing and the plus marks flash when it is paid.
   const ways = document.querySelector(".why-hard .ways");
   if (ways) {
-    // "?lay=rows" in the address: the three reasons as rows instead of columns (intro.css).
-    ways.dataset.lay = new URLSearchParams(location.search).get("lay") === "rows" ? "rows" : "columns";
     const CYCLE = 9000;
     const [a, c, d] = [".way-a", ".way-c", ".way-d"].map((name) => ways.querySelector(name));
     const token = (svg) => svg.querySelector(".p-token");
@@ -131,17 +129,6 @@
     }
     const SLOW = 1.25; // the times above are played this much slower
     ANIMATIONS.push({ view: ways, render: (t) => renderWays(t / SLOW), cycle: CYCLE * SLOW, still: 7800 * SLOW });
-  }
-
-  // ---- Slide 5: three layouts of its clicks (intro.css), "?s5=steps" or "?s5=swap" in the address, else "side".
-  // "side" and "steps" take two clicks: the pair and its grey sentence (.rm-click), then the bullets and the product's
-  // tuple (.rm-more). "swap" takes one: .rm-more gets the index of .rm-click, so both come together. Set before reveal
-  // starts, so it counts the fragments.
-  const machine = document.querySelector(".rm-intro");
-  if (machine) {
-    const asked = new URLSearchParams(location.search).get("s5");
-    machine.dataset.s5 = ["steps", "swap"].includes(asked) ? asked : "side";
-    if (asked === "swap") machine.querySelector(".rm-more").dataset.fragmentIndex = "0";
   }
 
   // ---- Slide 5: the recording of the key level and its RM. The video is the only clock: the pointer, the flash of

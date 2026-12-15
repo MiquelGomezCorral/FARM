@@ -1,29 +1,30 @@
 {
   "source": {
-    "run": "bench__shop-two__shop-two-serve-falls-5x5__farm__ppo",
-    "seed": "seed1-20261126T141039-31748",
-    "episode": 7,
+    "run": "bench__shop-two__shop-two-full-siren-3x3__farm__ppo",
+    "seed": "seed1-20261126T201423-516131",
+    "episode": 0,
     "method": "farm",
-    "judged": "n/a: the recorded actions replayed through this demo RM, not judged",
-    "rm": "flat/demo-v0/reward_machine.txt (flat demo RM)"
+    "judged": "n/a: the recorded labels of the window replayed through this demo RM, not judged",
+    "window": "steps 209 to 226 of the episode's 600 (frame 0 = the state after 209 steps, client present)",
+    "rm": "flat/demo-s0/reward_machine.txt (flat demo RM, task: Serve the client: get the food and give it to them. If the siren rings, try to switch it off.)"
   },
   "fps": 2.7778,
   "seconds_per_step": 0.36,
-  "steps": 8,
+  "steps": 17,
   "episode_steps": 600,
-  "first_step": 0,
+  "first_step": 209,
   "hold_seconds": 1.5,
-  "video_seconds": 4.68,
+  "video_seconds": 7.92,
   "step_convention": "step = number of actions taken in the episode; the video frame that shows the result of step s is on screen from t = (s - first_step) * seconds_per_step. Frame 0 is the state after first_step steps (the reset state when first_step is 0). The agent trace list index of step s is s - 1.",
   "event_label": "propositions of this RM that turned true at that step in the trace's reference labels",
-  "reward_note": "reward = the reward of that step when the recorded labels of steps 1 to 8 of the run's agent trace (ep7.json) go through the demo RM named in source.rm (demo-v0, flat form) with the repository's RewardMachineRuntime. These are the rewards of that demo RM, not those of the run's own RM (the run trained on shop-ladder-deliver). last_step marks the step where the demo RM enters a final or rejecting state: the run's environment wrapper would end the episode there.",
+  "reward_note": "reward = the reward of that step when the recorded labels of steps 210 to 226 of the run's agent trace (ep0.json) go through the demo RM named in source.rm (demo-s0, flat form) with the repository's RewardMachineRuntime, started in its initial state at the window's first frame (the state after 209 steps). These are the rewards of that demo RM, not those of the run's own RM (the run trained on shop-full). last_step marks the step where the demo RM enters a final or rejecting state: the run's environment wrapper would end the episode there.",
   "events": [
     {
-      "step": 2,
-      "t": 0.72,
+      "step": 213,
+      "t": 1.44,
       "event": "holding_food",
       "rm_from": "u0",
-      "rm_to": "u2",
+      "rm_to": "u3",
       "reward": 1.0,
       "reward_from": "rm",
       "rm_labels_true": [
@@ -32,37 +33,39 @@
       "last_step": false
     },
     {
-      "step": 4,
-      "t": 1.44,
-      "event": "food_fell",
-      "rm_from": "u2",
-      "rm_to": "u5",
+      "step": 218,
+      "t": 3.24,
+      "event": "siren_ringing",
+      "rm_from": "u3",
+      "rm_to": "u4",
       "reward": -1.0,
       "reward_from": "rm",
       "rm_labels_true": [
-        "food_fell"
+        "holding_food",
+        "siren_ringing"
       ],
       "last_step": false
     },
     {
-      "step": 5,
-      "t": 1.8,
-      "event": "holding_food",
-      "rm_from": "u5",
-      "rm_to": "u2",
+      "step": 221,
+      "t": 4.32,
+      "event": "switch_toggled",
+      "rm_from": "u4",
+      "rm_to": "u3",
       "reward": 1.0,
       "reward_from": "rm",
       "rm_labels_true": [
-        "holding_food"
+        "holding_food",
+        "switch_toggled"
       ],
       "last_step": false
     },
     {
-      "step": 8,
-      "t": 2.88,
+      "step": 226,
+      "t": 6.12,
       "event": "order_served",
-      "rm_from": "u2",
-      "rm_to": "u3",
+      "rm_from": "u3",
+      "rm_to": "u5",
       "reward": 11.0,
       "reward_from": "rm",
       "rm_labels_true": [
@@ -73,38 +76,76 @@
   ],
   "label_changes": [
     {
-      "step": 2,
+      "step": 210,
+      "t": 0.36,
+      "true": [
+        "order_taken"
+      ],
+      "false": [
+        "client_arrived"
+      ]
+    },
+    {
+      "step": 211,
       "t": 0.72,
+      "true": [],
+      "false": [
+        "order_taken"
+      ]
+    },
+    {
+      "step": 213,
+      "t": 1.44,
       "true": [
         "holding_food"
       ],
       "false": []
     },
     {
-      "step": 4,
-      "t": 1.44,
+      "step": 216,
+      "t": 2.52,
       "true": [
-        "client_arrived",
-        "food_fell"
+        "food_prepared"
       ],
-      "false": [
-        "holding_food"
-      ]
+      "false": []
     },
     {
-      "step": 5,
-      "t": 1.8,
-      "true": [
-        "holding_food"
-      ],
-      "false": [
-        "client_arrived",
-        "food_fell"
-      ]
-    },
-    {
-      "step": 8,
+      "step": 217,
       "t": 2.88,
+      "true": [],
+      "false": [
+        "food_prepared"
+      ]
+    },
+    {
+      "step": 218,
+      "t": 3.24,
+      "true": [
+        "siren_ringing"
+      ],
+      "false": []
+    },
+    {
+      "step": 221,
+      "t": 4.32,
+      "true": [
+        "switch_toggled"
+      ],
+      "false": [
+        "siren_ringing"
+      ]
+    },
+    {
+      "step": 222,
+      "t": 4.68,
+      "true": [],
+      "false": [
+        "switch_toggled"
+      ]
+    },
+    {
+      "step": 226,
+      "t": 6.12,
       "true": [
         "order_served"
       ],
