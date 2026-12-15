@@ -6,19 +6,19 @@
   const section = document.querySelector("section.farm-intro");
   if (!section) return;
   // ---- The recording: all that depends on it is here. Times are those of the video, whatever its speed.
-  // Events and rewards: media/rec-shop-demo.cues.json. It is the 3 x 3 shop, steps 209 to 226 of the episode 0 of the
-  // trained agent (0.36 s a step, the client present from the first frame): the agent gets the food (step 213, t 1.44 s),
-  // the siren starts (218, 3.24 s), the agent switches it off (221, 4.32 s) and serves the client (226, 6.12 s). The video
-  // ends 1.5 s after the last step.
+  // Events and rewards: media/rec-shop-demo.cues.json. It is a scripted episode, not a trained agent: the actions are
+  // written by hand and played in the real 5 x 5 shop (reset seed 2000005), steps 12 to 28 of its 28 (0.36 s a step, the
+  // client present from the first frame): the agent gets the food (step 14, t 0.72 s), the siren starts (16, 1.44 s), the
+  // agent switches it off (20, 2.88 s) and serves the client (28, 5.76 s). The video ends 1.5 s after the last step.
   const REC = {
     name: "rec-shop-demo", // media/<name>.mp4 and .png
     rate: 1, // playback speed
-    length: 7920, // ms of video, the held frame included
+    length: 7560, // ms of video, the held frame included
     events: [
-      { at: 1440, from: "u0", to: "u3", reward: 1 }, // step 213, holding food
-      { at: 3240, from: "u3", to: "u4", reward: -1 }, // step 218, siren ringing
-      { at: 4320, from: "u4", to: "u3", reward: 1 }, // step 221, switch toggled
-      { at: 6120, from: "u3", to: "u5", reward: 11 }, // step 226, order served
+      { at: 720, from: "u0", to: "u3", reward: 1 }, // step 14, holding food
+      { at: 1440, from: "u3", to: "u4", reward: -1 }, // step 16, siren ringing
+      { at: 2880, from: "u4", to: "u3", reward: 1 }, // step 20, switch toggled
+      { at: 5760, from: "u3", to: "u5", reward: 11 }, // step 28, order served
     ],
   };
 
