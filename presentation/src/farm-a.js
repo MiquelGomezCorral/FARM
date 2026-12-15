@@ -1,10 +1,10 @@
 // Slide 7 of the part "farm-a": the shop example, its recording and its RM. The task is in the HTML; the recording,
 // its events and the RM are here. The RM is the compiler's, every state and arrow of its reward_machine.txt
 // (plans/presentation-20261207/demo-example/flat/demo-s0); arrows with the same source and destination are one.
+// Slide 7 draws it simpler than backup slide 60 does (SLIDE_RM, LEFT_OUT, MAIN, PARTS below).
 // The video is the only clock of the pointer.
 (() => {
   const section = document.querySelector("section.farm-intro");
-  if (!section) return;
   // ---- The recording: all that depends on it is here. Times are those of the video, whatever its speed.
   // Events and rewards: media/rec-shop-demo.cues.json. It is a scripted episode, not a trained agent: the actions are
   // written by hand and played in the real 5 x 5 shop (reset seed 2000005), steps 12 to 28 of its 28 (0.36 s a step, the
@@ -24,10 +24,12 @@
 
   // ---- The RM. "part" colours an arrow (farm-a.css): goal, order, preference, or "break" into the rejecting state.
   // 6 states, 14 arrows (24 transitions; same source and destination are one arrow, its label lists each reward).
-  // viewBox 1140 x 304. The states are two columns of two (u0 and u3 on the top row, u1 and u4 below), the final state u5
+  // The drawing is 1140 x 304 (slide 7 shows its rows 20 to 300 only: the box under the row of the task). The states are two columns of two (u0 and u3 on the top row, u1 and u4 below), the final state u5
   // on the top row at the right, and the rejecting u2 in the middle at the left. Only one pair of arrows crosses
   // (u1 to u3 with u0 to u4): u5 touches the four others, so one crossing cannot be avoided. "pop" is where the reward of
   // a followed arrow rises from, clear of the labels; the siren (-1) and the switch (+1) rise on each side of u3 and u4.
+  // This is the RM in full, as backup slide 60 draws it. Slide 7 draws it simpler, to point at (SLIDE_RM below): an arrow's
+  // "one" holds what it changes there, its label with one case and its reward, and where that label sits.
   const at = (x, y, more) => ({ x, y, ...more });
   const edge = (from, to, part, label, more) => ({ id: `${from}-${to}`, from, to, part, label, ...more });
   const SHOP_RM = {
@@ -41,22 +43,54 @@
       u2: at(52, 172, { mark: "failed" }),
     },
     edges: [
-      edge("u0", "u3", "order", "holding food +1", { t: 0.22, side: "left", gap: 3, anchor: "start", pop: [590, 84] }),
-      edge("u3", "u5", "goal", "order served +11\nserved as the siren starts +6", { t: 0.3, side: "left", gap: 3, pop: [972, 88] }),
-      edge("u3", "u4", "pref", "siren ringing −1", { bend: -15, t: 0.5, side: "right", gap: 7, pop: [606, 150] }),
-      edge("u4", "u3", "pref", "switch toggled +1", { bend: -15, t: 0.45, side: "right", gap: 7, pop: [694, 140] }),
-      edge("u4", "u5", "goal", "served, siren still on +7\nserved, switch toggled +12", { t: 0.62, side: "left", gap: 3, anchor: "end", dx: 20, dy: -6 }),
-      edge("u0", "u1", "pref", "siren ringing −1", { bend: -15, t: 0.5, side: "right", gap: 7 }),
-      edge("u1", "u0", "pref", "switch toggled +1", { bend: -15, t: 0.5, side: "right", gap: 7 }),
-      edge("u1", "u4", "order", "holding food +1", { t: 0.54, side: "right", gap: 7, anchor: "start" }),
-      edge("u1", "u3", "order", "holding food,\nswitch toggled +2", { t: 0.54, side: "left", gap: 26 }),
-      edge("u0", "u4", "order", "holding food,\nsiren ringing 0", { t: 0.7, side: "right", gap: 7, anchor: "end" }),
+      edge("u0", "u3", "order", "holding food +1", { t: 0.22, side: "left", gap: 3, anchor: "start", pop: [590, 84], one: { label: "holding food +1", t: 0.5, anchor: "middle" } }),
+      edge("u3", "u5", "goal", "order served +11\nserved as the siren starts +6", { t: 0.3, side: "left", gap: 3, pop: [972, 88], one: { label: "order served +11", t: 0.4 } }),
+      edge("u3", "u4", "pref", "siren ringing −1", { bend: -15, t: 0.5, side: "right", gap: 7, pop: [606, 150], one: { label: "siren ringing −1" } }),
+      edge("u4", "u3", "pref", "switch toggled +1", { bend: -15, t: 0.45, side: "right", gap: 7, pop: [694, 140], one: { label: "switch toggled +1" } }),
+      edge("u4", "u5", "goal", "served, siren still on +7\nserved, switch toggled +12", { t: 0.62, side: "left", gap: 3, anchor: "end", dx: 20, dy: -6, one: { label: "order served +7", t: 0.5, side: "right", gap: 4, anchor: "start", dx: 0, dy: 0 } }),
+      edge("u0", "u1", "pref", "siren ringing −1", { bend: -15, t: 0.5, side: "right", gap: 7, one: { label: "siren ringing −1" } }),
+      edge("u1", "u0", "pref", "switch toggled +1", { bend: -15, t: 0.5, side: "right", gap: 7, one: { label: "switch toggled +1" } }),
+      edge("u1", "u4", "order", "holding food +1", { t: 0.54, side: "right", gap: 7, anchor: "start", one: { label: "holding food +1", t: 0.5, anchor: "middle" } }),
+      edge("u1", "u3", "order", "holding food,\nswitch toggled +2", { t: 0.54, side: "left", gap: 26, one: { label: "food and switch +2", t: 0.78, gap: 8, anchor: "end" } }),
+      edge("u0", "u4", "order", "holding food,\nsiren ringing 0", { t: 0.7, side: "right", gap: 7, anchor: "end", one: { label: "food as siren starts 0", t: 0.72, dy: 12 } }),
       edge("u0", "u5", "goal", "holding food, order served +12\nas the siren starts +7", { bend: 20, t: 0.15, side: "left", gap: 3, anchor: "end", dx: -8, dy: 6 }),
       edge("u1", "u5", "goal", "holding food, order served +8\nwith switch toggled +13", { bend: -27, t: 0.78, side: "right", gap: 3, anchor: "start" }),
-      edge("u0", "u2", "break", "order served,\nno food −10", { t: 0.38, side: "right", gap: 18 }),
-      edge("u1", "u2", "break", "order served,\nno food −10", { t: 0.7, side: "left", gap: 7, anchor: "end" }),
+      edge("u0", "u2", "break", "order served,\nno food −10", { t: 0.38, side: "right", gap: 18, pop: [52, 222], one: { label: "served without food −10", t: 0.2, gap: 3, anchor: "end" } }),
+      edge("u1", "u2", "break", "order served,\nno food −10", { t: 0.7, side: "left", gap: 7, anchor: "end", one: { label: "served without food −10", t: 0.15, gap: 10 } }),
     ],
   };
+
+  // Slide 7: the same RM, simpler. One case and one reward on each arrow (the plainest case of the file), and these arrows
+  // not drawn: they are the ones where the food and the serving happen in one step, odd to explain. A pair on this list
+  // is left out of slide 7 only; delete its line to draw it again (with the label of SHOP_RM).
+  const LEFT_OUT = [
+    ["u0", "u5"],
+    ["u1", "u5"],
+  ];
+  const SLIDE_RM = {
+    ...SHOP_RM,
+    edges: SHOP_RM.edges
+      .filter(({ from, to }) => !LEFT_OUT.some(([a, b]) => a === from && b === to))
+      .map((arrow) => ({ ...arrow, ...arrow.one })),
+  };
+
+  // Draws an RM spec and gives every arrow and label the class of its part (p-goal, p-order, p-pref, p-break); an arrow
+  // not in the set "main" (when one is given) and its label get "rm-faint".
+  const drawRm = (target, spec, main) => {
+    target.setAttribute("aria-label", "Reward Machine of the shop example");
+    const drawn = Graph.draw(target, spec);
+    for (const { id, part } of spec.edges) {
+      for (const node of [drawn.edges[id].path, drawn.edges[id].label]) {
+        node?.classList.add(`p-${part}`);
+        if (main && !main.has(id)) node?.classList.add("rm-faint");
+      }
+    }
+    return drawn;
+  };
+  // Slide 13 (farm-b.js, last click) plays its example on this very RM: it takes the description and the drawing from
+  // here, so the states, arrows, labels and rewards, and the arrows left out, have one owner. This file loads first.
+  globalThis.ShopRm = { spec: SLIDE_RM, draw: drawRm };
+  if (!section) return;
 
   const video = section.querySelector("video");
   const svg = section.querySelector("svg.fi-rm");
@@ -67,19 +101,41 @@
   // A frozen moment or the PDF shows the video paused at t, so the picture and the RM agree.
   if (still) video.removeAttribute("data-autoplay");
 
-  const drawRm = (target, spec) => {
-    target.setAttribute("aria-label", "Reward Machine of the shop example");
-    const drawn = Graph.draw(target, spec);
-    for (const { id, part } of spec.edges) {
-      drawn.edges[id].path.classList.add(`p-${part}`);
-      drawn.edges[id].label?.classList.add(`p-${part}`);
-    }
-    return drawn;
-  };
-  const rm = drawRm(svg, SHOP_RM);
-  // The backup slide of the example shows the same RM, still and with no pointer.
+  // The arrows the recording takes are the main path. On slide 7 they stay strong and every other arrow, with its label,
+  // is faint (class "rm-faint", farm-a.css), so that the eye follows what the pointer follows.
+  const MAIN = new Set(REC.events.map(({ from, to }) => `${from}-${to}`));
+  const rm = drawRm(svg, SLIDE_RM, MAIN);
+  // The backup slide of the example shows the whole RM, still, with no pointer, every arrow strong.
   const full = document.querySelector("section.shop-full svg.se-rm");
   if (full) drawRm(full, { ...SHOP_RM, token: undefined });
+
+  // Click 3 of slide 7 names three parts of the RM: a soft band behind the states of each, with its name beside it.
+  // They are drawn first, so the arrows, labels and the pointer stay over them; farm-a.css brings them with the click.
+  const PAD = 14; // a band reaches this far past the circles of its states
+  const PARTS = [
+    { key: "happy", name: "Happy path", states: ["u0", "u3", "u5"], text: [1128, 40, "end"] },
+    { key: "siren", name: "Siren ringing", states: ["u1", "u4"], text: [700, 262, "start"] },
+    { key: "wrong", name: "Wrong order", states: ["u2"], text: [4, 224, "start"] },
+  ];
+  const parts = document.createElementNS(SVG_NS, "g");
+  parts.setAttribute("class", "rm-parts");
+  for (const { key, name, states, text: [x, y, anchor] } of PARTS) {
+    const dots = states.map((id) => SHOP_RM.states[id]);
+    const [x0, x1] = [Math.min(...dots.map((d) => d.x)), Math.max(...dots.map((d) => d.x))];
+    const [y0, y1] = [Math.min(...dots.map((d) => d.y)), Math.max(...dots.map((d) => d.y))];
+    const reach = SHOP_RM.r + PAD;
+    const group = document.createElementNS(SVG_NS, "g");
+    group.setAttribute("class", `rm-part rm-part-${key}`);
+    const shape = document.createElementNS(SVG_NS, dots.length === 1 ? "circle" : "rect");
+    const box = dots.length === 1 ? { cx: x0, cy: y0, r: reach } : { x: x0 - reach, y: y0 - reach, width: x1 - x0 + 2 * reach, height: y1 - y0 + 2 * reach, rx: reach };
+    for (const [attr, value] of Object.entries(box)) shape.setAttribute(attr, value);
+    const label = document.createElementNS(SVG_NS, "text");
+    for (const [attr, value] of Object.entries({ x, y, class: anchor })) label.setAttribute(attr, value); // the drawing's start and end classes
+    label.textContent = name;
+    group.append(shape, label);
+    parts.append(group);
+  }
+  svg.prepend(parts);
 
   // The pointer crosses well before the next event can come (the siren and the switch are 1.08 s apart), so it rests on
   // u4 while the siren rings. The lit edge goes out soon and every reward rises from its own edge and stays readable for
@@ -119,7 +175,8 @@
   }
   const STILL = REC.events.at(-1).at + 200; // the last edge lit
   ANIMATIONS.push({ view: section.querySelector(".fi-example"), render, cycle: REC.length, still: STILL });
-  // The recording starts again when the click that shows it, or its RM, arrives (clicks 1 and 2; the later ones leave it).
+  // The recording starts again when the click that shows it, or its RM, arrives (clicks 1 and 2; click 3 names the parts
+  // of the RM while it plays on, and the later ones leave it).
   Reveal.on("fragmentshown", ({ fragment }) => {
     if (!still && section.contains(fragment) && Number(fragment.dataset.st) < 3) video.currentTime = 0;
   });

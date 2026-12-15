@@ -24,13 +24,24 @@
 .task u { text-decoration: underline; text-decoration-color: currentColor; text-decoration-thickness: 2px; text-underline-offset: 0.2em; text-decoration-skip-ink: auto; }
 .reveal .drawing.g-calm text[data-label].ev-goal, .drawing.g-calm tspan.ev-goal { fill: var(--goal); }
 .reveal .drawing.g-calm text[data-label].ev-key, .drawing.g-calm tspan.ev-key { fill: var(--key); }
-/* The example with steps (slide 13, click 4): one colour per part, in the sentence and on the edge of the same step.
-   Key violet (the deck's language-model colour), door teal (its FARM colour), goal the same blue as everywhere. */
-.rewards { --step-key: #6a3d8f; --step-door: #006d75; }
-.eg .s-key { color: var(--step-key); }
-.eg .s-door { color: var(--step-door); }
-.reveal .drawing.g-calm tspan.ev-pick { fill: var(--step-key); }
-.reveal .drawing.g-calm tspan.ev-door { fill: var(--step-door); }
+/* The shop example (slide 13, click 4) wears slide 7's colours, in the task and on the arrows of its RM: goal blue, order
+   violet, preference orange, break red (the values of farm-a.css, whose rules are scoped to slide 7). */
+.rewards { --c-goal: var(--goal); --c-order: #6a3d8f; --c-pref: var(--key); --c-break: #c5392f; }
+.rewards .p-goal { color: var(--c-goal); }
+.rewards .p-order { color: var(--c-order); }
+.rewards .p-pref { color: var(--c-pref); }
+.rewards .drawing.g-calm path.edge.p-goal { stroke: var(--c-goal); }
+.rewards .drawing.g-calm path.edge.p-order { stroke: var(--c-order); }
+.rewards .drawing.g-calm path.edge.p-pref { stroke: var(--c-pref); }
+.rewards .drawing.g-calm path.edge.p-break { stroke: var(--c-break); }
+.reveal .rewards .drawing.g-calm text[data-label].p-goal { fill: var(--c-goal); }
+.reveal .rewards .drawing.g-calm text[data-label].p-order { fill: var(--c-order); }
+.reveal .rewards .drawing.g-calm text[data-label].p-pref { fill: var(--c-pref); }
+.reveal .rewards .drawing.g-calm text[data-label].p-break { fill: var(--c-break); }
+/* Its happy path is strong and every other arrow, head and label faint, as on slide 7 (0.4). The arrows of the episode
+   that plays turn strong, so they fade (labels already do, graph.css; edges here, the lit stroke itself stays at once). */
+.rewards .view-steps .drawing :is(path.edge, text[data-label]).rm-faint { opacity: 0.4; }
+.reveal .rewards .view-steps .drawing path.edge { transition: opacity 0.6s ease-in-out; }
 /* The events in a label are plain words in the font of the label (graph.js writes them as tspan.tt, typewriter). */
 .reveal .rewards .drawing.g-calm tspan.tt { font-family: inherit; font-size: 100%; }
 
@@ -97,14 +108,21 @@
 /* The view is as wide as its panel, so the "Example:" line starts at the panel's left edge. */
 .rewards .view-steps { width: fit-content; margin-inline: auto; }
 .rewards .view-steps .panel { width: fit-content; margin: 4px auto 0; }
-.reveal .rewards .view-steps .panel svg { width: 1060px; height: auto; transition: width 0.6s ease-in-out; }
+.reveal .rewards .view-steps .panel svg { width: 1100px; height: auto; transition: width 0.6s ease-in-out; }
+/* The RM is wide and short: this view sits lower than the others, so its example and panel are balanced between the
+   ladder and the closing line. The task is one line from the panel's left edge. The Total block is drawn in the RM's own
+   units (1100 px for 1140). */
+.reveal .slides .rewards .g-lift > .view-steps { top: 120px; }
+.reveal .rewards .view-steps .eg { font-size: 26px; white-space: nowrap; }
+.reveal .rewards .view-steps .drawing.g-calm text.total-name { font-size: 26px; }
+.reveal .rewards .view-steps .drawing.g-calm text.total-value { font-size: 44px; }
 /* Click 5: the example line goes, the panel moves up into its place with its drawing at 0.8 (edge labels 16.6 px), and
    the closing line, in the style of the one of slide 12, comes in below it. */
 .rewards .view-steps .eg { transition: opacity 0.25s ease-in-out 0.35s; }
 .rewards .view-steps .panel { transition: transform 0.6s ease-in-out; }
 .rewards:has([data-last].visible) .view-steps .eg { opacity: 0; transition-delay: 0s; }
 .rewards:has([data-last].visible) .view-steps .panel { transform: translateY(-36px); }
-.reveal .rewards:has([data-last].visible) .view-steps .panel svg { width: 848px; }
+.reveal .rewards:has([data-last].visible) .view-steps .panel svg { width: 1000px; }
 .reveal .rewards .takeaway { position: absolute; left: var(--pad-x); right: var(--pad-x); top: 606px; margin: 0; color: var(--part); font-size: 34px; font-weight: 600; opacity: 0; transition: opacity 0.2s ease-in-out; }
 .reveal .rewards:has([data-last].visible) .takeaway { opacity: 1; transition: opacity 0.5s ease-in-out 0.6s; }
 

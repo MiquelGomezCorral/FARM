@@ -1,4 +1,60 @@
 <!-- ======================================================================= Backup -->
+<!-- The first two backup slides hold what the thesis concludes and the main slides (23 and 24) do not show. -->
+<section class="backup bk-concl" data-part="concl" data-visibility="uncounted" data-timing="0">
+  <h2>Conclusions: the rest of the thesis</h2>
+  <div class="bk-two">
+    <div>
+      <p class="sub achieved">Achieved</p>
+      <ul class="points">
+        <li>A structure that is easy to follow: every state and reward can be traced</li>
+        <li>Not tied to one language model</li>
+      </ul>
+    </div>
+    <div>
+      <p class="sub open">Open</p>
+      <ul class="points">
+        <li>The RM pays only what the task names</li>
+        <li>Tasks have to be written with some care</li>
+        <li>Not for counting, nor for maximising a quantity</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <ul>
+      <li>Conseguido: cada cláusula sale de un catálogo fijo, con un significado y una recompensa conocidos, así que se puede seguir qué significa cada estado y por qué cada transición da su recompensa. Y no depende de un único modelo de lenguaje: funciona con dos modelos baratos y con otros, también uno de pesos abiertos en una sola GPU.</li>
+      <li>Abierto: la RM da recompensa por lo que dice la tarea y nada más; un paso que el entorno necesita y la tarea no nombra no recibe recompensa. Por eso las tareas hay que escribirlas con cierto cuidado; hay una guía de redacción. Y una RM no sirve para contar sin límite ni para maximizar o minimizar una cantidad.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="backup bk-concl" data-part="concl" data-visibility="uncounted" data-timing="0">
+  <h2>Future work: the rest of the thesis</h2>
+  <div class="bk-groups">
+    <div>
+      <p class="sub">Directions</p>
+      <ul class="points">
+        <li>A way for the model to refuse a task</li>
+        <li>Counting</li>
+      </ul>
+    </div>
+    <div>
+      <p class="sub">Scope of the study</p>
+      <ul class="points">
+        <li>Only the RM changes: labelling, state descriptions and training are ARM-FM's</li>
+        <li>ARM-FM was rebuilt, and both methods ran on small models</li>
+        <li>Tasks that the eight templates can state</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <ul>
+      <li>Rechazar: hoy la respuesta del Generator es una lista de cláusulas, sin forma de negarse. Un campo para rechazar, con su motivo, le dejaría avisar de una tarea que no se puede hacer, de un hecho que el entorno no declara o de una ambigüedad que no puede resolver.</li>
+      <li>Contar: las plantillas cuentan solo hasta dos. «Al menos n veces» necesita una fórmula que crece con n, y una cuenta sin límite no se puede escribir en LTLf.</li>
+      <li>Alcance: solo cambia la RM; las funciones de etiquetado, las descripciones de estado y el entrenamiento son los de ARM-FM. ARM-FM no publica código y se reconstruyó; los dos métodos usaron dos modelos pequeños y baratos. Y FARM expresa una tarea con ocho plantillas fijas.</li>
+    </ul>
+  </aside>
+</section>
+
 <!-- The full pipeline, every step: what slide 15 showed before it left out two boxes of Step 3. The class "whole" and
      the part give it the look of slide 15 (farm-b.css); its arrow tip has its own id. -->
 <section class="backup whole" data-part="farm" data-visibility="uncounted" data-timing="0">
@@ -43,7 +99,7 @@
     </svg>
     <div class="box k-text" style="--s:0; left:50px; top:6px; --bw:135px; --bh:54px"><span>Task</span></div>
     <div class="box k-text added" style="--s:0; left:195px; top:6px; --bw:135px; --bh:54px"><span>Environment<br>description</span></div>
-    <div class="box k-llm" style="--s:0; left:50px; top:142px"><span>Generator, a language model</span></div>
+    <div class="box k-llm" style="--s:0; left:50px; top:142px"><span>Generator (LLM)</span></div>
     <div class="box k-items multi" style="--s:0; left:50px; top:209px"><span>Clauses <em>hard/soft</em></span></div>
     <div class="box k-tool" style="--s:0; left:50px; top:277px"><span>Template mapping</span></div>
     <div class="box k-items multi" style="--s:0; left:50px; top:344px"><span class="in">LTL<sub>f</sub> formulas</span></div>
@@ -84,7 +140,7 @@
   </table>
   <p class="src">Each name opens its automaton and RM.</p>
   <p class="src">Thesis Tables 3.1 and 3.3.</p>
-  <aside class="notes">Backup. Tablas 3.1 (plantillas y fórmulas) y 3.3 (objetivo o regla) de la memoria, unidas en una sola. Cada nombre abre la diapositiva con su autómata y su RM (52 a 59).</aside>
+  <aside class="notes">Backup. Tablas 3.1 (plantillas y fórmulas) y 3.3 (objetivo o regla) de la memoria, unidas en una sola. Cada nombre abre la diapositiva con su autómata y su RM (55 a 62).</aside>
 </section>
 
 <section class="backup" data-visibility="uncounted" data-timing="0">
@@ -723,7 +779,7 @@
   </script>
   <aside class="notes">
     <ul>
-      <li>Backup. La tarea de las zombie lanes con tres reglas, con los cactus, la misma del vídeo de la diapositiva 19 (sus cifras están en la diapositiva de backup «The zombie lanes: the numbers»): la frase de la tarea, con cada trozo en el color de su cláusula, las tres cláusulas con su fórmula LTLf y la RM.</li>
+      <li>Backup. La tarea de las zombie lanes con tres reglas, con los cactus, la misma del vídeo de la diapositiva 20 (sus cifras están en la diapositiva de backup «The zombie lanes: the numbers»): la frase de la tarea, con cada trozo en el color de su cláusula, las tres cláusulas con su fórmula LTLf y la RM.</li>
       <li>Cláusulas: Absence(top_breach), hard, y Absence(side_breach) y Absence(plant_trampled), soft. Sus fórmulas son ¬F top_breach, ¬F side_breach y ¬F plant_trampled: ese evento no ocurre nunca.</li>
       <li>La tercera regla, soft: intentar no pisar los cactus (evento plant_trampled). Paga −0.1, igual que dejar pasar un zombi por los otros carriles; si las dos se rompen en el mismo paso, −0.2. En el fichero la tarea dice «plants».</li>
       <li>La RM tiene dos estados y siete transiciones. Un zombi por el carril de arriba lleva a u1, que acaba el episodio, y cuesta −10, pase lo que pase además en ese paso. Uno por los otros carriles cuesta −0,1 (−0,104063 en el fichero) y el episodio sigue.</li>
@@ -762,7 +818,7 @@
   </script>
   <aside class="notes">
     <ul>
-      <li>Backup. La tarea de la shop completa, la de la grabación de la diapositiva 21 (la tienda de 5×5, nivel de cocinar): la frase tal como la recibe FARM, con cada trozo en el color de su cláusula, las cuatro cláusulas con su fórmula LTLf y el camino principal de la RM.</li>
+      <li>Backup. La tarea de la shop completa, la de la grabación de la diapositiva 22 (la tienda de 5×5, nivel de cocinar): la frase tal como la recibe FARM, con cada trozo en el color de su cláusula, las cuatro cláusulas con su fórmula LTLf y el camino principal de la RM.</li>
       <li>Cláusulas, todas hard: cada cliente que llega recibe su pedido; cada pedido se prepara; cada comida preparada se sirve; y si la comida cae, se tiene en la mano en el paso siguiente. Tres Response y una ChainResponse.</li>
       <li>La RM completa tiene 17 estados y 192 aristas (406 transiciones), demasiado grande para leerla. Se dibujan seis estados: el recorrido de un cliente (u0, u6, u1, u2) y la caída de la comida (u3 y el estado donde acaba el episodio, u14).</li>
       <li>Recompensas: llegar un cliente cuesta −3, porque quedan tres cosas por hacer; cada paso del recorrido las devuelve con +1. Una caída cuesta −1, recogerla en el paso siguiente da +1 y no recogerla cuesta −10 y acaba el episodio.</li>
@@ -787,7 +843,7 @@
       <p class="bk-key">Top lane: share of episodes, in the task<br>with the hard rule alone.<br>FARM’s agents train on the RM’s reward alone.</p>
     </div>
     <div>
-      <p class="bk-head">Slide 19: lanes one row apart</p>
+      <p class="bk-head">Slide 20: lanes one row apart</p>
       <table class="booktabs">
         <thead><tr><th>Mean of 3 runs</th><th class="num">No RM</th><th class="num farm">FARM</th></tr></thead>
         <tbody>
@@ -804,7 +860,7 @@
   <aside class="notes">
     <ul>
       <li>Backup. Las cifras de las zombie lanes. A la izquierda, la tabla de la memoria: en la tarea con la regla hard sola, un zombi cruza el carril de arriba en el 8.8% de los episodios sin RM y en el 3.6% con FARM; los agentes de FARM dejan pasar a los de los otros carriles y eliminan menos zombis. Entrenan solo con la recompensa de la RM, que no da nada por eliminar zombis.</li>
-      <li>A la derecha, la comparación de la diapositiva 19, con los carriles a una fila de distancia, de una prueba posterior a la memoria. Los dos agentes reciben la recompensa del entorno por zombi eliminado; el de FARM suma su RM de tres reglas, con las penalizaciones de la memoria (−10 la hard, −0.104 las soft).</li>
+      <li>A la derecha, la comparación de la diapositiva 20, con los carriles a una fila de distancia, de una prueba posterior a la memoria. Los dos agentes reciben la recompensa del entorno por zombi eliminado; el de FARM suma su RM de tres reglas, con las penalizaciones de la memoria (−10 la hard, −0.104 las soft).</li>
       <li>Lo que cambia con la RM, en las tres ejecuciones: el carril de arriba aguanta en el 94% de los episodios frente al 46%. Por ejecución: sin RM 51, 38 y 48%; FARM 94, 94 y 95%.</li>
       <li>El precio es el carril de abajo: con FARM pasan 8.25 zombis por episodio frente a 1.93, y se eliminan 17.2 frente a 24.9. Zombis eliminados por carril (arriba / medio / abajo): sin RM 8.6 / 9.1 / 7.3; FARM 8.9 / 8.3 / 0.0.</li>
       <li>El 0.06 de FARM por el carril de arriba no es comparable con el 0.82: su episodio termina en el primer cruce, así que no puede contar más de uno. La fila justa es la primera.</li>

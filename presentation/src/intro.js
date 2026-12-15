@@ -151,6 +151,15 @@
         { id: "goal", from: "u2", to: "u3", label: "goal reached +11" },
       ],
     });
+    // The ring of the first click, round u2 and outside it, so that the state's letter and the pointer inside stay clear.
+    // It sits just under the pointer in the drawing and lives in the drawing, so it follows the layout (intro.css).
+    const u2 = rm.states.u2.circle;
+    const ring = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    ring.setAttribute("class", "rm-ring");
+    ring.setAttribute("cx", u2.getAttribute("cx"));
+    ring.setAttribute("cy", u2.getAttribute("cy"));
+    ring.setAttribute("r", Number(u2.getAttribute("r")) + 8);
+    svg.querySelector(".token").before(ring);
     // One beat per event, in the video's own time (played at 0.3, so 225 is 0.75 s): the edge, its label, δu and δr light
     // together for GLOW and go out together (0.2 s fade: intro.css); the reward rises for RISE, 1 s. The pointer crosses
     // in HOP, 0.23 s, and F and u3 light as it arrives and stay until the loop restarts.

@@ -1,10 +1,10 @@
-// Slides of the part "experiments" (16 to 21): the video slots and the two redrawn plots. Does nothing when its
+// Slides of the part "experiments" (16 to 22): the video slots and the two redrawn plots. Does nothing when its
 // slides are absent.
 (() => {
   // ---- Video slots. A slot named in RECORDED plays media/<name>.mp4 with the poster media/<name>.png. The names:
-  // "rec-lanes-norm-gap1" and "rec-lanes-farm-gap1" (slide 19, side by side), "rec-box-hard" (slide 20),
-  // "rec-shop" (slide 21).
-  const RECORDED = ["rec-box-hard", "rec-lanes-farm-gap1", "rec-lanes-norm-gap1", "rec-shop"];
+  // "rec-lanes-norm-gap1" and "rec-lanes-farm-gap1" (slide 20, side by side), "rec-box-100" and "rec-box-hard" (slide 21),
+  // "rec-shop" (slide 22).
+  const RECORDED = ["rec-box-100", "rec-box-hard", "rec-lanes-farm-gap1", "rec-lanes-norm-gap1", "rec-shop"];
 
   for (const slot of document.querySelectorAll("[data-rec]")) {
     if (!RECORDED.includes(slot.dataset.rec)) continue;
@@ -12,10 +12,10 @@
     video.preload = "auto";
     video.src = `media/${slot.dataset.rec}.mp4`;
     video.poster = `media/${slot.dataset.rec}.png`;
-    if (!slot.closest(".x-pair")) video.setAttribute("data-autoplay", "");
+    if (!slot.closest(".x-pair, .x-clips")) video.setAttribute("data-autoplay", ""); // slide 20 and 21 start theirs below
   }
 
-  // Slide 19: the two clips are one picture. Both start from the first frame each time the slide is shown, and when the
+  // Slide 20: the two clips are one picture. Both start from the first frame each time the slide is shown, and when the
   // first one ends both start again, so they never drift apart. Reveal itself pauses them when the slide is left.
   const pair = [...document.querySelectorAll(".x-pair video")];
   if (pair.length && !printing) {
@@ -31,26 +31,58 @@
     Reveal.on("slidechanged", shown);
   }
 
-  // Slide 20: the recording comes with the first click, together with the table, and plays from its first frame.
-  // Reveal plays nothing inside a fragment that is still hidden, so the click starts it and the click back stops it.
-  // The table and the recording fade in 0.7s after the click (experiments.css, the bullets move up first), so the start waits as long.
-  const boxRow = document.querySelector(".x-box .x-row.fragment");
-  if (boxRow) {
-    const clip = boxRow.querySelector("video");
-    let start;
-    Reveal.on("fragmentshown", ({ fragment }) => {
-      if (fragment !== boxRow) return;
-      clearTimeout(start);
-      start = setTimeout(() => {
-        clip.currentTime = 0;
-        clip.play().catch(() => {});
-      }, 700);
+  // Slide 21: two recordings in one stack (the markup, experiments.css). On entry "rec-box-100", the task done, plays from its
+  // first frame and a strip of its three events follows the video's own clock (currentTime, so it is right at any playback
+  // rate). The first click starts "rec-box-hard" from its first frame while the stack glides right (experiments.css); the click
+  // back starts "rec-box-100" again. The cues are the video seconds of media/rec-box-100.cues.json: box_fell 0.54, holding_box
+  // 0.72 and at_exit 2.16 (the file cannot be fetched from disk). Reveal starts none of them: both lack data-autoplay.
+  const box = document.querySelector(".x-box");
+  if (box) {
+    const [first, hard] = ["x-first", "x-hard"].map((name) => box.querySelector(`.${name} video`));
+    const table = box.querySelector(".x-row > figure.fragment");
+    const steps = [...box.querySelectorAll(".x-steps li:not([aria-hidden])")];
+    const CUES = [0.54, 0.72, 2.16];
+    const GLIDE = 700; // ms: the glide and the fade end at 0.5s
+    const BACK = 300; // ms: back, the table leaves for this long before the glide starts
+    let timers = [];
+    let frame = 0;
+    const later = (ms, job) => timers.push(setTimeout(job, ms));
+    const clear = () => { timers.forEach(clearTimeout); timers = []; };
+    const play = (clip) => { clip.currentTime = 0; clip.play().catch(() => {}); };
+    const park = (clip) => { clip.pause(); clip.currentTime = 0; };
+    // A frozen moment ("?t=ms") shows rec-box-100 stopped at that time of its own clock; the PDF shows the first frames.
+    const still = frozen !== null || printing;
+    if (frozen !== null) first.addEventListener("loadedmetadata", () => { first.currentTime = Number(frozen) / 1000; });
+
+    const follow = () => {
+      steps.forEach((step, i) => step.classList.toggle("on", first.currentTime >= CUES[i]));
+      frame = requestAnimationFrame(follow);
+    };
+    // Reveal shows the fragments after "slidechanged" when it arrives from behind, so the state is read one tick later.
+    const enter = () => {
+      clear();
+      cancelAnimationFrame(frame);
+      if (printing) return;
+      if (frozen !== null) return follow();
+      later(0, () => {
+        play(first);
+        if (table.classList.contains("visible")) play(hard); else park(hard);
+      });
+      follow();
+    };
+    const leave = () => { clear(); cancelAnimationFrame(frame); };
+    Reveal.on("ready", ({ currentSlide }) => { if (currentSlide === box) enter(); });
+    Reveal.on("slidechanged", ({ currentSlide }) => (currentSlide === box ? enter() : leave()));
+    Reveal.on("fragmentshown", ({ fragments }) => {
+      if (still || !fragments.includes(table)) return;
+      clear();
+      play(hard); // rec-box-100 plays on, under rec-box-hard
     });
-    Reveal.on("fragmenthidden", ({ fragment }) => {
-      if (fragment !== boxRow) return;
-      clearTimeout(start);
-      clip.pause();
-      clip.currentTime = 0;
+    Reveal.on("fragmenthidden", ({ fragments }) => {
+      if (still || !fragments.includes(table)) return;
+      clear();
+      later(BACK, () => play(first));
+      later(GLIDE + BACK, () => park(hard));
     });
   }
 

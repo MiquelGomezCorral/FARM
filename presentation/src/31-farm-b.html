@@ -99,11 +99,11 @@
       </div>
     </div>
 
-    <!-- Click 4: a task with steps, to show progress over several steps. -->
+    <!-- Click 4: the shop example of slide 7, to show progress over several steps. The RM is slide 7's (farm-a.js). -->
     <div class="view view-steps fragment" data-fragment-index="3" data-view="2" data-seq>
-      <p class="eg">Example: <span class="s-key">Pick up the key,</span> <span class="s-door">then open the door,</span> <span class="g">then reach the goal</span></p>
+      <p class="eg">Example: <span class="p-goal">Serve the client:</span> <span class="p-order">get the food, then give it to them.</span> <span class="p-pref">If the siren rings, try to switch it off.</span></p>
       <figure class="panel">
-        <svg class="drawing" viewBox="0 0 900 330" width="900" height="330" role="img" aria-label="Reward Machine of the sequence task: key picked up, door opened, goal reached; a wrong order leads to task failed"></svg>
+        <svg class="drawing" viewBox="0 20 1140 290" width="1100" height="280" role="img"></svg>
         <figcaption>Progress pays at each step, breaking the order costs more</figcaption>
       </figure>
     </div>
@@ -118,7 +118,7 @@
       <li>Todas las recompensas mantienen un orden entre cinco formas en que puede acabar un episodio: finished, started, not started, soft break, hard break.</li>
       <li>Para mantenerlo: acercarse da recompensa; retroceder resta y romper tiene penalización, mucho mayor si es hard que si es soft. Terminar es lo que más recompensa da, y ningún bucle da recompensa.</li>
       <li>Soft: cada vez que se pierde la llave hay una penalización de 1 y el episodio sigue, total +10. Hard: la penalización es de 10 y el episodio acaba, total −10; al final se fusionan los estados que se comportan igual, y eso no se enseña.</li>
-      <li>En la tarea con pasos, llave, puerta y objetivo dan +1, +1 y +11. En el episodio malo se rompe el orden: la tarea falla y el episodio acaba en −10.</li>
+      <li>En el ejemplo de la tienda, coger la comida da +1 y servir da +11: el episodio bueno suma 12. En el episodio malo se sirve sin la comida: se rompe el orden, la tarea falla y el episodio acaba en −10.</li>
       <li>Clic: la RM sube y queda la frase de cierre.</li>
     </ul>
   </aside>
@@ -146,7 +146,7 @@
     <div class="box k-rm rm"><span>RM</span></div>
     <div class="box k-text in clues" style="--i:3"><span>Compiler clues</span></div>
     <div class="box k-text in warnings" style="--i:4"><span>Warnings</span></div>
-    <div class="box k-llm added judge"><span>Critic (FARM)</span></div>
+    <div class="box k-llm added judge"><span>Critic (LLM)</span></div>
     <span class="number">4</span>
     <div class="box k-final added done"><span>Final RM</span></div>
     <div class="box k-text back"><span>Comments to Step 1</span></div>
@@ -217,7 +217,7 @@
     </svg>
     <div class="box k-text" style="--s:0; left:50px; top:6px; --bw:135px; --bh:54px"><span>Task</span></div>
     <div class="box k-text added" style="--s:0; left:195px; top:6px; --bw:135px; --bh:54px"><span>Environment<br>description</span></div>
-    <div class="box k-llm" style="--s:0; left:50px; top:142px"><span>Generator, a language model</span></div>
+    <div class="box k-llm" style="--s:0; left:50px; top:142px"><span>Generator (LLM)</span></div>
     <div class="box k-items multi" style="--s:0; left:50px; top:209px"><span>Clauses <em>hard/soft</em></span></div>
     <div class="box k-tool" style="--s:0; left:50px; top:277px"><span>Template mapping</span></div>
     <div class="box k-items multi" style="--s:0; left:50px; top:344px"><span class="in">LTL<sub>f</sub> formulas</span></div>

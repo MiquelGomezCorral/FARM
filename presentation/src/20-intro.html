@@ -74,7 +74,7 @@
   <div class="fragment rl-more" data-fragment-index="0">
     <p class="rl-caption">Of everything that can be tuned, we look at <b>the reward</b>.</p>
     <ul>
-      <li>The reward function gives a number at every step: \(r = R(s, a, s')\)</li>
+      <li>The reward function gives a number at every step: \(r = R(s, a, s') \in \mathbb{R}\)</li>
       <li>It is how the user tells the agent what to do.</li>
       <li>The agent learns a policy \(\pi\) that maximises the reward it collects: \(\max_{\pi}\, \mathbb{E}\big[\sum_t \gamma^t r_t\big]\)</li>
     </ul>
@@ -169,10 +169,17 @@
     <video src="media/rec-doorkey.mp4" poster="media/rec-doorkey.png" width="290" height="290" muted loop playsinline preload="auto" data-autoplay data-rate="0.3"></video>
     <svg class="drawing rm-graph" viewBox="0 0 800 160" width="800" height="160" role="img" aria-label="Reward Machine with four states: key picked up pays 1, door opened pays 1, goal reached pays 11"></svg>
   </div>
-  <!-- Two clicks. The first (rm-click) names the pair on the drawing, s by the recording and u by the RM, joined by
-       lines, with the pair line and the grey sentence; the second (rm-more) brings the first bullet, the product's tuple
-       and the last bullet together, and nothing that is already there moves (intro.css). -->
-  <div class="rm-click fragment" data-fragment-index="0">
+  <!-- Three clicks. The first (rm-memory) lifts the pictures, rings u2 and says that the RM remembers; the second
+       (rm-click) takes that away and names the pair on the drawing, s by the recording and u by the RM, joined by lines,
+       with the pair line and the grey sentence; the third (rm-more) brings the first bullet, the product's tuple and the
+       last bullet together, and nothing that is already there moves (intro.css). -->
+  <div class="rm-memory fragment" data-fragment-index="0">
+    <svg class="rm-brace" viewBox="0 0 1280 720" width="1280" height="720" aria-hidden="true">
+      <path d="M939,436 V359"/>
+    </svg>
+    <p class="rm-remembers">\(u_2\) remembers what happened: key picked up, door opened.<br>A reward that depends on what happened before is <b>non-Markovian</b>.</p>
+  </div>
+  <div class="rm-click fragment" data-fragment-index="1">
     <svg class="rm-brace" viewBox="0 0 1280 720" width="1280" height="720" aria-hidden="true">
       <path d="M212,472 H342 M689,472 H697 Q705,472 705,464 V420"/>
     </svg>
@@ -180,7 +187,7 @@
     <p class="rm-sees">The agent sees the pair \((s, u)\)</p>
     <p class="rm-moves">The agent moves at every step;<br>the RM moves only when an event happens.</p>
   </div>
-  <div class="rm-more fragment" data-fragment-index="1">
+  <div class="rm-more fragment" data-fragment-index="2">
     <ul class="rm-why"><li>The reward depends on \(u\), on what happened before: a non-Markovian task.</li></ul>
     <!-- The product's own tuple: nothing lights in it. -->
     <div class="tuple rm-product">
@@ -199,9 +206,10 @@
     <ul>
       <li>Una Reward Machine es una máquina de estados que estructura la recompensa: estados, estado inicial, estados finales, transiciones y recompensas.</li>
       <li>Atención al puntero: la RM avanza cuando el agente recoge la llave, abre la puerta y llega a la meta, y paga en cada transición. El estado de la RM recuerda lo que ya ha pasado.</li>
-      <li>Clic 1: el agente ve una pareja: el estado del entorno y el estado de la RM. El entorno cambia en cada paso; la RM, solo con los eventos.</li>
-      <li>Clic 2: la recompensa depende del estado de la RM, de lo que ha pasado antes: para el entorno solo, es no markoviana. Para entrenar con los algoritmos de siempre se hace el producto del MDP con la RM: el estado pasa a ser la pareja. Sobre esa pareja la recompensa vuelve a ser markoviana, así que sirve cualquier algoritmo estándar; aquí, PPO, que ve la observación y el estado de la RM.</li>
-      <li>Si preguntan para qué sirve una RM y para qué no: diapositiva de reserva 51.</li>
+      <li>Clic 1: la RM recuerda lo que ha pasado. Si está en u2, es que ya se ha cogido la llave y se ha abierto la puerta. Una recompensa que depende de lo que ha pasado antes es no markoviana.</li>
+      <li>Clic 2: el agente ve una pareja: el estado del entorno y el estado de la RM. El entorno cambia en cada paso; la RM, solo con los eventos.</li>
+      <li>Clic 3: la recompensa depende del estado de la RM, de lo que ha pasado antes: para el entorno solo, es no markoviana. Para entrenar con los algoritmos de siempre se hace el producto del MDP con la RM: el estado pasa a ser la pareja. Sobre esa pareja la recompensa vuelve a ser markoviana, así que sirve cualquier algoritmo estándar; aquí, PPO, que ve la observación y el estado de la RM.</li>
+      <li>Si preguntan para qué sirve una RM y para qué no: diapositiva de reserva 53.</li>
     </ul>
   </aside>
 </section>

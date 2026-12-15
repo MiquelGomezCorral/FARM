@@ -2,15 +2,17 @@
 <section class="farm-intro" data-part="farm" data-timing="70">
   <h2>FARM: a Formal Approach to Reward Machine generation</h2>
   <!-- On entry: the chain and its line. Click 1: the chain shrinks into a strip under the title and the shop, its task and
-       its clauses come. Click 2: the RM comes under them. Click 3: the example leaves and the strip comes down and grows
-       back into the big chain, alone. Click 4: the FARM box opens in place into its four steps. Click 5: the opened
-       diagram glides up and the smaller task comes under it. The hidden markers carry data-st (farm-a.css); farm-a.js
-       holds the recording and the RM. -->
+       its clauses come. Click 2: the RM comes under them. Click 3: three bands name the parts of the RM. Click 4: the
+       example leaves and the strip comes down and grows back into the big chain, alone. Click 5: the FARM box opens in
+       place into its four steps. Click 6: the opened diagram glides up and the smaller task comes under it. The hidden
+       markers carry data-st (farm-a.css; farm-a.js restarts the recording for those under 3); farm-a.js holds the
+       recording and the RM. -->
   <span class="fragment custom" data-fragment-index="0" data-st="1" hidden></span>
   <span class="fragment custom" data-fragment-index="1" data-st="2" hidden></span>
   <span class="fragment custom" data-fragment-index="2" data-st="3" hidden></span>
   <span class="fragment custom" data-fragment-index="3" data-st="4" hidden></span>
   <span class="fragment custom" data-fragment-index="4" data-st="5" hidden></span>
+  <span class="fragment custom" data-fragment-index="5" data-st="6" hidden></span>
   <div class="fi-first">
     <div class="chain">
       <div class="item first" style="--big:230px; --strip:110px; --open:86px">
@@ -48,7 +50,7 @@
       </div>
     </div>
     <p class="fi-rm-cap">RM</p>
-    <svg class="fi-rm" viewBox="0 0 1140 304" width="1140" height="304" role="img"></svg>
+    <svg class="fi-rm" viewBox="0 20 1140 280" width="1140" height="280" role="img"></svg>
   </div>
   <div class="fi-next">
     <p class="fi-step">Step by step, on a smaller task</p>
@@ -101,11 +103,12 @@
       <li>Clic: lo vemos con un ejemplo. Tenemos una tienda en la que el agente atiende a un cliente. La tarea es servir al cliente, para lo que primero tiene que coger la comida, y, si suena la sirena, intentar apagarla.</li>
       <li>En esta tarea hay tres cosas distintas: un objetivo, que es servir al cliente; un orden, porque antes hay que coger la comida; y una preferencia, que es apagar la sirena si suena. Las dos primeras son obligatorias y las llamamos hard. La tercera es una preferencia y la llamamos soft.</li>
       <li>Clic: esta es la máquina de recompensas que construye FARM. Cuando el agente coge la comida avanza y recibe recompensa, y cuando sirve al cliente la RM termina. Si suena la sirena pierde un punto y lo recupera al apagarla, y el episodio sigue. Si sirve con la sirena todavía sonando, la tarea termina igual, pero recibe menos recompensa. En cambio, si sirve sin haber cogido la comida rompe una parte obligatoria: la penalización es grande y la RM acaba ahí.</li>
+      <li>Clic: en la RM se ven tres partes. Arriba, el camino normal: coger la comida y servirla. Abajo, las mismas etapas con la sirena sonando. A la izquierda, el orden incorrecto: servir sin la comida.</li>
       <li>Clic: ahora vemos cómo se construye.</li>
       <li>Clic: FARM lo hace en cuatro pasos.</li>
       <li>Clic: para seguirlos usamos una tarea más pequeña: llegar a la meta, idealmente sin perder nunca la llave.</li>
       <li>Si preguntan por el vídeo: es una ilustración. Las acciones del agente están escritas a mano en el entorno real de la tienda, de 5 por 5; no es un agente entrenado. Los eventos son los que marca el entorno en ese episodio, y la RM es la que FARM construye para esta tarea.</li>
-      <li>Si preguntan por las cláusulas y las fórmulas del ejemplo: diapositiva de reserva 60.</li>
+      <li>Si preguntan por las cláusulas y las fórmulas del ejemplo: diapositiva de reserva 62. En esta diapositiva cada flecha muestra un solo caso con su recompensa, y no se dibujan las dos flechas en las que la comida y el servicio ocurren en un mismo paso; la RM completa, con todas las flechas y todos sus casos, está en esa diapositiva de respaldo.</li>
     </ul>
   </aside>
 </section>
@@ -130,13 +133,17 @@
           <span class="link"></span>
           <div class="box k-tool"><span class="in">NL2LTL<br>(IBM)</span></div>
         </div>
-        <div class="item" style="--bw:230px; --i:0">
+        <div class="item" style="--bw:180px; --i:0">
           <span class="link"></span>
-          <div class="box k-llm"><span class="in">Generator,<br>a language model</span></div>
+          <div class="box k-llm"><span class="in">Generator<br>(LLM)</span></div>
         </div>
         <div class="item" style="--bw:150px; --i:1">
           <span class="link"></span>
           <div class="box k-items multi"><span class="in">Clauses</span></div>
+          <div class="cbrace"><span class="cb-box">
+            <span class="cb-shape"><i class="cb-cl"></i><i class="cb-ln"></i><i class="cb-tl"></i><i class="cb-tr"></i><i class="cb-ln"></i><i class="cb-cr"></i></span>
+            <span class="cb-text"><span class="cb-base">Template + Events</span><span class="cb-add"><span class="cb-plus">&nbsp;+ Priority</span></span><span class="cb-note">hard or soft</span></span>
+          </span></div>
         </div>
         <div class="item" style="--bw:180px; --i:2">
           <span class="link"></span>
@@ -148,7 +155,7 @@
         <div class="box k-items multi"><span class="in">LTL<sub>f</sub></span></div>
       </div>
     </div>
-    <svg class="drawing adds fragment custom" data-fragment-index="3" viewBox="0 0 1140 130" width="1140" height="130" role="img" aria-label="Added by FARM: the environment description enters the Generator, and each clause carries a priority">
+    <svg class="drawing adds fragment custom" data-fragment-index="3" viewBox="0 0 1140 130" width="1140" height="130" role="img" aria-label="Added by FARM: the environment description enters the Generator">
       <path class="draw" pathLength="1" d="M11,14 H291 Q301,14 301,24 V112 Q301,122 291,122 H11 Q1,122 1,112 V24 Q1,14 11,14 Z"/>
       <g class="fade page">
         <text class="sans head ours-text" x="151" y="33">Environment description</text>
@@ -164,9 +171,6 @@
       </g>
       <path class="draw d2" pathLength="1" d="M301,68 H380 V15"/>
       <polygon class="fade late ours-fill" points="374.5,15 380,3 385.5,15"/>
-      <path class="draw d3" pathLength="1" d="M595,44 V25"/>
-      <polygon class="fade later ours-fill" points="589.5,25 595,14 600.5,25"/>
-      <text class="sans fade later ours-text" x="595" y="62">Priority: hard or soft</text>
     </svg>
   </div>
   <!-- Click 1: the NL2LTL box opens into its parts, as FL-AT does on slide 10 (the hidden marker carries data-st="1").
@@ -205,10 +209,10 @@
   <aside class="notes">
     <ul>
       <li>NL2LTL, de IBM, convierte la tarea en fórmulas LTLf.</li>
-      <li>Clic: por dentro, un modelo de lenguaje, el Generator, convierte la tarea en cláusulas. El template mapping da a cada cláusula su fórmula LTLf.</li>
+      <li>Clic: por dentro, un modelo de lenguaje, el Generator, convierte la tarea en cláusulas. El template mapping da a cada cláusula su fórmula LTLf. Cada cláusula es una plantilla con sus eventos.</li>
       <li>Clic: las plantillas. El modelo solo puede elegir de un conjunto cerrado de plantillas y rellenarlas con eventos; cada una tiene su fórmula fija. Aquí hay cuatro de las ocho del catálogo.</li>
       <li>Clic: nuestro ejemplo, que seguirá toda la parte de FARM: «Reach the goal, ideally without ever losing the key». Con esas plantillas se traduce la tarea. Nuestro ejemplo son dos cláusulas, Existence para el objetivo y Absence para la llave, cada una con su fórmula.</li>
-      <li>Clic: FARM añade la descripción del entorno, que entra en el Generator, y una prioridad por cláusula. El objetivo es hard y la llave es soft, por la palabra «ideally».</li>
+      <li>Clic: FARM añade la descripción del entorno, que entra en el Generator, y una prioridad por cláusula. El objetivo es hard y la llave es soft, por la palabra «ideally». Con FARM, cada cláusula es plantilla, eventos y prioridad.</li>
     </ul>
   </aside>
 </section>

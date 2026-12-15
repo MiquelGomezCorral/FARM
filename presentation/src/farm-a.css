@@ -111,12 +111,12 @@
 .farm-intro :is(.fi-example, .fi-next) { opacity: 0; visibility: hidden; }
 /* The example waits for the chain to clear its place */
 .farm-intro:has([data-st="1"].visible) .fi-example { opacity: 1; visibility: visible; transition-delay: 0.5s; }
-.farm-intro:has([data-st="3"].visible) .fi-example { opacity: 0; visibility: hidden; transition-delay: 0s; }
-/* The layer of the steps comes whole at click 4 (they fade in on their own); click 5 only adds the smaller task to it. */
-.farm-intro:has([data-st="4"].visible) .fi-next { opacity: 1; visibility: visible; transition-delay: 0s; transition-duration: 0s; }
+.farm-intro:has([data-st="4"].visible) .fi-example { opacity: 0; visibility: hidden; transition-delay: 0s; }
+/* The layer of the steps comes whole at click 5 (they fade in on their own); click 6 only adds the smaller task to it. */
+.farm-intro:has([data-st="5"].visible) .fi-next { opacity: 1; visibility: visible; transition-delay: 0s; transition-duration: 0s; }
 /* Going back, the steps leave first, then the box closes, then the example returns. */
 .farm-intro .fi-next { transition-duration: 0.2s; }
-.farm-intro:has([data-st="2"].visible):not(:has([data-st="3"].visible)) .fi-example { transition-delay: 0.7s; }
+.farm-intro:has([data-st="2"].visible):not(:has([data-st="4"].visible)) .fi-example { transition-delay: 0.7s; }
 
 /* On entry: Task, FARM, RM, big, with the one line under them, together in the middle. Click 1 shrinks the chain
    into a strip under the title (the same boxes, smaller) and fades the line; going back, the chain waits for the
@@ -133,27 +133,27 @@
 .farm-intro:has([data-st="1"].visible) .fi-first .link { transition-delay: 0s; }
 /* Until the RM is there, only the task is in the strip at full strength */
 .farm-intro:has([data-st="1"].visible):not(:has([data-st="2"].visible)) .fi-first .item:not(.first) { opacity: 0.45; }
-/* Click 3: the example leaves; the strip comes down to where the chain was on entry and grows back to its size, all three
-   boxes at full strength, with nothing else on the page. */
+/* Click 4 (click 3 only names the parts of the RM): the example leaves; the strip comes down to where the chain was on
+   entry and grows back to its size, all three boxes at full strength, with nothing else on the page. */
 .farm-intro:has([data-st="2"].visible) .fi-first :is(.chain, .item, .box, .in.big, .link) { transition-delay: 0.2s; }
-.farm-intro:has([data-st="3"].visible) .fi-first :is(.chain, .item, .box, .in.big, .link) { transition-delay: 0.2s; }
-.farm-intro:has([data-st="3"].visible) .fi-first .chain { --lw: 110px; --bh: 150px; top: 270px; }
-.farm-intro:has([data-st="3"].visible) .fi-first .item { --bw: var(--big); }
-.farm-intro:has([data-st="3"].visible) .fi-first .box { border-radius: 12px; font-size: 42px; }
-.farm-intro:has([data-st="3"].visible) .fi-first .in.big { font-size: 60px; }
-/* Click 4: the FARM box widens in place (Task and RM slide aside and shrink) into a frame that holds its four steps
+.farm-intro:has([data-st="4"].visible) .fi-first :is(.chain, .item, .box, .in.big, .link) { transition-delay: 0.2s; }
+.farm-intro:has([data-st="4"].visible) .fi-first .chain { --lw: 110px; --bh: 150px; top: 270px; }
+.farm-intro:has([data-st="4"].visible) .fi-first .item { --bw: var(--big); }
+.farm-intro:has([data-st="4"].visible) .fi-first .box { border-radius: 12px; font-size: 42px; }
+.farm-intro:has([data-st="4"].visible) .fi-first .in.big { font-size: 60px; }
+/* Click 5: the FARM box widens in place (Task and RM slide aside and shrink) into a frame that holds its four steps
    (.fi-steps, drawn over it); its name becomes the small label of the frame. Every size and the top change together,
    with one time and one easing, so the chain keeps its vertical middle (270 + 150 / 2 = 223 + 244 / 2). Going back, the
    box waits for the steps to leave. */
-.farm-intro:has([data-st="4"].visible) .fi-first :is(.chain, .item, .box, .in.big, .link) { transition-duration: 0.7s; transition-delay: 0.1s; }
-.farm-intro:has([data-st="4"].visible) .fi-first .chain { --lw: 32px; --bh: 104px; top: 223px; }
-.farm-intro:has([data-st="4"].visible) .fi-first .item { --bw: var(--open); }
-.farm-intro:has([data-st="4"].visible) .fi-first .box { border-radius: 12px; font-size: 30px; }
-.farm-intro:has([data-st="4"].visible) .fi-first .fi-farm .box { --bh: 244px; border-radius: 16px; background: color-mix(in srgb, var(--part) 4%, #fff); }
-.farm-intro:has([data-st="4"].visible) .fi-first .in.big { color: var(--part); font-size: 30px; transform: translateY(-88px); }
-/* Click 5: the opened diagram glides up (with its steps, .fi-steps) to make room for the smaller task. */
-.farm-intro:has([data-st="5"].visible) .fi-first :is(.chain, .item, .box, .in.big, .link) { transition-delay: 0s; }
-.farm-intro:has([data-st="5"].visible) .fi-first .chain { top: 126px; }
+.farm-intro:has([data-st="5"].visible) .fi-first :is(.chain, .item, .box, .in.big, .link) { transition-duration: 0.7s; transition-delay: 0.1s; }
+.farm-intro:has([data-st="5"].visible) .fi-first .chain { --lw: 32px; --bh: 104px; top: 223px; }
+.farm-intro:has([data-st="5"].visible) .fi-first .item { --bw: var(--open); }
+.farm-intro:has([data-st="5"].visible) .fi-first .box { border-radius: 12px; font-size: 30px; }
+.farm-intro:has([data-st="5"].visible) .fi-first .fi-farm .box { --bh: 244px; border-radius: 16px; background: color-mix(in srgb, var(--part) 4%, #fff); }
+.farm-intro:has([data-st="5"].visible) .fi-first .in.big { color: var(--part); font-size: 30px; transform: translateY(-88px); }
+/* Click 6: the opened diagram glides up (with its steps, .fi-steps) to make room for the smaller task. */
+.farm-intro:has([data-st="6"].visible) .fi-first :is(.chain, .item, .box, .in.big, .link) { transition-delay: 0s; }
+.farm-intro:has([data-st="6"].visible) .fi-first .chain { top: 126px; }
 .reveal .farm-intro .fi-line { position: absolute; left: 70px; top: 500px; width: 1140px; margin: 0; font-size: 32px; line-height: 1.38; text-align: center; transition: opacity 0.35s ease-in-out 0.45s; }
 .reveal .farm-intro:has([data-st="1"].visible) .fi-line { opacity: 0; transition: opacity 0.2s ease-in-out; }
 
@@ -175,9 +175,27 @@
 
 /* The RM in the room under the row */
 .reveal .farm-intro .fi-rm-cap { position: absolute; left: 70px; top: 400px; margin: 0; }
-.reveal .farm-intro svg.fi-rm { position: absolute; left: 70px; top: 400px; margin: 0; }
+.reveal .farm-intro svg.fi-rm { position: absolute; left: 70px; top: 420px; margin: 0; }
 .farm-intro :is(.fi-rm-cap, svg.fi-rm) { opacity: 0; transition: opacity 0.4s ease-in-out; }
 .farm-intro:has([data-st="2"].visible) :is(.fi-rm-cap, svg.fi-rm) { opacity: 1; transition-delay: 0.45s; }
+/* The main path of the RM: the arrows the recording takes stay as they are, every other arrow, its head and its label is
+   faint (class rm-faint, set by farm-a.js on slide 7's drawing only; backup slide 60 has none). The lit arrow is always
+   a main one. */
+.farm-intro .drawing :is(path.edge, text[data-label]).rm-faint { opacity: 0.4; }
+/* Click 3: three bands name the parts of the RM, each in a tint of its part colour, one after the other. They go with
+   the click back, at once. */
+.farm-intro .rm-part { opacity: 0; transition: opacity 0.3s ease-in-out; }
+.farm-intro:has([data-st="3"].visible) .rm-part { opacity: 1; transition: opacity 0.45s ease-in-out; }
+.farm-intro:has([data-st="3"].visible) .rm-part-siren { transition-delay: 0.3s; }
+.farm-intro:has([data-st="3"].visible) .rm-part-wrong { transition-delay: 0.6s; }
+.farm-intro .rm-part-happy { --tint: var(--c-goal); }
+.farm-intro .rm-part-siren { --tint: var(--c-pref); }
+.farm-intro .rm-part-wrong { --tint: var(--c-break); }
+.farm-intro .rm-part :is(rect, circle) { fill: color-mix(in srgb, var(--tint) 11%, #fff); stroke: color-mix(in srgb, var(--tint) 38%, #fff); stroke-width: 1.5px; }
+.reveal .farm-intro .drawing .rm-part text { fill: var(--tint); font: 600 22px var(--font-text); }
+/* The white outline that keeps a label clear of the lines would show on a band, and no label touches a line: it goes. */
+.reveal .farm-intro .drawing.g-calm text[data-label] { transition: stroke 0.3s ease-in-out; }
+.reveal .farm-intro:has([data-st="3"].visible) .drawing.g-calm text[data-label] { stroke: transparent; }
 /* The PDF has one page per click state and no motion */
 html.reveal-print .farm-intro *, html.reveal-print .farm-intro *::before, html.reveal-print .farm-intro *::after { transition: none !important; }
 /* The RM: every arrow in the colour of its part. The flash of the pointer (graph.css) is stronger than these. */
@@ -200,32 +218,32 @@ html.reveal-print .farm-intro *, html.reveal-print .farm-intro *::before, html.r
 /* Follows a recording: the lit edge goes out sooner than the deck's 0.6 s. */
 .farm-intro .g-flash { transition-duration: 0.3s; }
 
-/* The smaller task of the steps and its level, under the opened FARM box. They come at click 5, once the diagram has
+/* The smaller task of the steps and its level, under the opened FARM box. They come at click 6, once the diagram has
    glided up past their place; going back they leave at once. */
 .reveal .farm-intro .fi-step { position: absolute; left: 70px; top: 400px; width: 1140px; font-size: 30px; font-weight: 600; text-align: center; }
 .farm-intro .fi-small { position: absolute; left: 70px; top: 460px; width: 1140px; display: flex; align-items: center; justify-content: center; gap: 40px; }
 .farm-intro :is(.fi-step, .fi-small) { opacity: 0; transition: opacity 0.2s ease-in-out; }
-.farm-intro:has([data-st="5"].visible) :is(.fi-step, .fi-small) { opacity: 1; transition: opacity 0.5s ease-in-out 0.45s; }
+.farm-intro:has([data-st="6"].visible) :is(.fi-step, .fi-small) { opacity: 1; transition: opacity 0.5s ease-in-out 0.45s; }
 .reveal .farm-intro .fi-small-task { font-size: 30px; white-space: nowrap; }
 .reveal .farm-intro .fi-small img { border: 1.5px solid #bbb; border-radius: 4px; }
 /* The four steps inside the frame (left and width are those of the open box): icon over name, step and caption under. */
 .farm-intro .fi-steps { --bw: 196px; --bh: 104px; --lw: 30px; position: absolute; left: 188px; top: 293px; width: 904px; transition: top 0.7s ease-in-out 0.1s; }
-/* Click 5: they glide up with the frame (same distance, time and easing as the chain of .fi-first), 293 to 196. */
-.farm-intro:has([data-st="5"].visible) .fi-steps { top: 196px; transition-delay: 0s; }
+/* Click 6: they glide up with the frame (same distance, time and easing as the chain of .fi-first), 293 to 196. */
+.farm-intro:has([data-st="6"].visible) .fi-steps { top: 196px; transition-delay: 0s; }
 .farm-intro .fi-steps .box { flex-direction: column; gap: 8px; }
 .farm-intro .fi-steps .ico { flex: none; width: 28px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7px; stroke-linecap: round; stroke-linejoin: round; }
 .farm-intro .fi-steps .by { color: var(--muted); font-size: 22px; }
 .farm-intro .fi-steps .what { position: absolute; left: var(--lw); top: calc(50% + var(--bh) / 2 + 36px); display: flex; justify-content: center; width: var(--bw); color: var(--muted); font: 22px/1.2 var(--font-text); white-space: nowrap; }
 .farm-intro .fi-steps .item.first .what { left: 0; }
-/* At click 4 they come one after the other, left to right, once the frame has almost reached its width (0.1 s wait
+/* At click 5 they come one after the other, left to right, once the frame has almost reached its width (0.1 s wait
    + 0.7 s): the arrow, then the box with its labels, all done in 1.4 s. Hidden again only once the whole layer has
    faded. */
 .farm-intro .fi-steps :is(.box, .step, .what) { opacity: 0; transition: opacity 0s linear 0.2s; }
 .farm-intro .fi-steps .link::before { transform: scaleX(0); transition: transform 0s linear 0.2s; }
 .farm-intro .fi-steps .link::after { opacity: 0; transition: opacity 0s linear 0.2s; }
-.farm-intro:has([data-st="4"].visible) .fi-steps .link::before { transform: none; transition: transform 0.2s ease-out calc(0.65s + var(--i) * 0.1s); }
-.farm-intro:has([data-st="4"].visible) .fi-steps .link::after { opacity: 1; transition: opacity 0.1s linear calc(0.8s + var(--i) * 0.1s); }
-.farm-intro:has([data-st="4"].visible) .fi-steps :is(.box, .step, .what) { opacity: 1; transition: opacity 0.38s ease-in-out calc(0.7s + var(--i) * 0.1s); }
+.farm-intro:has([data-st="5"].visible) .fi-steps .link::before { transform: none; transition: transform 0.2s ease-out calc(0.65s + var(--i) * 0.1s); }
+.farm-intro:has([data-st="5"].visible) .fi-steps .link::after { opacity: 1; transition: opacity 0.1s linear calc(0.8s + var(--i) * 0.1s); }
+.farm-intro:has([data-st="5"].visible) .fi-steps :is(.box, .step, .what) { opacity: 1; transition: opacity 0.38s ease-in-out calc(0.7s + var(--i) * 0.1s); }
 
 /* ======================================================================================================
    8, 10 and 11: the tool's own diagram, then our additions in the part colour. When the example comes in,
@@ -266,12 +284,39 @@ html.reveal-print .farm-intro *, html.reveal-print .farm-intro *::before, html.r
 .adds .rule { fill: none; stroke: color-mix(in srgb, var(--part) 40%, #fff); stroke-width: 1.2; }
 .adds .dots { fill: none; stroke: #bdbdbd; stroke-width: 3.6; stroke-linecap: round; stroke-dasharray: 0 7; }
 
+/* 8: what one clause is. A thin brace under the Clauses box and the line "Template + Events"; it hangs from the Clauses
+   item (top: 100% follows the box while the chain shrinks), so it travels and scales with the chain. It comes after the
+   boxes of click 1. FARM's click widens it (0.4 s) and adds "+ Priority" in the part colour, with the note "hard or
+   soft" under it. The brace is six pieces with borders (caps, two lines that stretch, two halves of the tip), so the
+   curves keep their shape while the width changes; its width is the width of the line (plus 6 px a side), and the
+   line grows by a grid column going from 0fr to 1fr, so nothing here depends on a measured number. */
+.step1 .cbrace { --r: 8px; position: absolute; left: calc(var(--lw) + var(--bw) / 2); top: calc(100% + 14px); width: 0; height: 0; display: flex; justify-content: center; visibility: hidden; opacity: 0; transition: opacity 0.3s ease-in-out, visibility 0.3s linear; }
+.step1:has([data-st="1"].visible) .cbrace { visibility: visible; opacity: 1; transition: opacity 0.4s ease-in-out 2.3s, visibility 0.4s linear 2.3s; }
+/* Hidden with visibility as well as opacity: an opacity-0 layer alone shifted the LTLf box of click 0 by one pixel.
+   Centred on the middle of the Clauses box by flex (a width-0 row). */
+.cb-box { flex: none; width: max-content; }
+.cb-shape { display: flex; align-items: flex-start; width: calc(100% + 12px); margin-left: -6px; }
+.cb-shape i { box-sizing: border-box; flex: none; height: var(--r); border: 0 solid #a9a9a9; }
+.cb-shape .cb-ln { flex: 1 1 0; border-bottom-width: 1.3px; }
+.cb-shape :is(.cb-cl, .cb-cr) { width: var(--r); border-bottom-width: 1.3px; }
+.cb-shape .cb-cl { border-left-width: 1.3px; border-bottom-left-radius: var(--r); }
+.cb-shape .cb-cr { border-right-width: 1.3px; border-bottom-right-radius: var(--r); }
+.cb-shape :is(.cb-tl, .cb-tr) { width: var(--r); margin-top: calc(var(--r) - 1.3px); border-top-width: 1.3px; }
+.cb-shape .cb-tl { border-right-width: 1.3px; border-top-right-radius: var(--r); }
+.cb-shape .cb-tr { margin-left: -1.3px; border-left-width: 1.3px; border-top-left-radius: var(--r); }
+.cb-text { position: relative; display: flex; justify-content: center; margin-top: 4px; color: var(--ink); font: 22px/1.2 var(--font-text); white-space: nowrap; }
+.cb-add { flex: none; display: grid; grid-template-columns: 0fr; opacity: 0; color: var(--part); font-weight: 600; transition: grid-template-columns 0.4s ease-in-out, opacity 0.2s ease-in-out; }
+.cb-plus { min-width: 0; overflow: hidden; }
+.step1:has(.adds.visible) .cb-add { grid-template-columns: 1fr; opacity: 1; transition: grid-template-columns 0.4s ease-in-out 1.9s, opacity 0.4s ease-in-out 2.1s; }
+.cb-note { position: absolute; top: 100%; right: 0; color: var(--part); font-size: 18px; line-height: 1.2; opacity: 0; transition: opacity 0.2s ease-in-out; }
+.step1:has(.adds.visible) .cb-note { opacity: 1; transition: opacity 0.4s ease-in-out 2.4s; }
+
 /* ---- 8: the templates, then the example line and, in place of the templates, the example's table, last what FARM
    adds. */
 .s1-body { margin-top: 10px; transition: transform 0.6s ease-in-out; }
 /* The tables never share the slide with what FARM adds under the chain, so they use that room; at the last click the
    example and its clauses move back down while the additions are drawn. */
-.step1:not(:has(.adds.visible)) .s1-body { transform: translateY(-76px); }
+.step1:not(:has(.adds.visible)) .s1-body { transform: translateY(-62px); }
 .s1-views { position: relative; } /* farm-a.js measures the glide from it */
 /* The templates come once the diagram has shrunk */
 .reveal .s1-views > .v-table { align-self: start; transition: opacity 0.2s ease-in-out; }
@@ -409,7 +454,7 @@ html.reveal-print .farm-intro *, html.reveal-print .farm-intro *::before, html.r
 .auto1 .chain .group .whole { position: absolute; left: calc(50% - 90px); top: 0; transition: opacity 0.5s ease-in-out 0.6s; }
 /* Slide 8 opens its NL2LTL box the same way; only the widths differ (whole box 170 px, parts 560 px, 30 px per link). */
 .step1 .chain .group { width: 200px; justify-content: center; transition: width 0.9s ease-in-out 0.3s; }
-.step1:has([data-st="1"].visible) .chain .group { width: 650px; transition-delay: 0s; }
+.step1:has([data-st="1"].visible) .chain .group { width: 600px; transition-delay: 0s; }
 .step1 .chain .group .whole { position: absolute; left: calc(50% - 100px); top: 0; transition: opacity 0.5s ease-in-out 0.6s; }
 :is(.auto1, .step1):has([data-st="1"].visible) .chain .group .whole { opacity: 0; transition-delay: 0s; }
 :is(.auto1, .step1) .group .item:not(.whole, .fragment) .link::before { transform: scaleX(0); transition: transform 0.25s ease-in-out; }

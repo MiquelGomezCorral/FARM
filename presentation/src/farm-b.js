@@ -1,6 +1,7 @@
 // Slides of the part "farm-b" with a drawing of graph.js (small states, thin grey edges, soft flashes that fade).
 // Slide 12: the automaton of the running example, before it has rewards. Slide 13: that example with its rewards, the
-// soft and the hard version side by side, then a task with steps as an RM (a pointer plays a good episode and a bad one).
+// soft and the hard version side by side, then the shop example as the RM of slide 7 (a pointer plays a good episode and
+// a bad one).
 // Does nothing when its slides are absent.
 (() => {
   // Slide 15: how the boxes that FARM adds are marked, "?mark=badge|fill|dim" in the address (farm-b.css).
@@ -29,8 +30,7 @@
 
   // The events keep the colours of the clauses on the slides before: the goal blue, the key orange. In a label they are
   // written between backticks (graph.js makes a tspan of each); the rest of the label stays plain.
-  // The steps of the example have a colour each too: key picked up, door opened and goal reached (slide 13, click 4).
-  const EVENT_CLASS = { "goal reached": "ev-goal", "key lost": "ev-key", "key picked up": "ev-pick", "door opened": "ev-door" };
+  const EVENT_CLASS = { "goal reached": "ev-goal", "key lost": "ev-key" };
   const tint = (handle) => {
     for (const word of handle.svg.querySelectorAll("tspan.tt")) {
       const name = EVENT_CLASS[word.textContent];
@@ -123,51 +123,55 @@
     show(value, total(steps, t));
   };
 
-  // ---- Slide 13, click 4: a task with several steps, to show progress. A good episode, then a bad one.
+  // ---- Slide 13, click 4: the shop example of slide 7, on the same RM, to show progress. A good episode, then a bad one.
+  // The RM comes from farm-a.js (ShopRm: its states, arrows, labels, rewards, the arrows slide 7 leaves out); this slide
+  // only adds the marks beside the final and the rejecting state. The happy path is strong and every other arrow faint;
+  // while an episode plays, its own arrows are strong too.
   if (seqView) {
+    if (typeof ShopRm === "undefined") throw new Error("farm-b: farm-a.js is not loaded");
     const svg = seqView.querySelector("svg");
-    const handle = Graph.draw(svg, {
-      r: 22, size: SIZE, token: "u0",
-      // One break edge per state, as in the thesis drawing (ex1-rm), with no count: from u0 -10 (the compiler's four
-      // transitions: a door opened before the key, a goal reached before the door or the key), from u1 -11 (a goal
-      // reached with the door closed). Every one of them means the same, a step done in the wrong order. The thesis
-      // skip edges (+2, +13, +12) are not drawn.
-      states: {
-        u0: { x: 150, y: 255, start: "left" },
-        u1: { x: 350, y: 255 },
-        u3: { x: 550, y: 255 },
-        u4: { x: 750, y: 255, mark: "goal", note: "Goal" },
-        u2: { x: 250, y: 112, mark: "failed", note: "Task failed" },
-      },
-      edges: [
-        { id: "u0-u1", from: "u0", to: "u1", label: "`key picked up` +1", side: "right", dy: 22 },
-        { id: "u1-u3", from: "u1", to: "u3", label: "`door opened` +1", side: "right", dy: 22 },
-        { id: "u3-u4", from: "u3", to: "u4", label: "`goal reached` +11", side: "right", dy: 22 },
-        { id: "u0-u2", from: "u0", to: "u2", label: "wrong order −10", side: "left", gap: 8 },
-        { id: "u1-u2", from: "u1", to: "u2", label: "wrong order −11", side: "right", gap: 8 },
-      ],
-    });
-    tint(handle);
+    const { spec, draw } = ShopRm;
+    const HAPPY = new Set(["u0-u3", "u3-u5"]);
+    const marked = { u5: { note: "Goal" }, u2: { note: "Task failed" } };
+    const states = Object.fromEntries(Object.entries(spec.states).map(([id, state]) => [id, { ...state, ...marked[id] }]));
+    const handle = draw(svg, { ...spec, states }, HAPPY);
     text(svg, "pop", 0, 0);
-    text(svg, "total-name", 800, 34).textContent = "Total";
-    const value = text(svg, "total-value", 800, 80);
-    const which = text(svg, "total-name", 800, 124);
+    // The Total block sits under the final state, where the RM leaves room (viewBox units; the sizes are in farm-b.css).
+    text(svg, "total-name", 1050, 204).textContent = "Total";
+    const value = text(svg, "total-value", 1050, 250);
+    const which = text(svg, "total-name", 1050, 290);
 
-    const GOOD = [step(1000, "u0", "u1", "u0-u1", 1), step(2800, "u1", "u3", "u1-u3", 1), step(4600, "u3", "u4", "u3-u4", 11)];
-    const BAD = [step(8600, "u0", "u1", "u0-u1", 1), step(10400, "u1", "u2", "u1-u2", -11, [262, 205])];
-    const SECOND = 7600;
-    const CYCLE = 13600;
+    // The reward of an arrow is the number that ends its label ("order served +11", "served without food −10").
+    const arrow = Object.fromEntries(spec.edges.map((edge) => [edge.id, edge]));
+    const rewardOf = ({ label }) => Number(label.match(/[+−]?\d+$/)[0].replace("−", "-"));
+    // The episodes, one after the other on one clock: each is the arrows it takes, written from-to as in the RM. A
+    // third one is one more line here.
+    const EPISODES = [
+      { name: "Good episode", route: ["u0-u3", "u3-u5"] },
+      { name: "Bad episode", route: ["u0-u2"] },
+    ];
+    const [FIRST, GAP, REST] = [1000, 1800, 2400]; // ms: before the first step of an episode, between two steps, after the last
+    let begin = 0;
+    const timeline = EPISODES.map(({ name, route }) => {
+      const steps = route.map((id, i) => step(begin + FIRST + i * GAP, arrow[id].from, arrow[id].to, id, rewardOf(arrow[id]), arrow[id].pop));
+      const episode = { name, begin, steps, route: new Set(route) };
+      begin = steps.at(-1).at + MOVE + REST;
+      return episode;
+    });
+    const CYCLE = begin;
     ANIMATIONS.push({
       view: seqView,
       cycle: CYCLE,
-      still: 5600,
+      still: timeline[0].steps.at(-1).at + MOVE + 400, // the good episode done
       render(t) {
-        const second = t >= SECOND;
-        const steps = second ? BAD : GOOD;
-        const token = play(handle, steps, t);
-        token.setAttribute("opacity", Math.min(Math.abs(t - SECOND), t, CYCLE - t, 300) / 300);
-        show(value, total(steps, t));
-        which.textContent = second ? "Bad episode" : "Good episode";
+        const now = timeline.findLast(({ begin }) => begin <= t);
+        const token = play(handle, now.steps, t);
+        token.setAttribute("opacity", Math.min(...timeline.map(({ begin }) => Math.abs(t - begin)), t, CYCLE - t, 300) / 300);
+        show(value, total(now.steps, t));
+        which.textContent = now.name;
+        for (const [id, { path, label }] of Object.entries(handle.edges)) {
+          for (const node of [path, label]) node.classList.toggle("rm-faint", !HAPPY.has(id) && !now.route.has(id));
+        }
       },
     });
   }
