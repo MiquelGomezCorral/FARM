@@ -169,8 +169,11 @@
     <video src="media/rec-doorkey.mp4" poster="media/rec-doorkey.png" width="290" height="290" muted loop playsinline preload="auto" data-autoplay data-rate="0.3"></video>
     <svg class="drawing rm-graph" viewBox="0 0 800 160" width="800" height="160" role="img" aria-label="Reward Machine with four states: key picked up pays 1, door opened pays 1, goal reached pays 11"></svg>
   </div>
-  <!-- The click: the pair named on the drawing (s by the recording, u by the RM, joined), and what follows. Three
-       layouts, "?s5=" in the address (intro.js, intro.css); each has its own lines joining s and u. -->
+  <!-- Two clicks. The first (rm-click) names the pair on the drawing, s by the recording and u by the RM, joined by
+       lines, with the pair line and the grey sentence; the second (rm-more) brings the first bullet, the product's tuple
+       and the last bullet together, and nothing that is already there moves. Three layouts, "?s5=" in the address
+       (intro.js, intro.css); each has its own lines joining s and u. "swap" has one click only: intro.js gives both the
+       same index. -->
   <div class="rm-click fragment" data-fragment-index="0">
     <svg class="rm-brace" viewBox="0 0 1280 720" width="1280" height="720" aria-hidden="true">
       <path class="b-side" d="M356,224 H732 M706,514 H714 Q722,514 722,506 V232 Q722,224 730,224"/>
@@ -180,6 +183,8 @@
     <span class="rm-s">\(s\)</span><span class="rm-u">\(u\)</span>
     <p class="rm-sees">The agent sees the pair \((s, u)\)</p>
     <p class="rm-moves">The agent moves at every step;<br>the RM moves only when an event happens.</p>
+  </div>
+  <div class="rm-more fragment" data-fragment-index="1">
     <ul class="rm-why"><li>The reward depends on \(u\), on what happened before: a non-Markovian task.</li></ul>
     <!-- The product's own tuple: nothing lights in it. -->
     <div class="tuple rm-product">
@@ -198,8 +203,8 @@
     <ul>
       <li>Una Reward Machine es una máquina de estados que estructura la recompensa: estados, estado inicial, estados finales, transiciones y recompensas.</li>
       <li>Atención al puntero: la RM avanza cuando el agente recoge la llave, abre la puerta y llega a la meta, y paga en cada transición. El estado de la RM recuerda lo que ya ha pasado.</li>
-      <li>Clic: por eso la recompensa depende del pasado: para el entorno solo, es no markoviana. Para entrenar con los algoritmos de siempre se hace el producto del MDP con la RM: el estado pasa a ser la pareja, estado del entorno y estado de la RM.</li>
-      <li>El entorno cambia en cada paso; la RM, solo con los eventos. Sobre esa pareja la recompensa vuelve a ser markoviana, así que sirve cualquier algoritmo estándar; aquí, PPO, que ve la observación y el estado de la RM.</li>
+      <li>Clic 1: el agente ve una pareja: el estado del entorno y el estado de la RM. El entorno cambia en cada paso; la RM, solo con los eventos.</li>
+      <li>Clic 2: la recompensa depende del estado de la RM, de lo que ha pasado antes: para el entorno solo, es no markoviana. Para entrenar con los algoritmos de siempre se hace el producto del MDP con la RM: el estado pasa a ser la pareja. Sobre esa pareja la recompensa vuelve a ser markoviana, así que sirve cualquier algoritmo estándar; aquí, PPO, que ve la observación y el estado de la RM.</li>
       <li>Si preguntan para qué sirve una RM y para qué no: diapositiva de reserva 51.</li>
     </ul>
   </aside>

@@ -133,18 +133,15 @@
     ANIMATIONS.push({ view: ways, render: (t) => renderWays(t / SLOW), cycle: CYCLE * SLOW, still: 7800 * SLOW });
   }
 
-  // ---- Slide 5: three layouts of its click (intro.css), "?s5=steps" or "?s5=swap" in the address, else "side".
+  // ---- Slide 5: three layouts of its clicks (intro.css), "?s5=steps" or "?s5=swap" in the address, else "side".
+  // "side" and "steps" take two clicks: the pair and its grey sentence (.rm-click), then the bullets and the product's
+  // tuple (.rm-more). "swap" takes one: .rm-more gets the index of .rm-click, so both come together. Set before reveal
+  // starts, so it counts the fragments.
   const machine = document.querySelector(".rm-intro");
   if (machine) {
     const asked = new URLSearchParams(location.search).get("s5");
     machine.dataset.s5 = ["steps", "swap"].includes(asked) ? asked : "side";
-    // "steps" brings the product and what it gives on a second click. Set before reveal starts, so it counts them.
-    if (asked === "steps") {
-      for (const later of machine.querySelectorAll(".rm-product, .rm-again")) {
-        later.classList.add("fragment");
-        later.dataset.fragmentIndex = "1";
-      }
-    }
+    if (asked === "swap") machine.querySelector(".rm-more").dataset.fragmentIndex = "0";
   }
 
   // ---- Slide 5: the recording of the key level and its RM. The video is the only clock: the pointer, the flash of

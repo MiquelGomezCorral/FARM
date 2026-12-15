@@ -111,9 +111,9 @@
   }
   const STILL = REC.events.at(-1).at + 200; // the last edge lit
   ANIMATIONS.push({ view: section.querySelector(".fi-example"), render, cycle: REC.length, still: STILL });
-  // The recording starts again when the click that shows it, or its RM, arrives.
+  // The recording starts again when the click that shows it, or its RM, arrives (clicks 1 and 2; the later ones leave it).
   Reveal.on("fragmentshown", ({ fragment }) => {
-    if (!still && section.contains(fragment) && fragment.dataset.st !== "3") video.currentTime = 0;
+    if (!still && section.contains(fragment) && Number(fragment.dataset.st) < 3) video.currentTime = 0;
   });
   // The PDF copies the slide for each click state, and a copied video falls back to its first frame.
   if (printing) document.addEventListener("pdf-ready", () => document.querySelectorAll(".farm-intro video").forEach((copy) => { copy.currentTime = STILL / 1000; }));

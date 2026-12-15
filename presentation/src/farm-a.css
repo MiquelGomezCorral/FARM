@@ -95,8 +95,8 @@
 
 /* ======================================================================================================
    7: FARM shown with an example. Under the title: the chain of three boxes, which stays as a thin strip while the
-   shop, its task and clauses and, one click later, its RM are there; then the chain comes down, its FARM box opens
-   into the four steps and the smaller task comes under them.
+   shop, its task and clauses and, one click later, its RM are there; then the chain comes down and grows alone, its
+   FARM box opens into the four steps, and the opened diagram glides up for the smaller task.
    The hidden markers of the slide (data-st) change from one to the other, and back. farm-a.js holds the
    recording and the RM.
    ====================================================================================================== */
@@ -112,7 +112,8 @@
 /* The example waits for the chain to clear its place */
 .farm-intro:has([data-st="1"].visible) .fi-example { opacity: 1; visibility: visible; transition-delay: 0.5s; }
 .farm-intro:has([data-st="3"].visible) .fi-example { opacity: 0; visibility: hidden; transition-delay: 0s; }
-.farm-intro:has([data-st="3"].visible) .fi-next { opacity: 1; visibility: visible; transition-delay: 0.35s; transition-duration: 0.35s; }
+/* The layer of the steps comes whole at click 4 (they fade in on their own); click 5 only adds the smaller task to it. */
+.farm-intro:has([data-st="4"].visible) .fi-next { opacity: 1; visibility: visible; transition-delay: 0s; transition-duration: 0s; }
 /* Going back, the steps leave first, then the box closes, then the example returns. */
 .farm-intro .fi-next { transition-duration: 0.2s; }
 .farm-intro:has([data-st="2"].visible):not(:has([data-st="3"].visible)) .fi-example { transition-delay: 0.7s; }
@@ -132,15 +133,27 @@
 .farm-intro:has([data-st="1"].visible) .fi-first .link { transition-delay: 0s; }
 /* Until the RM is there, only the task is in the strip at full strength */
 .farm-intro:has([data-st="1"].visible):not(:has([data-st="2"].visible)) .fi-first .item:not(.first) { opacity: 0.45; }
-/* Click 3: the strip comes down and grows, and the FARM box opens into a frame that holds its four steps (.fi-steps,
-   drawn over it); its name becomes the small label of the frame. Going back, the box waits for the steps to leave. */
+/* Click 3: the example leaves; the strip comes down to where the chain was on entry and grows back to its size, all three
+   boxes at full strength, with nothing else on the page. */
 .farm-intro:has([data-st="2"].visible) .fi-first :is(.chain, .item, .box, .in.big, .link) { transition-delay: 0.2s; }
-.farm-intro:has([data-st="3"].visible) .fi-first :is(.chain, .item, .box, .in.big, .link) { transition-delay: 0.25s; }
-.farm-intro:has([data-st="3"].visible) .fi-first .chain { --lw: 32px; --bh: 104px; top: 126px; }
-.farm-intro:has([data-st="3"].visible) .fi-first .item { --bw: var(--open); }
-.farm-intro:has([data-st="3"].visible) .fi-first .box { border-radius: 12px; font-size: 30px; }
-.farm-intro:has([data-st="3"].visible) .fi-first .fi-farm .box { --bh: 244px; border-radius: 16px; background: color-mix(in srgb, var(--part) 4%, #fff); }
-.farm-intro:has([data-st="3"].visible) .fi-first .in.big { color: var(--part); font-size: 30px; transform: translateY(-88px); }
+.farm-intro:has([data-st="3"].visible) .fi-first :is(.chain, .item, .box, .in.big, .link) { transition-delay: 0.2s; }
+.farm-intro:has([data-st="3"].visible) .fi-first .chain { --lw: 110px; --bh: 150px; top: 270px; }
+.farm-intro:has([data-st="3"].visible) .fi-first .item { --bw: var(--big); }
+.farm-intro:has([data-st="3"].visible) .fi-first .box { border-radius: 12px; font-size: 42px; }
+.farm-intro:has([data-st="3"].visible) .fi-first .in.big { font-size: 60px; }
+/* Click 4: the FARM box widens in place (Task and RM slide aside and shrink) into a frame that holds its four steps
+   (.fi-steps, drawn over it); its name becomes the small label of the frame. Every size and the top change together,
+   with one time and one easing, so the chain keeps its vertical middle (270 + 150 / 2 = 223 + 244 / 2). Going back, the
+   box waits for the steps to leave. */
+.farm-intro:has([data-st="4"].visible) .fi-first :is(.chain, .item, .box, .in.big, .link) { transition-duration: 0.7s; transition-delay: 0.1s; }
+.farm-intro:has([data-st="4"].visible) .fi-first .chain { --lw: 32px; --bh: 104px; top: 223px; }
+.farm-intro:has([data-st="4"].visible) .fi-first .item { --bw: var(--open); }
+.farm-intro:has([data-st="4"].visible) .fi-first .box { border-radius: 12px; font-size: 30px; }
+.farm-intro:has([data-st="4"].visible) .fi-first .fi-farm .box { --bh: 244px; border-radius: 16px; background: color-mix(in srgb, var(--part) 4%, #fff); }
+.farm-intro:has([data-st="4"].visible) .fi-first .in.big { color: var(--part); font-size: 30px; transform: translateY(-88px); }
+/* Click 5: the opened diagram glides up (with its steps, .fi-steps) to make room for the smaller task. */
+.farm-intro:has([data-st="5"].visible) .fi-first :is(.chain, .item, .box, .in.big, .link) { transition-delay: 0s; }
+.farm-intro:has([data-st="5"].visible) .fi-first .chain { top: 126px; }
 .reveal .farm-intro .fi-line { position: absolute; left: 70px; top: 500px; width: 1140px; margin: 0; font-size: 32px; line-height: 1.38; text-align: center; transition: opacity 0.35s ease-in-out 0.45s; }
 .reveal .farm-intro:has([data-st="1"].visible) .fi-line { opacity: 0; transition: opacity 0.2s ease-in-out; }
 
@@ -187,26 +200,32 @@ html.reveal-print .farm-intro *, html.reveal-print .farm-intro *::before, html.r
 /* Follows a recording: the lit edge goes out sooner than the deck's 0.6 s. */
 .farm-intro .g-flash { transition-duration: 0.3s; }
 
-/* The smaller task of the steps and its level, under the opened FARM box. */
+/* The smaller task of the steps and its level, under the opened FARM box. They come at click 5, once the diagram has
+   glided up past their place; going back they leave at once. */
 .reveal .farm-intro .fi-step { position: absolute; left: 70px; top: 400px; width: 1140px; font-size: 30px; font-weight: 600; text-align: center; }
 .farm-intro .fi-small { position: absolute; left: 70px; top: 460px; width: 1140px; display: flex; align-items: center; justify-content: center; gap: 40px; }
+.farm-intro :is(.fi-step, .fi-small) { opacity: 0; transition: opacity 0.2s ease-in-out; }
+.farm-intro:has([data-st="5"].visible) :is(.fi-step, .fi-small) { opacity: 1; transition: opacity 0.5s ease-in-out 0.45s; }
 .reveal .farm-intro .fi-small-task { font-size: 30px; white-space: nowrap; }
 .reveal .farm-intro .fi-small img { border: 1.5px solid #bbb; border-radius: 4px; }
 /* The four steps inside the frame (left and width are those of the open box): icon over name, step and caption under. */
-.farm-intro .fi-steps { --bw: 196px; --bh: 104px; --lw: 30px; position: absolute; left: 188px; top: 196px; width: 904px; }
+.farm-intro .fi-steps { --bw: 196px; --bh: 104px; --lw: 30px; position: absolute; left: 188px; top: 293px; width: 904px; transition: top 0.7s ease-in-out 0.1s; }
+/* Click 5: they glide up with the frame (same distance, time and easing as the chain of .fi-first), 293 to 196. */
+.farm-intro:has([data-st="5"].visible) .fi-steps { top: 196px; transition-delay: 0s; }
 .farm-intro .fi-steps .box { flex-direction: column; gap: 8px; }
 .farm-intro .fi-steps .ico { flex: none; width: 28px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7px; stroke-linecap: round; stroke-linejoin: round; }
 .farm-intro .fi-steps .by { color: var(--muted); font-size: 22px; }
 .farm-intro .fi-steps .what { position: absolute; left: var(--lw); top: calc(50% + var(--bh) / 2 + 36px); display: flex; justify-content: center; width: var(--bw); color: var(--muted); font: 22px/1.2 var(--font-text); white-space: nowrap; }
 .farm-intro .fi-steps .item.first .what { left: 0; }
-/* They come one after the other in the open box: the arrow, then the box with its labels. Hidden again only once the
-   whole view has faded. */
+/* At click 4 they come one after the other, left to right, once the frame has almost reached its width (0.1 s wait
+   + 0.7 s): the arrow, then the box with its labels, all done in 1.4 s. Hidden again only once the whole layer has
+   faded. */
 .farm-intro .fi-steps :is(.box, .step, .what) { opacity: 0; transition: opacity 0s linear 0.2s; }
 .farm-intro .fi-steps .link::before { transform: scaleX(0); transition: transform 0s linear 0.2s; }
 .farm-intro .fi-steps .link::after { opacity: 0; transition: opacity 0s linear 0.2s; }
-.farm-intro:has([data-st="3"].visible) .fi-steps .link::before { transform: none; transition: transform 0.3s ease-out calc(0.6s + var(--i) * 0.3s); }
-.farm-intro:has([data-st="3"].visible) .fi-steps .link::after { opacity: 1; transition: opacity 0.15s linear calc(0.85s + var(--i) * 0.3s); }
-.farm-intro:has([data-st="3"].visible) .fi-steps :is(.box, .step, .what) { opacity: 1; transition: opacity 0.45s ease-in-out calc(0.85s + var(--i) * 0.3s); }
+.farm-intro:has([data-st="4"].visible) .fi-steps .link::before { transform: none; transition: transform 0.2s ease-out calc(0.65s + var(--i) * 0.1s); }
+.farm-intro:has([data-st="4"].visible) .fi-steps .link::after { opacity: 1; transition: opacity 0.1s linear calc(0.8s + var(--i) * 0.1s); }
+.farm-intro:has([data-st="4"].visible) .fi-steps :is(.box, .step, .what) { opacity: 1; transition: opacity 0.38s ease-in-out calc(0.7s + var(--i) * 0.1s); }
 
 /* ======================================================================================================
    8, 10 and 11: the tool's own diagram, then our additions in the part colour. When the example comes in,
