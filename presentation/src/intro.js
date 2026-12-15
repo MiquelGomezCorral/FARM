@@ -1,4 +1,4 @@
-// Slides of the part "intro": the loop of slide 3, the three small drawings of slide 4 and, on slide 5, the recording
+// Slides of the part "intro": the loop of slide 3, the two drawings of slide 4 and, on slide 5, the recording
 // of the key level with its RM; slides 3 and 5 also light their tuple's symbols. Does nothing when its slides are absent.
 (() => {
   const span = (t, from, to) => Math.min(Math.max((t - from) / (to - from), 0), 1);
@@ -80,37 +80,45 @@
     ANIMATIONS.push({ view: loop, render: renderLoop, cycle: Infinity, still: 2900 });
   }
 
-  // ---- Slide 4: a token walks each drawing and the plus marks flash when it is paid.
+  // ---- Slide 4: a dot rides the cycle of trial and error, and a token walks the two episodes of the second point, the plus
+  // and minus marks flashing when they are paid.
   const ways = document.querySelector(".why-hard .ways");
   if (ways) {
     const CYCLE = 9000;
-    const [a, c, d] = [".way-a", ".way-c", ".way-d"].map((name) => ways.querySelector(name));
+    const [trial, d] = [".way-t", ".way-d"].map((name) => ways.querySelector(name));
     const token = (svg) => svg.querySelector(".p-token");
     const light = (svg, id, from, t) => svg.querySelector(`[data-p="${id}"]`).classList.toggle("gain", t >= from && t < from + 900);
-    const loopPath = c.querySelector('[data-path="loop"]');
-    const KEY_CENTRE = [110, 100];
+    // (t) The three arrows in turn, round once quickly (500 to 2600) and once slowly (3300 to 7200): each takes the part
+    // colour as the dot enters it, holds while the dot rides it and lets go half a second after. The dot fades in and out
+    // at the ends of its arrow. At 7800 everything rests again, which is the still picture.
+    const links = [...trial.querySelectorAll(".link")].map((link) => ({ arrow: link.querySelector(".arrow"), tip: link.querySelector(".tip") }));
+    const LAPS = [{ from: 500, each: 700 }, { from: 3300, each: 1300 }];
+    const GREY = "#9c9c9c";
+
+    function renderTrial(t) {
+      let ride = null;
+      links.forEach(({ arrow, tip }, i) => {
+        let glow = 0;
+        for (const { from, each } of LAPS) {
+          const [start, end] = [from + i * each, from + (i + 1) * each];
+          glow = Math.max(glow, span(t, start, start + 150) * (1 - span(t, end, end + 500)));
+          if (t >= start && t < end) ride = { arrow, p: span(t, start, end) };
+        }
+        const colour = `color-mix(in srgb, var(--part) ${Math.round(glow * 100)}%, ${GREY})`;
+        arrow.style.stroke = colour;
+        tip.style.fill = colour;
+      });
+      const dot = token(trial);
+      if (!ride) return dot.setAttribute("opacity", 0);
+      const point = ride.arrow.getPointAtLength(ease(ride.p) * ride.arrow.getTotalLength());
+      dot.setAttribute("cx", point.x);
+      dot.setAttribute("cy", point.y);
+      dot.setAttribute("opacity", Math.min(1, ride.p / 0.12, (1 - ride.p) / 0.12));
+    }
 
     function renderWays(t) {
       const fade = fadeEnds(t, CYCLE);
-      // (a) only at the end
-      token(a).setAttribute("cx", 30 + 255 * ease(span(t, 600, 4200)));
-      token(a).setAttribute("opacity", fade);
-      light(a, "a", 4200, t);
-      // (c) a loop that pays on every lap
-      const lap = Math.min(Math.max(Math.floor((t - 2200) / 1800), 0), 2);
-      const q = span(t, 2200 + 1800 * lap, 4000 + 1800 * lap);
-      const onLoop = t >= 2200 && q < 1;
-      let [x, y] = [lerp(30, 110, ease(span(t, 600, 1600))), 100];
-      if (t >= 1600) [x, y] = KEY_CENTRE;
-      if (onLoop) {
-        const point = loopPath.getPointAtLength(ease(q) * loopPath.getTotalLength());
-        const w = Math.max(0, 0.12 - q) / 0.12 + Math.max(0, q - 0.88) / 0.12;
-        [x, y] = [lerp(point.x, KEY_CENTRE[0], w), lerp(point.y, KEY_CENTRE[1], w)];
-      }
-      token(c).setAttribute("cx", x);
-      token(c).setAttribute("cy", y);
-      token(c).setAttribute("opacity", fade);
-      light(c, "c1", 4000, t); light(c, "c2", 5800, t); light(c, "c3", 7600, t);
+      renderTrial(t);
       // (d) two episodes with the same end: first key then goal; then the key is lost and picked up again on the way
       const second = t >= 4000;
       const legs = second

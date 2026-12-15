@@ -254,13 +254,16 @@
     <li>The agent carries a box to the exit, and the box falls by itself.</li>
     <li>Hard rule: pick it up again on the very next move, which is not always possible.</li>
     <li class="fragment x-at1" data-fragment-index="0" style="--d: 0.2s">The environment ends the episode at the exit, with or without the box.</li>
-    <li class="fragment x-at2" data-fragment-index="1">Soft rule: a miss costs at most a small penalty and the episode goes on, so the agent can recover.</li>
+    <li class="fragment x-at2" data-fragment-index="1">If the exit ends the episode only with the box, every method learns: hard rule and soft rule.</li>
   </ul>
   <!-- On entry: the recording of the task done (rec-box-100) sits centred under the bullets, with its caption and a strip of the
        three events that experiments.js lights from the video's own clock.
        First click: the table and the third bullet come in; the recording glides right to its place beside the table and turns into
        rec-box-hard (the one that goes with the table); its caption changes and the strip leaves. Both clips share one stack.
-       Second click: the table grows by the soft columns (.x-soft, zero wide until then) and the recording shrinks. -->
+       Second click: the same task where the exit ends the episode only with the box. The table grows by the soft columns (.x-soft,
+       zero wide until then) and the recording shrinks; once the soft columns are open the three crosses of the hard columns
+       (.x-flip) cross-fade into ticks, so all 24 cells are ticked; the caption under the table cross-fades (.x-cap-rule to
+       .x-cap-exit); the stack shows rec-box-100 again with its caption (.x-cap-box) and the strip stays hidden. -->
   <div class="x-row">
     <figure class="fragment x-at1" data-fragment-index="0" style="--d: 0.4s">
       <table class="x-grid">
@@ -269,10 +272,13 @@
         <tr><th class="m-norm">No RM</th><th class="m-arm">ARM-FM</th><th class="m-farm">FARM</th><th class="m-norm x-soft">No RM</th><th class="m-arm x-soft">ARM-FM</th><th class="m-farm x-soft">FARM</th></tr>
         <tr><th class="row">100%</th><td class="yes"></td><td class="yes"></td><td class="yes"></td><td class="yes x-soft"></td><td class="yes x-soft"></td><td class="yes x-soft"></td></tr>
         <tr><th class="row">75%</th><td class="yes"></td><td class="yes"></td><td class="yes"></td><td class="yes x-soft"></td><td class="yes x-soft"></td><td class="yes x-soft"></td></tr>
-        <tr><th class="row">50%</th><td class="yes"></td><td class="yes"></td><td class="no"></td><td class="yes x-soft"></td><td class="yes x-soft"></td><td class="yes x-soft"></td></tr>
-        <tr><th class="row">25%</th><td class="yes"></td><td class="no"></td><td class="no"></td><td class="yes x-soft"></td><td class="yes x-soft"></td><td class="yes x-soft"></td></tr>
+        <tr><th class="row">50%</th><td class="yes"></td><td class="yes"></td><td class="no x-flip"></td><td class="yes x-soft"></td><td class="yes x-soft"></td><td class="yes x-soft"></td></tr>
+        <tr><th class="row">25%</th><td class="yes"></td><td class="no x-flip"></td><td class="no x-flip"></td><td class="yes x-soft"></td><td class="yes x-soft"></td><td class="yes x-soft"></td></tr>
       </table>
-      <figcaption>Who learns the rule, by the share of falls that the next move can pick up</figcaption>
+      <figcaption class="x-capgrid">
+        <p class="x-cap-rule">Who learns the rule, by the share of falls that the next move can pick up</p>
+        <p class="x-cap-exit">Who learns the task when the exit needs the box</p>
+      </figcaption>
     </figure>
     <!-- Video slots "rec-box-100" (entry, task done) and "rec-box-hard" (click 1): experiments.js (RECORDED) fills in the source and the
          poster and plays them; deck.js slows them (0.45 and 0.6). The captions and the strip are in .x-caps: each label of the strip is
@@ -285,11 +291,12 @@
       <figcaption class="x-caps">
         <p class="x-cap-hard">Hard rule: FARM’s agent puts the box down and leaves without it</p>
         <p class="x-cap-first">The box falls, the agent picks it up and carries it to the exit</p>
+        <p class="x-cap-box">The box falls, the agent picks it up and carries it to the exit</p>
         <ul class="x-steps"><li>Box falls</li><li aria-hidden="true">·</li><li>Picked up</li><li aria-hidden="true">·</li><li>Exit with the box</li></ul>
       </figcaption>
     </figure>
   </div>
-  <p class="x-take fragment" data-fragment-index="1" style="--d: 0.4s">FARM assumes the task can be done.</p>
+  <p class="x-take fragment" data-fragment-index="1" style="--d: 0.4s">A right RM is not enough: the environment decides too.</p>
   <aside class="notes">
     <ul>
       <li>Al entrar, el entorno: el agente lleva una caja a la salida, la caja se cae sola y la regla dice que hay que recogerla en el movimiento siguiente. El vídeo es un episodio bien resuelto: la caja se cae, el agente la recoge y llega a la salida con ella.</li>
@@ -299,7 +306,10 @@
       <li>Cuantas menos caídas se pueden recoger, menos métodos aprenden: sin RM aprende los cuatro, ARM-FM tres y FARM dos.</li>
       <li>Una ejecución aprueba cuando resuelve al menos el 80% de los episodios que se pueden resolver.</li>
       <li>El vídeo muestra el agente de FARM en el escenario del 25%: recoge la caja, la deja y va a la salida sin ella. En el backup hay cuatro vídeos, uno por escenario.</li>
-      <li>Clic 2: la tabla crece con la regla soft: los tres métodos aprenden los cuatro escenarios. Con soft, un fallo cuesta como mucho una pequeña penalización y el episodio sigue, así que el agente puede recuperarse: vuelve a coger la caja y sale con ella.</li>
+      <li>Clic 2: el mismo experimento en un entorno donde la salida solo acaba el episodio si el agente lleva la caja. Los tres métodos aprenden los cuatro escenarios, con la regla hard y con la soft. Para sin RM y ARM-FM no cambia nada: sus agentes nunca usaban esa salida. Solo cambia para FARM.</li>
+      <li>Si preguntan por la regla soft en el entorno original: también aprenden los tres métodos en los cuatro escenarios; un fallo cuesta como mucho una pequeña penalización y el episodio sigue. Está en el backup.</li>
+      <li>Si preguntan cómo resuelven los agentes de FARM con la regla hard en ese entorno: con el 100% llevan la caja a la salida en todos los episodios. Con menos, tocan la salida, vuelven a por la caja y la RM termina ahí, porque la regla dice «una vez en la salida, tener la caja entonces o después». Cuenta como resuelto, pero la caja acaba en la salida en 107 de 300 episodios con el 75%, en 23 de 300 con el 50% y en ninguno con el 25%. Está en el backup, celda a celda.</li>
+      <li>Si preguntan si la penalización era demasiado grande: la RM de FARM penaliza el fallo con −10. Con −20 puesto a mano las marcas son las mismas y la caja sigue sin llegar a la salida.</li>
       <li>Por qué falla la regla hard: un solo fallo acaba el episodio, sin nada más que ganar en la RM de ARM-FM y con una penalización en la de FARM. Ante eso, los agentes de FARM dejan la caja.</li>
       <li>Sin RM nunca ve la regla: solo recibe recompensa al salir con la caja y fallar no le cuesta nada, así que siempre la lleva.</li>
       <li>Los agentes de ARM-FM esperan hasta que se acaba el tiempo; los de FARM dejan la caja y van a la salida.</li>
@@ -307,8 +317,7 @@
       <li>Qué hacen los agentes de FARM: recogen la caja tras la caída y, casi siempre en el paso siguiente, la dejan en el suelo y van a la salida. En las ejecuciones que fallan pasa en todos los episodios que se podían resolver: 53 de 53 con el 50%, 29 de 29 con el 25%. Sin RM, ningún agente deja la caja.</li>
       <li>Por qué el entorno lo permite: dejar la caja no es una caída, así que no rompe la regla, y la caja solo se cae mientras se lleva. Con la caja en el suelo la regla ya no se puede romper.</li>
       <li>Si preguntan por qué el agente deja la caja: «La RM no hace que rendirse salga mejor: contando todos los episodios, seguir con la caja da de media −2,3 y dejarla −5,2 (con el 50%). Pero perder la caja cuesta 11, pasa pronto y a menudo, y el +12 está lejos. Dejar la caja no es una caída: quita el riesgo en el acto. El agente aprende esa costumbre segura.» Lo hemos comprobado aparte: si la salida sin caja no paga nada, la dejan igual; con una penalización pequeña, la mitad de las ejecuciones saca la caja. El porqué es nuestra lectura.</li>
-      <li>Si preguntan qué pasa si el episodio no acaba al llegar a la salida sin la caja: lo probamos. Los agentes dejan la caja, tocan la salida, vuelven y la recogen, y la RM termina, porque la regla dice «una vez en la salida, tener la caja entonces o después». Cuenta como resuelto en todos los episodios que se podían resolver (53% y 29% del total, en las 3 ejecuciones), pero la caja casi nunca llega a la salida. Con la regla soft, resuelto en el 100%.</li>
-      <li>Idea clave: FARM da por hecho que la tarea se puede hacer.</li>
+      <li>Idea clave: una RM correcta no basta; el entorno también decide.</li>
     </ul>
   </aside>
 </section>

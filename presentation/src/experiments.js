@@ -40,6 +40,7 @@
   if (box) {
     const [first, hard] = ["x-first", "x-hard"].map((name) => box.querySelector(`.${name} video`));
     const table = box.querySelector(".x-row > figure.fragment");
+    const soft = box.querySelector(".x-list li.x-at2");
     const steps = [...box.querySelectorAll(".x-steps li:not([aria-hidden])")];
     const CUES = [0.54, 0.72, 2.16];
     const GLIDE = 700; // ms: the glide and the fade end at 0.5s
@@ -73,16 +74,30 @@
     const leave = () => { clear(); cancelAnimationFrame(frame); };
     Reveal.on("ready", ({ currentSlide }) => { if (currentSlide === box) enter(); });
     Reveal.on("slidechanged", ({ currentSlide }) => (currentSlide === box ? enter() : leave()));
+    // The second click (the exit ends the episode only with the box) shows rec-box-100 again from its first frame while
+    // rec-box-hard fades out and plays on, unseen; the click back plays rec-box-hard from its first frame.
     Reveal.on("fragmentshown", ({ fragments }) => {
-      if (still || !fragments.includes(table)) return;
-      clear();
-      play(hard); // rec-box-100 plays on, under rec-box-hard
+      if (still) return;
+      // A jump over both clicks at once brings the two together: then both clips play.
+      if (fragments.includes(table)) {
+        clear();
+        play(hard); // rec-box-100 plays on, under rec-box-hard
+      }
+      if (fragments.includes(soft)) {
+        clear();
+        play(first);
+      }
     });
     Reveal.on("fragmenthidden", ({ fragments }) => {
-      if (still || !fragments.includes(table)) return;
-      clear();
-      later(BACK, () => play(first));
-      later(GLIDE + BACK, () => park(hard));
+      if (still) return;
+      if (fragments.includes(table)) {
+        clear();
+        later(BACK, () => play(first));
+        later(GLIDE + BACK, () => park(hard));
+      } else if (fragments.includes(soft)) {
+        clear();
+        play(hard);
+      }
     });
   }
 

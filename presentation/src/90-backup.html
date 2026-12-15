@@ -140,7 +140,7 @@
   </table>
   <p class="src">Each name opens its automaton and RM.</p>
   <p class="src">Thesis Tables 3.1 and 3.3.</p>
-  <aside class="notes">Backup. Tablas 3.1 (plantillas y fórmulas) y 3.3 (objetivo o regla) de la memoria, unidas en una sola. Cada nombre abre la diapositiva con su autómata y su RM (55 a 62).</aside>
+  <aside class="notes">Backup. Tablas 3.1 (plantillas y fórmulas) y 3.3 (objetivo o regla) de la memoria, unidas en una sola. Cada nombre abre la diapositiva con su autómata y su RM (56 a 63).</aside>
 </section>
 
 <section class="backup" data-visibility="uncounted" data-timing="0">
@@ -750,6 +750,35 @@
       <li>Soft, ARM-FM: el fallo no cuesta nada y vuelve a u0; los mismos pagos que con la hard (+0,1 y +1).</li>
       <li>Tamaños completos, en estados y transiciones del fichero (sin los bucles). Hard: ARM-FM 4 y 4; FARM 7 y 25. Soft: ARM-FM 3 y 5; FARM 5 y 19. FARM escribe una transición por cada combinación de eventos, por eso tiene más.</li>
       <li>En los dos métodos y con las dos reglas, el entorno termina el episodio al llegar a la salida, con o sin la caja.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- The falling box in the environment where the exit ends the episode only with the box: results.md of
+     .git/agent-memory/plans/box-exit-open-farm-20261215 (Table E the ticks, Table A the numbers: episodes that end on the exit
+     with the box, three runs added, of 300). -->
+<section class="backup" data-visibility="uncounted" data-timing="0">
+  <h2>The falling box: an exit that needs the box</h2>
+  <div class="bk-exit">
+    <table class="booktabs">
+      <colgroup><col class="bk-setup"><col span="6"></colgroup>
+      <thead>
+        <tr><th></th><th colspan="3">Hard rule</th><th class="bk-gap" colspan="3">Soft rule</th></tr>
+        <tr><th>Possible<br>pickups</th><th>No RM</th><th class="armfm">ARM-FM</th><th class="farm">FARM</th><th class="bk-gap">No RM</th><th class="armfm">ARM-FM</th><th class="farm">FARM</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">100%</th><td>✓<small>300</small></td><td>✓<small>300</small></td><td>✓<small>300</small></td><td class="bk-gap">✓<small>300</small></td><td>✓<small>300</small></td><td>✓<small>300</small></td></tr>
+        <tr><th scope="row">75%</th><td>✓<small>200</small></td><td>✓<small>183</small></td><td>✓<small>107</small></td><td class="bk-gap">✓<small>200</small></td><td>✓<small>200</small></td><td>✓<small>297</small></td></tr>
+        <tr><th scope="row">50%</th><td>✓<small>300</small></td><td>✓<small>112</small></td><td>✓<small>23</small></td><td class="bk-gap">✓<small>300</small></td><td>✓<small>300</small></td><td>✓<small>253</small></td></tr>
+        <tr><th scope="row">25%</th><td>✓<small>300</small></td><td>✓<small>43</small></td><td>✓<small>0</small></td><td class="bk-gap">✓<small>300</small></td><td>✓<small>300</small></td><td>✓<small>166</small></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="src">Tick: learned by the same rule as the main table. Number: episodes that end on the exit with the box, of 300.</p>
+  <aside class="notes">
+    <ul>
+      <li>Con una salida que solo acaba el episodio si el agente lleva la caja, los tres métodos aprenden los cuatro escenarios con las dos reglas: 24 de 24 celdas, con la misma regla del 80%.</li>
+      <li>El número es cuántos episodios acaban en la salida con la caja, de 300. Sin RM y ARM-FM no cambian: sus agentes nunca usaban la salida sin la caja. Los agentes de FARM con la regla hard tocan la salida, vuelven a por la caja y la RM termina ahí.</li>
     </ul>
   </aside>
 </section>

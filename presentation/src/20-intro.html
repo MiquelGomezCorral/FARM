@@ -91,41 +91,39 @@
 <!-- 4 -->
 <section class="why-hard" data-part="intro" data-timing="30" data-shot-t="9750">
   <h2>Defining the reward function is hard</h2>
-  <!-- Three reasons as rows, each a heading and one line on the left and its drawing on the right (intro.css). -->
+  <p class="wh-lead">A reward function compresses the behaviour we want into a few numbers.</p>
+  <!-- Two points as rows, each a heading and a sentence on the left and its drawing on the right (intro.css). The first is
+       the main one: it also holds three short sub-points, and its drawing is the cycle of trial and error. -->
   <div class="ways">
     <div>
-    <h3>Sparse rewards</h3>
-    <p>Reward only at the end gives little signal.</p>
-    <svg class="drawing way-a" viewBox="22 0 284 130" width="284" height="130" role="img" aria-label="Steps of the task with a plus only at the goal">
-      <path class="edge plain" d="M38,100 H91 M129,100 H176 M214,100 H264"/>
-      <circle class="dot" cx="30" cy="100" r="8"/>
-      <circle class="dot" cx="110" cy="100" r="19"/><g class="glyph" transform="translate(110 100)"><circle cx="-6" cy="0" r="4"/><path d="M-2,0 H9 M6,0 V4 M9,0 V3"/></g>
-      <circle class="dot" cx="195" cy="100" r="19"/><g class="glyph" transform="translate(195 100)"><rect x="-6" y="-9" width="12" height="18" rx="1"/><circle cx="2" cy="1" r="1.4"/></g>
-      <circle class="dot goal-dot" cx="285" cy="100" r="21"/><rect class="goal-mark" x="276" y="91" width="18" height="18" rx="3"/>
-      <text class="coin" data-p="a" x="285" y="60">+</text>
-      <circle class="p-token" cx="30" cy="100" r="6"/>
-    </svg>
-    </div>
-    <div>
+    <div class="txt">
     <h3>Trial and error</h3>
-    <p>No formula says what each step pays. A careless reward gets exploited.</p>
-    <svg class="drawing way-c" viewBox="22 0 284 130" width="284" height="130" role="img" aria-label="A loop on the key: dropping it and picking it up pays each time, and the agent never reaches the goal">
-      <path class="edge plain" d="M38,100 H91"/>
-      <circle class="dot" cx="30" cy="100" r="8"/>
-      <circle class="dot" cx="110" cy="100" r="19"/><g class="glyph" transform="translate(110 100)"><circle cx="-6" cy="0" r="4"/><path d="M-2,0 H9 M6,0 V4 M9,0 V3"/></g>
-      <g class="rest">
-        <path class="edge plain" d="M129,100 H176 M214,100 H264"/>
-        <circle class="dot" cx="195" cy="100" r="19"/><g class="glyph" transform="translate(195 100)"><rect x="-6" y="-9" width="12" height="18" rx="1"/><circle cx="2" cy="1" r="1.4"/></g>
-        <circle class="dot goal-dot" cx="285" cy="100" r="21"/><rect class="goal-mark" x="276" y="91" width="18" height="18" rx="3"/>
-      </g>
-      <path class="edge costs" data-path="loop" d="M101,81 C60,26 160,26 119,81"/>
-      <text class="coin" data-p="c1" x="76" y="30">+</text><text class="coin" data-p="c2" x="110" y="18">+</text><text class="coin" data-p="c3" x="144" y="30">+</text>
-      <circle class="p-token" cx="110" cy="100" r="6"/>
+    <p>The expert writes it, trains, watches the agent and adjusts, over many experiments.</p>
+    <ul>
+      <li><b>Too sparse:</b> little signal to learn from.</li>
+      <li><b>On the way:</b> when to pay, and how much?</li>
+      <li><b>Careless:</b> the agent exploits it.</li>
+    </ul>
+    </div>
+    <!-- The cycle of trial and error: three blocks in the look of slide 3 and an arrow back to the first, "Adjust". The
+         dot rides the three arrows in turn, once quickly and once slowly (intro.js). Blocks 176 x 50; arrows end on the
+         outer edge of a block with a small head (9 x 11). -->
+    <svg class="drawing way-t" viewBox="0 0 440 250" width="440" height="250" role="img" aria-label="Cycle of trial and error: write the reward, train the agent, watch what it does, then adjust and write again">
+      <g class="link"><path class="arrow" d="M308,29 H338 Q352,29 352,43 V196"/><polygon class="tip" points="346.5,187 357.5,187 352,196"/></g>
+      <g class="link"><path class="arrow" d="M264,221 H176"/><polygon class="tip" points="185,215.5 185,226.5 176,221"/></g>
+      <g class="link"><path class="arrow" d="M88,196 V43 Q88,29 102,29 H132"/><polygon class="tip" points="123,23.5 123,34.5 132,29"/></g>
+      <rect class="box" x="132.65" y="4.65" width="174.7" height="48.7" rx="11.35"/><text x="220" y="29">Write the reward</text>
+      <rect class="box" x="264.65" y="196.65" width="174.7" height="48.7" rx="11.35"/><text x="352" y="221">Train the agent</text>
+      <rect class="box" x="0.65" y="196.65" width="174.7" height="48.7" rx="11.35"/><text x="88" y="221">Watch what it does</text>
+      <text class="adjust" x="104" y="112">Adjust</text>
+      <circle class="p-token" cx="0" cy="0" r="7" opacity="0"/>
     </svg>
     </div>
     <div>
+    <div class="txt">
     <h3>Non-Markovian tasks</h3>
     <p>The reward depends on what happened before.</p>
+    </div>
     <!-- Two episodes that end the same: above, key then goal; below, the key is lost (crossed out) on the way. -->
     <svg class="drawing way-d" viewBox="22 0 284 130" width="284" height="130" role="img" aria-label="Two episodes end at the goal with the key; in one the key was lost on the way, and the reward differs">
       <path class="edge plain" d="M37.7,67.6 L141.8,35.6 M178.1,35.8 L265,63.6 M37.1,73.7 L75.1,93.3 M111,102 H141 M179,102 H209 M244.6,92.7 L266.7,80.3"/>
@@ -142,10 +140,10 @@
   </div>
   <aside class="notes">
     <ul>
-      <li>Definir esa función de recompensa es difícil, por tres motivos.</li>
-      <li>Si la recompensa solo llega al final, es dispersa: da poca señal mientras el agente aprende.</li>
-      <li>Si se da recompensa por el camino, no hay una fórmula que diga cuánto paga cada paso: se ajusta a prueba y error, y una recompensa mal escrita se explota. En el dibujo: si cada recogida paga, el agente suelta y recoge la llave una y otra vez sin terminar nunca.</li>
-      <li>Y hay tareas no markovianas: la recompensa depende de lo que ha pasado antes, no solo del estado actual. En el dibujo: los dos episodios acaban igual, en la meta y con la llave, pero en uno la llave se perdió por el camino. Hace falta memoria de lo ocurrido.</li>
+      <li>Definir esa función de recompensa es difícil: hay que comprimir en unos pocos números el comportamiento que queremos.</li>
+      <li>Por eso se hace a prueba y error: el experto escribe la función, entrena, mira qué hace el agente y la ajusta, con muchos experimentos.</li>
+      <li>Por el camino puede caer en varios problemas. Si da poca recompensa, solo al final, el agente tiene que actuar mucho para encontrar muy poca señal. Si la da por el camino, tiene que saber cuándo darla y cuánta. Y si la función queda mal escrita, el agente la explota.</li>
+      <li>Y además hay tareas no markovianas: la recompensa depende de lo que ha pasado antes, no solo del estado actual. En el dibujo: los dos episodios acaban igual, en la meta y con la llave, pero en uno la llave se perdió por el camino. Hace falta memoria de lo ocurrido.</li>
     </ul>
   </aside>
 </section>
@@ -169,9 +167,12 @@
     <video src="media/rec-doorkey.mp4" poster="media/rec-doorkey.png" width="290" height="290" muted loop playsinline preload="auto" data-autoplay data-rate="0.3"></video>
     <svg class="drawing rm-graph" viewBox="0 0 800 160" width="800" height="160" role="img" aria-label="Reward Machine with four states: key picked up pays 1, door opened pays 1, goal reached pays 11"></svg>
   </div>
+  <!-- The grey sentence stands under the RM on entry only; it is no part of a click: the first click fades it out and no
+       click brings it back (intro.css). -->
+  <p class="rm-moves">The agent moves at every step;<br>the RM moves only when an event happens.</p>
   <!-- Three clicks. The first (rm-memory) lifts the pictures, rings u2 and says that the RM remembers; the second
        (rm-click) takes that away and names the pair on the drawing, s by the recording and u by the RM, joined by lines,
-       with the pair line and the grey sentence; the third (rm-more) brings the first bullet, the product's tuple and the
+       with the pair line; the third (rm-more) brings the first bullet, the product's tuple and the
        last bullet together, and nothing that is already there moves (intro.css). -->
   <div class="rm-memory fragment" data-fragment-index="0">
     <svg class="rm-brace" viewBox="0 0 1280 720" width="1280" height="720" aria-hidden="true">
@@ -185,13 +186,12 @@
     </svg>
     <span class="rm-s">\(s\)</span><span class="rm-u">\(u\)</span>
     <p class="rm-sees">The agent sees the pair \((s, u)\)</p>
-    <p class="rm-moves">The agent moves at every step;<br>the RM moves only when an event happens.</p>
   </div>
   <div class="rm-more fragment" data-fragment-index="2">
     <ul class="rm-why"><li>The reward depends on \(u\), on what happened before: a non-Markovian task.</li></ul>
     <!-- The product's own tuple: nothing lights in it. -->
     <div class="tuple rm-product">
-      <span>\(\mathrm{MDP} \times \mathrm{RM}\)</span><span class="eq">\(=\)</span><span class="br">\(\langle\)</span>
+      <span>\(\mathrm{MDP}'\)</span><span class="eq">\(=\)</span><span>\(\mathrm{MDP} \times \mathrm{RM}\)</span><span class="eq">\(=\)</span><span class="br">\(\langle\)</span>
       <span class="cell"><span class="sym">\(S \times U\)</span><span class="word">Pairs \((s, u)\)</span></span><span class="sep">,</span>
       <span class="cell"><span class="sym">\(A\)</span><span class="word">Actions</span></span><span class="sep">,</span>
       <span class="cell"><span class="sym">\(P'\)</span><span class="word">\(P\) with \(\delta_u\)</span></span><span class="sep">,</span>
@@ -199,17 +199,16 @@
       <span class="cell"><span class="sym">\(\gamma\)</span><span class="word">Discount</span></span>
       <span class="br">\(\rangle\)</span>
     </div>
-    <ul class="rm-again"><li>Its reward is Markovian again, so any RL algorithm trains it: \(\pi(a \mid s, u)\)</li></ul>
   </div>
   <p class="cite">Toro Icarte et al., ICML 2018; JAIR 2022</p>
   <aside class="notes">
     <ul>
       <li>Una Reward Machine es una máquina de estados que estructura la recompensa: estados, estado inicial, estados finales, transiciones y recompensas.</li>
-      <li>Atención al puntero: la RM avanza cuando el agente recoge la llave, abre la puerta y llega a la meta, y paga en cada transición. El estado de la RM recuerda lo que ya ha pasado.</li>
+      <li>Atención al puntero: la RM avanza cuando el agente recoge la llave, abre la puerta y llega a la meta, y paga en cada transición. El entorno cambia en cada paso; la RM, solo con los eventos. El estado de la RM recuerda lo que ya ha pasado.</li>
       <li>Clic 1: la RM recuerda lo que ha pasado. Si está en u2, es que ya se ha cogido la llave y se ha abierto la puerta. Una recompensa que depende de lo que ha pasado antes es no markoviana.</li>
-      <li>Clic 2: el agente ve una pareja: el estado del entorno y el estado de la RM. El entorno cambia en cada paso; la RM, solo con los eventos.</li>
-      <li>Clic 3: la recompensa depende del estado de la RM, de lo que ha pasado antes: para el entorno solo, es no markoviana. Para entrenar con los algoritmos de siempre se hace el producto del MDP con la RM: el estado pasa a ser la pareja. Sobre esa pareja la recompensa vuelve a ser markoviana, así que sirve cualquier algoritmo estándar; aquí, PPO, que ve la observación y el estado de la RM.</li>
-      <li>Si preguntan para qué sirve una RM y para qué no: diapositiva de reserva 53.</li>
+      <li>Clic 2: para arreglarlo, le hacemos visible la función de recompensa, que normalmente es una caja negra para el agente: ve una pareja, el estado del entorno y el estado de la RM.</li>
+      <li>Clic 3: la recompensa depende del estado de la RM, de lo que ha pasado antes: para el entorno solo, es no markoviana. Para entrenar con los algoritmos de siempre se hace el producto del MDP con la RM, que da un MDP nuevo (MDP′): el estado pasa a ser la pareja. Sobre esa pareja la recompensa vuelve a ser markoviana, así que sirve cualquier algoritmo estándar; aquí, PPO, que ve la observación y el estado de la RM.</li>
+      <li>Si preguntan para qué sirve una RM y para qué no: diapositiva de reserva 55.</li>
     </ul>
   </aside>
 </section>

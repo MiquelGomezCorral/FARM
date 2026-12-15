@@ -67,21 +67,33 @@
 .reveal .rl .rl-caption { text-align: center; font-size: 30px; }
 .rl-caption b { color: var(--gain); font-weight: 600; }
 
-/* ---- 4: why defining the reward function is hard: three rows, each a heading and one line on the left and its drawing
-   on the right, the three drawings on one left edge. */
-.why-hard .ways { position: absolute; left: var(--pad-x); top: 105px; width: 1140px; height: 585px; display: flex; flex-direction: column; justify-content: space-evenly; text-align: left; }
-.why-hard .ways > div { display: grid; grid-template-columns: 640px 295px; column-gap: 100px; }
-.reveal .why-hard .ways h3 { grid-area: 1 / 1; align-self: end; margin: 0 0 8px; color: var(--part); font-size: 34px; font-weight: 600; text-shadow: none; text-transform: none; }
-.reveal .why-hard .ways p { grid-area: 2 / 1; margin: 0; font-size: 26px; line-height: 34px; text-wrap: balance; }
-.reveal .why-hard .ways .drawing { grid-area: 1 / 2 / span 2; align-self: center; width: 295px; height: 135px; margin: 0; overflow: visible; }
-/* The three drawings: a token walks the steps of the task and a plus flashes when it is paid */
+/* ---- 4: why defining the reward function is hard: a lead line, then two points as rows, each a heading and a sentence on
+   the left and its drawing on the right, the two drawings on one left edge. The first point is the main one: it also holds
+   three sub-points and its drawing is bigger. */
+.reveal .why-hard .wh-lead { position: absolute; left: var(--pad-x); top: 112px; width: 1140px; font-size: 32px; text-align: left; }
+.why-hard .ways { position: absolute; left: var(--pad-x); top: 168px; width: 1140px; height: 536px; display: flex; flex-direction: column; justify-content: space-evenly; text-align: left; }
+.why-hard .ways > div { display: grid; grid-template-columns: 650px 440px; column-gap: 50px; align-items: center; }
+.reveal .why-hard .ways h3 { margin: 0 0 8px; color: var(--part); font-size: 34px; font-weight: 600; text-shadow: none; text-transform: none; }
+.reveal .why-hard .ways p { margin: 0; font-size: 26px; line-height: 34px; text-wrap: balance; }
+.reveal .why-hard .ways ul { margin: 14px 0 0; }
+.why-hard .ways li { position: relative; padding-left: 26px; font-size: 24px; line-height: 36px; }
+.why-hard .ways li::before { content: ""; position: absolute; left: 2px; top: 14px; width: 9px; height: 9px; border-radius: 50%; background: var(--part); }
+.why-hard .ways li b { color: var(--part); font-weight: 600; }
+.reveal .why-hard .ways .drawing { margin: 0; overflow: visible; }
+.reveal .why-hard .ways .way-d { width: 295px; height: 135px; }
+/* The cycle of trial and error, drawn like slide 3: grey rounded blocks, thin grey arrows with small heads; each arrow takes
+   the part colour while the dot rides it (intro.js). */
+.why-hard .way-t .box { fill: var(--text-data); stroke: #a9a9a9; stroke-width: 1.3px; }
+.why-hard .way-t text { font-size: 18px; fill: #262626; }
+.why-hard .way-t .arrow { fill: none; stroke: #9c9c9c; stroke-width: 1.4px; }
+.why-hard .way-t .tip { fill: #9c9c9c; }
+.why-hard .way-t text.adjust { fill: var(--part); font: 600 20px var(--font-text); text-anchor: start; }
+/* The drawing of the second point: a token walks the steps of the task and a plus flashes when it is paid */
 .why-hard .drawing .edge { stroke: #9a9a9a; stroke-width: 1.4; }
 .why-hard .dot { fill: #fff; stroke: #8f8f8f; stroke-width: 1.4; }
 .why-hard .goal-dot { fill: var(--fill-satisfied); stroke: var(--satisfied); }
 .why-hard .goal-mark { fill: none; stroke: var(--satisfied); stroke-width: 1.4; }
 .why-hard .glyph { fill: none; stroke: var(--key); stroke-width: 1.8; stroke-linecap: round; }
-.why-hard .rest { opacity: 0.35; }
-.why-hard .drawing .edge.costs { stroke: #c46a6a; stroke-width: 1.6; }
 .why-hard .p-token { fill: var(--accent); stroke: #fff; stroke-width: 1.5; }
 .why-hard .drawing text.coin { fill: var(--gain); font-weight: bold; font-size: 28px; transform-box: fill-box; transform-origin: center; }
 .reveal .slides .why-hard .drawing text.coin { transition: transform 1s ease-in-out; }
@@ -92,8 +104,9 @@
 .why-hard .glyph.lost { stroke: var(--cost); }
 
 /* ---- 5: Reward Machines. The tuple over the recording and its RM. Click 1: they rise, the recording a little smaller,
-   u2 is ringed and a note under the RM says that the RM remembers. Click 2: the note and the ring go, the pair (s, u) is
-   named on the drawing and the pair line and the grey sentence take the room. Click 3: the first bullet, the product's
+   u2 is ringed and a note under the RM says that the RM remembers; the grey sentence that stood under the RM on entry
+   fades out and does not come back. Click 2: the note and the ring go, the pair (s, u) is
+   named on the drawing and the pair line takes the room. Click 3: the first bullet, the product's
    tuple and the last bullet come in together under that row and nothing moves. */
 .rm-intro .rm-lead, .rm-intro .rm-tuple, .rm-intro .pair { position: absolute; left: var(--pad-x); width: 1140px; margin: 0; }
 /* The line leaves before the tuple rises into it and, going back, returns only once the tuple is out of its way */
@@ -127,15 +140,18 @@
 .rm-intro .rm-ring { fill: none; stroke: var(--part); stroke-width: 3px; opacity: 0; transition: opacity 0.15s; }
 .reveal .slides section.rm-intro:has(.rm-memory.visible):not(:has(.rm-click.visible)) .rm-ring { opacity: 1; transition: opacity 0.4s ease-in-out 0.7s; }
 /* Every part of the block is centred on its (left, top) point unless a rule below says otherwise */
-:is(.rm-click, .rm-more) :is(.rm-s, .rm-u, .rm-sees, .rm-moves, .rm-why, .rm-again, .rm-product) { position: absolute; width: max-content; translate: -50% -50%; }
+:is(.rm-click, .rm-more) :is(.rm-s, .rm-u, .rm-sees, .rm-why, .rm-again, .rm-product) { position: absolute; width: max-content; translate: -50% -50%; }
 .rm-click :is(.rm-s, .rm-u, .rm-sees) { font-size: 26px; line-height: 1.2; white-space: nowrap; }
-/* The note on the drawing, muted so that it does not read as one of the bullets */
-.reveal .rm-click .rm-moves { margin: 0; color: var(--muted); font-size: 24px; line-height: 29px; white-space: nowrap; }
+/* The grey sentence of the entry: centred under the RM drawing (its svg spans x 409 to 1209, bottom at y 546), muted so that
+   it does not read as one of the bullets. It is no part of a click: the first click fades it out at once, it stays out
+   for the next two, and going back to the entry it returns once the pictures are down. */
+.reveal .rm-intro .rm-moves { position: absolute; left: 809px; top: 546px; width: max-content; margin: 0; translate: -50% 0; color: var(--muted); font-size: 24px; line-height: 29px; text-align: center; white-space: nowrap; transition: opacity 0.25s ease-in-out 0.45s; }
+.reveal .rm-intro:has(.rm-memory.visible) .rm-moves { opacity: 0; transition-delay: 0s; transition-duration: 0.15s; }
 :is(.rm-click, .rm-more) li { position: relative; padding-left: 26px; font-size: 25px; line-height: 34px; white-space: nowrap; }
 :is(.rm-click, .rm-more) li::before { content: ""; position: absolute; left: 2px; top: 13px; width: 9px; height: 9px; border-radius: 50%; background: var(--part); }
 
 /* Click 1: the pictures rise, the recording a little smaller; the note on u2 stands under the RM, its line going up to the
-   ring. Click 2 names the pair (s, u) under the pictures, with the grey sentence beside it. Click 3 brings, under that
+   ring. Click 2 names the pair (s, u) under the pictures. Click 3 brings, under that
    row, the first bullet and the foot: the product's tuple, set smaller than the RM's on top, with its bullet beside it.
    Everything of click 2 stays where it is. */
 .rm-intro:has(.rm-memory.visible) .pair video { translate: 0 -125px; scale: 0.87; }
@@ -146,15 +162,12 @@
 .rm-intro .rm-s { left: 197px; top: 472px; }
 .rm-intro .rm-u { left: 705px; top: 400px; }
 .rm-intro .rm-sees { left: 515px; top: 472px; }
-.rm-intro .rm-moves { left: 735px; top: 472px; translate: 0 -50%; text-align: left; }
 .rm-intro .rm-why { left: 70px; top: 539px; translate: 0 -50%; }
-.rm-intro .rm-product { left: 70px; top: 576px; translate: 0; font-size: 26px; }
+.rm-intro .rm-product { left: 640px; top: 576px; translate: -50% 0; font-size: 26px; }
 .rm-intro .rm-product > span { margin: 0 3px; }
 .rm-intro .rm-product .br { font-size: 32px; }
 .rm-intro .rm-product .cell { min-width: 52px; margin: 0 6px; }
 .rm-intro .rm-product .word { font-size: 18px; }
-.rm-intro .rm-again { left: 746px; top: 574px; translate: 0; width: 464px; }
-.rm-intro .rm-again li { white-space: normal; text-wrap: balance; }
 
 /* The two lists of the backup slide "Reward Machines: good for, not for", in the look and colour of the introduction */
 .backup .rm-use { --part: #6a3d8f; margin-top: 150px; }

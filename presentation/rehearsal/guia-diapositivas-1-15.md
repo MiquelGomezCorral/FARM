@@ -3,6 +3,10 @@
 Sale de tu ensayo de 9:35, limpiado: sin muletillas, en presente y con lo que hemos ido fijando. No es para memorizar.
 Cada diapositiva tiene los puntos y, debajo, una versión hablada de cómo unirlos.
 
+Diapositivas 3 a 6: puestas al día el 15 de diciembre con la introducción formal (MDP, tarea no markoviana, producto);
+caben en 3:00. Diapositivas 7 a 15: puestas al día el 15 de diciembre (17:40) con las diapositivas
+actuales y el ensayo de 10:45; dichas así caben en unas 5:00, con margen sobre las 6:00.
+
 ## 1. Título (0:10)
 
 - Quién eres y el título.
@@ -19,177 +23,199 @@ tutorizar el trabajo.
 Primero voy a introducir el aprendizaje por refuerzo y las máquinas de recompensa, después explicaré qué es FARM, cómo
 lo hemos evaluado y a qué conclusiones hemos llegado.
 
-## 3. Aprendizaje por refuerzo (0:25)
+## 3. Aprendizaje por refuerzo (0:45)
 
-- Un agente actúa, el entorno cambia, el agente recibe una recompensa y aprende de ella.
+- Un agente actúa en un entorno. Formalmente, un MDP: estados, acciones, transiciones, recompensa y descuento, de un
+  tirón.
+- Clic: nos fijamos en la recompensa. Es un número real en cada paso y es cómo el usuario le dice al agente qué hacer;
+  el agente aprende la política que maximiza la recompensa acumulada.
+- No decir: cada símbolo por separado, ni las fórmulas en voz alta. El bucle y la tupla cuentan lo mismo: una vez.
 
-Trabajamos en aprendizaje por refuerzo, donde un agente actúa en un entorno, el entorno cambia y, a partir de ese
-cambio, el agente recibe una observación y una recompensa, que es de lo que aprende.
+Trabajamos en aprendizaje por refuerzo, donde un agente actúa en un entorno. Formalmente esto es un proceso de decisión
+de Markov, un MDP, que tiene unos estados, unas acciones, unas transiciones entre estados, una función de recompensa y
+un descuento. En cada paso el agente ve el estado y elige una acción, y el entorno cambia y le devuelve una recompensa.
+(Clic) De todo esto nos fijamos en la recompensa, que es un número real en cada paso y es la forma que tiene el usuario
+de decirle al agente qué hacer, porque el agente aprende la política que maximiza la recompensa que acumula.
 
-## 4. La recompensa guía al agente (0:45)
+## 4. Definir la función de recompensa es difícil (0:40)
 
-- La recompensa es cómo el usuario le dice al agente qué hacer; el agente maximiza lo que recibe.
-- Definir la función de recompensa es difícil.
-- Solo al final: aprende mal. Paso a paso: hay que saber cuándo y cuánto. Y un fallo en la función se explota.
+- Por qué: hay que comprimir en unos pocos números el comportamiento que queremos.
+- Prueba y error, el punto principal: el experto la escribe, entrena, mira qué hace el agente y la ajusta, con muchos
+  experimentos. Dentro, lo que puede salir mal: poca recompensa, no saber cuándo ni cuánta, un fallo que se explota.
+- Tareas no markovianas: la recompensa depende de lo que ha pasado antes.
+- No decir: los dibujos, ni un ejemplo por cada problema.
 
-De todo esto nos vamos a centrar en la recompensa, porque es lo que permite al usuario guiar al agente para que aprenda
-lo que él quiere. Se define una función de recompensa y el agente intenta maximizar el valor que recibe de ella. El
-problema es que definir esa función es difícil. Si solo se da una recompensa al final de la tarea, después de muchas
-acciones, el agente aprende mal en la práctica, y si se da paso a paso, por cada cosa importante que hace, entonces hay
-que saber cuándo darla y cuánto dar. Y además hay que ir con cuidado, porque si la función tiene algún fallo, el agente
-lo encuentra y lo explota.
+El problema es que definir esa función es difícil, porque hay que comprimir en unos pocos números todo el
+comportamiento que queremos. Por eso se hace a prueba y error: el experto la escribe, entrena, mira qué hace el agente
+y la ajusta, con muchos experimentos. Y por el camino puede dar muy poca recompensa, con lo que el agente casi no tiene
+señal, puede no saber cuándo darla ni cuánta, o puede dejar un fallo que el agente explota. Además hay tareas no
+markovianas, en las que la recompensa depende de lo que ha pasado antes y no solo del estado actual.
 
-## 5. Máquinas de recompensa (1:00)
+## 5. Máquinas de recompensa (0:55)
 
-- Qué son: grafos pequeños que llevan la función de recompensa en sus transiciones (Toro Icarte, 2018).
-- Cómo funcionan: cuando ocurre un evento, la máquina cambia de estado y da una recompensa.
-- Para qué sirven: tareas con varios pasos y reglas, donde hay que recordar (no markovianas).
-- Para qué no: contar sin límite, optimizar.
+- Qué son: máquinas de estados que estructuran la recompensa (Toro Icarte, 2018). La tupla, de un tirón.
+- Al entrar: el agente se mueve en cada paso; la máquina, solo con los eventos.
+- Clic 1: u2 recuerda. La tarea es no markoviana porque la recompensa depende de lo que ha pasado antes y el estado
+  del entorno solo no lo dice; no es u2 quien la hace no markoviana, u2 es la memoria que lo arregla.
+- Clic 2: le hacemos visible la función de recompensa (normalmente una caja negra): el agente ve la pareja, estado
+  del entorno y estado de la máquina. Ve en qué estado está la máquina, no la función entera.
+- Clic 3: el producto del MDP con la máquina da un MDP nuevo (MDP′) sobre las parejas. Ahí la recompensa vuelve a ser
+  markoviana: sirve cualquier algoritmo conocido.
+- No decir: el vídeo paso a paso, otra definición de «no markoviana» (ya está dicha en la 4), los símbolos del
+  producto, ni para qué sirve una máquina y para qué no (está en el backup).
 
-Ante esto, en la literatura se han propuesto varias soluciones y nosotros nos fijamos en una, las máquinas de
-recompensa, que propuso Toro Icarte en 2018 y que son grafos pequeños que codifican la función de recompensa en sus
-transiciones. El agente va actuando y, cuando ocurre un evento importante, la máquina cambia de estado y da una
-recompensa. Se usan para tareas con varios pasos y con reglas, es decir, tareas en las que hay que recordar lo que ya
-ha pasado, que es lo que se conoce como tareas no markovianas. En cambio, no sirven para contar sin límite, porque el
-grafo es finito, ni para optimizar, como sería encontrar el camino más corto.
+Para esto existen las máquinas de recompensa, que propuso Toro Icarte en 2018 y que son máquinas de estados que
+estructuran la recompensa: tienen unos estados, uno inicial, unos finales y unas transiciones que llevan las
+recompensas. El agente se mueve en cada paso, pero la máquina solo avanza cuando ocurre un evento, como coger la llave
+o abrir la puerta. (Clic) Si la máquina está en u2, es que ya se ha cogido la llave y se ha abierto la puerta: la
+máquina recuerda lo que el estado del entorno solo no dice, y eso es lo que le faltaba a una tarea no markoviana.
+(Clic) Para aprovecharlo, le hacemos visible la función de recompensa, que normalmente es una caja negra: el agente ve
+el estado del entorno y el de la máquina, como una pareja. (Clic) Formalmente es el producto del MDP con la máquina,
+un MDP nuevo en el que la recompensa vuelve a ser markoviana, y por eso sirve cualquier algoritmo de aprendizaje por
+refuerzo conocido.
 
 ## 6. ¿Quién escribe la máquina? (0:50)
 
-- A mano: hace falta un experto.
-- ARM-FM (Creus Castanyer, este año): un modelo de lenguaje la genera; pocos tipos de tarea, sin garantías, con una
-  persona que revisa.
-- FARM: cualquier usuario, solo con lenguaje natural, y con garantías.
+- A mano: un experto en máquinas de recompensa y en aprendizaje por refuerzo; nada automático.
+- ARM-FM (Creus Castanyer, 2026): un modelo fundacional escribe la máquina entera. Sin comprobación formal, una máquina
+  distinta cada vez, solo pasos, con una persona que interviene.
+- FARM: al usuario le basta el lenguaje natural; herramientas formales y, por eso, garantías.
+- El objetivo, en una frase, para cerrar la introducción.
+- No decir: cada límite de ARM-FM con su explicación; una frase corta por límite.
 
-Las máquinas de recompensa tienen todavía un problema, y es que, como se ve en los artículos originales, todas se
-diseñan a mano, así que hace falta un experto. Por eso este año han salido propuestas para crearlas automáticamente, en
-concreto ARM-FM, de Creus Castanyer, que las genera con un modelo de lenguaje a partir de la tarea escrita en lenguaje
-natural. El problema es que solo cubre algunos tipos de tareas, no da ninguna garantía y sigue necesitando a una persona
-que revise el resultado. Lo que propone FARM es que cualquier usuario, solo describiendo la tarea en lenguaje natural,
-obtenga una máquina de recompensas con garantías.
+Queda un problema, y es que estas máquinas se escriben a mano, así que hace falta un experto. (Clic) Por eso este año ha salido ARM-FM, de Creus Castanyer, donde un modelo
+fundacional escribe la máquina entera a partir de la tarea en lenguaje natural. Funciona, pero no hay ninguna
+comprobación formal del resultado, la misma tarea puede dar una máquina distinta cada vez, solo cubre tareas de pasos,
+sin reglas ni preferencias, y sigue necesitando la intervención de una persona. (Clic) Esos límites son los que motivan
+FARM, donde al usuario le basta el lenguaje natural y la máquina se construye con herramientas formales, lo que nos da
+garantías. Ese es el objetivo del trabajo: codificar de forma fiable, en una máquina de recompensas, la tarea que una
+persona quiere enseñar al agente.
 
-## 7. FARM en una imagen (1:10)
+## 7. FARM con un ejemplo (1:10)
 
 - Qué es: de una tarea en lenguaje natural a una máquina de recompensas.
-- Dos herramientas que ya existían: una traduce a un lenguaje formal, la otra compila en un autómata.
-- Ese autómata todavía no da recompensas.
-- La aportación de FARM: el refinamiento. Y un crítico que revisa.
+- El ejemplo de la tienda, dicho una sola vez: servir al cliente, antes coger la comida, y a poder ser apagar la sirena.
+  Servir y el orden son obligatorios; la sirena es una preferencia.
+- La máquina, por sus tres partes: el camino normal, lo mismo con la sirena sonando, y el orden incorrecto.
+- Cuatro pasos, en una frase. Y la tarea pequeña que seguimos, dicha con sus palabras.
+- No decir: la tarea por segunda vez («no solo tiene un objetivo... sino que...»), «no pasa nada» para la sirena, ni
+  «se puede ver con claridad cómo funcionan todas las transiciones».
 
-FARM es un framework que coge una tarea descrita en lenguaje natural y la convierte en una máquina de recompensas. Para
-la primera parte utiliza dos herramientas que ya existían, una de IBM y otra del mismo grupo que creó las máquinas de
-recompensa, de manera que la primera traduce la tarea a un lenguaje formal y la segunda la compila en un autómata. Lo
-que pasa es que ese autómata todavía no da recompensas, así que no está preparado para entrenar a un agente. Ahí es
-donde FARM hace su principal aportación, porque además de juntar las dos herramientas refina ese autómata hasta
-convertirlo en una máquina de recompensas, y al final revisa todo el proceso con un crítico, que es otro modelo de
-lenguaje. Vamos a ver cada paso con más detalle.
+FARM es un framework que coge una tarea escrita en lenguaje natural y devuelve una máquina de recompensas. (Clic) Lo
+vemos con un ejemplo: una tienda en la que el agente tiene que servir a un cliente, para lo que antes tiene que coger
+la comida, y, si suena la sirena, a poder ser apagarla. Servir y hacerlo en orden es obligatorio; lo de la sirena es
+una preferencia. (Clic) Esta es la máquina que construye FARM para esa tarea. (Clic) Arriba está el camino normal,
+coger la comida y servirla; abajo, lo mismo con la sirena sonando, donde el agente pierde un punto que recupera al
+apagarla; y a la izquierda, el orden incorrecto, servir sin la comida, que hace fallar la tarea. (Clic) ¿Cómo se
+construye? (Clic) En cuatro pasos: la tarea se traduce a un lenguaje formal, eso se compila en un autómata, el autómata
+se refina hasta ser una máquina de recompensas y un segundo modelo de lenguaje revisa que la interpretación sea
+correcta. (Clic) Para seguirlos uso una tarea más pequeña: llegar a la meta, a poder ser sin perder nunca la llave.
 
 ## 8. Paso 1: de la tarea a un lenguaje formal (1:00)
 
-- NL2LTL, de IBM, traduce la tarea a LTL, una lógica temporal.
-- Un modelo de lenguaje descompone la tarea en subinstrucciones más simples, cada una con una sola idea.
-- Cada subinstrucción se escribe con una plantilla, de una lista cerrada, y los eventos que la rellenan.
-- El ejemplo: Existence y Absence; cada plantilla ya tiene su fórmula.
-  - Decir lo de que el LLM vería dos eventos importantes y preguntaría por ellos con las templates
-- El primer extra de FARM: la descripción del entorno y una prioridad.
+- NL2LTL, de IBM: de la tarea a fórmulas de lógica temporal.
+- Un modelo de lenguaje descompone la tarea en subinstrucciones y las escribe con plantillas.
+- Las plantillas: conjunto cerrado, cada una relaciona unos eventos y tiene su fórmula fija. Por eso es fiable.
+- El ejemplo: dos subinstrucciones.
+- Primera aportación de FARM: la descripción del entorno y una prioridad por subinstrucción.
+- No decir: «cláusulas o eventos» (no son lo mismo: una subinstrucción es una plantilla con sus eventos).
 
-El primer paso lo hace la herramienta de IBM, NL2LTL, que traduce la tarea a LTL, que es un lenguaje formal de lógica
-temporal. Por dentro usa un modelo de lenguaje que interpreta la tarea y la descompone en subinstrucciones más simples,
-de tal forma que cada una es una sola idea. Para escribir cada subinstrucción el modelo elige una plantilla de una lista
-cerrada y la rellena con eventos, que son las cosas que pueden ocurrir en el entorno. En nuestro ejemplo hay dos
-subinstrucciones, de manera que «llega al objetivo» es la plantilla Existence, que dice que en algún momento se llega
-al objetivo, e «idealmente no pierdas la llave» es la plantilla Absence, que dice que la llave no se pierde nunca. Y
-como cada plantilla ya tiene su fórmula, con eso la tarea ya está en LTL. Aquí FARM añade su primer extra, porque le da
-al modelo una descripción del entorno, para que sepa dónde se ejecuta la tarea, y le pide una prioridad para cada
-subinstrucción.
+El paso 1 lo hace NL2LTL, una herramienta de IBM que traduce la tarea a fórmulas de lógica temporal. (Clic) Por dentro,
+un modelo de lenguaje descompone la tarea en subinstrucciones más simples, de tal forma que cada una es una sola idea,
+y las escribe con plantillas. (Clic) Las plantillas son un conjunto cerrado: cada una relaciona unos eventos, que algo
+ocurra, que no ocurra nunca, que ocurra antes que otra cosa, y tiene su fórmula fija, así que la traducción a fórmulas
+es fiable. (Clic) En nuestro ejemplo salen dos: llegar a la meta y no perder nunca la llave. (Clic) Y aquí está la
+primera aportación de FARM: le da al modelo la descripción del entorno, para que sepa qué eventos existen, y añade a
+cada subinstrucción una prioridad.
 
 ## 9. Hard y soft (0:30)
 
-- Hard: se tiene que cumplir; si se rompe, la tarea falla.
-- Soft: es una preferencia; si se rompe, hay penalización y el agente sigue.
-- En el ejemplo: el objetivo es hard, la llave es soft (por el «idealmente»).
-- Por qué importa: una tarea lleva reglas y preferencias a la vez.
+- Hard: obligatoria; si se rompe, la tarea falla.
+- Soft: preferencia; romperla tiene una penalización y la tarea sigue.
+- El ejemplo: la meta es hard, la llave es soft.
+- No decir: «lo que hemos comentado antes».
 
-Esa prioridad puede ser hard o soft. Lo normal es que una subinstrucción sea hard, es decir, que se tiene que cumplir,
-de manera que si se rompe la tarea falla. Una subinstrucción soft, en cambio, es una preferencia, así que si se rompe el
-agente recibe una penalización pero puede seguir. En el ejemplo, llegar al objetivo es hard y no perder la llave es
-soft, por el «idealmente». Con esto la herramienta es más expresiva, porque una misma tarea puede llevar reglas y
-preferencias.
+Hay dos prioridades. Hard es obligatoria: si se rompe, la tarea falla. Soft es una preferencia: romperla tiene una
+penalización y la tarea sigue. En nuestro ejemplo, llegar a la meta es hard y la llave es soft, por ese «a poder ser».
+Así una sola tarea puede llevar reglas y preferencias.
 
 ## 10. Paso 2: de las fórmulas a un autómata (0:25)
 
-- FL-AT compila cada fórmula en un autómata pequeño y los intersecta.
-- En el ejemplo: un único autómata de cinco estados.
+- FL-AT, del mismo grupo que propuso las máquinas de recompensa: de las fórmulas a un solo autómata.
+- Directo al ejemplo: un autómata por fórmula, y la intersección los une. Cinco estados.
+- No decir: los dos pasos en general y luego otra vez sobre el ejemplo.
 
-Ahora que la tarea está en lógica temporal, el segundo paso es compilarla en un autómata, y eso lo hace FL-AT. En el
-ejemplo, cada fórmula se compila en un autómata pequeño y después los dos se intersectan, con lo que obtenemos un único
-autómata de cinco estados que representa toda la tarea.
+Ya tenemos una fórmula por subinstrucción. El paso 2 lo hace FL-AT, una herramienta del mismo grupo que propuso las
+máquinas de recompensa, que las convierte en un solo autómata. (Clic) (Clic) En el ejemplo, cada fórmula da su
+autómata, (Clic) y la intersección los une en uno solo que codifica toda la tarea: cinco estados para dos
+subinstrucciones.
 
-## 11. FARM simplifica (0:40)
+## 11. Paso 2: nuestra parte, preparar los autómatas (0:40)
 
-- Cinco estados para una tarea tan simple: FARM simplifica cada autómata pequeño antes de intersectarlos.
-- Dos estados hacen lo mismo y se unen.
-- La subinstrucción es soft, así que el agente tiene que poder recuperarse: se añaden las transiciones de vuelta.
-- Vuelve a haber dos estados iguales y se unen otra vez: la intersección queda en dos estados.
+- Cinco estados para una tarea tan simple es mucho.
+- Segunda aportación de FARM: prepara cada autómata antes de la intersección.
+- Tres pasos: unir estados iguales, añadir una transición para ver cada pérdida de la llave, volver a unir.
+- Resultado: dos estados donde había cinco, la misma tarea.
+- No decir: «una pequeña preparación», «en esencia», «como hemos dicho», ni «que no se marque como penalizada» (la
+  preferencia rota sí se penaliza; lo que no hace es fallar la tarea).
 
-La tarea es bastante simple y, sin embargo, el autómata tiene cinco estados, así que FARM se mete en medio y simplifica
-cada autómata pequeño antes de intersectarlos. Como veis, estos dos estados hacen lo mismo, por lo que se unen en uno.
-Además, como esta subinstrucción es soft, el agente tiene que poder recuperarse, así que añadimos las transiciones de
-vuelta, y al hacerlo vuelve a haber dos estados que hacen lo mismo y se unen otra vez. Con esto la intersección se
-queda en dos estados y sigue representando la misma tarea.
+Cinco estados para una tarea tan simple es mucho, y con tareas más grandes crece rápido. Aquí está la segunda
+aportación de FARM: prepara cada autómata antes de la intersección. (Clic) Primero une los estados que se comportan
+igual, aquí S1 y S2. (Clic) Después añade una transición para que cada pérdida de la llave se vea, y no solo la
+primera. (Clic) Y vuelve a unir los estados iguales, hasta quedarse con uno. (Clic) Con los autómatas preparados, la
+intersección tiene dos estados donde antes tenía cinco, y codifica la misma tarea.
 
 ## 12. Un autómata todavía no es una máquina de recompensas (0:20)
 
-- Le faltan las recompensas, y con ellas cuatro cosas (las que salen numeradas).
-- De eso se encarga el tercer paso, la principal aportación de FARM.
+- Le faltan cuatro cosas: recompensas, saber si el agente se acerca, distinguir regla de preferencia, impedir bucles.
+- El paso 3 decide la recompensa de cada transición.
 
-Lo que le falta a este autómata para ser una máquina de recompensas son, sobre todo, las recompensas. Si nos fijamos en
-el del ejemplo, todavía no da ninguna recompensa, no dice si el agente se está acercando al objetivo, no distingue una
-regla rota de una preferencia rota y nada impide un bucle que dé recompensa. De todo eso se encarga el tercer paso, que
-es la principal aportación de FARM.
+Pero un autómata todavía no es una máquina de recompensas. (Clic) Este es el del ejemplo. (Clic) Le faltan cuatro
+cosas: no da recompensas, nada dice si el agente se acerca, romper una regla y romper una preferencia se ven igual, y
+nada impide un bucle que dé recompensa sin fin. El paso 3 decide la recompensa de cada transición.
 
 ## 13. Paso 3: las recompensas (1:20)
 
-- FARM asigna un valor a cada transición.
-- Por qué en ese orden: el agente maximiza la recompensa, así que completar la tarea tiene que ser lo que más compensa.
-- Las seis reglas, una sola vez.
-- El ejemplo soft y el ejemplo hard.
-- La tarea de tres pasos, y la frase de cierre.
+- El agente maximiza la recompensa: FARM fija un orden entre las formas de acabar un episodio.
+- Las reglas, leídas una vez: acercarse da, terminar da más, retroceder resta, romper penaliza (regla mucho más que
+  preferencia), ningún bucle da recompensa.
+- Tres ejemplos, una frase cada uno: llave como preferencia, llave como regla, la tienda.
+- No decir: «bastante confiable» (es «fiable»), «pasitos», ni el orden otra vez en palabras después de las reglas.
 
-Lo que hace FARM aquí es asignar un valor a cada transición del autómata. Y lo hace siguiendo una regla sencilla,
-porque, si recordamos, el agente intenta maximizar la recompensa que recibe, así que ordenamos las recompensas para que
-lo que más le compense sea completar la tarea. En concreto, cada vez que se acerca al final recibe puntos y si la
-completa recibe más, mientras que si deshace algo o rompe una regla soft se le penaliza, y si rompe una regla hard se le
-penaliza mucho más. Y todo esto sin que el agente pueda aprovecharse de la función, porque ningún bucle da recompensa.
-
-Aquí lo vemos con nuestro ejemplo, donde al perder la llave, que es la regla soft, se le penaliza pero puede llegar al
-final. En su versión hard, en cambio, al perder la llave la tarea se marca como fallida y la penalización es mucho más
-grande. Y en este otro ejemplo, que tiene varios pasos, cada paso da una recompensa y completar la tarea da mucho más.
-Con esto tenemos ya una máquina de recompensas fiable.
+Para decidirlas, FARM se apoya en que el agente va a maximizar la recompensa, y fija un orden entre las formas en que
+puede acabar un episodio: terminar la tarea vale más que empezarla, empezarla más que no hacer nada, y cualquiera de
+esas más que romper una preferencia, que a su vez vale más que romper una regla. (Clic) Para mantener ese orden,
+acercarse da recompensa y terminar es lo que más da; retroceder resta; romper una preferencia tiene una penalización,
+y romper una regla, una mucho mayor; y ningún bucle da recompensa, así que el agente no puede aprovecharse de la
+función. (Clic) En el ejemplo, con la llave como preferencia, cada vez que se pierde hay una penalización de 1 y el
+episodio sigue hasta la meta. (Clic) Con la llave como regla, perderla cuesta 10 y la tarea falla. (Clic) Y en la
+tienda, coger la comida da 1 y servir da 11, así que el episodio bueno suma 12, y servir sin la comida acaba en menos
+10. Así tenemos una máquina de recompensas fiable con la que entrenar a un agente.
 
 ## 14. Paso 4: el crítico (0:25)
 
-- Otro modelo de lenguaje revisa que el primero ha entendido la tarea y que la máquina es correcta.
-- Sustituye a la revisión humana.
-- Qué recibe: la tarea, las subinstrucciones, la máquina y pistas del compilador.
-- Si acepta, es la máquina final; si rechaza, se vuelve al primer paso con los motivos.
+- La interpretación la hizo un modelo de lenguaje: la revisa otro, el crítico, en lugar de una persona.
+- Recibe la tarea, las subinstrucciones, la máquina y los avisos del compilador.
+- Acepta: sale la máquina final. Rechaza: vuelve al paso 1 con sus comentarios.
 
-Solo queda el último paso, que es revisar que todo ha ido bien. De eso se encarga el crítico, que es otro modelo de
-lenguaje y que comprueba que el primero ha entendido bien la tarea y que la máquina es correcta, de manera que
-sustituye a la revisión humana. Para decidirlo recibe
-la tarea, las subinstrucciones, la máquina y algunas pistas que saca el compilador. Si la acepta, esa es la máquina
-final, y si la rechaza, se vuelve al primer paso con los motivos del rechazo.
+Queda un último paso. Como la interpretación la ha hecho un modelo de lenguaje, la revisa un segundo modelo, el
+crítico, que sustituye a la revisión humana. (Clic) Recibe la tarea, las subinstrucciones, la máquina y los avisos que
+da el compilador, y decide: si acepta, sale la máquina final; si rechaza, vuelve al paso 1 con sus comentarios.
 
-## 15. FARM completo (0:15)
+## 15. FARM completo (0:10)
 
-- La imagen final: traducir, compilar, refinar.
+- La imagen final, en una frase. No volver a contar los pasos uno a uno.
 
-Y esta es la imagen final de FARM, en la que la tarea se traduce a fórmulas, las fórmulas se compilan en un autómata y
-el autómata se refina hasta ser la máquina de recompensas final. Ahora vamos a ver cómo lo hemos evaluado.
+Y este es el dibujo final de FARM: traducir la tarea a un lenguaje formal, compilarla en un autómata y convertirlo en
+una máquina de recompensas, con un crítico que lo revisa. Vamos a ver cómo se ha evaluado.
 
 ## Para decirlo firme
 
 - En presente: «hace», «asigna», «revisa», no «haría», «sería», «se encargaría».
 - FARM lo hace, no lo intenta: «ningún bucle da recompensa».
 - Soft no es «no pasa nada»: se penaliza y el agente sigue.
+- Lo de FARM no es «pequeño»: «la primera aportación», «la segunda aportación», sin «pequeña preparación» ni «pequeño truco».
+- «FARM hace que», no «pretendemos».
 
 ## Palabras fijadas
 
@@ -198,3 +224,5 @@ el autómata se refina hasta ser la máquina de recompensas final. Ahora vamos a
 - «Para entrenar a un agente», no «en entornos reales».
 - Una máquina «fiable» o «completa», no «estable».
 - FL-AT es «del mismo grupo que creó las máquinas de recompensa».
+- Una preferencia rota «se penaliza»; una regla rota «hace fallar la tarea». No cruzarlas.
+- La máquina no hace la tarea no markoviana: la tarea ya lo es, y el estado de la máquina es la memoria que lo arregla.
