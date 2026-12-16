@@ -12,18 +12,18 @@
   <div class="x-q x-q-2">
     <p class="x-ask"><span class="x-n">2.</span><span class="x-tag">Empirical</span>Do agents learn with them?</p>
     <ul class="x-list">
-      <li class="fragment" data-fragment-index="0">We train agents: with no RM, with ARM-FM’s RM and with FARM’s RM.</li>
-      <li class="fragment" data-fragment-index="0"><b>60 tasks</b>, the same learner and training for all three.</li>
-      <li class="fragment" data-fragment-index="0"><b>Learned</b>: a program judges the trained agents.</li>
+      <li class="fragment" data-fragment-index="1">We train agents: with no RM, with ARM-FM’s RM and with FARM’s RM.</li>
+      <li class="fragment" data-fragment-index="1"><b>60 tasks</b>, the same learner and training for all three.</li>
+      <li class="fragment" data-fragment-index="1"><b>Learned</b>: a program judges the trained agents.</li>
     </ul>
   </div>
-  <div class="x-methods fragment" data-fragment-index="0">
+  <div class="x-methods fragment" data-fragment-index="1">
     <p class="x-head">Methods compared</p>
     <p class="x-box m-norm">No RM</p>
     <p class="x-box m-arm">ARM-FM</p>
     <p class="x-box m-farm">FARM</p>
   </div>
-  <div class="x-strip fragment" data-fragment-index="0">
+  <div class="x-strip fragment" data-fragment-index="1">
     <figure><img src="media/exp-doorkey.png" width="128" height="128" alt="A key level: the agent, a key, a locked door and the goal"><figcaption class="env">Key levels</figcaption></figure>
     <figure><img src="media/env-lanes.png" width="128" height="128" alt="The zombie lanes environment"><figcaption class="env">Zombie lanes</figcaption></figure>
     <figure><img src="media/exp-room.png" width="128" height="128" alt="The service room: the agent, a fallen box, the exit and the siren switch"><figcaption class="env">Service room</figcaption></figure>
@@ -34,7 +34,7 @@
     <ul>
       <li>Hemos evaluado FARM con dos preguntas.</li>
       <li>Clic 1: la primera es cualitativa: ¿construye FARM las RMs correctas sin intervención humana? Miramos las propias RMs. 266 textos de tarea: 111 tareas, 52 de ellas escritas también con otras palabras. Cada método, ARM-FM y FARM, construye una RM por texto, con los mismos modelos de lenguaje. Una RM cuenta como construida si pasa su crítico y las comprobaciones sin intervención humana.</li>
-      <li>La segunda es empírica: ¿aprenden los agentes con esas RMs? 60 tareas; en cada una se entrena un agente sin RM, otro con la RM de ARM-FM y otro con la de FARM, con el mismo algoritmo y el mismo entrenamiento. Un programa juzga si el agente entrenado ha aprendido la tarea.</li>
+      <li>Clic 2: la segunda es empírica: ¿aprenden los agentes con esas RMs? 60 tareas; en cada una se entrena un agente sin RM, otro con la RM de ARM-FM y otro con la de FARM, con el mismo algoritmo y el mismo entrenamiento. Un programa juzga si el agente entrenado ha aprendido la tarea.</li>
       <li>Los entornos: niveles con llave, carriles de zombis, la sala de servicio y la tienda.</li>
       <li>Si preguntan qué es una RM correcta: sus cláusulas coinciden con una respuesta aceptada de la tarea.</li>
       <li>ARM-FM es el método de Creus Castanyer y otros (ICLR 2026), reconstruido a partir de su artículo.</li>

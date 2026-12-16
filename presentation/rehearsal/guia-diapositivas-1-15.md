@@ -176,14 +176,15 @@ FARM prepara cada autómata antes de unirlos.
 
 - Segunda aportación de FARM: simplifica cada autómata antes de la intersección («cinco estados es mucho» ya está
   dicho en el último clic de la 10).
-- Tres pasos: unir estados iguales, añadir una transición para ver cada pérdida de la llave, volver a unir.
+- Tres pasos: unir estados iguales, añadir una transición, volver a unir. La transición hace dos cosas: la tarea
+  sigue tras perder la llave en vez de fallar, y cada pérdida se ve y se penaliza, no solo la primera.
 - Resultado: dos estados donde había cinco. La forma compacta sigue codificando la tarea en su estructura.
 - No decir: «una pequeña preparación», «en esencia», «como hemos dicho», ni «que no se marque como penalizada» (la
   preferencia rota sí se penaliza; lo que no hace es fallar la tarea).
 
 Esta es la segunda aportación de FARM: simplifica cada autómata antes de la intersección. (Clic) Primero une los
-estados que se comportan igual, aquí S1 y S2. (Clic) Después añade una transición para que cada pérdida de la llave se
-vea, y no solo la primera. (Clic) Y vuelve a unir los estados iguales, hasta quedarse con uno. (Clic) Con los autómatas
+estados que se comportan igual, aquí S1 y S2. (Clic) Después añade una transición, por dos motivos: para que la tarea
+siga tras perder la llave, en vez de fallar, y para que cada pérdida se vea y se penalice, y no solo la primera. (Clic) Y vuelve a unir los estados iguales, hasta quedarse con uno. (Clic) Con los autómatas
 preparados, la intersección tiene dos estados donde antes tenía cinco, y esa forma compacta sigue codificando la tarea
 en su estructura.
 

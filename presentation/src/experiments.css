@@ -9,8 +9,9 @@
 .reveal .slides section :is(.x-list li, .x-row).fragment, .reveal .slides section .fragment.x-take { transition: opacity 0.6s ease-in-out, visibility 0.6s; }
 .reveal .slides section :is(.x-list li, .x-row).fragment.visible, .reveal .slides section .fragment.x-take.visible { transition-delay: var(--d, 0s); }
 
-/* ---- 16: how we tested. The two questions, each a block with room under it; the one click brings three bullets under
-   each, the environments and the source. */
+/* ---- 16: how we tested. The two questions enter together at the top. Click 1: question 2 glides down to its place, the
+   Qualitative bullets come once it has cleared their room, with the source. Click 2: the Empirical bullets, the
+   environments and the methods. Back, the Qualitative bullets leave first. Overview shows the final places. */
 .x-q { position: absolute; left: var(--pad-x); width: 1140px; }
 .x-q-1 { top: 132px; }
 .x-q-2 { top: 318px; }
@@ -21,6 +22,12 @@
 .reveal .x-q ul.x-list { gap: 5px; margin: 0 0 0 42px; }
 .x-q .x-list li { font-size: 24px; }
 .x-q b { color: var(--part); font-weight: 600; }
+.reveal:not(.overview) .x-tested:not(:has(.x-q-1 .fragment.visible)) .x-q-2 { translate: 0 -124px; }
+.x-tested .x-q-2 { transition: translate 0.5s ease; }
+.x-tested:not(:has(.x-q-1 .fragment.visible)) .x-q-2 { transition-delay: 0.2s; }
+@media (prefers-reduced-motion: reduce) { .x-tested .x-q-2 { transition-duration: 0s; } } /* no glide: a jump, once the bullets have left */
+.x-q-1 .x-list li { --d: 0.3s; }
+.reveal .slides section.x-tested .x-q-1 .fragment:not(.visible) { transition-duration: 0.2s; }
 .x-strip { position: absolute; left: var(--pad-x); right: var(--pad-x); top: 500px; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 40px; text-align: center; }
 .x-strip img { display: block; width: 128px; height: 128px; margin: 0 auto; border-radius: 4px; }
 .reveal .x-strip figcaption { margin-top: 4px; font-size: 22px; line-height: 1.2; }
