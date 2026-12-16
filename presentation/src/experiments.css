@@ -25,7 +25,15 @@
 .x-strip img { display: block; width: 128px; height: 128px; margin: 0 auto; border-radius: 4px; }
 .reveal .x-strip figcaption { margin-top: 4px; font-size: 22px; line-height: 1.2; }
 .reveal .x-cite { position: absolute; left: var(--pad-x); bottom: 18px; margin: 0; color: var(--muted); font-size: 22px; line-height: 1.2; }
-.reveal .slides section.x-tested :is(.x-strip, .x-cite).fragment { transition: opacity 0.6s ease-in-out, visibility 0.6s; }
+.reveal .slides section.x-tested :is(.x-strip, .x-cite, .x-methods).fragment { transition: opacity 0.6s ease-in-out, visibility 0.6s; }
+/* The three methods, at the right of the two questions and centred on them, each in its colour of the plots. */
+.x-methods { position: absolute; right: var(--pad-x); top: 132px; height: 347px; width: 190px; display: flex; flex-direction: column; justify-content: center; gap: 10px; text-align: center; }
+.reveal .x-methods p { margin: 0; }
+.reveal .x-methods .x-head { margin-bottom: -2px; color: var(--muted); font-size: 22px; line-height: 1.2; }
+.reveal .x-methods .x-box { box-sizing: border-box; height: 48px; border: 1.5px solid var(--method); border-radius: 8px; background: color-mix(in srgb, var(--method) 10%, #fff); color: var(--method-ink); font-size: 26px; font-weight: 700; line-height: 45px; }
+.x-methods .m-norm { --method: var(--plot-norm); --method-ink: var(--norm); }
+.x-methods .m-arm { --method: var(--plot-arm); --method-ink: var(--armfm); }
+.x-methods .m-farm { --method: var(--plot-farm); --method-ink: var(--farm); }
 
 /* ---- Plots (17 and 18), redrawn from the thesis figure sources */
 .reveal .x-chart { display: block; margin: 0 auto; }
