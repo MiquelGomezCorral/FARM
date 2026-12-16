@@ -273,20 +273,6 @@ html.reveal-print .reveal .slides section.backup { padding-top: 36px !important;
 .reveal .backup .bk-page th, .reveal .backup .bk-page td { padding: 2px 4px; border: 1px solid #d4d4d4; text-align: left; vertical-align: top; }
 .reveal .backup .bk-page code { padding: 0 2px; border-radius: 2px; background: #ececee; font-family: var(--mono); font-size: 8.6px; }
 
-/* The Generator prompt plot */
-.backup .bk-plot { display: block; margin: 0 auto; }
-.bk-plot text { fill: #333; font-size: 20px; }
-.bk-plot .grid { stroke: #e2e2e2; stroke-width: 1; }
-.bk-plot .axis { fill: none; stroke: #777; stroke-width: 1.2; }
-.bk-plot .whisker { fill: none; stroke: #bbb; stroke-width: 1.3; }
-.bk-plot .trend { fill: none; stroke: #6f8f9f; stroke-width: 2; }
-.bk-plot .point { fill: #6f8f9f; }
-.bk-plot .point.small { fill: #a6bac4; }
-.bk-plot .whisker.kept { stroke: var(--farm); stroke-width: 2.4; }
-.bk-plot .point.kept { fill: var(--farm); }
-.bk-plot .ring { fill: none; stroke: var(--farm); stroke-width: 1.5; }
-.bk-plot text.kept, .bk-plot .kept-name { fill: var(--farm); font-weight: 700; }
-
 /* The Critic: clue cards, two bars, the repair as a flow */
 .backup .bk-critic { display: grid; grid-template-columns: 270px 330px 500px; column-gap: 20px; align-items: start; margin: 26px 0 8px; }
 .reveal .backup .bk-critic p { margin: 0; font-size: 22px; line-height: 1.28; }
@@ -308,41 +294,12 @@ html.reveal-print .reveal .slides section.backup { padding-top: 36px !important;
 .backup .bk-chip.new { border: 2px solid var(--farm); background: color-mix(in srgb, var(--farm) 16%, #fff); }
 .backup .bk-comment { padding: 12px 14px; border-left: 5px solid #b36b00; border-radius: 4px; background: #fdf6ec; }
 
-/* The falling box in detail */
-.backup .bk-box { display: grid; grid-template-columns: 680px 1fr; column-gap: 40px; align-items: start; }
-.reveal .backup .bk-box p { margin: 0; font-size: 22px; line-height: 1.28; }
-.reveal .backup .bk-box table.booktabs { width: 100%; table-layout: fixed; }
-.backup .bk-box col.bk-setup { width: 100px; }
-.reveal .backup .bk-box table.booktabs th, .reveal .backup .bk-box table.booktabs td { padding: 4px 6px; text-align: center; white-space: nowrap; }
-.backup .bk-box .yes { color: #006600; font-weight: 700; }
-.backup .bk-box .no { color: #990000; font-weight: 700; }
-.backup .bk-videos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; }
-.reveal .backup .bk-videos figure { margin: 0; color: var(--muted); font-size: 22px; line-height: 1.4; text-align: center; }
-.reveal .backup .bk-videos video { display: block; width: 100%; max-width: none; max-height: none; aspect-ratio: 1; margin: 0 0 2px; }
-.reveal .backup .bk-box .bk-key { margin-top: 12px; color: var(--muted); }
-.backup .bk-why { align-self: center; }
-.reveal .backup .bk-why p { margin-bottom: 24px; }
-.reveal .backup .bk-box .bk-judge { margin: 36px 0 0; color: var(--muted); }
-/* The zombie lanes numbers: the thesis table beside slide 19's runs; then the runs three rows apart beside their facts */
-.backup .bk-lanes { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 40px; align-items: start; margin-top: 40px; }
-.reveal .backup .bk-lanes p { margin: 0; font-size: 22px; line-height: 1.28; text-align: left; }
-.reveal .backup .bk-lanes .bk-head { margin-bottom: 12px; color: var(--part); font-size: 26px; font-weight: 600; }
-.reveal .backup .bk-lanes table.booktabs { width: 100%; }
-.reveal .backup .bk-lanes table.booktabs :is(th, td) { padding-block: 10px; white-space: nowrap; }
-.reveal .backup .bk-lanes .bk-key { margin-top: 12px; color: var(--muted); }
-.reveal .backup .bk-lanes .plain { align-self: center; text-align: left; }
-.reveal .backup .bk-lanes .plain li { margin-bottom: 28px; font-size: 26px; }
 /* ARM-FM in detail: the RMs slide sits lower, the paper table is as wide as its content. */
 .reveal .backup .bk-lower { margin-top: 96px; }
 .reveal .backup .bk-fit table.booktabs { width: auto; margin: 0 auto; }
 
-/* The falling box: the task in full. "try to" grows inside the sentence, so the words after it glide right once. */
-.reveal .slides section .bk-try.fragment { display: inline-block; width: 0; overflow: clip; white-space: pre; opacity: 0; interpolate-size: allow-keywords; transition: width 0.4s ease-in-out, opacity 0.4s ease-in-out; }
-.reveal .slides section .bk-try.fragment.visible { width: max-content; opacity: 1; }
-
-/* The task in full (zombie lanes, falling box, shop): the task in the colours of its clauses (c1 to c4, the first two
-   those of the Experiments slides), a table of the clauses with their LTLf, and the RM. On the falling box the click
-   that brings "try to" also turns the third priority from Hard to Soft (bk-swap). */
+/* The task in full (zombie lanes, shop): the task in the colours of its clauses (c1 to c4, the first two those of the
+   Experiments slides), a table of the clauses with their LTLf, and the RM. */
 .backup .bk-full { --bk-c1: var(--goal); --bk-c2: var(--key); --bk-c3: #00704f; --bk-c4: #9a1f6a; }
 .backup .bk-full :is(.c1, tr.c1 td) { color: var(--bk-c1); }
 .backup .bk-full :is(.c2, tr.c2 td) { color: var(--bk-c2); }
@@ -351,9 +308,7 @@ html.reveal-print .reveal .slides section.backup { padding-top: 36px !important;
 .reveal .backup .bk-full .bk-sentence { margin: 0 0 16px; font-size: 24px; line-height: 1.35; text-align: left; }
 .reveal .backup .bk-full table.booktabs { width: 100%; }
 .reveal .backup .bk-full table.booktabs th, .reveal .backup .bk-full table.booktabs td { padding: 4px 14px; text-align: left; white-space: nowrap; }
-.reveal .backup .bk-full table.booktabs td.cl { font-family: var(--math); }
-.reveal .backup .bk-full.reserve .bk-sentence { min-height: 2.7em; }
-.reveal .backup .bk-full.roomy .bk-sentence { margin-bottom: 20px; font-size: 28px; }
+.reveal .backup .bk-full table.booktabs td.cl { font-family: var(--math); }.reveal .backup .bk-full.roomy .bk-sentence { margin-bottom: 20px; font-size: 28px; }
 .reveal .backup .bk-full.roomy table.booktabs { font-size: 28px; }
 .reveal .backup .bk-full.roomy table.booktabs th, .reveal .backup .bk-full.roomy table.booktabs td { padding-block: 8px; }
 .backup .bk-full .bk-rm { display: block; margin: 8px auto 0; }
@@ -362,42 +317,9 @@ html.reveal-print .reveal .slides section.backup { padding-top: 36px !important;
 .reveal .backup .bk-full.roomy.cacti .bk-sentence { margin-bottom: 10px; }
 .reveal .backup .bk-full.roomy.cacti table.booktabs th, .reveal .backup .bk-full.roomy.cacti table.booktabs td { padding-block: 4px; }
 .backup .bk-full.cacti .bk-rm { margin-top: 4px; }
-/* The falling box: one RM per slide, drawn as in its file, under a tight table of the clauses (bk-box-rm); ARM-FM's
-   two RMs side by side (bk-box-arm). */
-.reveal .backup .bk-full.bk-box-rm .bk-sentence { margin: 0 0 6px; font-size: 22px; line-height: 1.3; }
-.reveal .backup .bk-full.bk-box-rm table.booktabs { font-size: 22px; }
-.reveal .backup .bk-full.bk-box-rm table.booktabs td { padding: 0 14px; line-height: 1.25; }
-.backup .bk-full.bk-box-rm .bk-rm { margin-top: 4px; }
-.reveal .backup .bk-full.bk-box-rm .bk-gamble { margin: 0; font-size: 22px; line-height: 1.2; text-align: left; text-wrap: pretty; }
-.reveal .backup .bk-box-rm + .src { max-width: 1140px; margin-top: 5px; line-height: 1.2; }
-.backup .bk-box-arm { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; margin-top: 8px; }
-.reveal .backup .bk-box-arm > p { margin: 0 0 8px; padding-bottom: 2px; border-bottom: 1.5px solid #333; font-size: 24px; font-weight: 600; text-align: center; }
-.backup .bk-box-arm svg { display: block; margin: 0 auto; }
-.reveal .backup .bk-arm-task { margin: 0 0 14px; font-size: 24px; line-height: 1.3; text-align: left; }
-.backup .bk-swap { display: inline-grid; }
-.backup .bk-swap > span { grid-area: 1 / 1; transition: opacity 0.4s ease-in-out; }
-.backup .bk-swap > span + span { opacity: 0; }
-.backup:has(.bk-try.visible) .bk-swap > span:first-child { opacity: 0; }
-.backup:has(.bk-try.visible) .bk-swap > span + span { opacity: 1; }
-
-/* What a fall leaves the agent (bk-odds): one row per setup, the episodes lost at the first fall ruled off, the
-   average of carrying on set apart; under the table the sum of the last row and three facts. */
-.reveal .backup .bk-odds .bk-lead { margin: 0 0 16px; font-size: 28px; text-align: left; }
-.reveal .backup .bk-odds table.booktabs { width: 100%; font-size: 26px; }
-.reveal .backup .bk-odds table.booktabs :is(th, td) { padding: 11px 8px; text-align: center; vertical-align: bottom; }
-.reveal .backup .bk-odds table.booktabs .bk-first { border-right: 1px solid #999; }
-.reveal .backup .bk-odds table.booktabs td.bk-carry { background: color-mix(in srgb, var(--part) 9%, transparent); font-weight: 700; }
-.reveal .backup .bk-odds .bk-sum { margin: 24px 0 28px; font-size: 28px; text-align: center; }
-.reveal .backup .bk-odds .plain { display: block; margin: 0; text-align: left; }
-.reveal .backup .bk-odds .plain li { margin-bottom: 14px; font-size: 26px; }
-.reveal .backup .bk-odds + .src { max-width: 1140px; }
-
 /* Space sweep of round 12: a backup slide that left an empty band under its content gets a larger table or more air. */
 .backup.bk-big table.booktabs { font-size: 24px; }
 .backup.bk-big table.booktabs th, .backup.bk-big table.booktabs td { padding-block: 8px; }
-.reveal .backup .bk-full.roomy.airy { margin-top: 44px; }
-.reveal .backup .bk-full.roomy.airy .bk-sentence { margin-bottom: 40px; }
-.reveal .backup .bk-full.roomy.airy table.booktabs th, .reveal .backup .bk-full.roomy.airy table.booktabs td { padding-block: 24px; }
 
 /* The one RM not built: what the Generator wrote beside the expected clauses, row for row in the clause colours, the
    extra clause in the red of a break; under them, what happened to the RM in four bullets. */

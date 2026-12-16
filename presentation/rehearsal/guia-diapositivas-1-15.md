@@ -1,4 +1,4 @@
-# Guía hablada, diapositivas 1 a 15 (unos 9:30)
+# Guía hablada, diapositivas 1 a 15 (unos 10:00)
 
 Sale de tu ensayo de 9:35, limpiado: sin muletillas, en presente y con lo que hemos ido fijando. No es para memorizar.
 Cada diapositiva tiene los puntos y, debajo, una versión hablada de cómo unirlos.
@@ -6,6 +6,9 @@ Cada diapositiva tiene los puntos y, debajo, una versión hablada de cómo unirl
 Diapositivas 3 a 6: puestas al día el 15 de diciembre con la introducción formal (MDP, tarea no markoviana, producto);
 caben en 3:00. Diapositivas 7 a 15: puestas al día el 15 de diciembre (17:40) con las diapositivas
 actuales y el ensayo de 10:45; dichas así caben en unas 5:00, con margen sobre las 6:00.
+
+16 de diciembre, tras la demo: puestas al día las diapositivas 3, 4, 8, 11 y 12 con lo que apuntaste. Las 5, 7 y 13
+cambian de ejemplo; sus secciones se reescriben cuando estén las diapositivas nuevas.
 
 ## 1. Título (0:10)
 
@@ -25,33 +28,40 @@ lo hemos evaluado y a qué conclusiones hemos llegado.
 
 ## 3. Aprendizaje por refuerzo (0:45)
 
-- Un agente actúa en un entorno. Formalmente, un MDP: estados, acciones, transiciones, recompensa y descuento, de un
-  tirón.
-- Clic: nos fijamos en la recompensa. Es un número real en cada paso y es cómo el usuario le dice al agente qué hacer;
-  el agente aprende la política que maximiza la recompensa acumulada.
+- Toma de decisiones: un agente actúa en un entorno. Formalmente, un MDP: estados (en plural), acciones,
+  transiciones, recompensa y descuento, de un tirón.
+- Clic: nos fijamos en la recompensa. Es una función matemática: un número real en cada paso.
+- La diseña un experto, a mano, para que el agente aprenda un comportamiento, una política: el agente aprende la
+  política que maximiza la recompensa acumulada.
+- Esta función es la clave, y diseñarla es lo más difícil (enlaza con la 4).
 - No decir: cada símbolo por separado, ni las fórmulas en voz alta. El bucle y la tupla cuentan lo mismo: una vez.
 
-Trabajamos en aprendizaje por refuerzo, donde un agente actúa en un entorno. Formalmente esto es un proceso de decisión
-de Markov, un MDP, que tiene unos estados, unas acciones, unas transiciones entre estados, una función de recompensa y
-un descuento. En cada paso el agente ve el estado y elige una acción, y el entorno cambia y le devuelve una recompensa.
-(Clic) De todo esto nos fijamos en la recompensa, que es un número real en cada paso y es la forma que tiene el usuario
-de decirle al agente qué hacer, porque el agente aprende la política que maximiza la recompensa que acumula.
+Trabajamos en aprendizaje por refuerzo, que es toma de decisiones: un agente actúa en un entorno. Formalmente esto es
+un proceso de decisión de Markov, un MDP, que tiene unos estados, unas acciones, unas transiciones entre estados, una
+función de recompensa y un descuento. En cada paso el agente ve el estado y elige una acción, y el entorno cambia y le
+devuelve una recompensa. (Clic) De todo esto nos fijamos en la recompensa, que es una función matemática que devuelve
+un número real en cada paso. La diseña un experto, a mano, para que el agente aprenda el comportamiento que quiere,
+porque el agente aprende la política que maximiza la recompensa que acumula. Por eso esta función es la clave, y
+diseñarla es lo más difícil.
 
 ## 4. Definir la función de recompensa es difícil (0:40)
 
 - Por qué: hay que comprimir en unos pocos números el comportamiento que queremos.
 - Prueba y error, el punto principal: el experto la escribe, entrena, mira qué hace el agente y la ajusta, con muchos
   experimentos. Dentro, lo que puede salir mal: poca recompensa, no saber cuándo ni cuánta, un fallo que se explota.
-- Tareas no markovianas: la recompensa depende de lo que ha pasado antes.
+- Tareas no markovianas: el MDP es markoviano, así que la recompensa solo depende de lo que pasa ahora. Hay tareas en
+  las que saber dónde estás ahora no basta: importa lo que ha pasado antes (las acciones y los estados anteriores), y
+  eso no se puede recompensar así.
 - No decir: los dibujos, ni un ejemplo por cada problema.
 
-El problema es que definir esa función es difícil, porque hay que comprimir en unos pocos números todo el
-comportamiento que queremos. Por eso se hace a prueba y error: el experto la escribe, entrena, mira qué hace el agente
-y la ajusta, con muchos experimentos. Y por el camino puede dar muy poca recompensa, con lo que el agente casi no tiene
-señal, puede no saber cuándo darla ni cuánta, o puede dejar un fallo que el agente explota. Además hay tareas no
-markovianas, en las que la recompensa depende de lo que ha pasado antes y no solo del estado actual.
+Es difícil porque hay que comprimir en unos pocos números todo el comportamiento que queremos. Por eso se hace a mano,
+a prueba y error: el experto la escribe, entrena, mira qué hace el agente y la ajusta. Y por el camino puede dar muy
+poca recompensa, no saber cuándo darla ni cuánta, o dejar un fallo que el agente explota. Además, como el modelo que
+gobierna el entorno es markoviano, la recompensa solo depende de lo que pasa ahora. Pero hay tareas en las que saber
+dónde estás ahora no basta, porque importa lo que ha pasado antes: son las tareas no markovianas, y así no se pueden
+recompensar.
 
-## 5. Máquinas de recompensa (0:55)
+## 5. Máquinas de recompensa (1:10)
 
 - Qué son: máquinas de estados que estructuran la recompensa (Toro Icarte, 2018). La tupla, de un tirón.
 - Al entrar: el agente se mueve en cada paso; la máquina, solo con los eventos.
@@ -111,16 +121,17 @@ construye? (Clic) En cuatro pasos: la tarea se traduce a un lenguaje formal, eso
 se refina hasta ser una máquina de recompensas y un segundo modelo de lenguaje revisa que la interpretación sea
 correcta. (Clic) Para seguirlos uso una tarea más pequeña: llegar a la meta, a poder ser sin perder nunca la llave.
 
-## 8. Paso 1: de la tarea a un lenguaje formal (1:00)
+## 8. Paso 1: de la tarea a un lenguaje formal (1:10)
 
-- NL2LTL, de IBM: de la tarea a fórmulas de lógica temporal.
+- NL2LTL, de IBM: de la tarea a fórmulas de LTL. Decir qué es LTL: Linear Temporal Logic, lógica temporal lineal.
 - Un modelo de lenguaje descompone la tarea en subinstrucciones y las escribe con plantillas.
 - Las plantillas: conjunto cerrado, cada una relaciona unos eventos y tiene su fórmula fija. Por eso es fiable.
 - El ejemplo: dos subinstrucciones.
 - Primera aportación de FARM: la descripción del entorno y una prioridad por subinstrucción.
 - No decir: «cláusulas o eventos» (no son lo mismo: una subinstrucción es una plantilla con sus eventos).
 
-El paso 1 lo hace NL2LTL, una herramienta de IBM que traduce la tarea a fórmulas de lógica temporal. (Clic) Por dentro,
+El paso 1 lo hace NL2LTL, una herramienta de IBM que traduce la tarea a fórmulas de LTL, Linear Temporal Logic, una
+lógica temporal. (Clic) Por dentro,
 un modelo de lenguaje descompone la tarea en subinstrucciones más simples, de tal forma que cada una es una sola idea,
 y las escribe con plantillas. (Clic) Las plantillas son un conjunto cerrado: cada una relaciona unos eventos, que algo
 ocurra, que no ocurra nunca, que ocurra antes que otra cosa, y tiene su fórmula fija, así que la traducción a fórmulas
@@ -139,7 +150,7 @@ Hay dos prioridades. Hard es obligatoria: si se rompe, la tarea falla. Soft es u
 penalización y la tarea sigue. En nuestro ejemplo, llegar a la meta es hard y la llave es soft, por ese «a poder ser».
 Así una sola tarea puede llevar reglas y preferencias.
 
-## 10. Paso 2: de las fórmulas a un autómata (0:25)
+## 10. Paso 2: de las fórmulas a un autómata (0:30)
 
 - FL-AT, del mismo grupo que propuso las máquinas de recompensa: de las fórmulas a un solo autómata.
 - Directo al ejemplo: un autómata por fórmula, y la intersección los une. Cinco estados.
@@ -155,7 +166,7 @@ subinstrucciones.
 - Cinco estados para una tarea tan simple es mucho.
 - Segunda aportación de FARM: prepara cada autómata antes de la intersección.
 - Tres pasos: unir estados iguales, añadir una transición para ver cada pérdida de la llave, volver a unir.
-- Resultado: dos estados donde había cinco, la misma tarea.
+- Resultado: dos estados donde había cinco. La forma compacta sigue codificando la tarea en su estructura.
 - No decir: «una pequeña preparación», «en esencia», «como hemos dicho», ni «que no se marque como penalizada» (la
   preferencia rota sí se penaliza; lo que no hace es fallar la tarea).
 
@@ -163,16 +174,20 @@ Cinco estados para una tarea tan simple es mucho, y con tareas más grandes crec
 aportación de FARM: prepara cada autómata antes de la intersección. (Clic) Primero une los estados que se comportan
 igual, aquí S1 y S2. (Clic) Después añade una transición para que cada pérdida de la llave se vea, y no solo la
 primera. (Clic) Y vuelve a unir los estados iguales, hasta quedarse con uno. (Clic) Con los autómatas preparados, la
-intersección tiene dos estados donde antes tenía cinco, y codifica la misma tarea.
+intersección tiene dos estados donde antes tenía cinco, y esa forma compacta sigue codificando la tarea en su
+estructura.
 
 ## 12. Un autómata todavía no es una máquina de recompensas (0:20)
 
-- Le faltan cuatro cosas: recompensas, saber si el agente se acerca, distinguir regla de preferencia, impedir bucles.
+- El autómata es el esqueleto de la máquina: tiene su estructura, pero le faltan las recompensas.
+- Le faltan cuatro cosas: recompensas, premiar el progreso, distinguir regla de preferencia, impedir que el agente
+  explote la recompensa.
 - El paso 3 decide la recompensa de cada transición.
 
-Pero un autómata todavía no es una máquina de recompensas. (Clic) Este es el del ejemplo. (Clic) Le faltan cuatro
-cosas: no da recompensas, nada dice si el agente se acerca, romper una regla y romper una preferencia se ven igual, y
-nada impide un bucle que dé recompensa sin fin. El paso 3 decide la recompensa de cada transición.
+Pero un autómata todavía no es una máquina de recompensas. (Clic) Es su esqueleto: tiene la estructura de la tarea,
+pero le faltan las recompensas. (Clic) Le faltan cuatro cosas: no tiene recompensas, nada premia el progreso, romper
+una regla y romper una preferencia se ven igual, y nada impide que el agente explote la recompensa. El paso 3 decide
+la recompensa de cada transición.
 
 ## 13. Paso 3: las recompensas (1:20)
 

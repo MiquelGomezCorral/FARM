@@ -105,17 +105,27 @@
       <li><b>Careless:</b> the agent exploits it.</li>
     </ul>
     </div>
-    <!-- The cycle of trial and error: three blocks in the look of slide 3 and an arrow back to the first, "Adjust". The
-         dot rides the three arrows in turn, once quickly and once slowly (intro.js). Blocks 176 x 50; arrows end on the
-         outer edge of a block with a small head (9 x 11). -->
+    <!-- The cycle of trial and error: three blocks in the Introduction's violet tint, each with a small icon over its
+         words (the eye of slide 3, a pencil, two circular arrows), and an arrow back to the first, "Adjust", with the
+         sliders of Step 3, in the key orange, dashed and thicker. The dot rides the three arrows in turn, once quickly and
+         once slowly (intro.js). Blocks 176 x 70; icons are drawn on 26 x 22. -->
     <svg class="drawing way-t" viewBox="0 0 440 250" width="440" height="250" role="img" aria-label="Cycle of trial and error: write the reward, train the agent, watch what it does, then adjust and write again">
-      <g class="link"><path class="arrow" d="M308,29 H338 Q352,29 352,43 V196"/><polygon class="tip" points="346.5,187 357.5,187 352,196"/></g>
-      <g class="link"><path class="arrow" d="M264,221 H176"/><polygon class="tip" points="185,215.5 185,226.5 176,221"/></g>
-      <g class="link"><path class="arrow" d="M88,196 V43 Q88,29 102,29 H132"/><polygon class="tip" points="123,23.5 123,34.5 132,29"/></g>
-      <rect class="box" x="132.65" y="4.65" width="174.7" height="48.7" rx="11.35"/><text x="220" y="29">Write the reward</text>
-      <rect class="box" x="264.65" y="196.65" width="174.7" height="48.7" rx="11.35"/><text x="352" y="221">Train the agent</text>
-      <rect class="box" x="0.65" y="196.65" width="174.7" height="48.7" rx="11.35"/><text x="88" y="221">Watch what it does</text>
-      <text class="adjust" x="104" y="112">Adjust</text>
+      <g class="link"><path class="arrow" d="M308,37 H338 Q352,37 352,51 V170"/><polygon class="tip" points="345,167 359,167 352,180"/></g>
+      <g class="link"><path class="arrow" d="M264,215 H188"/><polygon class="tip" points="189,208 189,222 176,215"/></g>
+      <g class="link again"><path class="arrow" d="M88,180 V51 Q88,37 102,37 H122"/><polygon class="tip" points="119,30 119,44 132,37"/></g>
+      <rect class="box" x="132.8" y="2.8" width="174.4" height="68.4" rx="12"/>
+      <g class="ico" transform="translate(207 11)"><path d="M4,20 L5.8,14.2 L17.2,2.8 Q18.8,1.2 20.4,2.8 L22.2,4.6 Q23.8,6.2 22.2,7.8 L10.8,19.2 Z M15,5 L20,10"/></g>
+      <text x="220" y="52">Write the reward</text>
+      <rect class="box" x="264.8" y="180.8" width="174.4" height="68.4" rx="12"/>
+      <g class="ico" transform="translate(339 189)"><path d="M5,9 A8.5,8.5 0 0 1 20,6 M20,1.5 V6.3 H15.2 M21,13 A8.5,8.5 0 0 1 6,16 M6,20.5 V15.7 H10.8"/></g>
+      <text x="352" y="230">Train the agent</text>
+      <rect class="box" x="0.8" y="180.8" width="174.4" height="68.4" rx="12"/>
+      <g class="ico" transform="translate(75 189)"><path d="M1,11 C4.5,4.5 8.5,2 13,2 C17.5,2 21.5,4.5 25,11 C21.5,17.5 17.5,20 13,20 C8.5,20 4.5,17.5 1,11 Z"/><circle cx="13" cy="11" r="4"/></g>
+      <text x="88" y="230">Watch what it does</text>
+      <g class="again-tag">
+        <g class="ico" transform="translate(102 97)"><path d="M1,4 H7 M13,4 H25 M1,11 H15 M21,11 H25 M1,18 H5 M11,18 H25"/><circle cx="10" cy="4" r="3"/><circle cx="18" cy="11" r="3"/><circle cx="8" cy="18" r="3"/></g>
+        <text class="adjust" x="136" y="108">Adjust</text>
+      </g>
       <circle class="p-token" cx="0" cy="0" r="7" opacity="0"/>
     </svg>
     </div>
@@ -149,9 +159,9 @@
 </section>
 
 <!-- 5 -->
-<section class="rm-intro" data-part="intro" data-timing="55" data-shot-t="4000">
+<section class="rm-intro" data-part="intro" data-timing="70" data-shot-t="9700">
   <h2>Reward Machines</h2>
-  <p class="rm-lead">A small graph that pays when the steps of the task are completed.</p>
+  <p class="rm-lead">The answer to non-Markovian tasks: a graph that pays the steps of the task.</p>
   <!-- The RM as a tuple, each symbol over its word; intro.js lights a symbol with the RM's own animation. -->
   <div class="tuple rm-tuple">
     <span>\(\mathrm{RM}\)</span><span class="eq">\(=\)</span><span class="br">\(\langle\)</span>
@@ -162,14 +172,21 @@
     <span class="cell" data-s="dr"><span class="sym">\(\delta_r\)</span><span class="word">Rewards</span></span>
     <span class="br">\(\rangle\)</span>
   </div>
+  <!-- The task above the RM, in the look of slide 8's example line (entry only, like the two things after it). -->
+  <p class="ex-line rm-task"><span class="ex-label">Task:</span> Pick up the box and carry it to the exit through the door.</p>
   <!-- The recording of the environment and its RM; the video is the clock of the RM pointer (intro.js). -->
   <div class="pair">
-    <video src="media/rec-doorkey.mp4" poster="media/rec-doorkey.png" width="290" height="290" muted loop playsinline preload="auto" data-autoplay data-rate="0.3"></video>
-    <svg class="drawing rm-graph" viewBox="0 0 800 160" width="800" height="160" role="img" aria-label="Reward Machine with four states: key picked up pays 1, door opened pays 1, goal reached pays 11"></svg>
+    <video src="media/rec-box-door.mp4" poster="media/rec-box-door.png" width="290" height="290" muted loop playsinline preload="auto" data-autoplay></video>
+    <svg class="drawing rm-graph" viewBox="0 0 800 160" width="800" height="160" role="img" aria-label="Reward Machine with four states: box picked up pays 1, door opened pays 1, exit reached pays 11. At every other step u0, u1 and u2 loop on themselves with reward 0."></svg>
   </div>
+  <!-- The open cell at the bottom of the inner wall, named under the recording (entry only). -->
+  <svg class="rm-way" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Longer way, no door">
+    <path d="M231,621 V574"/>
+    <text x="231" y="634">Longer way, no door</text>
+  </svg>
   <!-- The grey sentence stands under the RM on entry only; it is no part of a click: the first click fades it out and no
        click brings it back (intro.css). -->
-  <p class="rm-moves">The agent moves at every step;<br>the RM moves only when an event happens.</p>
+  <p class="rm-moves">The RM steps with the agent:<br>a loop with reward 0 until an event of the task happens.</p>
   <!-- Three clicks. The first (rm-memory) lifts the pictures, rings u2 and says that the RM remembers; the second
        (rm-click) takes that away and names the pair on the drawing, s by the recording and u by the RM, joined by lines,
        with the pair line; the third (rm-more) brings the first bullet, the product's tuple and the
@@ -178,7 +195,7 @@
     <svg class="rm-brace" viewBox="0 0 1280 720" width="1280" height="720" aria-hidden="true">
       <path d="M939,436 V359"/>
     </svg>
-    <p class="rm-remembers">\(u_2\) remembers what happened: key picked up, door opened.<br>A reward that depends on what happened before is <b>non-Markovian</b>.</p>
+    <p class="rm-remembers">\(u_2\) remembers what happened: box picked up, door opened.<br>The memory a <b>non-Markovian</b> task needs is in the RM state.</p>
   </div>
   <div class="rm-click fragment" data-fragment-index="1">
     <svg class="rm-brace" viewBox="0 0 1280 720" width="1280" height="720" aria-hidden="true">
@@ -188,7 +205,7 @@
     <p class="rm-sees">The agent sees the pair \((s, u)\)</p>
   </div>
   <div class="rm-more fragment" data-fragment-index="2">
-    <ul class="rm-why"><li>The reward depends on \(u\), on what happened before: a non-Markovian task.</li></ul>
+    <ul class="rm-why"><li>The two move together, and over the pairs \((s, u)\) the reward is Markovian again.</li></ul>
     <!-- The product's own tuple: nothing lights in it. -->
     <div class="tuple rm-product">
       <span>\(\mathrm{MDP}'\)</span><span class="eq">\(=\)</span><span>\(\mathrm{MDP} \times \mathrm{RM}\)</span><span class="eq">\(=\)</span><span class="br">\(\langle\)</span>
@@ -203,12 +220,14 @@
   <p class="cite">Toro Icarte et al., ICML 2018; JAIR 2022</p>
   <aside class="notes">
     <ul>
-      <li>Una Reward Machine es una máquina de estados que estructura la recompensa: estados, estado inicial, estados finales, transiciones y recompensas.</li>
-      <li>Atención al puntero: la RM avanza cuando el agente recoge la llave, abre la puerta y llega a la meta, y paga en cada transición. El entorno cambia en cada paso; la RM, solo con los eventos. El estado de la RM recuerda lo que ya ha pasado.</li>
-      <li>Clic 1: la RM recuerda lo que ha pasado. Si está en u2, es que ya se ha cogido la llave y se ha abierto la puerta. Una recompensa que depende de lo que ha pasado antes es no markoviana.</li>
-      <li>Clic 2: para arreglarlo, le hacemos visible la función de recompensa, que normalmente es una caja negra para el agente: ve una pareja, el estado del entorno y el estado de la RM.</li>
-      <li>Clic 3: la recompensa depende del estado de la RM, de lo que ha pasado antes: para el entorno solo, es no markoviana. Para entrenar con los algoritmos de siempre se hace el producto del MDP con la RM, que da un MDP nuevo (MDP′): el estado pasa a ser la pareja. Sobre esa pareja la recompensa vuelve a ser markoviana, así que sirve cualquier algoritmo estándar; aquí, PPO, que ve la observación y el estado de la RM.</li>
-      <li>Si preguntan para qué sirve una RM y para qué no: diapositiva de reserva 55.</li>
+      <li>Para las tareas no markovianas, la literatura propone las máquinas de recompensas (Toro Icarte y otros, 2018): un grafo pequeño que sigue la tarea y da recompensa cuando se completan sus pasos. Formalmente: unos estados, un estado inicial, unos estados finales, y las funciones de transición y de recompensa.</li>
+      <li>En el ejemplo la tarea es llevar la caja a la salida abriendo la puerta: coger la caja da +1, abrir la puerta +1 y llegar a la salida +11.</li>
+      <li>La máquina avanza a la vez que el agente: en cada paso del agente la máquina también da un paso. Si no ocurre nada que la tarea nombre, es un bucle con recompensa 0; cuando ocurre un evento, cambia de estado y da su recompensa.</li>
+      <li>Clic 1: si la máquina está en u2, ya se ha cogido la caja y se ha abierto la puerta: la máquina recuerda lo que el estado del entorno solo no dice. Esa es la memoria que necesita una tarea no markoviana.</li>
+      <li>Clic 2: para aprovecharlo, le hacemos visible la función de recompensa, que normalmente es una caja negra para el agente: ve una pareja, el estado del entorno y el estado de la RM.</li>
+      <li>Clic 3: formalmente es el producto cartesiano del MDP con la RM, que da un MDP nuevo (MDP′): sus estados son las combinaciones del estado del entorno y del estado de la máquina. El entorno sigue mandando: cada cambio en el entorno hace transicionar a la máquina, van sincronizados, y sobre esas parejas la recompensa vuelve a ser markoviana, así que cualquier algoritmo de RL puede entrenarlo.</li>
+      <li>El vídeo es una ilustración con los pasos escritos a mano, no un agente entrenado.</li>
+      <li>Hay un camino más largo que rodea la pared sin abrir la puerta. La tarea pide abrirla: por eso la máquina tiene ese paso y solo paga ese camino.</li>
     </ul>
   </aside>
 </section>

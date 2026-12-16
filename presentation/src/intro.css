@@ -81,13 +81,19 @@
 .why-hard .ways li b { color: var(--part); font-weight: 600; }
 .reveal .why-hard .ways .drawing { margin: 0; overflow: visible; }
 .reveal .why-hard .ways .way-d { width: 295px; height: 135px; }
-/* The cycle of trial and error, drawn like slide 3: grey rounded blocks, thin grey arrows with small heads; each arrow takes
-   the part colour while the dot rides it (intro.js). */
-.why-hard .way-t .box { fill: var(--text-data); stroke: #a9a9a9; stroke-width: 1.3px; }
+/* The cycle of trial and error: blocks in the violet tint of this part with a small icon over the words, arrows in the
+   part colour; the arrow back, "Adjust", stands out in the key orange, dashed and thicker. The arrow the dot rides
+   thickens (--glow, set by intro.js). */
+.reveal .why-hard .ways .way-t, .reveal .why-hard .ways .way-d { justify-self: center; }
+.why-hard .way-t .box { fill: color-mix(in srgb, var(--part) 10%, #fff); stroke: var(--part); stroke-width: 1.6px; }
+.why-hard .way-t .ico { fill: none; stroke: var(--part); stroke-width: 1.8px; stroke-linecap: round; stroke-linejoin: round; }
 .why-hard .way-t text { font-size: 18px; fill: #262626; }
-.why-hard .way-t .arrow { fill: none; stroke: #9c9c9c; stroke-width: 1.4px; }
-.why-hard .way-t .tip { fill: #9c9c9c; }
-.why-hard .way-t text.adjust { fill: var(--part); font: 600 20px var(--font-text); text-anchor: start; }
+.why-hard .way-t .arrow { fill: none; stroke: var(--part); stroke-width: calc(1.8px + var(--glow, 0) * 1.8px); }
+.why-hard .way-t .tip { fill: var(--part); }
+.why-hard .way-t .again .arrow { stroke: var(--key); stroke-width: calc(2.8px + var(--glow, 0) * 1.4px); stroke-dasharray: 8 5; }
+.why-hard .way-t .again .tip { fill: var(--key); }
+.why-hard .way-t .again-tag .ico { stroke: var(--key); }
+.why-hard .way-t text.adjust { fill: var(--key); font: 600 20px var(--font-text); text-anchor: start; }
 /* The drawing of the second point: a token walks the steps of the task and a plus flashes when it is paid */
 .why-hard .drawing .edge { stroke: #9a9a9a; stroke-width: 1.4; }
 .why-hard .dot { fill: #fff; stroke: #8f8f8f; stroke-width: 1.4; }
@@ -104,13 +110,13 @@
 .why-hard .glyph.lost { stroke: var(--cost); }
 
 /* ---- 5: Reward Machines. The tuple over the recording and its RM. Click 1: they rise, the recording a little smaller,
-   u2 is ringed and a note under the RM says that the RM remembers; the grey sentence that stood under the RM on entry
-   fades out and does not come back. Click 2: the note and the ring go, the pair (s, u) is
-   named on the drawing and the pair line takes the room. Click 3: the first bullet, the product's
-   tuple and the last bullet come in together under that row and nothing moves. */
+   u2 is ringed and a note under the RM says that the RM remembers; the lead line, the task line, the name of the longer
+   way and the grey sentence that stood under the RM on entry fade out; the grey sentence does not come back. Click 2: the
+   note and the ring go, the pair (s, u) is named on the drawing and the pair line takes the room. Click 3: the bullet
+   and the product's tuple come in together under that row and nothing moves. */
 .rm-intro .rm-lead, .rm-intro .rm-tuple, .rm-intro .pair { position: absolute; left: var(--pad-x); width: 1140px; margin: 0; }
 /* The line leaves before the tuple rises into it and, going back, returns only once the tuple is out of its way */
-.reveal .rm-intro .rm-lead { top: 135px; font-size: 40px; text-align: left; transition: opacity 0.25s ease-in-out 0.45s; }
+.reveal .rm-intro .rm-lead { top: 135px; font-size: 35px; white-space: nowrap; text-align: left; transition: opacity 0.25s ease-in-out 0.45s; }
 .rm-intro .rm-tuple { top: 215px; translate: 0; transition: translate 0.65s ease-in-out, opacity 0.15s; }
 .rm-intro .pair { top: 320px; display: flex; align-items: center; gap: 47px; }
 .rm-intro .pair video { flex: none; width: 290px; height: 290px; border: 1.5px solid #bbb; border-radius: 4px; }
@@ -124,7 +130,17 @@
 .reveal .slides .rm-intro .rm-graph :is(text[data-label], .state) { transition-duration: 0.2s; }
 .rm-intro .rm-tuple .cell.lit :is(.sym, .word) { transition: none; }
 .reveal .slides .rm-intro .rm-graph text[data-label].gain { fill: #1e8e3e; transition: none; }
-.reveal .rm-intro:has(.rm-memory.visible) .rm-lead { opacity: 0; transition-delay: 0s; transition-duration: 0.15s; }
+/* The task above the RM, its left edge on the RM's start arrow, and the name of the longer way under the recording: they
+   stand on entry and leave and return with the lead line */
+.reveal .rm-intro .rm-task { position: absolute; left: 419px; top: 338px; width: max-content; margin: 0; line-height: 34px; white-space: nowrap; transition: opacity 0.25s ease-in-out 0.45s; }
+.rm-intro .rm-way { position: absolute; left: 0; top: 0; fill: none; stroke: #9c9c9c; stroke-width: 1.4px; transition: opacity 0.25s ease-in-out 0.45s; }
+.rm-way text { font: 16px var(--font-text); fill: var(--muted); stroke: none; text-anchor: middle; dominant-baseline: middle; }
+.reveal .rm-intro:has(.rm-memory.visible) :is(.rm-lead, .rm-task, .rm-way) { opacity: 0; transition-delay: 0s; transition-duration: 0.15s; }
+/* The loops of the RM: a step that changes nothing, in calm grey with a reward of 0. intro.js lights the current state's
+   loop (the deck's highlight) as the agent takes such a step, and its 0 brightens */
+.reveal .slides .rm-intro .rm-graph path.edge.rm-loop:not(.g-lit) { stroke: #a8a8a8; }
+.reveal .slides .rm-intro .rm-graph text[data-label].rm-loop { fill: var(--muted); }
+.reveal .slides .rm-intro .rm-graph text.rm-loop.lit tspan.g-pays { fill: #12a53f; stroke: #12a53f; stroke-width: 1px; }
 .rm-intro:has(.rm-memory.visible) .rm-tuple { translate: 0 -105px; }
 /* The first click's block, placed in slide pixels around the pictures' final places. It fades in once they have stopped
    and, going back, is gone first. The second click's block waits only for the first one to be gone, the third's comes in
@@ -137,7 +153,7 @@
 .reveal .slides section.rm-intro:has(.rm-click.visible) .rm-memory { opacity: 0; visibility: hidden; transition: opacity 0.15s, visibility 0.15s; }
 :is(.rm-memory, .rm-click) .rm-brace { position: absolute; left: 0; top: 0; fill: none; stroke: #9c9c9c; stroke-width: 1.4px; }
 /* The ring on u2 lives in the drawing: it comes and goes with the first click's block */
-.rm-intro .rm-ring { fill: none; stroke: var(--part); stroke-width: 3px; opacity: 0; transition: opacity 0.15s; }
+.rm-intro .rm-ring { fill: none; stroke: var(--part); stroke-width: 3px; stroke-linecap: round; opacity: 0; transition: opacity 0.15s; }
 .reveal .slides section.rm-intro:has(.rm-memory.visible):not(:has(.rm-click.visible)) .rm-ring { opacity: 1; transition: opacity 0.4s ease-in-out 0.7s; }
 /* Every part of the block is centred on its (left, top) point unless a rule below says otherwise */
 :is(.rm-click, .rm-more) :is(.rm-s, .rm-u, .rm-sees, .rm-why, .rm-again, .rm-product) { position: absolute; width: max-content; translate: -50% -50%; }
@@ -168,13 +184,6 @@
 .rm-intro .rm-product .br { font-size: 32px; }
 .rm-intro .rm-product .cell { min-width: 52px; margin: 0 6px; }
 .rm-intro .rm-product .word { font-size: 18px; }
-
-/* The two lists of the backup slide "Reward Machines: good for, not for", in the look and colour of the introduction */
-.backup .rm-use { --part: #6a3d8f; margin-top: 150px; }
-.rm-uses { display: flex; justify-content: center; gap: 130px; text-align: left; }
-.reveal .rm-use h3 { margin: 0 0 6px; color: var(--part); font-size: 34px; font-weight: 600; text-shadow: none; text-transform: none; }
-.rm-use li { position: relative; padding-left: 30px; font-size: 30px; line-height: 40px; }
-.rm-use li::before { content: ""; position: absolute; left: 3px; top: 15px; width: 11px; height: 11px; border-radius: 50%; background: var(--part); }
 
 /* ---- 6: who writes the RM. Two equal cards: "By hand" alone on entry, "ARM-FM" fades in beside it at click 1 with
    its citation. Click 2, one move after the other: "By hand" shrinks away into the

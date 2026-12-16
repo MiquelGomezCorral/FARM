@@ -1,5 +1,6 @@
 // Slides of the part "intro": the loop of slide 3, the two drawings of slide 4 and, on slide 5, the recording
-// of the key level with its RM; slides 3 and 5 also light their tuple's symbols. Does nothing when its slides are absent.
+// of the box and door level with its RM; slides 3 and 5 also light their tuple's symbols. Does nothing when its slides
+// are absent.
 (() => {
   const span = (t, from, to) => Math.min(Math.max((t - from) / (to - from), 0), 1);
   // 0 to 1 and back to 0 between two moments, 0 outside them.
@@ -88,25 +89,22 @@
     const [trial, d] = [".way-t", ".way-d"].map((name) => ways.querySelector(name));
     const token = (svg) => svg.querySelector(".p-token");
     const light = (svg, id, from, t) => svg.querySelector(`[data-p="${id}"]`).classList.toggle("gain", t >= from && t < from + 900);
-    // (t) The three arrows in turn, round once quickly (500 to 2600) and once slowly (3300 to 7200): each takes the part
-    // colour as the dot enters it, holds while the dot rides it and lets go half a second after. The dot fades in and out
-    // at the ends of its arrow. At 7800 everything rests again, which is the still picture.
-    const links = [...trial.querySelectorAll(".link")].map((link) => ({ arrow: link.querySelector(".arrow"), tip: link.querySelector(".tip") }));
+    // (t) The three arrows in turn, round once quickly (500 to 2600) and once slowly (3300 to 7200): each thickens as the
+    // dot enters it, holds while the dot rides it and lets go half a second after. The dot fades in and out at the ends of
+    // its arrow. At 7800 everything rests again, which is the still picture.
+    const links = [...trial.querySelectorAll(".link")].map((link) => ({ link, arrow: link.querySelector(".arrow") }));
     const LAPS = [{ from: 500, each: 700 }, { from: 3300, each: 1300 }];
-    const GREY = "#9c9c9c";
 
     function renderTrial(t) {
       let ride = null;
-      links.forEach(({ arrow, tip }, i) => {
+      links.forEach(({ link, arrow }, i) => {
         let glow = 0;
         for (const { from, each } of LAPS) {
           const [start, end] = [from + i * each, from + (i + 1) * each];
           glow = Math.max(glow, span(t, start, start + 150) * (1 - span(t, end, end + 500)));
           if (t >= start && t < end) ride = { arrow, p: span(t, start, end) };
         }
-        const colour = `color-mix(in srgb, var(--part) ${Math.round(glow * 100)}%, ${GREY})`;
-        arrow.style.stroke = colour;
-        tip.style.fill = colour;
+        link.style.setProperty("--glow", glow);
       });
       const dot = token(trial);
       if (!ride) return dot.setAttribute("opacity", 0);
@@ -139,12 +137,13 @@
     ANIMATIONS.push({ view: ways, render: (t) => renderWays(t / SLOW), cycle: CYCLE * SLOW, still: 7800 * SLOW });
   }
 
-  // ---- Slide 5: the recording of the key level and its RM. The video is the only clock: the pointer, the flash of
-  // each edge and the reset when it loops all read video.currentTime, so they follow the video at any speed.
+  // ---- Slide 5: the recording of the box and door level and its RM. The video is the only clock: the pointer, the
+  // flash of each edge and loop and the reset when it loops all read video.currentTime, so they follow the video.
   const recording = document.querySelector(".rm-intro .pair video");
   if (recording) {
     const svg = document.querySelector(".rm-intro .rm-graph");
-    // The main path of the sequence RM of the FARM part (farm-b.js): the same events, wording and rewards.
+    // The states that a step with no event of the task leaves where it is, each with its loop.
+    const STAYS = ["u0", "u1", "u2"];
     const rm = Graph.draw(svg, {
       r: 26, size: 25, token: "u0",
       states: {
@@ -154,38 +153,54 @@
         u3: { x: 765, y: 80, mark: "goal", note: "Goal", noteBelow: true },
       },
       edges: [
-        { id: "key", from: "u0", to: "u1", label: "key picked up +1" },
+        ...STAYS.map((id) => ({ id: `stay-${id}`, from: id, to: id, size: 34, label: "otherwise 0" })),
+        { id: "box", from: "u0", to: "u1", label: "box picked up +1" },
         { id: "door", from: "u1", to: "u2", label: "door opened +1" },
-        { id: "goal", from: "u2", to: "u3", label: "goal reached +11" },
+        { id: "exit", from: "u2", to: "u3", label: "exit reached +11" },
       ],
     });
-    // The ring of the first click, round u2 and outside it, so that the state's letter and the pointer inside stay clear.
-    // It sits just under the pointer in the drawing and lives in the drawing, so it follows the layout (intro.css).
-    const u2 = rm.states.u2.circle;
-    const ring = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    // The 0 of a loop takes the colour of rewards (the helper colours only signed numbers).
+    const loops = STAYS.map((id) => {
+      const { path, label } = rm.edges[`stay-${id}`];
+      path.classList.add("rm-loop");
+      label.classList.add("rm-loop");
+      const zero = document.createElementNS(SVG_NS, "tspan");
+      zero.setAttribute("class", "g-pays");
+      zero.textContent = "0";
+      label.firstChild.textContent = "otherwise ";
+      label.firstChild.append(zero);
+      return { id, path, label };
+    });
+    // The ring of the first click, round u2 and outside it, so that the state's letter and the pointer inside stay clear,
+    // and open at the top, where the state's loop passes. It sits just under the pointer in the drawing and lives in the
+    // drawing, so it follows the layout (intro.css).
+    const [cx, cy, r] = ["cx", "cy", "r"].map((name) => Number(rm.states.u2.circle.getAttribute(name)));
+    const [wide, open] = [r + 8, (32 * Math.PI) / 180]; // the ring's radius and half its opening
+    const [x, y] = [wide * Math.sin(open), cy - wide * Math.cos(open)];
+    const ring = document.createElementNS(SVG_NS, "path");
     ring.setAttribute("class", "rm-ring");
-    ring.setAttribute("cx", u2.getAttribute("cx"));
-    ring.setAttribute("cy", u2.getAttribute("cy"));
-    ring.setAttribute("r", Number(u2.getAttribute("r")) + 8);
+    ring.setAttribute("d", `M${cx + x},${y} A${wide},${wide} 0 1 1 ${cx - x},${y}`);
     svg.querySelector(".token").before(ring);
-    // One beat per event, in the video's own time (played at 0.3, so 225 is 0.75 s): the edge, its label, δu and δr light
-    // together for GLOW and go out together (0.2 s fade: intro.css); the reward rises for RISE, 1 s. The pointer crosses
-    // in HOP, 0.23 s, and F and u3 light as it arrives and stay until the loop restarts.
-    const [HOP, GLOW, RISE, RISE_FROM] = [70, 225, 300, 46];
-    // The three RM events of media/rec-doorkey.cues.json (steps 5, 11 and 18, 0.18 s a step), in the video's own time: the
-    // frame that shows each event comes on screen at "at". Everything starts on that frame and nothing before it: the
-    // pointer sets off, the edge lights and the reward rises. (A pointer that left earlier read as the RM moving a step
-    // before the agent acts; an edge that lit only on arrival read as a step late.)
+    // One beat per step of the recording, 16 steps of STEP ms (media/rec-box-door.cues.json). At a step with an event:
+    // the edge, its label, δu and δr light together for GLOW and go out together (0.2 s fade: intro.css), the reward
+    // rises for RISE, the pointer crosses in HOP, and F and u3 light as it arrives and stay until the loop restarts.
+    // At any other step the loop of the current state lights for TICK, half a step.
+    const [STEP, STEPS, TICK] = [540, 16, 270];
+    const [HOP, GLOW, RISE, RISE_FROM] = [230, 500, 1000, 46];
+    // The three RM events of the cues file (steps 4, 10 and 16), in ms: the frame that shows each event comes on screen
+    // at "at". Everything starts on that frame and nothing before it: the pointer sets off, the edge lights and the
+    // reward rises. (A pointer that left earlier read as the RM moving a step before the agent acts; an edge that lit
+    // only on arrival read as a step late.)
     const EVENTS = [
-      { at: 900, from: "u0", to: "u1", edge: "key", reward: 1 },
-      { at: 1980, from: "u1", to: "u2", edge: "door", reward: 1 },
-      { at: 3240, from: "u2", to: "u3", edge: "goal", reward: 11 },
+      { at: 2160, from: "u0", to: "u1", edge: "box", reward: 1 },
+      { at: 5400, from: "u1", to: "u2", edge: "door", reward: 1 },
+      { at: 8640, from: "u2", to: "u3", edge: "exit", reward: 11 },
     ];
     const pop = document.createElementNS("http://www.w3.org/2000/svg", "text");
     pop.setAttribute("class", "pop gain");
     pop.setAttribute("opacity", 0);
     svg.append(pop);
-    const LENGTH = 4860; // the video, last frame held included
+    const LENGTH = 10620; // the video, last frame held included
     const still = frozen !== null || printing;
 
     // A frozen moment or the PDF shows the video paused at t, so the picture and the RM agree.
@@ -203,6 +218,13 @@
       const lit = since < GLOW;
       const arrived = time >= EVENTS.at(-1).at + HOP;
       mark(svg, lit ? taken.edge : null, "gain");
+      const step = Math.floor(time / STEP);
+      const plain = step >= 1 && step <= STEPS && time - step * STEP < TICK && !EVENTS.some((event) => event.at === step * STEP);
+      for (const { id, path, label } of loops) {
+        const on = plain && id === (taken?.to ?? "u0");
+        path.classList.toggle("g-lit", on);
+        label.classList.toggle("lit", on);
+      }
       // The tuple lights with the RM: u0 while the pointer sits on the start state, δu and δr while an edge is lit, F
       // (with u3 itself) once the pointer is on the final state.
       lightRm("u0", time < EVENTS[0].at);
@@ -222,7 +244,7 @@
         pop.setAttribute("opacity", 0);
       }
     }
-    const STILL = 3400; // the goal edge is lit, as the still picture always showed it
+    const STILL = 9000; // the exit edge is lit, as the still picture always showed it
     ANIMATIONS.push({ view: recording.closest(".pair"), render: renderPair, cycle: LENGTH, still: STILL });
     // The PDF copies the slide for each click state, and a copied video falls back to its first frame.
     if (printing) document.addEventListener("pdf-ready", () => document.querySelectorAll(".rm-intro .pair video").forEach((copy) => { copy.currentTime = STILL / 1000; }));

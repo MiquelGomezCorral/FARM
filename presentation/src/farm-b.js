@@ -40,14 +40,16 @@
   };
 
   // ---- Slide 12: the automaton of the running example as Step 2 leaves it, the same as on slide 11 (drawJoined,
-  // deck.js). No reward on any edge. Only the points that can be seen on it have a mark: 1 and 4.
+  // deck.js). No reward on any edge: at click 2 every label gets a "?" where its reward will be.
   if (skeleton) {
-    drawJoined(skeleton, false);
-    // 1 under the edge that reaches the goal; 4 beside the "key lost" loop of the start state.
-    for (const [number, x, y] of [[1, 230, 103], [4, 137, 125]]) {
-      const group = make(skeleton, "g", { class: "mk" });
-      make(group, "circle", { cx: x, cy: y, r: 11 });
-      make(group, "text", { x, y: y + 1 }).textContent = number;
+    const { edges } = drawJoined(skeleton, false);
+    for (const { label } of Object.values(edges)) {
+      const row = label.firstChild;
+      // The same "? " hidden before the words keeps them centred where graph.js put them.
+      const spacer = make(row, "tspan", { class: "q spacer" });
+      spacer.textContent = "? ";
+      row.prepend(spacer);
+      make(row, "tspan", { class: "q g-pays" }).textContent = " ?";
     }
   }
 

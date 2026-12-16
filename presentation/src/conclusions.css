@@ -1,29 +1,24 @@
 /* Slides of the part "conclusions". Loaded after deck.css. */
-/* ---- Backup A and B (first two backup slides): the rest of the conclusions and of the future work. A has two columns like
-   slide 22; B has two groups one above the other, since its items are long. */
-/* They carry the part label "Conclusion" like slides 22 and 23, so the title sits as low as theirs (as the first backup slide does). */
+/* ---- Backup "Future work" and "Future work: the rest of the thesis" (the first two): the second has two groups one above
+   the other, since its items are long. */
+/* They carry the part label "Conclusion" like slide 21, so the title sits as low as its (as the first backup slide does). */
 .reveal .slides > section.backup.bk-concl { padding-top: var(--pad-top); }
 html.reveal-print .reveal .slides section.backup.bk-concl { padding-top: var(--pad-top) !important; }
 .reveal .backup.bk-concl h2 { margin-bottom: 10px; font-size: var(--r-heading2-size); }
-.backup .bk-two { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 44px; margin-top: 40px; font-size: 30px; align-items: start; }
 .backup .bk-groups { margin-top: 36px; font-size: 30px; }
-.backup .bk-two .points li, .backup .bk-groups .points li { margin-bottom: 30px; text-wrap: balance; }
-.reveal .backup :is(.bk-two, .bk-groups) .sub { margin-bottom: 24px; font-size: 32px; font-weight: 600; color: var(--part); }
-.reveal .backup .bk-two .achieved { color: var(--gain); }
-.reveal .backup .bk-two .open { color: var(--cost); }
+.backup .bk-groups .points li { margin-bottom: 30px; text-wrap: balance; }
+.reveal .backup .bk-groups .sub { margin-bottom: 24px; font-size: 32px; font-weight: 600; color: var(--part); }
 .backup .bk-groups > div + div { margin-top: 28px; }
 
-/* ---- 21 to 24 */
+/* ---- 21: the conclusions, one column centred in the room under the title */
 .points li { position: relative; padding-left: 38px; margin-bottom: 24px; line-height: 1.3; }
 .points li::before { content: ""; position: absolute; left: 4px; top: 0.48em; width: 11px; height: 11px; border-radius: 50%; background: var(--part); }
-.conclusions .columns { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 44px; margin-top: 40px; font-size: 30px; align-items: start; }
-.conclusions .points li { margin-bottom: 26px; text-wrap: balance; }
-.reveal .conclusions .sub { margin-bottom: 28px; font-size: 34px; font-weight: 600; }
+.reveal .conclusions ul.points { position: absolute; left: var(--pad-x); top: 402px; width: max-content; translate: 0 -50%; font-size: 32px; }
+.conclusions .points li { margin-bottom: 40px; }
+.conclusions .points li:last-child { margin-bottom: 0; }
 .nb { white-space: nowrap; } /* "ARM-FM" never breaks at its hyphen */
-.reveal .conclusions .achieved { color: var(--gain); }
-.reveal .conclusions .open { color: var(--cost); }
 
-/* ---- 23: two points, each with a figure beside it, one above the other with the same left and right edges.
+/* ---- Backup "Future work": two points, each with a figure beside it, one above the other with the same left and right edges.
    The points are ".point", not ".item": ".item" is a box of the chain. */
 .future-grid { display: grid; grid-template-columns: 1fr 788px; column-gap: 36px; row-gap: 16px; align-items: center; margin-top: 36px; }
 .reveal .future-grid .point { position: relative; margin: 0; padding-left: 36px; font-size: 34px; line-height: 1.25; }
@@ -47,7 +42,7 @@ html.reveal-print .reveal .slides section.backup.bk-concl { padding-top: var(--p
 .future-work .ltlf text.label-new { fill: var(--part); font-weight: bold; }
 .future-work .sizes text.pair-title { fill: var(--muted); font-weight: 600; }
 
-/* ---- 24: close, the video on the right */
+/* ---- 22: close, the video on the right */
 .reveal .slides section.close { text-align: center; padding-top: 56px; }
 .reveal .close h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .close .close-text { position: absolute; left: var(--pad-x); top: 290px; width: 620px; }
@@ -57,12 +52,10 @@ html.reveal-print .reveal .slides section.backup.bk-concl { padding-top: var(--p
    video that matches by its source would be moved twice. It measures offsetLeft and offsetTop, so no transform places it. */
 .close .close-video { position: absolute; left: 708px; top: 150px; display: block; width: 500px; height: 500px; border: 1.5px solid #bbb; border-radius: 4px; }
 
-/* ---- 26: questions, the same video small at the bottom centre, under the middle column */
-/* Three columns as wide as their text (max-content), spread over x 70..1210 with 24 px at least between them (33 px today). One list
-   size, the largest that fits: two points are broken by hand (<br>, first and third columns); at 30 px the third column ends at x 1226. */
-.summary { display: grid; grid-template-columns: max-content max-content max-content; justify-content: space-between; column-gap: 24px; margin-top: 28px; font-size: 29px; align-items: start; }
+/* ---- 23: questions, the same video small at the bottom centre */
+/* Two columns as wide as their text (max-content), centred. */
+.summary { display: grid; grid-template-columns: max-content max-content; justify-content: center; column-gap: 120px; margin-top: 28px; font-size: 29px; align-items: start; }
 .reveal .summary h3 { margin: 0 0 14px; font-size: 34px; font-weight: 600; color: var(--part); text-transform: none; text-shadow: none; }
-.reveal .summary h3.after { margin-top: 40px; }
 .reveal .summary ol { list-style: decimal; margin-left: 30px; }
 .summary li { margin-bottom: 17px; line-height: 1.3; }
 .reveal .summary ul li { position: relative; padding-left: 20px; }

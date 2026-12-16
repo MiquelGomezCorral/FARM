@@ -47,25 +47,26 @@
 
 /* ---- 12: what the automaton lacks */
 /* On entry only the chain, 1.5 times its size, in the middle of the room under the title (256 px below its place). Click
-   1: it goes up and shrinks to its place, then the example and the automaton fade in; going back, they leave first.
-   Click 2: the marks, the points and the closing line fade in, each already at its place. */
+   1: it goes up and shrinks to its place, then the lead line, the example and the automaton fade in; going back, they
+   leave first. Click 2: the question marks, the points and the closing line fade in, each already at its place. */
 .lacks .chain { justify-content: center; margin-top: 10px; transform: translateY(256px) scale(1.5); transition: transform 0.65s ease-in-out 0.3s; }
 .lacks:has([data-st="1"].visible) .chain { transform: none; transition-delay: 0s; }
-/* The panel and the points share the 1140 px; the longest point sets the 592 of the panel. The example line is one line,
-   from the panel's left edge, 8 px above it. */
-.lacks .stage { position: relative; height: 362px; margin-top: 60px; }
-.reveal .lacks .eg { position: absolute; left: 0; bottom: 330px; margin: 0; font-size: 23px; white-space: nowrap; }
-.lacks .panel { position: absolute; left: 0; top: 40px; box-sizing: border-box; width: 592px; padding-inline: 6px; }
-.lacks :is(.eg, .panel, .mk, .gaps, .takeaway) { opacity: 0; transition: opacity 0.3s ease-in-out; }
-.lacks:has([data-st="1"].visible) :is(.eg, .panel) { opacity: 1; transition: opacity 0.5s ease-in-out 0.65s; }
-.lacks:has([data-st="2"].visible) :is(.mk, .gaps, .takeaway) { opacity: 1; transition: opacity 0.5s ease-in-out; }
+/* The lead line, then the example line 8 px above the panel, and the points beside the panel: they share the 1140 px. */
+.lacks .stage { position: relative; height: 426px; margin-top: 24px; }
+.reveal .lacks .sk-lead { position: absolute; left: 0; top: 0; margin: 0; font-size: 32px; line-height: 1.3; white-space: nowrap; }
+.reveal .lacks .eg { position: absolute; left: 0; top: 64px; margin: 0; font-size: 24px; white-space: nowrap; }
+.lacks .panel { position: absolute; left: 0; top: 102px; box-sizing: border-box; width: 560px; padding-inline: 6px; }
+.lacks :is(.sk-lead, .eg, .panel, .gaps, .takeaway) { opacity: 0; transition: opacity 0.3s ease-in-out; }
+.lacks:has([data-st="1"].visible) :is(.sk-lead, .eg, .panel) { opacity: 1; transition: opacity 0.5s ease-in-out 0.65s; }
+.lacks:has([data-st="2"].visible) :is(.gaps, .takeaway) { opacity: 1; transition: opacity 0.5s ease-in-out; }
 .reveal .lacks .panel svg { width: 100%; height: auto; margin: 0; }
-.reveal .lacks ol.gaps { position: absolute; left: 606px; right: 0; top: 74px; }
-.gaps li { display: flex; align-items: center; gap: 12px; margin-bottom: 30px; font-size: 22px; line-height: 1.3; white-space: nowrap; }
-.gaps .num { flex: none; box-sizing: border-box; width: 32px; height: 32px; border: 1.6px solid var(--part); border-radius: 50%; background: color-mix(in srgb, var(--part) 10%, #fff); color: var(--part); font-weight: 600; line-height: 29px; text-align: center; }
-.reveal .lacks .takeaway { margin-top: 12px; color: var(--part); font-size: 34px; font-weight: 600; }
-.lacks .mk circle { fill: color-mix(in srgb, var(--part) 10%, #fff); stroke: var(--part); stroke-width: 1.1; }
-.reveal .lacks .drawing.g-calm .mk text { font: 600 15.4px var(--font-text); fill: var(--part); }
+/* Question marks: the reward green, shown with the points; the spacer before the words is never shown. */
+.lacks .q { font-weight: 700; fill-opacity: 0; stroke-opacity: 0; transition: fill-opacity 0.3s ease-in-out, stroke-opacity 0.3s ease-in-out; }
+.lacks:has([data-st="2"].visible) .q:not(.spacer) { fill-opacity: 1; stroke-opacity: 1; transition: fill-opacity 0.5s ease-in-out, stroke-opacity 0.5s ease-in-out; }
+.reveal .lacks ul.gaps { position: absolute; left: 576px; right: 0; top: 136px; margin: 0; list-style: none; }
+.gaps li { position: relative; margin-bottom: 34px; padding-left: 26px; font-size: 24px; line-height: 1.3; white-space: nowrap; }
+.gaps li::before { content: ""; position: absolute; left: 2px; top: 0.55em; width: 10px; height: 10px; border-radius: 50%; background: var(--part); }
+.reveal .lacks .takeaway { margin-top: 14px; color: var(--part); font-size: 34px; font-weight: 600; }
 
 /* ---- 13: the rewards. The order of the five endings is drawn at its natural size (the shared "g-lift" scales it to 0.74
    at the first click, so its text is still 22 px or more); the views take the space below it, each one at the same height. */
@@ -181,12 +182,12 @@
 .critic .map .in { --at: calc(1s + var(--i) * 0.3s); }
 .critic .map .back, .critic .wires :is(.no-wire, .no-name) { --at: 2.5s; }
 
-/* The points, at 0.8 (24 px), so that the chain leads: under the chain on entry, one after the other; at the click they drop
-   below the figure at once, and on the way back they wait for the figure to close. */
-.reveal .critic ul.points { width: fit-content; margin: 17px auto 0; transform: translateY(-30px) scale(0.8); transform-origin: 50% 0; transition: transform 0.65s ease-in-out 0.6s; }
-.reveal .critic:has(.points.visible) ul.points { transform: translateY(21px) scale(0.8); transition-delay: 0s; }
-.critic .points li { position: relative; margin-bottom: 34px; padding-left: 34px; font-size: 30px; line-height: 1.3; }
-.critic .points li::before { content: ""; position: absolute; left: 4px; top: 0.55em; width: 11px; height: 11px; border-radius: 50%; background: var(--part); }
+/* The points, 26 px, under the chain on entry, one after the other; at the click they drop below the figure at once, with
+   more than 40 px of air over them, and on the way back they wait for the figure to close. The left edge stays. */
+.reveal .critic ul.points { display: block; width: max-content; margin: 17px 0 0 128px; transform: translateY(6px); transition: transform 0.65s ease-in-out 0.6s; }
+.reveal .critic:has(.points.visible) ul.points { transform: translateY(66px); transition-delay: 0s; }
+.critic .points li { position: relative; margin-bottom: 18px; padding-left: 27px; font-size: 26px; line-height: 34px; }
+.critic .points li::before { content: ""; position: absolute; left: 3px; top: 0.55em; width: 9px; height: 9px; border-radius: 50%; background: var(--part); }
 .critic.present .points li { animation: fb-rise 0.5s ease-out calc(0.3s + var(--i) * 0.4s) backwards; }
 
 /* ---- 15: the whole pipeline. Boxes and arrows are placed in the same px; the block text is 18 px (the one drawing

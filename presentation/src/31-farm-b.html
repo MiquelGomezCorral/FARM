@@ -7,31 +7,33 @@
     <div class="item" style="--bw:200px"><span class="link ours"></span><div class="box k-tool added"><span class="in">RM refinement<br>(FARM)</span></div></div>
     <div class="item" style="--bw:100px"><span class="link ours"></span><div class="box k-rm added"><span class="in">RM</span></div></div>
   </div>
-  <!-- Entry: only the chain, larger, in the middle. Click 1 (farm-b.css): it goes up to its place, and the automaton of
-       the running example comes in with the example line above it. Click 2: the numbers of the points that show on it,
-       the four points beside it, and the closing line. -->
+  <!-- Entry: only the chain, larger, in the middle. Click 1 (farm-b.css): it goes up to its place, and the lead line, the
+       example line and the automaton of the running example come in. Click 2: a question mark on every edge, where its
+       reward will be, the four points beside the automaton, and the closing line. -->
   <span class="fragment custom" data-fragment-index="0" data-st="1" hidden></span>
   <span class="fragment custom" data-fragment-index="1" data-st="2" hidden></span>
   <div class="stage">
+    <p class="sk-lead">The automaton is the skeleton of the RM: its structure, without the rewards.</p>
     <p class="eg">Example: <span class="g">Reach the goal,</span> <span class="k">ideally without ever losing the key.</span></p>
     <figure class="panel">
-      <svg class="drawing" data-skeleton viewBox="23 3 400 155" role="img" aria-label="The automaton as Step 2 leaves it: goal reached leads from p1 to p2, and each of the two states has a loop for key kept and one for key lost; no rewards. Mark 1 is on the edge to the goal, mark 4 on a key lost loop"></svg>
+      <svg class="drawing" data-skeleton viewBox="23 3 400 155" role="img" aria-label="The automaton as Step 2 leaves it: goal reached leads from p1 to p2, and each of the two states has a loop for key kept and one for key lost; no rewards, only a question mark on every edge"></svg>
       <figcaption>Step 2 output</figcaption>
     </figure>
-    <ol class="gaps">
-      <li><span class="num">1</span>No reward yet.</li>
-      <li><span class="num">2</span>Nothing says the agent is getting closer.</li>
-      <li><span class="num">3</span>A broken rule and a broken preference look the same.</li>
-      <li><span class="num">4</span>Nothing stops a rewarding loop.</li>
-    </ol>
+    <ul class="gaps">
+      <li>No rewards yet.</li>
+      <li>Nothing pays progress.</li>
+      <li>A broken rule and a broken preference look the same.</li>
+      <li>Nothing prevents rewarding exploits.</li>
+    </ul>
   </div>
   <p class="takeaway">Step 3 decides what every edge pays.</p>
   <aside class="notes">
     <ul>
       <li>Un autómata entra, el refinamiento de la RM (FARM) lo procesa y sale una RM.</li>
       <li>Clic: el mismo ejemplo de antes: llegar al objetivo, idealmente sin perder nunca la llave. Este es el autómata que deja el paso 2.</li>
-      <li>Clic: aún no es una RM, por cuatro cosas: no hay recompensas, nada dice que el agente se acerque, romper una regla y romper una preferencia se ven igual, y nada impide un bucle de recompensa.</li>
-      <li>En el autómata se ven la 1 (la arista al objetivo no da recompensa) y la 4 (el bucle de key lost, si diera recompensa, la daría sin fin). Por eso el paso 3 decide la recompensa de cada arista.</li>
+      <li>El autómata es el esqueleto de la RM: tiene su estructura, pero le faltan las recompensas.</li>
+      <li>Clic: Le faltan cuatro cosas: no tiene recompensas; nada premia el progreso; una regla rota y una preferencia rota se ven igual; y nada impide que el agente explote la recompensa.</li>
+      <li>El paso 3 decide qué paga cada arista.</li>
     </ul>
   </aside>
 </section>
@@ -152,16 +154,15 @@
     <div class="box k-text back"><span>Comments to Step 1</span></div>
   </div>
   <ul class="points fragment custom" data-fragment-index="0">
-    <li style="--i:0">The Generator is a language model, so its clauses need a review.</li>
-    <li style="--i:1">A second language model, the Critic, checks them against the task.</li>
+    <li style="--i:0">The Generator is a language model: it needs review.</li>
+    <li style="--i:1">A second LLM, the Critic, does it.</li>
     <li style="--i:2">It replaces the human review.</li>
-    <li style="--i:3">The compiler gives it exact facts: clues and warnings.</li>
-    <li style="--i:4">Both prompts were tuned over many rounds, and several language models were tried.</li>
+    <li style="--i:3">Extra facts from the compiler.</li>
   </ul>
   <aside class="notes">
     <ul>
       <li>Antes de salir, la RM pasa por un segundo modelo de lenguaje, el Critic, que da la RM final.</li>
-      <li>Como el Generator es un modelo de lenguaje, sus cláusulas necesitan una revisión: el Critic las comprueba contra la tarea y sustituye la revisión humana. El compilador le da hechos exactos: pistas y avisos. Los prompts se iteraron en muchas rondas, probamos varios modelos y cantidades de razonamiento, y por defecto usamos dos pequeños.</li>
+      <li>Como el Generator es un modelo de lenguaje, sus cláusulas necesitan una revisión: el Critic las comprueba contra la tarea y sustituye la revisión humana. El compilador le da hechos exactos: pistas y avisos.</li>
       <li>Clic: el Critic recibe seis entradas (descripción del entorno, tarea, cláusulas, RM, pistas del compilador y avisos) y tiene dos salidas posibles: si acepta, sale la RM final; si rechaza, devuelve comentarios al paso 1. Nunca edita la RM.</li>
     </ul>
   </aside>

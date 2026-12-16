@@ -1,0 +1,87 @@
+{
+  "source": {
+    "scripted": true,
+    "note": "hand chosen actions in a hand-built room, no trained agent",
+    "layout": "way-round"
+  },
+  "fps": 5.5556,
+  "seconds_per_step": 0.54,
+  "steps": 16,
+  "episode_steps": 16,
+  "first_step": 0,
+  "hold_seconds": 1.5,
+  "video_seconds": 10.62,
+  "step_convention": "step = number of actions taken in the episode; the video frame that shows the result of step s is on screen from t = (s - first_step) * seconds_per_step. Frame 0 is the state after first_step steps (the reset state when first_step is 0). The index of step s in the action list of episode.json is s - 1.",
+  "event_label": "propositions that turned true at that step, read from the environment's state",
+  "reward_note": "reward = the RM reward of that step under the slide's three-step RM (u0 -holding_box +1-> u1 -door_open +1-> u2 -at_exit +11-> u3, 0 on every loop), computed from the labels of the scripted episode; its episode sum is 13.",
+  "events": [
+    {
+      "step": 4,
+      "t": 2.16,
+      "event": "holding_box",
+      "rm_from": "u0",
+      "rm_to": "u1",
+      "reward": 1.0,
+      "reward_from": "rm",
+      "rm_labels_true": [
+        "holding_box"
+      ],
+      "last_step": false
+    },
+    {
+      "step": 10,
+      "t": 5.4,
+      "event": "door_open",
+      "rm_from": "u1",
+      "rm_to": "u2",
+      "reward": 1.0,
+      "reward_from": "rm",
+      "rm_labels_true": [
+        "door_open",
+        "holding_box"
+      ],
+      "last_step": false
+    },
+    {
+      "step": 16,
+      "t": 8.64,
+      "event": "at_exit",
+      "rm_from": "u2",
+      "rm_to": "u3",
+      "reward": 11.0,
+      "reward_from": "rm",
+      "rm_labels_true": [
+        "at_exit",
+        "door_open",
+        "holding_box"
+      ],
+      "last_step": true
+    }
+  ],
+  "label_changes": [
+    {
+      "step": 4,
+      "t": 2.16,
+      "true": [
+        "holding_box"
+      ],
+      "false": []
+    },
+    {
+      "step": 10,
+      "t": 5.4,
+      "true": [
+        "door_open"
+      ],
+      "false": []
+    },
+    {
+      "step": 16,
+      "t": 8.64,
+      "true": [
+        "at_exit"
+      ],
+      "false": []
+    }
+  ]
+}
