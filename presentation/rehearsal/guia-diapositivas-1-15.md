@@ -8,7 +8,7 @@ caben en 3:00. Diapositivas 7 a 15: puestas al día el 15 de diciembre (17:40) c
 actuales y el ensayo de 10:45; dichas así caben en unas 5:00, con margen sobre las 6:00.
 
 16 de diciembre, tras la demo: puestas al día las diapositivas 3, 4, 8, 11 y 12 con lo que apuntaste. Las 5, 7 y 13
-cambian de ejemplo; sus secciones se reescriben cuando estén las diapositivas nuevas.
+tienen ejemplo nuevo (la caja y la puerta en la 5; coger, cocinar y entregar en la tienda en la 7 y la 13).
 
 ## 1. Título (0:10)
 
@@ -63,26 +63,31 @@ recompensar.
 
 ## 5. Máquinas de recompensa (1:10)
 
-- Qué son: máquinas de estados que estructuran la recompensa (Toro Icarte, 2018). La tupla, de un tirón.
-- Al entrar: el agente se mueve en cada paso; la máquina, solo con los eventos.
-- Clic 1: u2 recuerda. La tarea es no markoviana porque la recompensa depende de lo que ha pasado antes y el estado
-  del entorno solo no lo dice; no es u2 quien la hace no markoviana, u2 es la memoria que lo arregla.
+- Qué son: la respuesta a las tareas no markovianas. Un grafo que sigue la tarea y da recompensa por sus pasos (Toro
+  Icarte, 2018). La tupla, de un tirón.
+- El ejemplo: coger la caja y llevarla a la salida por la puerta. Caja +1, puerta +1, salida +11.
+- Al entrar: la máquina avanza a la vez que el agente. En cada paso del agente da un paso: un bucle con recompensa 0
+  si no ocurre nada de la tarea, un cambio de estado cuando ocurre un evento.
+- Clic 1: u2 recuerda (caja cogida, puerta abierta). Esa es la memoria que necesita una tarea no markoviana: la
+  máquina es la solución, no la causa del problema.
 - Clic 2: le hacemos visible la función de recompensa (normalmente una caja negra): el agente ve la pareja, estado
-  del entorno y estado de la máquina. Ve en qué estado está la máquina, no la función entera.
-- Clic 3: el producto del MDP con la máquina da un MDP nuevo (MDP′) sobre las parejas. Ahí la recompensa vuelve a ser
-  markoviana: sirve cualquier algoritmo conocido.
-- No decir: el vídeo paso a paso, otra definición de «no markoviana» (ya está dicha en la 4), los símbolos del
-  producto, ni para qué sirve una máquina y para qué no (está en el backup).
+  del entorno y estado de la máquina.
+- Clic 3: producto cartesiano del MDP con la máquina: un MDP nuevo (MDP′) con estados compuestos. El entorno sigue
+  mandando, van sincronizados, y la recompensa vuelve a ser markoviana: sirve cualquier algoritmo conocido.
+- Solo si hace falta: hay un camino más largo sin puerta; la tarea pide la puerta y la máquina solo paga ese camino.
+- No decir: el vídeo paso a paso, otra definición de «no markoviana» (ya está dicha en la 4), ni los símbolos del
+  producto.
 
-Para esto existen las máquinas de recompensa, que propuso Toro Icarte en 2018 y que son máquinas de estados que
-estructuran la recompensa: tienen unos estados, uno inicial, unos finales y unas transiciones que llevan las
-recompensas. El agente se mueve en cada paso, pero la máquina solo avanza cuando ocurre un evento, como coger la llave
-o abrir la puerta. (Clic) Si la máquina está en u2, es que ya se ha cogido la llave y se ha abierto la puerta: la
-máquina recuerda lo que el estado del entorno solo no dice, y eso es lo que le faltaba a una tarea no markoviana.
-(Clic) Para aprovecharlo, le hacemos visible la función de recompensa, que normalmente es una caja negra: el agente ve
-el estado del entorno y el de la máquina, como una pareja. (Clic) Formalmente es el producto del MDP con la máquina,
-un MDP nuevo en el que la recompensa vuelve a ser markoviana, y por eso sirve cualquier algoritmo de aprendizaje por
-refuerzo conocido.
+Para estas tareas la literatura propone las máquinas de recompensa, de Toro Icarte en 2018: un grafo pequeño que sigue
+la tarea y da recompensa cuando se completan sus pasos. Formalmente tiene unos estados, uno inicial, unos finales y
+las funciones de transición y de recompensa. En el ejemplo la tarea es coger la caja y llevarla a la salida por la
+puerta. La máquina avanza a la vez que el agente: en cada paso da también un paso, que es un bucle con recompensa 0
+mientras no ocurra nada de la tarea, y un cambio de estado con su recompensa cuando ocurre un evento. (Clic) Si la
+máquina está en u2, es que ya se ha cogido la caja y se ha abierto la puerta: recuerda lo que el estado del entorno
+solo no dice, y esa es la memoria que necesita una tarea no markoviana. (Clic) Para aprovecharlo, le hacemos visible al
+agente la función de recompensa: ve el estado del entorno y el de la máquina, como una pareja. (Clic) Formalmente es el
+producto del MDP con la máquina, un MDP nuevo en el que la recompensa vuelve a ser markoviana, así que sirve cualquier
+algoritmo de aprendizaje por refuerzo conocido.
 
 ## 6. ¿Quién escribe la máquina? (0:50)
 
@@ -104,22 +109,26 @@ persona quiere enseñar al agente.
 ## 7. FARM con un ejemplo (1:10)
 
 - Qué es: de una tarea en lenguaje natural a una máquina de recompensas.
-- El ejemplo de la tienda, dicho una sola vez: servir al cliente, antes coger la comida, y a poder ser apagar la sirena.
-  Servir y el orden son obligatorios; la sirena es una preferencia.
-- La máquina, por sus tres partes: el camino normal, lo mismo con la sirena sonando, y el orden incorrecto.
+- El ejemplo de la tienda, dicho una sola vez: servir al cliente (coger la comida, cocinarla y entregarla) y, si es
+  posible, no servir mientras suena la sirena. Servir y el orden son obligatorios; la sirena es una preferencia.
+- La tarea se descompone en pasos, y cada paso es un estado de la máquina.
+- La máquina, por sus tres partes: el camino de la tarea (+1, +1, +11), la preferencia rota (termina igual, con menos
+  recompensa) y el orden incorrecto (servir sin cocinar hace fallar la tarea).
+- El vídeo, una frase como mucho: la sirena suena con la comida ya cocinada; el agente la apaga y entonces sirve.
 - Cuatro pasos, en una frase. Y la tarea pequeña que seguimos, dicha con sus palabras.
-- No decir: la tarea por segunda vez («no solo tiene un objetivo... sino que...»), «no pasa nada» para la sirena, ni
-  «se puede ver con claridad cómo funcionan todas las transiciones».
+- No decir: la tarea por segunda vez, «no pasa nada» para la sirena, que el agente «reacciona» (el vídeo es una
+  ilustración), ni el −11 (solo si preguntan: devuelve el +1 anterior y el episodio suma −10).
 
 FARM es un framework que coge una tarea escrita en lenguaje natural y devuelve una máquina de recompensas. (Clic) Lo
-vemos con un ejemplo: una tienda en la que el agente tiene que servir a un cliente, para lo que antes tiene que coger
-la comida, y, si suena la sirena, a poder ser apagarla. Servir y hacerlo en orden es obligatorio; lo de la sirena es
-una preferencia. (Clic) Esta es la máquina que construye FARM para esa tarea. (Clic) Arriba está el camino normal,
-coger la comida y servirla; abajo, lo mismo con la sirena sonando, donde el agente pierde un punto que recupera al
-apagarla; y a la izquierda, el orden incorrecto, servir sin la comida, que hace fallar la tarea. (Clic) ¿Cómo se
-construye? (Clic) En cuatro pasos: la tarea se traduce a un lenguaje formal, eso se compila en un autómata, el autómata
-se refina hasta ser una máquina de recompensas y un segundo modelo de lenguaje revisa que la interpretación sea
-correcta. (Clic) Para seguirlos uso una tarea más pequeña: llegar a la meta, a poder ser sin perder nunca la llave.
+vemos con un ejemplo: una tienda en la que el agente tiene que servir a un cliente, para lo que tiene que coger la
+comida, cocinarla y entregarla, y, si es posible, no servir mientras suena la sirena. Servir en ese orden es
+obligatorio; lo de la sirena es una preferencia. (Clic) Esta es la máquina que construye FARM: la tarea se descompone
+en pasos y cada paso es un estado. (Clic) Se ven tres partes: el camino de la tarea, coger, cocinar y servir; la
+preferencia rota, servir con la sirena sonando, que termina igual pero con menos recompensa; y el orden incorrecto,
+servir sin cocinar, que hace fallar la tarea. (Clic) ¿Cómo se construye? (Clic) En cuatro pasos: la tarea se traduce a
+un lenguaje formal, eso se compila en un autómata, el autómata se refina hasta ser una máquina de recompensas y un
+segundo modelo de lenguaje revisa la interpretación. (Clic) Para seguirlos uso una tarea más pequeña: llegar a la meta,
+a poder ser sin perder nunca la llave.
 
 ## 8. Paso 1: de la tarea a un lenguaje formal (1:10)
 
@@ -194,7 +203,7 @@ la recompensa de cada transición.
 - El agente maximiza la recompensa: FARM fija un orden entre las formas de acabar un episodio.
 - Las reglas, leídas una vez: acercarse da, terminar da más, retroceder resta, romper penaliza (regla mucho más que
   preferencia), ningún bucle da recompensa.
-- Tres ejemplos, una frase cada uno: llave como preferencia, llave como regla, la tienda.
+- Tres ejemplos, una frase cada uno: llave como preferencia, llave como regla, la tienda (13, 12 y −10).
 - No decir: «bastante confiable» (es «fiable»), «pasitos», ni el orden otra vez en palabras después de las reglas.
 
 Para decidirlas, FARM se apoya en que el agente va a maximizar la recompensa, y fija un orden entre las formas en que
@@ -204,8 +213,9 @@ acercarse da recompensa y terminar es lo que más da; retroceder resta; romper u
 y romper una regla, una mucho mayor; y ningún bucle da recompensa, así que el agente no puede aprovecharse de la
 función. (Clic) En el ejemplo, con la llave como preferencia, cada vez que se pierde hay una penalización de 1 y el
 episodio sigue hasta la meta. (Clic) Con la llave como regla, perderla cuesta 10 y la tarea falla. (Clic) Y en la
-tienda, coger la comida da 1 y servir da 11, así que el episodio bueno suma 12, y servir sin la comida acaba en menos
-10. Así tenemos una máquina de recompensas fiable con la que entrenar a un agente.
+tienda, coger la comida da 1, cocinarla 1 y servir 11, así que el episodio bueno suma 13. Si sirve con la sirena
+sonando, la preferencia rota se penaliza y suma 12. Y si sirve sin cocinar, la tarea falla y acaba en menos 10. Así
+tenemos una máquina de recompensas fiable con la que entrenar a un agente.
 
 ## 14. Paso 4: el crítico (0:25)
 

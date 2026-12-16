@@ -1,0 +1,157 @@
+{
+  "source": {
+    "scripted": true,
+    "run": "none: SCRIPTED EPISODE, actions chosen by hand, no trained agent, no policy, no LLM. The environment is the repository's real shop, with the level settings of the benchmark run bench__shop-two__shop-two-serve-siren-5x5__farm__ppo (gym_id MiniGrid-Shop-v0, env_kwargs {\"max_steps\": 600, \"order_needed\": false, \"cooking_needed\": false, \"slip_chance\": 0.0, \"area\": 5})",
+    "seed": "reset seed 2000008 (no layout seed: the layout is procedural)",
+    "episode": "scripted episode of 43 steps (18 waiting steps, then the 25-step window)",
+    "method": "none (hand-written action list)",
+    "judged": "n/a: a scripted episode; its labels go through this RM, nothing is judged",
+    "window": "steps 18 to 43 of the scripted episode's 43 (frame 0 = the state after 18 steps, client present, siren silent, hands empty)",
+    "rm": "plans/slide7-example-20261216/v1-food-cook-serve/reward_machine.txt (task: Serve the client: get the food, cook it and deliver it. If possible, never serve while the siren is ringing.)"
+  },
+  "fps": 2.7778,
+  "seconds_per_step": 0.36,
+  "steps": 25,
+  "episode_steps": 43,
+  "first_step": 18,
+  "hold_seconds": 1.5,
+  "video_seconds": 10.8,
+  "step_convention": "step = number of actions taken in the episode; the video frame that shows the result of step s is on screen from t = (s - first_step) * seconds_per_step. Frame 0 is the state after first_step steps (the reset state when first_step is 0). The agent trace list index of step s is s - 1.",
+  "event_label": "the story event that happened at that step: the proposition of the episode's reference labels that turned true (holding_food, food_prepared, siren_ringing, switch_toggled, order_served). All five story events are listed; moves_rm says whether the RM named in source.rm reacts to the step (its state changes or its reward is not 0); rm_labels_true lists only the propositions of that RM that are true at the step",
+  "reward_note": "SCRIPTED EPISODE (actions chosen by hand, no trained agent). reward = the reward of that step when the environment's labels of steps 19 to 43 of the scripted episode (episode.json), only the propositions the RM uses, go through the RM named in source.rm (v1-food-cook-serve) with the repository's RewardMachineRuntime, started in its initial state at the window's first frame (the state after 18 steps). These are the rewards of that RM, not rewards a trained agent earned. A story event with moves_rm false leaves the RM where it is and pays 0 (the RM has no edge for it). last_step marks the step where the RM enters a final or rejecting state.",
+  "events": [
+    {
+      "step": 20,
+      "t": 0.72,
+      "event": "holding_food",
+      "rm_from": "u0",
+      "rm_to": "u2",
+      "reward": 1.0,
+      "reward_from": "rm",
+      "rm_labels_true": [
+        "holding_food"
+      ],
+      "last_step": false,
+      "moves_rm": true
+    },
+    {
+      "step": 27,
+      "t": 3.24,
+      "event": "food_prepared",
+      "rm_from": "u2",
+      "rm_to": "u3",
+      "reward": 1.0,
+      "reward_from": "rm",
+      "rm_labels_true": [
+        "food_prepared",
+        "holding_food"
+      ],
+      "last_step": false,
+      "moves_rm": true
+    },
+    {
+      "step": 29,
+      "t": 3.96,
+      "event": "siren_ringing",
+      "rm_from": "u3",
+      "rm_to": "u3",
+      "reward": 0.0,
+      "reward_from": "rm",
+      "rm_labels_true": [
+        "holding_food"
+      ],
+      "last_step": false,
+      "moves_rm": false
+    },
+    {
+      "step": 35,
+      "t": 6.12,
+      "event": "switch_toggled",
+      "rm_from": "u3",
+      "rm_to": "u3",
+      "reward": 0.0,
+      "reward_from": "rm",
+      "rm_labels_true": [
+        "holding_food"
+      ],
+      "last_step": false,
+      "moves_rm": false
+    },
+    {
+      "step": 43,
+      "t": 9.0,
+      "event": "order_served",
+      "rm_from": "u3",
+      "rm_to": "u4",
+      "reward": 11.0,
+      "reward_from": "rm",
+      "rm_labels_true": [
+        "order_served"
+      ],
+      "last_step": true,
+      "moves_rm": true
+    }
+  ],
+  "label_changes": [
+    {
+      "step": 20,
+      "t": 0.72,
+      "true": [
+        "holding_food"
+      ],
+      "false": []
+    },
+    {
+      "step": 27,
+      "t": 3.24,
+      "true": [
+        "food_prepared"
+      ],
+      "false": []
+    },
+    {
+      "step": 28,
+      "t": 3.6,
+      "true": [],
+      "false": [
+        "food_prepared"
+      ]
+    },
+    {
+      "step": 29,
+      "t": 3.96,
+      "true": [
+        "siren_ringing"
+      ],
+      "false": []
+    },
+    {
+      "step": 35,
+      "t": 6.12,
+      "true": [
+        "switch_toggled"
+      ],
+      "false": [
+        "siren_ringing"
+      ]
+    },
+    {
+      "step": 36,
+      "t": 6.48,
+      "true": [],
+      "false": [
+        "switch_toggled"
+      ]
+    },
+    {
+      "step": 43,
+      "t": 9.0,
+      "true": [
+        "order_served"
+      ],
+      "false": [
+        "holding_food"
+      ]
+    }
+  ]
+}

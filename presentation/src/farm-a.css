@@ -175,27 +175,32 @@
 
 /* The RM in the room under the row */
 .reveal .farm-intro .fi-rm-cap { position: absolute; left: 70px; top: 400px; margin: 0; }
-.reveal .farm-intro svg.fi-rm { position: absolute; left: 70px; top: 420px; margin: 0; }
+.reveal .farm-intro svg.fi-rm { position: absolute; left: 70px; top: 402px; margin: 0; }
 .farm-intro :is(.fi-rm-cap, svg.fi-rm) { opacity: 0; transition: opacity 0.4s ease-in-out; }
 .farm-intro:has([data-st="2"].visible) :is(.fi-rm-cap, svg.fi-rm) { opacity: 1; transition-delay: 0.45s; }
 /* The main path of the RM: the arrows the recording takes stay as they are, every other arrow, its head and its label is
-   faint (class rm-faint, set by farm-a.js on slide 7's drawing only; backup slide 60 has none). The lit arrow is always
-   a main one. */
+   faint (class rm-faint, set by farm-a.js on slide 7's drawing only; the backup slide has none). While the siren rings the
+   arrow of the broken preference is lit (rm-ring) and the clean serve arrow is the faint one. */
 .farm-intro .drawing :is(path.edge, text[data-label]).rm-faint { opacity: 0.4; }
+.reveal .farm-intro .drawing :is(path.edge, text[data-label]) { transition: opacity 0.3s ease-in-out, stroke 0.3s ease-in-out; }
+.reveal .farm-intro .drawing.g-calm path.edge.p-pref.rm-ring { stroke-width: 3px; filter: drop-shadow(0 0 4px color-mix(in srgb, var(--c-pref) 75%, transparent)); }
+.reveal .farm-intro .drawing.g-calm text[data-label].rm-ring { font-weight: 700; }
 /* Click 3: three bands name the parts of the RM, each in a tint of its part colour, one after the other. They go with
    the click back, at once. */
 .farm-intro .rm-part { opacity: 0; transition: opacity 0.3s ease-in-out; }
 .farm-intro:has([data-st="3"].visible) .rm-part { opacity: 1; transition: opacity 0.45s ease-in-out; }
-.farm-intro:has([data-st="3"].visible) .rm-part-siren { transition-delay: 0.3s; }
+.farm-intro:has([data-st="3"].visible) .rm-part-pref { transition-delay: 0.3s; }
 .farm-intro:has([data-st="3"].visible) .rm-part-wrong { transition-delay: 0.6s; }
-.farm-intro .rm-part-happy { --tint: var(--c-goal); }
-.farm-intro .rm-part-siren { --tint: var(--c-pref); }
-.farm-intro .rm-part-wrong { --tint: var(--c-break); }
-.farm-intro .rm-part :is(rect, circle) { fill: color-mix(in srgb, var(--tint) 11%, #fff); stroke: color-mix(in srgb, var(--tint) 38%, #fff); stroke-width: 1.5px; }
+.farm-intro .rm-part-steps { --tint: var(--c-goal); }
+.farm-intro .rm-part-pref { --tint: var(--c-pref); }
+.farm-intro .rm-part-wrong { --tint: var(--c-order); }
+.farm-intro .rm-part rect { fill: color-mix(in srgb, var(--tint) 11%, #fff); stroke: color-mix(in srgb, var(--tint) 38%, #fff); stroke-width: 1.5px; }
 .reveal .farm-intro .drawing .rm-part text { fill: var(--tint); font: 600 22px var(--font-text); }
 /* The white outline that keeps a label clear of the lines would show on a band, and no label touches a line: it goes. */
-.reveal .farm-intro .drawing.g-calm text[data-label] { transition: stroke 0.3s ease-in-out; }
+.reveal .farm-intro .drawing.g-calm text[data-label] { transition: stroke 0.3s ease-in-out, opacity 0.3s ease-in-out; }
 .reveal .farm-intro:has([data-st="3"].visible) .drawing.g-calm text[data-label] { stroke: transparent; }
+/* The reward that rises is bigger here: the first one has to be seen, the plate in the recording is small */
+.reveal .slides .farm-intro .drawing.g-calm text.pop { font-size: 36px; }
 /* The PDF has one page per click state and no motion */
 html.reveal-print .farm-intro *, html.reveal-print .farm-intro *::before, html.reveal-print .farm-intro *::after { transition: none !important; }
 /* The RM: every arrow in the colour of its part. The flash of the pointer (graph.css) is stronger than these. */
@@ -208,13 +213,13 @@ html.reveal-print .farm-intro *, html.reveal-print .farm-intro *::before, html.r
 .reveal :is(.farm-intro, .shop-full) .drawing.g-calm text[data-label].p-pref { fill: var(--c-pref); }
 .reveal :is(.farm-intro, .shop-full) .drawing.g-calm text[data-label].p-break { fill: var(--c-break); }
 /* The backup slide of the example: the task, its clauses with their formulas, and the RM, still */
-.reveal .shop-full .se-task { margin: 0 0 12px; font-size: 26px; line-height: 1.35; text-align: center; }
+.reveal .shop-full .se-task { margin: 0 0 6px; font-size: 26px; line-height: 1.3; text-align: center; }
 .reveal .backup.shop-full table.booktabs { width: 100%; }
-.reveal .backup.shop-full table.booktabs th, .reveal .backup.shop-full table.booktabs td { padding: 5px 10px; text-align: left; vertical-align: middle; line-height: 1.25; }
+.reveal .backup.shop-full table.booktabs th, .reveal .backup.shop-full table.booktabs td { padding: 2px 10px; text-align: left; vertical-align: middle; line-height: 1.2; }
 /* Only the part of the task wraps where the width asks; statements and formulas break where the slide says */
 .shop-full td:not(:first-child) { white-space: nowrap; }
 .shop-full .pill.fixed { background: #006d75; } /* the teal of the FARM part (.part-farm), as on slide 7 */
-.reveal .shop-full svg.se-rm { display: block; margin: 12px auto 0; }
+.reveal .shop-full svg.se-rm { display: block; margin: 6px auto 0; }
 /* Follows a recording: the lit edge goes out sooner than the deck's 0.6 s. */
 .farm-intro .g-flash { transition-duration: 0.3s; }
 

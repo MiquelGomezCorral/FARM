@@ -1004,15 +1004,16 @@
      holds the colours of the parts and the sizes. -->
 <section id="shop-example" class="backup shop-full" data-visibility="uncounted" data-timing="0">
   <h2>The shop example in full</h2>
-  <p class="se-task"><span class="p-goal">Serve the client:</span> <span class="p-order">get the food, then give it to them.</span> <span class="p-pref">If the siren rings, try to switch it off.</span></p>
+  <p class="se-task"><span class="p-goal">Serve the client:</span> <span class="p-order">get the food, cook it and deliver it.</span> <span class="p-pref">If possible, never serve while the siren is ringing.</span></p>
   <table class="booktabs">
     <thead><tr><th>Part of the task</th><th>Kind</th><th>Formal statement</th><th>LTL<sub>f</sub></th></tr></thead>
     <tbody>
       <tr><td class="p-goal">Serve the client:</td><td class="se-kind">Goal <span class="pill fixed">Hard</span></td><td>Existence$(\mathit{order\ served})$</td><td>$\mathrm{F}\,\mathit{order\ served}$</td></tr>
-      <tr><td class="p-order">get the food, then give it to them.</td><td class="se-kind">Order <span class="pill fixed">Hard</span></td><td>Precedence$(\mathit{holding\ food},$<br>$\mathit{order\ served})$</td><td>$(\neg\,\mathit{order\ served}\ \mathrm{U}\ \mathit{holding\ food})$<br>$\lor\ \mathrm{G}\,\neg\,\mathit{order\ served}$</td></tr>
-      <tr><td class="p-pref">If the siren rings, try to switch it off.</td><td class="se-kind">Preference <span class="pill fixed">Soft</span></td><td>Response$(\mathit{siren\ ringing},$<br>$\mathit{switch\ toggled})$</td><td>$\mathrm{G}\,(\mathit{siren\ ringing} \rightarrow \mathrm{F}\,\mathit{switch\ toggled})$</td></tr>
+      <tr><td class="p-order" rowspan="2">get the food, cook<br>it and deliver it.</td><td class="se-kind" rowspan="2">Order <span class="pill fixed">Hard</span></td><td>Precedence$(\mathit{holding\ food},$<br>$\mathit{food\ prepared})$</td><td>$(\neg\,\mathit{food\ prepared}\ \mathrm{U}\ \mathit{holding\ food})$<br>$\lor\ \mathrm{G}\,\neg\,\mathit{food\ prepared}$</td></tr>
+      <tr><td>Precedence$(\mathit{food\ prepared},$<br>$\mathit{order\ served})$</td><td>$(\neg\,\mathit{order\ served}\ \mathrm{U}\ \mathit{food\ prepared})$<br>$\lor\ \mathrm{G}\,\neg\,\mathit{order\ served}$</td></tr>
+      <tr><td class="p-pref">If possible, never serve<br>while the siren is ringing.</td><td class="se-kind">Preference <span class="pill fixed">Soft</span></td><td>Absence$(\mathit{served\ while\ ringing})$</td><td>$\neg\,\mathrm{F}\,\mathit{served\ while\ ringing}$</td></tr>
     </tbody>
   </table>
-  <svg class="se-rm" viewBox="0 0 1140 304" width="1026" height="274" role="img"></svg>
-  <aside class="notes">Backup. El ejemplo de la tienda de la diapositiva 7: sus tres cláusulas, sus fórmulas y la RM final. El precio del hard break se muestra fijo en −10, como en la diapositiva 13. Con los ajustes por defecto, al tener una parte soft, FARM le pone el precio del techo.</aside>
+  <svg class="se-rm" viewBox="0 0 1140 370" width="912" height="296" role="img"></svg>
+  <aside class="notes">Backup. El ejemplo de la tienda de la diapositiva 7: sus cuatro cláusulas, sus fórmulas y la RM final, con todas las flechas y todos sus casos. «Ringing» es ese mismo paso cuando además se cumple served while ringing, servir con la sirena sonando; los bucles de −1 son ese evento sin servir, que la tienda nunca da. El precio del hard break se muestra fijo en −10, como en la diapositiva 13. Con los ajustes por defecto, al tener una parte soft, FARM le pone el precio del techo.</aside>
 </section>

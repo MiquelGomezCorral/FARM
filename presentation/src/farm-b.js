@@ -1,7 +1,7 @@
 // Slides of the part "farm-b" with a drawing of graph.js (small states, thin grey edges, soft flashes that fade).
 // Slide 12: the automaton of the running example, before it has rewards. Slide 13: that example with its rewards, the
-// soft and the hard version side by side, then the shop example as the RM of slide 7 (a pointer plays a good episode and
-// a bad one).
+// soft and the hard version side by side, then the shop example as the RM of slide 7 (a pointer plays a good episode,
+// one that breaks the preference and a bad one).
 // Does nothing when its slides are absent.
 (() => {
   // Slide 15: how the boxes that FARM adds are marked, "?mark=badge|fill|dim" in the address (farm-b.css).
@@ -125,34 +125,32 @@
     show(value, total(steps, t));
   };
 
-  // ---- Slide 13, click 4: the shop example of slide 7, on the same RM, to show progress. A good episode, then a bad one.
-  // The RM comes from farm-a.js (ShopRm: its states, arrows, labels, rewards, the arrows slide 7 leaves out); this slide
-  // only adds the marks beside the final and the rejecting state. The happy path is strong and every other arrow faint;
-  // while an episode plays, its own arrows are strong too.
+  // ---- Slide 13, click 4: the shop example of slide 7, on the same RM, to show progress. A good episode, one that breaks
+  // the preference and a bad one. The RM comes from farm-a.js (ShopRm: its states, arrows, labels, rewards, marks, and the
+  // arrows left out). The main path is strong and every other arrow faint; while an episode plays, its own arrows are
+  // strong too.
   if (seqView) {
     if (typeof ShopRm === "undefined") throw new Error("farm-b: farm-a.js is not loaded");
     const svg = seqView.querySelector("svg");
     const { spec, draw } = ShopRm;
-    const HAPPY = new Set(["u0-u3", "u3-u5"]);
-    const marked = { u5: { note: "Goal" }, u2: { note: "Task failed" } };
-    const states = Object.fromEntries(Object.entries(spec.states).map(([id, state]) => [id, { ...state, ...marked[id] }]));
-    const handle = draw(svg, { ...spec, states }, HAPPY);
+    const HAPPY = new Set(["u0-u2", "u2-u3", "u3-u4"]);
+    const handle = draw(svg, spec, HAPPY);
     text(svg, "pop", 0, 0);
     // The Total block sits under the final state, where the RM leaves room (viewBox units; the sizes are in farm-b.css).
-    text(svg, "total-name", 1050, 204).textContent = "Total";
-    const value = text(svg, "total-value", 1050, 250);
-    const which = text(svg, "total-name", 1050, 290);
+    text(svg, "total-name", 1010, 206).textContent = "Total";
+    const value = text(svg, "total-value", 1010, 246);
+    const which = text(svg, "total-name", 1010, 282);
 
-    // The reward of an arrow is the number that ends its label ("order served +11", "served without food −10").
+    // The reward of an arrow is the number that ends its label ("served +11", "served uncooked −11").
     const arrow = Object.fromEntries(spec.edges.map((edge) => [edge.id, edge]));
     const rewardOf = ({ label }) => Number(label.match(/[+−]?\d+$/)[0].replace("−", "-"));
-    // The episodes, one after the other on one clock: each is the arrows it takes, written from-to as in the RM. A
-    // third one is one more line here.
+    // The episodes, one after the other on one clock: each is the arrows it takes, by their ids in the RM.
     const EPISODES = [
-      { name: "Good episode", route: ["u0-u3", "u3-u5"] },
-      { name: "Bad episode", route: ["u0-u2"] },
+      { name: "Good episode", route: ["u0-u2", "u2-u3", "u3-u4"] },
+      { name: "Preference broken", route: ["u0-u2", "u2-u3", "u3-u4-ring"] },
+      { name: "Bad episode", route: ["u0-u2", "u2-u1"] },
     ];
-    const [FIRST, GAP, REST] = [1000, 1800, 2400]; // ms: before the first step of an episode, between two steps, after the last
+    const [FIRST, GAP, REST] = [700, 1300, 2000]; // ms: before the first step of an episode, between two steps, after the last
     let begin = 0;
     const timeline = EPISODES.map(({ name, route }) => {
       const steps = route.map((id, i) => step(begin + FIRST + i * GAP, arrow[id].from, arrow[id].to, id, rewardOf(arrow[id]), arrow[id].pop));

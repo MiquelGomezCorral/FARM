@@ -103,9 +103,9 @@
 
     <!-- Click 4: the shop example of slide 7, to show progress over several steps. The RM is slide 7's (farm-a.js). -->
     <div class="view view-steps fragment" data-fragment-index="3" data-view="2" data-seq>
-      <p class="eg">Example: <span class="p-goal">Serve the client:</span> <span class="p-order">get the food, then give it to them.</span> <span class="p-pref">If the siren rings, try to switch it off.</span></p>
+      <p class="eg">Example: <span class="p-goal">Serve the client:</span> <span class="p-order">get the food, cook it and deliver it.</span> <span class="p-pref">If possible, never serve while the siren is ringing.</span></p>
       <figure class="panel">
-        <svg class="drawing" viewBox="0 20 1140 290" width="1100" height="280" role="img"></svg>
+        <svg class="drawing" viewBox="0 0 1140 300" width="1100" height="290" role="img"></svg>
         <figcaption>Progress pays at each step, breaking the order costs more</figcaption>
       </figure>
     </div>
@@ -120,7 +120,7 @@
       <li>Todas las recompensas mantienen un orden entre cinco formas en que puede acabar un episodio: finished, started, not started, soft break, hard break.</li>
       <li>Para mantenerlo: acercarse da recompensa; retroceder resta y romper tiene penalización, mucho mayor si es hard que si es soft. Terminar es lo que más recompensa da, y ningún bucle da recompensa.</li>
       <li>Soft: cada vez que se pierde la llave hay una penalización de 1 y el episodio sigue, total +10. Hard: la penalización es de 10 y el episodio acaba, total −10; al final se fusionan los estados que se comportan igual, y eso no se enseña.</li>
-      <li>En el ejemplo de la tienda, coger la comida da +1 y servir da +11: el episodio bueno suma 12. En el episodio malo se sirve sin la comida: se rompe el orden, la tarea falla y el episodio acaba en −10.</li>
+      <li>En el ejemplo de la tienda, coger la comida da +1, cocinarla +1 y servirla +11: el episodio bueno suma 13. Si sirve mientras suena la sirena, la preferencia rota se penaliza y el episodio suma 12. En el episodio malo se sirve la comida sin cocinar: se rompe el orden, eso hace fallar la tarea y el episodio acaba en −10.</li>
       <li>Clic: la RM sube y queda la frase de cierre.</li>
     </ul>
   </aside>

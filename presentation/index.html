@@ -385,8 +385,8 @@
       <div class="fi-col fi-task">
         <p class="fi-cap">Task</p>
         <p class="p-goal">Serve the client:</p>
-        <p class="p-order">get the food, then give it to them.</p>
-        <p class="p-pref">If the siren rings, try to switch it off.</p>
+        <p class="p-order">get the food, cook it and deliver it.</p>
+        <p class="p-pref">If possible, never serve while the siren is ringing.</p>
       </div>
       <div class="fi-col fi-parts">
         <p class="fi-cap">Clauses</p>
@@ -396,7 +396,7 @@
       </div>
     </div>
     <p class="fi-rm-cap">RM</p>
-    <svg class="fi-rm" viewBox="0 20 1140 280" width="1140" height="280" role="img"></svg>
+    <svg class="fi-rm" viewBox="0 0 1140 300" width="1140" height="300" role="img"></svg>
   </div>
   <div class="fi-next">
     <p class="fi-step">Step by step, on a smaller task</p>
@@ -446,15 +446,19 @@
   <aside class="notes">
     <ul>
       <li>FARM es un framework que coge una tarea escrita en lenguaje natural y devuelve una máquina de recompensas.</li>
-      <li>Clic: lo vemos con un ejemplo. Tenemos una tienda en la que el agente atiende a un cliente. La tarea es servir al cliente, para lo que primero tiene que coger la comida, y, si suena la sirena, intentar apagarla.</li>
-      <li>En esta tarea hay tres cosas distintas: un objetivo, que es servir al cliente; un orden, porque antes hay que coger la comida; y una preferencia, que es apagar la sirena si suena. Las dos primeras son obligatorias y las llamamos hard. La tercera es una preferencia y la llamamos soft.</li>
-      <li>Clic: esta es la máquina de recompensas que construye FARM. Cuando el agente coge la comida avanza y recibe recompensa, y cuando sirve al cliente la RM termina. Si suena la sirena pierde un punto y lo recupera al apagarla, y el episodio sigue. Si sirve con la sirena todavía sonando, la tarea termina igual, pero recibe menos recompensa. En cambio, si sirve sin haber cogido la comida rompe una parte obligatoria: la penalización es grande y la RM acaba ahí.</li>
-      <li>Clic: en la RM se ven tres partes. Arriba, el camino normal: coger la comida y servirla. Abajo, las mismas etapas con la sirena sonando. A la izquierda, el orden incorrecto: servir sin la comida.</li>
+      <li>Clic: lo vemos con un ejemplo. Tenemos una tienda en la que el agente atiende a un cliente. La tarea es servir al cliente: coger la comida, cocinarla y entregarla. Y, si es posible, no servir nunca mientras suena la sirena.</li>
+      <li>En esta tarea hay tres cosas distintas: un objetivo, que es servir al cliente; un orden, porque hay que coger la comida, cocinarla y entregarla en ese orden; y una preferencia, que es no servir mientras suena la sirena. Las dos primeras son obligatorias y las llamamos hard. La tercera es una preferencia y la llamamos soft.</li>
+      <li>Clic: esta es la máquina de recompensas que construye FARM. La tarea se descompone en pasos, y cada paso es un estado de la máquina: al coger la comida avanza y recibe recompensa, al cocinarla avanza otra vez, y al servir termina.</li>
+      <li>Si sirve mientras suena la sirena, la tarea termina igual, pero recibe un punto menos: la preferencia rota se penaliza. En el vídeo la sirena suena cuando el agente ya lleva la comida cocinada; la apaga y entonces sirve, y así recibe la recompensa completa.</li>
+      <li>En cambio, si sirve la comida sin cocinar rompe el orden, que es obligatorio: eso hace fallar la tarea, con una penalización mucho mayor, −10 en total.</li>
+      <li>Si preguntan por el −11: esa flecha devuelve el +1 del paso anterior, así que el episodio suma −10.</li>
+      <li>Si preguntan qué pasa si la preferencia se rompe muchas veces: en la tienda solo puede ocurrir una vez, al servir, y ahí termina el episodio. Además, el precio real de romper una regla hard no es un −10 fijo: FARM lo calcula para que ninguna suma de roturas soft lo supere (aquí, −100.76); en la diapositiva se muestra −10 para simplificar.</li>
+      <li>Clic: en la RM se ven tres partes. El camino de la tarea, con sus tres pasos. La preferencia rota, que termina igual pero con menos recompensa. Y el orden incorrecto, que hace fallar la tarea.</li>
       <li>Clic: ahora vemos cómo se construye.</li>
       <li>Clic: FARM lo hace en cuatro pasos.</li>
       <li>Clic: para seguirlos usamos una tarea más pequeña: llegar a la meta, idealmente sin perder nunca la llave.</li>
       <li>Si preguntan por el vídeo: es una ilustración. Las acciones del agente están escritas a mano en el entorno real de la tienda, de 5 por 5; no es un agente entrenado. Los eventos son los que marca el entorno en ese episodio, y la RM es la que FARM construye para esta tarea.</li>
-      <li>Si preguntan por las cláusulas y las fórmulas del ejemplo: diapositiva de reserva 48. En esta diapositiva cada flecha muestra un solo caso con su recompensa, y no se dibujan las dos flechas en las que la comida y el servicio ocurren en un mismo paso; la RM completa, con todas las flechas y todos sus casos, está en esa diapositiva de respaldo.</li>
+      <li>Si preguntan por las cláusulas y las fórmulas del ejemplo: diapositiva de reserva 48. En esta diapositiva cada flecha muestra un solo caso con su recompensa y no se dibujan las flechas en las que dos eventos ocurren en un mismo paso; la RM completa está en esa diapositiva.</li>
     </ul>
   </aside>
 </section>
@@ -835,9 +839,9 @@
 
     <!-- Click 4: the shop example of slide 7, to show progress over several steps. The RM is slide 7's (farm-a.js). -->
     <div class="view view-steps fragment" data-fragment-index="3" data-view="2" data-seq>
-      <p class="eg">Example: <span class="p-goal">Serve the client:</span> <span class="p-order">get the food, then give it to them.</span> <span class="p-pref">If the siren rings, try to switch it off.</span></p>
+      <p class="eg">Example: <span class="p-goal">Serve the client:</span> <span class="p-order">get the food, cook it and deliver it.</span> <span class="p-pref">If possible, never serve while the siren is ringing.</span></p>
       <figure class="panel">
-        <svg class="drawing" viewBox="0 20 1140 290" width="1100" height="280" role="img"></svg>
+        <svg class="drawing" viewBox="0 0 1140 300" width="1100" height="290" role="img"></svg>
         <figcaption>Progress pays at each step, breaking the order costs more</figcaption>
       </figure>
     </div>
@@ -852,7 +856,7 @@
       <li>Todas las recompensas mantienen un orden entre cinco formas en que puede acabar un episodio: finished, started, not started, soft break, hard break.</li>
       <li>Para mantenerlo: acercarse da recompensa; retroceder resta y romper tiene penalización, mucho mayor si es hard que si es soft. Terminar es lo que más recompensa da, y ningún bucle da recompensa.</li>
       <li>Soft: cada vez que se pierde la llave hay una penalización de 1 y el episodio sigue, total +10. Hard: la penalización es de 10 y el episodio acaba, total −10; al final se fusionan los estados que se comportan igual, y eso no se enseña.</li>
-      <li>En el ejemplo de la tienda, coger la comida da +1 y servir da +11: el episodio bueno suma 12. En el episodio malo se sirve sin la comida: se rompe el orden, la tarea falla y el episodio acaba en −10.</li>
+      <li>En el ejemplo de la tienda, coger la comida da +1, cocinarla +1 y servirla +11: el episodio bueno suma 13. Si sirve mientras suena la sirena, la preferencia rota se penaliza y el episodio suma 12. En el episodio malo se sirve la comida sin cocinar: se rompe el orden, eso hace fallar la tarea y el episodio acaba en −10.</li>
       <li>Clic: la RM sube y queda la frase de cierre.</li>
     </ul>
   </aside>
@@ -2222,17 +2226,18 @@
      holds the colours of the parts and the sizes. -->
 <section id="shop-example" class="backup shop-full" data-visibility="uncounted" data-timing="0">
   <h2>The shop example in full</h2>
-  <p class="se-task"><span class="p-goal">Serve the client:</span> <span class="p-order">get the food, then give it to them.</span> <span class="p-pref">If the siren rings, try to switch it off.</span></p>
+  <p class="se-task"><span class="p-goal">Serve the client:</span> <span class="p-order">get the food, cook it and deliver it.</span> <span class="p-pref">If possible, never serve while the siren is ringing.</span></p>
   <table class="booktabs">
     <thead><tr><th>Part of the task</th><th>Kind</th><th>Formal statement</th><th>LTL<sub>f</sub></th></tr></thead>
     <tbody>
       <tr><td class="p-goal">Serve the client:</td><td class="se-kind">Goal <span class="pill fixed">Hard</span></td><td>Existence$(\mathit{order\ served})$</td><td>$\mathrm{F}\,\mathit{order\ served}$</td></tr>
-      <tr><td class="p-order">get the food, then give it to them.</td><td class="se-kind">Order <span class="pill fixed">Hard</span></td><td>Precedence$(\mathit{holding\ food},$<br>$\mathit{order\ served})$</td><td>$(\neg\,\mathit{order\ served}\ \mathrm{U}\ \mathit{holding\ food})$<br>$\lor\ \mathrm{G}\,\neg\,\mathit{order\ served}$</td></tr>
-      <tr><td class="p-pref">If the siren rings, try to switch it off.</td><td class="se-kind">Preference <span class="pill fixed">Soft</span></td><td>Response$(\mathit{siren\ ringing},$<br>$\mathit{switch\ toggled})$</td><td>$\mathrm{G}\,(\mathit{siren\ ringing} \rightarrow \mathrm{F}\,\mathit{switch\ toggled})$</td></tr>
+      <tr><td class="p-order" rowspan="2">get the food, cook<br>it and deliver it.</td><td class="se-kind" rowspan="2">Order <span class="pill fixed">Hard</span></td><td>Precedence$(\mathit{holding\ food},$<br>$\mathit{food\ prepared})$</td><td>$(\neg\,\mathit{food\ prepared}\ \mathrm{U}\ \mathit{holding\ food})$<br>$\lor\ \mathrm{G}\,\neg\,\mathit{food\ prepared}$</td></tr>
+      <tr><td>Precedence$(\mathit{food\ prepared},$<br>$\mathit{order\ served})$</td><td>$(\neg\,\mathit{order\ served}\ \mathrm{U}\ \mathit{food\ prepared})$<br>$\lor\ \mathrm{G}\,\neg\,\mathit{order\ served}$</td></tr>
+      <tr><td class="p-pref">If possible, never serve<br>while the siren is ringing.</td><td class="se-kind">Preference <span class="pill fixed">Soft</span></td><td>Absence$(\mathit{served\ while\ ringing})$</td><td>$\neg\,\mathrm{F}\,\mathit{served\ while\ ringing}$</td></tr>
     </tbody>
   </table>
-  <svg class="se-rm" viewBox="0 0 1140 304" width="1026" height="274" role="img"></svg>
-  <aside class="notes">Backup. El ejemplo de la tienda de la diapositiva 7: sus tres cláusulas, sus fórmulas y la RM final. El precio del hard break se muestra fijo en −10, como en la diapositiva 13. Con los ajustes por defecto, al tener una parte soft, FARM le pone el precio del techo.</aside>
+  <svg class="se-rm" viewBox="0 0 1140 370" width="912" height="296" role="img"></svg>
+  <aside class="notes">Backup. El ejemplo de la tienda de la diapositiva 7: sus cuatro cláusulas, sus fórmulas y la RM final, con todas las flechas y todos sus casos. «Ringing» es ese mismo paso cuando además se cumple served while ringing, servir con la sirena sonando; los bucles de −1 son ese evento sin servir, que la tienda nunca da. El precio del hard break se muestra fijo en −10, como en la diapositiva 13. Con los ajustes por defecto, al tener una parte soft, FARM le pone el precio del techo.</aside>
 </section>
 
 </div>

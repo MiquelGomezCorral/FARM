@@ -114,7 +114,7 @@
    ladder and the closing line. The task is one line from the panel's left edge. The Total block is drawn in the RM's own
    units (1100 px for 1140). */
 .reveal .slides .rewards .g-lift > .view-steps { top: 120px; }
-.reveal .rewards .view-steps .eg { font-size: 26px; white-space: nowrap; }
+.reveal .rewards .view-steps .eg { font-size: 25px; white-space: nowrap; }
 .reveal .rewards .view-steps .drawing.g-calm text.total-name { font-size: 26px; }
 .reveal .rewards .view-steps .drawing.g-calm text.total-value { font-size: 44px; }
 /* Click 5: the example line goes, the panel moves up into its place with its drawing at 0.8 (edge labels 16.6 px), and
