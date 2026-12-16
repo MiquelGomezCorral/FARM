@@ -1,5 +1,5 @@
 <!-- 7 ===================================================================== FARM, shown with an example -->
-<section class="farm-intro" data-part="farm" data-timing="70">
+<section class="farm-intro" data-part="farm" data-timing="80">
   <h2>FARM: a Formal Approach to Reward Machine generation</h2>
   <!-- On entry: the chain and its line. Click 1: the chain shrinks into a strip under the title and the shop, its task and
        its clauses come. Click 2: the RM comes under them. Click 3: three bands name the parts of the RM. Click 4: the
@@ -107,7 +107,7 @@
       <li>En cambio, si sirve la comida sin cocinar rompe el orden, que es obligatorio: eso hace fallar la tarea, con una penalización mucho mayor, −10 en total.</li>
       <li>Si preguntan por el −11: esa flecha devuelve el +1 del paso anterior, así que el episodio suma −10.</li>
       <li>Si preguntan qué pasa si la preferencia se rompe muchas veces: en la tienda solo puede ocurrir una vez, al servir, y ahí termina el episodio. Además, el precio real de romper una regla hard no es un −10 fijo: FARM lo calcula para que ninguna suma de roturas soft lo supere (aquí, −100.76); en la diapositiva se muestra −10 para simplificar.</li>
-      <li>Clic: en la RM se ven tres partes. El camino de la tarea, con sus tres pasos. La preferencia rota, que termina igual pero con menos recompensa. Y el orden incorrecto, que hace fallar la tarea.</li>
+      <li>Clic: en la RM se ven tres partes. El camino de la tarea, con sus tres pasos. La preferencia soft rota, que termina igual pero con menos recompensa. Y la regla hard rota, el orden incorrecto, que hace fallar la tarea.</li>
       <li>Clic: ahora vemos cómo se construye.</li>
       <li>Clic: FARM lo hace en cuatro pasos.</li>
       <li>Clic: para seguirlos usamos una tarea más pequeña: llegar a la meta, idealmente sin perder nunca la llave.</li>
@@ -118,7 +118,7 @@
 </section>
 
 <!-- 8===================================================================== Step 1 -->
-<section class="step1" data-part="farm" data-timing="70">
+<section class="step1" data-part="farm" data-timing="75">
   <h2>Step 1: from the task to formal statements</h2>
   <div class="caps lead">
     <p class="cap base">The tool takes plain language and returns a formal statement of the task.</p>
@@ -177,7 +177,7 @@
       <polygon class="fade late ours-fill" points="374.5,15 380,3 385.5,15"/>
     </svg>
   </div>
-  <!-- Click 1: the NL2LTL box opens into its parts, as FL-AT does on slide 10 (the hidden marker carries data-st="1").
+  <!-- Click 1: the NL2LTL box opens into its parts, as FL-AT does on slide 9 (the hidden marker carries data-st="1").
        Click 2: the templates. Click 3: the example comes and the templates table turns into its table. Click 4: what FARM
        adds. -->
   <div class="s1-body">
@@ -216,31 +216,12 @@
       <li>Clic: por dentro, un modelo de lenguaje, el Generator, convierte la tarea en cláusulas. El template mapping da a cada cláusula su fórmula LTLf. Cada cláusula es una plantilla con sus eventos.</li>
       <li>Clic: las plantillas. El modelo solo puede elegir de un conjunto cerrado de plantillas y rellenarlas con eventos; cada una tiene su fórmula fija. Aquí hay cuatro de las ocho del catálogo.</li>
       <li>Clic: nuestro ejemplo, que seguirá toda la parte de FARM: «Reach the goal, ideally without ever losing the key». Con esas plantillas se traduce la tarea. Nuestro ejemplo son dos cláusulas, Existence para el objetivo y Absence para la llave, cada una con su fórmula.</li>
-      <li>Clic: FARM añade la descripción del entorno, que entra en el Generator, y una prioridad por cláusula. El objetivo es hard y la llave es soft, por la palabra «ideally». Con FARM, cada cláusula es plantilla, eventos y prioridad.</li>
+      <li>Clic: FARM añade la descripción del entorno, que entra en el Generator, y una prioridad por cláusula. El objetivo es hard y la llave es soft, por la palabra «ideally». Con FARM, cada cláusula es plantilla, eventos y prioridad. Hard es obligatoria: si se rompe, la tarea falla. Soft es una preferencia: romperla se penaliza y la tarea sigue.</li>
     </ul>
   </aside>
 </section>
 
-<!-- 9 ===================================================================== Hard and soft -->
-<section class="priority" data-part="farm" data-timing="30">
-  <h2>Hard and soft</h2>
-  <div class="quad two">
-    <div class="head">Hard<span>Must hold. Breaking it fails the task.</span></div>
-    <div class="head">Soft<span>A preference. Breaking it costs a penalty, and the task goes on.</span></div>
-    <div class="cell used g"><div>Reach the goal</div><code>Existence(goal)</code></div>
-    <div class="cell used k"><div>Ideally, never lose the key</div><code>Absence(key lost)</code></div>
-  </div>
-  <p class="closing">The priority is what lets one task carry rules and preferences.</p>
-  <aside class="notes">
-    <ul>
-      <li>Hay dos prioridades. Hard se tiene que cumplir y romperla hace fallar la tarea; soft es una preferencia: romperla tiene una penalización y la tarea sigue.</li>
-      <li>Nuestro ejemplo: el objetivo es hard y la llave es soft, por «ideally».</li>
-      <li>Con la prioridad, una sola tarea puede llevar reglas y preferencias.</li>
-    </ul>
-  </aside>
-</section>
-
-<!-- 10 ==================================================================== Step 2 (1/2) -->
+<!-- 9 ===================================================================== Step 2 (1/2) -->
 <section class="auto1" data-part="farm" data-timing="30">
   <h2>Step 2 (1/2): from formulas to one automaton</h2>
   <div class="caps lead">
@@ -318,7 +299,7 @@
   </aside>
 </section>
 
-<!-- 11 ==================================================================== Step 2 (2/2) -->
+<!-- 10 ==================================================================== Step 2 (2/2) -->
 <section class="auto2" data-part="farm" data-timing="40">
   <h2>Step 2 (2/2): our part, preparing the automata</h2>
   <div class="caps lead">

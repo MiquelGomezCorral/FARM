@@ -1,8 +1,8 @@
-/* Slides of the part "farm-a" (7 to 11). Loaded after deck.css. */
+/* Slides of the part "farm-a" (7 to 10). Loaded after deck.css. */
 
 /* ======================================================================================================
-   THE CHAIN OF BOXES: FARM seen from above. Drawn here on slides 7, 8, 10 and 11; part "farm-b" draws
-   slides 12 and 14 with the same boxes, so use these rules and add none of your own for the boxes.
+   THE CHAIN OF BOXES: FARM seen from above. Drawn here on slides 7, 8, 9 and 10; part "farm-b" draws
+   slides 11 and 13 with the same boxes, so use these rules and add none of your own for the boxes.
    Light look: soft boxes, thin arrows, nothing bold.
 
    <div class="chain">                              one row of boxes joined by arrows, left aligned
@@ -70,14 +70,14 @@
 .chain .item.fragment.visible .link::before { animation: chain-line 0.5s ease-out calc(0.1s + var(--i, 0) * 0.4s) backwards; }
 .chain .item.fragment.visible .link::after { animation: chain-head 0.25s ease-out calc(0.6s + var(--i, 0) * 0.4s) backwards; }
 
-/* ---- Pieces shared by slides 7 to 11 */
+/* ---- Pieces shared by slides 7 to 10 */
 .chain .in sub { font-size: 0.7em; line-height: 0; vertical-align: -0.28em; }
 .chain .in.big { font-size: 32px; letter-spacing: 0.02em; }
 .goal-text, .g { color: var(--goal); }
 .key-text, .k { color: var(--key); }
 .ex-label { color: var(--muted); font: 600 22px/1.2 var(--font-text); }
 
-/* On slides 7 to 11 the chain sits in the middle and grows to both sides. */
+/* On slides 7 to 10 the chain sits in the middle and grows to both sides. */
 :is(.farm-intro, .step1, .auto1, .auto2) .chain { justify-content: center; }
 
 /* A bracket with its name over the boxes of one tool; it follows them when they move. */
@@ -256,7 +256,7 @@ html.reveal-print .farm-intro *, html.reveal-print .farm-intro *::before, html.r
    ====================================================================================================== */
 .caps.lead { margin-top: 8px; }
 .diagram { --dbh: 96px; position: relative; margin-top: 46px; padding-top: 42px; transform-origin: 50% 0; transition: margin-top 0.7s ease-in-out, transform 0.7s ease-in-out; }
-/* Alone, before the templates of 8 and before the example of 10, the chain is bigger and sits lower, in the room the
+/* Alone, before the templates of 8 and before the example of 9, the chain is bigger and sits lower, in the room the
    later clicks need; the click that brings them shrinks it and takes it to the top. */
 .step1:not(:has(.v-table.visible)) .diagram { transform: translateY(110px) scale(1.15); }
 .auto1:not(:has([data-st="2"].visible)) .diagram { transform: translateY(110px) scale(1.25); }
@@ -267,7 +267,7 @@ html.reveal-print .farm-intro *, html.reveal-print .farm-intro *::before, html.r
 .step1:has(.v-table.visible) .diagram .box,
 .auto1:has([data-st="2"].visible) .diagram .box,
 .auto2 .diagram .box { padding: 4px 6px; font-size: 22px; }
-/* 10 and 11 need the room below, and share one place for the chain. */
+/* 9 and 10 need the room below, and share one place for the chain. */
 .auto1:has([data-st="2"].visible) .diagram,
 .auto2 .diagram { margin-top: -4px; }
 
@@ -365,7 +365,7 @@ html.reveal-print .farm-intro *, html.reveal-print .farm-intro *::before, html.r
 .ex-table code { font-size: 24px; }
 .pill { display: inline-block; width: 68px; margin-left: 12px; border-radius: 999px; background: var(--part); color: #fff; font: 600 22px/1.3 var(--font-text); text-align: center; opacity: 0; transition: opacity 0.5s ease-in-out; }
 .reveal .slides .pill.visible { opacity: 1; transition-delay: calc(2.5s + var(--d, 0) * 0.45s); }
-/* The same pill, always there, after a caption on slides 10 and 11 ("Hard" after Existence, "Soft" after Absence). It is
+/* The same pill, always there, after a caption on slides 9 and 10 ("Hard" after Existence, "Soft" after Absence). It is
    22px high and its negative margins keep it out of the line, so a caption keeps its place and its neighbours' gaps. */
 .pill.fixed { position: relative; top: -1px; height: 22px; margin: -6px 0 -6px 12px; line-height: 22px; vertical-align: middle; opacity: 1; transition: none; }
 .fcard { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 5px 12px; border: 1.3px solid #c9c9c9; border-radius: 10px; color: #262626; font: 24px/1.2 var(--math); white-space: nowrap; }
@@ -375,7 +375,11 @@ html.reveal-print .farm-intro *, html.reveal-print .farm-intro *::before, html.r
 .arr { --lw: 84px; position: relative; display: flex; align-items: center; justify-content: center; height: 62px; }
 .arr .al { position: absolute; left: 0; right: 0; top: -2px; text-align: center; color: var(--muted); font: 22px/1.2 var(--font-text); }
 
-/* ---- 9: hard and soft */
+/* ---- Hard and soft: the two backups with this grid. The backup "Hard and soft" keeps the title and the top padding of a
+   FARM slide instead of the backup's. */
+.reveal .slides > section.backup.priority { padding-top: var(--pad-top); }
+html.reveal-print .reveal .slides section.backup.priority { padding-top: var(--pad-top) !important; }
+.reveal .backup.priority h2 { margin-bottom: 10px; font-size: var(--r-heading2-size); }
 :is(.priority, .backup) .quad { display: grid; grid-template-columns: 130px 1fr 1fr; gap: 16px 22px; margin-top: 24px; align-items: stretch; }
 .quad .head { align-self: start; text-align: center; font-size: 38px; font-weight: 600; line-height: 1.2; }
 .quad .side { display: flex; align-items: center; justify-content: flex-end; color: var(--muted); font-size: 32px; font-weight: 600; }
@@ -383,17 +387,17 @@ html.reveal-print .farm-intro *, html.reveal-print .farm-intro *::before, html.r
 .quad .cell { box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 8px; min-height: 160px; padding: 12px; border: 1.3px solid color-mix(in srgb, currentColor 28%, #fff); border-radius: 12px; background: color-mix(in srgb, currentColor 4%, #fff); text-align: center; font-size: 30px; line-height: 1.25; }
 .quad .cell.used { border: 2.6px solid color-mix(in srgb, currentColor 70%, #fff); background: color-mix(in srgb, currentColor 13%, #fff); }
 .quad .cell code { font-size: 23px; }
-/* Slide 9 keeps two columns only; the backup slide keeps the full 3 x 3 grid above. */
+/* "Hard and soft" keeps two columns only; the backup "Goals and rules, hard and soft" keeps the full 3 x 3 grid above. */
 .priority .quad.two { grid-template-columns: 1fr 1fr; gap: 20px 40px; margin-top: 44px; }
 .quad.two .head { font-size: 46px; }
 .quad.two .head span { margin-top: 8px; font-size: 30px; }
-.quad.two .cell { min-height: 280px; gap: 14px; font-size: 38px; }
+.priority .quad.two .cell { min-height: 280px; gap: 14px; font-size: 38px; }
 .quad.two .cell code { font-size: 28px; }
 .backup .quad { margin-top: 30px; }
 .backup .quad .cell { min-height: 170px; }
 .reveal :is(.priority, .backup) .closing { margin-top: 52px; color: var(--part); font-size: 32px; font-weight: 600; text-align: center; }
 
-/* ---- 10: from the formulas to the two automata, which then slide aside for their intersection */
+/* ---- 9: from the formulas to the two automata, which then slide aside for their intersection */
 .auto-fig figcaption { margin-bottom: 2px; text-align: center; font: 24px/1.3 var(--math); }
 .auto-fig figcaption code { font-size: 22px; }
 /* Where a tag (.pill.fixed) follows a caption, "lift" draws the caption and its tag higher than their line, so that the
@@ -469,12 +473,12 @@ html.reveal-print .farm-intro *, html.reveal-print .farm-intro *::before, html.r
 :is(.auto1, .step1):has([data-st="1"].visible) .group .item:not(.whole, .fragment) .link::after { opacity: 1; transition: opacity 0.15s linear calc(0.9s + var(--i) * 0.45s); }
 :is(.auto1, .step1):has([data-st="1"].visible) .chain .group .item:not(.whole, .fragment) .box { opacity: 1; transition: width 0.9s ease-in-out, height 0.7s ease-in-out, font-size 0.7s ease-in-out, background-color 0.6s ease-in-out, border-color 0.6s ease-in-out, color 0.6s ease-in-out, opacity 0.5s ease-in-out calc(0.9s + var(--i) * 0.45s); }
 
-/* ---- Automata of 10 and 11: break edges in red. "cost" is the red label of a flash (part farm-b uses it). */
+/* ---- Automata of 9 and 10: break edges in red. "cost" is the red label of a flash (part farm-b uses it). */
 .reveal .drawing.g-calm path.edge.brk { stroke: #cc706a; }
 .reveal .drawing.g-calm text[data-label].brk { fill: #b3302a; }
 .reveal .slides .drawing.g-calm text[data-label].cost { fill: #b3302a; }
 
-/* ---- 11: the Absence automaton with its three steps, then the join */
+/* ---- 10: the Absence automaton with its three steps, then the join */
 .auto2 .chain .box.added { box-shadow: 0 0 0 4px color-mix(in srgb, var(--part) 30%, #fff); }
 .s10-main { margin-top: 23px; }
 .s10-top { display: grid; grid-template-columns: 440px max-content; align-items: center; column-gap: 56px; }

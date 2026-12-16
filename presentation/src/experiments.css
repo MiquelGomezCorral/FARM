@@ -1,7 +1,7 @@
-/* Slides of the part "experiments" (16 to 20). Loaded after deck.css. Every class starts with x- (or is a state of
+/* Slides of the part "experiments" (15 to 19). Loaded after deck.css. Every class starts with x- (or is a state of
    a chart) so that it never meets the classes of another part. The methods always come as no RM, ARM-FM, FARM. */
 
-/* ---- Bullets of the part (16, 18 and 20) */
+/* ---- Bullets of the part (15, 17 and 19) */
 .reveal ul.x-list { display: flex; flex-direction: column; gap: 6px; }
 .x-list li { position: relative; padding-left: 28px; font-size: 26px; line-height: 1.3; }
 .x-list li::before { content: ""; position: absolute; left: 3px; top: calc(0.65em - 5px); width: 10px; height: 10px; border-radius: 50%; background: var(--part); }
@@ -9,7 +9,7 @@
 .reveal .slides section :is(.x-list li, .x-row).fragment, .reveal .slides section .fragment.x-take { transition: opacity 0.6s ease-in-out, visibility 0.6s; }
 .reveal .slides section :is(.x-list li, .x-row).fragment.visible, .reveal .slides section .fragment.x-take.visible { transition-delay: var(--d, 0s); }
 
-/* ---- 16: how we tested. The two questions enter together at the top. Click 1: question 2 glides down to its place, the
+/* ---- 15: how we tested. The two questions enter together at the top. Click 1: question 2 glides down to its place, the
    Qualitative bullets come once it has cleared their room, with the source and the two methods that build RMs. Click 2:
    the Empirical bullets, the environments and no RM, which only the training compares. Back, the Qualitative bullets
    leave first. Overview shows the final places. */
@@ -53,7 +53,7 @@
 .reveal .slides section.x-tested .m-norm.fragment { will-change: auto; transition: opacity 0.2s ease-in-out, visibility 0.2s; }
 .reveal .slides section.x-tested .m-norm.fragment.visible { transition: opacity 0.3s ease-in-out 0.5s, visibility 0s linear 0.5s; } /* once the header has left its slot */
 
-/* ---- Plots (17 and 18), redrawn from the thesis figure sources */
+/* ---- Plots (16 and 17), redrawn from the thesis figure sources */
 .reveal .x-chart { display: block; margin: 0 auto; }
 .x-chart text { font: 22px var(--font-text); fill: var(--ink); text-anchor: middle; dominant-baseline: middle; font-variant-numeric: lining-nums; }
 .x-chart text.start { text-anchor: start; }
@@ -71,7 +71,7 @@
 .x-chart .bar-unbuilt { stroke: var(--method); stroke-width: 1.2; }
 .x-chart .whisker { fill: none; stroke: #000; stroke-width: 1.4; }
 
-/* ---- Entrance of the plots (17 and 18), played again each time the slide is shown; not in the PDF and not with reduced
+/* ---- Entrance of the plots (16 and 17), played again each time the slide is shown; not in the PDF and not with reduced
    motion, which both show the finished plot. experiments.js groups what comes together and sets its delay in --d. */
 @keyframes x-grow-right { from { clip-path: inset(-2px 100% -2px -2px); } to { clip-path: inset(-2px); } }
 @keyframes x-grow-up { from { clip-path: inset(100% -2px -2px -2px); } to { clip-path: inset(-2px); } }
@@ -81,7 +81,7 @@
   html:not(.reveal-print) section.present .x-late { animation: x-appear 0.6s ease-in-out var(--d) backwards; }
 }
 
-/* ---- 17: the plot alone; the one click shrinks it to the top and brings the whole table. Forward, the table waits until
+/* ---- 16: the plot alone; the one click shrinks it to the top and brings the whole table. Forward, the table waits until
    the room is free; back, it leaves first. At 0.76 the plot's 22px labels are 16.7px. */
 .reveal .x-built .x-chart { position: absolute; left: var(--pad-x); top: 114px; margin: 0; transform-origin: 50% 0; translate: 0 126px; transition: translate 1s ease-in-out 0.3s, scale 1s ease-in-out 0.3s; }
 .reveal .x-built:has(.x-panel.visible) .x-chart { translate: 0 0; scale: 0.76; transition-delay: 0s; }
@@ -125,7 +125,7 @@
 .reveal .slides .x-size .x-panel.fragment.visible { transition: opacity 0.6s ease-in-out 0.8s, visibility 0.6s 0.8s; }
 .reveal .slides section.x-size .fragment.x-take:not(.visible) { transition-duration: 0.3s; } /* back, the takeaway leaves with the table */
 
-/* ---- 18: three bullets, each with the group it speaks of */
+/* ---- 17: three bullets, each with the group it speaks of */
 /* The plot alone sits lower, balanced between the title and the bottom; the first click moves it up (0.7s) and the first bullet
    waits for it. Back, the bullet leaves first. */
 .reveal .x-learned .x-chart { margin-top: 10px; translate: 0 56px; transition: translate 0.7s ease-in-out 0.3s; }
@@ -137,7 +137,7 @@
 .x-learned:has(.current-fragment[data-focus="nogoal"]) .x-grp:not(.g-nogoal),
 .x-learned:has(.current-fragment[data-focus="goal"]) .x-grp:not(.g-goal) { opacity: 0.25; }
 
-/* ---- Grid of learned and not learned (20). The negative margin takes back the outer border spacing, so the
+/* ---- Grid of learned and not learned (19). The negative margin takes back the outer border spacing, so the
    cells start and end where the figure beside them does. */
 .reveal table.x-grid { width: calc(100% + 6px); margin: -3px; table-layout: fixed; border-collapse: separate; border-spacing: 3px; font-size: 24px; line-height: 1.2; }
 .reveal table.x-grid th, .reveal table.x-grid td { padding: 0; border: 0; text-align: center; vertical-align: middle; font-weight: 400; }
@@ -163,18 +163,18 @@
 /* The takeaway of a slide: one line, always at this place */
 .reveal p.x-take { position: absolute; left: var(--pad-x); right: 120px; bottom: 18px; margin: 0; color: var(--part); font-size: 26px; font-weight: 600; line-height: 1.3; text-align: left; }
 
-/* Two figures side by side (20): one top edge, one height, each caption under its figure */
+/* Two figures side by side (19): one top edge, one height, each caption under its figure */
 .x-row { display: grid; column-gap: 40px; align-items: start; }
 .reveal .x-row figcaption, .reveal .x-row figcaption p { margin: 0; color: var(--muted); font-size: 22px; line-height: 1.25; text-align: left; }
 .reveal .x-row > figure > figcaption { margin-top: 8px; }
 
-/* ---- 19: the zombie lanes. The task, one clause per line in its clause colour with its tag (the look of slide 8:
+/* ---- 18: the zombie lanes. The task, one clause per line in its clause colour with its tag (the look of slide 8:
    blue for the hard clause, orange for the soft one, a pill in the part colour), and the one result. */
 .x-task { margin-bottom: 22px; }
 .reveal .x-clause { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; font-size: 26px; line-height: 1.3; text-align: left; }
 .x-g { color: var(--goal); }
 .x-k { color: var(--key); }
-.x-c { color: #6a3d8f; } /* a third clause: the violet of slide 13 */
+.x-c { color: #6a3d8f; } /* a third clause: the violet of slide 12 */
 .x-pill { display: inline-block; width: 68px; border-radius: 999px; background: var(--part); color: #fff; font: 600 22px/1.3 var(--font-text); text-align: center; }
 /* The two clips (720 x 458) side by side over the whole width, each block placed by hand. The task stands at the right,
    under the FARM clip, whose task it is. The click shrinks the pair (554px clips to 450px), lifts the task and brings the
@@ -226,7 +226,7 @@
 .reveal .slides .x-lanes .x-result.fragment { transition: opacity 0.3s ease-in-out, visibility 0.3s; }
 .reveal .slides .x-lanes .x-result.fragment.visible { transition: opacity 0.6s ease-in-out 0.6s, visibility 0.6s linear 0.6s; } /* after the task has moved up */
 
-/* ---- 20: the shop */
+/* ---- 19: the shop */
 .reveal .x-shop ul.x-list { gap: 14px; }
 .x-shop .x-row { grid-template-columns: 340px minmax(0, 1fr); margin-top: 46px; }
 .x-shop .x-row video { width: 340px; height: 340px; }

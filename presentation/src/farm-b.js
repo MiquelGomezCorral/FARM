@@ -1,10 +1,10 @@
 // Slides of the part "farm-b" with a drawing of graph.js (small states, thin grey edges, soft flashes that fade).
-// Slide 12: the automaton of the running example, before it has rewards. Slide 13: that example with its rewards, the
+// Slide 11: the automaton of the running example, before it has rewards. Slide 12: that example with its rewards, the
 // soft and the hard version side by side, then the shop example as the RM of slide 7 (a pointer plays a good episode,
 // one that breaks the preference and a bad one).
 // Does nothing when its slides are absent.
 (() => {
-  // Slide 15: how the boxes that FARM adds are marked, "?mark=badge|fill|dim" in the address (farm-b.css).
+  // Slide 14: how the boxes that FARM adds are marked, "?mark=badge|fill|dim" in the address (farm-b.css).
   const whole = document.querySelector("section.whole:not(.backup)");
   if (whole) {
     const asked = new URLSearchParams(location.search).get("mark");
@@ -39,7 +39,7 @@
     return handle;
   };
 
-  // ---- Slide 12: the automaton of the running example as Step 2 leaves it, the same as on slide 11 (drawJoined,
+  // ---- Slide 11: the automaton of the running example as Step 2 leaves it, the same as on slide 10 (drawJoined,
   // deck.js). No reward on any edge: at click 2 every label gets a "?" where its reward will be.
   if (skeleton) {
     const { edges } = drawJoined(skeleton, false);
@@ -125,7 +125,7 @@
     show(value, total(steps, t));
   };
 
-  // ---- Slide 13, click 4: the shop example of slide 7, on the same RM, to show progress. A good episode, one that breaks
+  // ---- Slide 12, click 4: the shop example of slide 7, on the same RM, to show progress. A good episode, one that breaks
   // the preference and a bad one. The RM comes from farm-a.js (ShopRm: its states, arrows, labels, rewards, marks, and the
   // arrows left out). The main path is strong and every other arrow faint; while an episode plays, its own arrows are
   // strong too.
@@ -176,7 +176,7 @@
     });
   }
 
-  // ---- Slide 13, clicks 2 and 3: the same rule, soft and then hard, both on one clock.
+  // ---- Slide 12, clicks 2 and 3: the same rule, soft and then hard, both on one clock.
   if (twinView) {
     const softSvg = twinView.querySelector('[data-twin="soft"]');
     const hardSvg = twinView.querySelector('[data-twin="hard"]');

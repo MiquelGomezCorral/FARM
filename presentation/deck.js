@@ -96,7 +96,7 @@ const mark = (svg, edge, cls) => {
 const ANIMATIONS = [];
 const frozen = new URLSearchParams(location.search).get("t");
 
-// ---- The joined automaton of the example (slide 11). viewBox 460 x 160; the two loops that lose the key are the red
+// ---- The joined automaton of the example (slide 10). viewBox 460 x 160; the two loops that lose the key are the red
 // ones. `size` is the state-name size in viewBox units: a slide that shows the drawing enlarged passes a smaller one.
 function drawJoined(svg, panel, size = 22) {
   const loop = (id, state, side, label) => ({ id, from: state, to: state, loop: side, label });

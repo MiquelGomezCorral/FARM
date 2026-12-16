@@ -1,8 +1,8 @@
-// Slides of the part "experiments" (16 to 20): the video slots and the two redrawn plots. Does nothing when its
+// Slides of the part "experiments" (15 to 19): the video slots and the two redrawn plots. Does nothing when its
 // slides are absent.
 (() => {
   // ---- Video slots. A slot named in RECORDED plays media/<name>.mp4 with the poster media/<name>.png. The names:
-  // "rec-lanes-norm-gap1" and "rec-lanes-farm-gap1" (slide 19, side by side), "rec-shop" (slide 20).
+  // "rec-lanes-norm-gap1" and "rec-lanes-farm-gap1" (slide 18, side by side), "rec-shop" (slide 19).
   const RECORDED = ["rec-lanes-farm-gap1", "rec-lanes-norm-gap1", "rec-shop"];
 
   for (const slot of document.querySelectorAll("[data-rec]")) {
@@ -11,10 +11,10 @@
     video.preload = "auto";
     video.src = `media/${slot.dataset.rec}.mp4`;
     video.poster = `media/${slot.dataset.rec}.png`;
-    if (!slot.closest(".x-pair")) video.setAttribute("data-autoplay", ""); // slide 19 starts its pair below
+    if (!slot.closest(".x-pair")) video.setAttribute("data-autoplay", ""); // slide 18 starts its pair below
   }
 
-  // Slide 19: the two clips are one picture. Both start from the first frame each time the slide is shown, and when the
+  // Slide 18: the two clips are one picture. Both start from the first frame each time the slide is shown, and when the
   // first one ends both start again, so they never drift apart. Reveal itself pauses them when the slide is left.
   const pair = [...document.querySelectorAll(".x-pair video")];
   if (pair.length && !printing) {
@@ -30,7 +30,7 @@
     Reveal.on("slidechanged", shown);
   }
 
-  // Slide 19, the No RM clip: the zombie that gets through the top lane. [time in s, its head's centre as a share of the
+  // Slide 18, the No RM clip: the zombie that gets through the top lane. [time in s, its head's centre as a share of the
   // picture's width], measured on the recording's frames (the black outline of the head). It jumps one cell every 3
   // frames, so each place holds until the next one. At GONE it has left (the red flash) and the label takes over.
   const THROUGH = [[7.44, 0.8576], [7.62, 0.7667], [7.80, 0.6757], [7.98, 0.5847], [8.16, 0.4944], [8.34, 0.4028], [8.52, 0.3118], [8.70, 0.2215], [8.88, 0.1306]];

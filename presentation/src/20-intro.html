@@ -166,7 +166,6 @@
 <!-- 5 -->
 <section class="rm-intro" data-part="intro" data-timing="70" data-shot-t="9700">
   <h2>Reward Machines</h2>
-  <p class="rm-lead">The answer to non-Markovian tasks: a graph that pays the steps of the task.</p>
   <!-- The RM as a tuple, each symbol over its word; intro.js lights a symbol with the RM's own animation. -->
   <div class="tuple rm-tuple">
     <span>\(\mathrm{RM}\)</span><span class="eq">\(=\)</span><span class="br">\(\langle\)</span>
@@ -177,39 +176,43 @@
     <span class="cell" data-s="dr"><span class="sym">\(\delta_r\)</span><span class="word">Rewards</span></span>
     <span class="br">\(\rangle\)</span>
   </div>
-  <!-- The task above the RM, in the look of slide 8's example line (entry only, like the two things after it). -->
+  <!-- The task above the RM, in the look of slide 8's example line (until click 2, like the name of the longer way). -->
   <p class="ex-line rm-task"><span class="ex-label">Task:</span> Pick up the box and carry it to the exit through the door.</p>
   <!-- The recording of the environment and its RM; the video is the clock of the RM pointer (intro.js). -->
   <div class="pair">
     <video src="media/rec-box-door.mp4" poster="media/rec-box-door.png" width="290" height="290" muted loop playsinline preload="auto" data-autoplay></video>
     <svg class="drawing rm-graph" viewBox="0 0 800 160" width="800" height="160" role="img" aria-label="Reward Machine with four states: box picked up pays 1, door opened pays 1, exit reached pays 11. At every other step u0, u1 and u2 loop on themselves with reward 0."></svg>
   </div>
-  <!-- The open cell at the bottom of the inner wall, named under the recording (entry only). -->
+  <!-- The open cell at the bottom of the inner wall, named under the recording (until click 2). -->
   <svg class="rm-way" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Longer way, no door">
-    <path d="M231,621 V574"/>
-    <text x="231" y="634">Longer way, no door</text>
+    <path d="M210,457 V416"/>
+    <text x="210" y="468">Longer way, no door</text>
   </svg>
-  <!-- The grey sentence stands under the RM on entry only; it is no part of a click: the first click fades it out and no
-       click brings it back (intro.css). -->
-  <p class="rm-moves">The RM steps with the agent:<br>a loop with reward 0 until an event of the task happens.</p>
-  <!-- Three clicks. The first (rm-memory) lifts the pictures, rings u2 and says that the RM remembers; the second
-       (rm-click) takes that away and names the pair on the drawing, s by the recording and u by the RM, joined by lines,
-       with the pair line; the third (rm-more) brings the first bullet, the product's tuple and the
-       last bullet together, and nothing that is already there moves (intro.css). -->
-  <div class="rm-memory fragment" data-fragment-index="0">
+  <!-- Four clicks, and nothing that is on the slide ever moves (intro.css). The first (rm-basics) brings two bullets
+       under the pictures; the second (rm-memory) takes them, the task and the name of the longer way away, rings u2 and
+       says that the RM remembers; the third (rm-click) takes that away and names the pair on the drawing, s by the
+       recording and u by the RM, joined by lines, with the pair line; the fourth (rm-more) brings the bullet and the
+       product's tuple together. -->
+  <div class="rm-basics fragment" data-fragment-index="0">
+    <ul class="rm-points">
+      <li>The answer to non-Markovian tasks: a graph that pays the steps of the task.</li>
+      <li>The RM steps with the agent: a loop with reward 0 until an event of the task happens.</li>
+    </ul>
+  </div>
+  <div class="rm-memory fragment" data-fragment-index="1">
     <svg class="rm-brace" viewBox="0 0 1280 720" width="1280" height="720" aria-hidden="true">
       <path d="M939,436 V359"/>
     </svg>
     <p class="rm-remembers">\(u_2\) remembers what happened: box picked up, door opened.<br>The memory a <b>non-Markovian</b> task needs is in the RM state.</p>
   </div>
-  <div class="rm-click fragment" data-fragment-index="1">
+  <div class="rm-click fragment" data-fragment-index="2">
     <svg class="rm-brace" viewBox="0 0 1280 720" width="1280" height="720" aria-hidden="true">
       <path d="M212,472 H342 M689,472 H697 Q705,472 705,464 V420"/>
     </svg>
     <span class="rm-s">\(s\)</span><span class="rm-u">\(u\)</span>
     <p class="rm-sees">The agent sees the pair \((s, u)\)</p>
   </div>
-  <div class="rm-more fragment" data-fragment-index="2">
+  <div class="rm-more fragment" data-fragment-index="3">
     <ul class="rm-why"><li>The two move together, and over the pairs \((s, u)\) the reward is Markovian again.</li></ul>
     <!-- The product's own tuple: nothing lights in it. -->
     <div class="tuple rm-product">
@@ -225,12 +228,11 @@
   <p class="cite">Toro Icarte et al., ICML 2018; JAIR 2022</p>
   <aside class="notes">
     <ul>
-      <li>Para las tareas no markovianas, la literatura propone las máquinas de recompensas (Toro Icarte y otros, 2018): un grafo pequeño que sigue la tarea y da recompensa cuando se completan sus pasos. Formalmente: unos estados, un estado inicial, unos estados finales, y las funciones de transición y de recompensa.</li>
-      <li>En el ejemplo la tarea es llevar la caja a la salida abriendo la puerta: coger la caja da +1, abrir la puerta +1 y llegar a la salida +11.</li>
-      <li>La máquina avanza a la vez que el agente: en cada paso del agente la máquina también da un paso. Si no ocurre nada que la tarea nombre, es un bucle con recompensa 0; cuando ocurre un evento, cambia de estado y da su recompensa.</li>
-      <li>Clic 1: si la máquina está en u2, ya se ha cogido la caja y se ha abierto la puerta: la máquina recuerda lo que el estado del entorno solo no dice. Esa es la memoria que necesita una tarea no markoviana.</li>
-      <li>Clic 2: para aprovecharlo, le hacemos visible la función de recompensa, que normalmente es una caja negra para el agente: ve una pareja, el estado del entorno y el estado de la RM.</li>
-      <li>Clic 3: formalmente es el producto cartesiano del MDP con la RM, que da un MDP nuevo (MDP′): sus estados son las combinaciones del estado del entorno y del estado de la máquina. El entorno sigue mandando: cada cambio en el entorno hace transicionar a la máquina, van sincronizados, y sobre esas parejas la recompensa vuelve a ser markoviana, así que cualquier algoritmo de RL puede entrenarlo.</li>
+      <li>Al entrar: el ejemplo. La tarea es llevar la caja a la salida abriendo la puerta: coger la caja da +1, abrir la puerta +1 y llegar a la salida +11. Arriba, la definición formal: unos estados, un estado inicial, unos estados finales, y las funciones de transición y de recompensa.</li>
+      <li>Clic 1: para las tareas no markovianas, la literatura propone las máquinas de recompensas (Toro Icarte y otros, 2018): un grafo pequeño que sigue la tarea y da recompensa cuando se completan sus pasos. La máquina avanza a la vez que el agente: en cada paso del agente la máquina también da un paso. Si no ocurre nada que la tarea nombre, es un bucle con recompensa 0; cuando ocurre un evento, cambia de estado y da su recompensa.</li>
+      <li>Clic 2: si la máquina está en u2, ya se ha cogido la caja y se ha abierto la puerta: la máquina recuerda lo que el estado del entorno solo no dice. Esa es la memoria que necesita una tarea no markoviana.</li>
+      <li>Clic 3: para aprovecharlo, le hacemos visible la función de recompensa, que normalmente es una caja negra para el agente: ve una pareja, el estado del entorno y el estado de la RM.</li>
+      <li>Clic 4: formalmente es el producto cartesiano del MDP con la RM, que da un MDP nuevo (MDP′): sus estados son las combinaciones del estado del entorno y del estado de la máquina. El entorno sigue mandando: cada cambio en el entorno hace transicionar a la máquina, van sincronizados, y sobre esas parejas la recompensa vuelve a ser markoviana, así que cualquier algoritmo de RL puede entrenarlo.</li>
       <li>El vídeo es una ilustración con los pasos escritos a mano, no un agente entrenado.</li>
       <li>Hay un camino más largo que rodea la pared sin abrir la puerta. La tarea pide abrirla: por eso la máquina tiene ese paso y solo paga ese camino.</li>
     </ul>

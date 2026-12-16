@@ -1,4 +1,4 @@
-# Guía hablada, diapositivas 16 a 23 (5:00)
+# Guía hablada, diapositivas 15 a 22 (5:00)
 
 Experimentos 4:00, conclusiones 0:55, cierre 0:05. Escrita el 16 de diciembre para las diapositivas recortadas tras la
 demo y revisada (13:01) contra las diapositivas tal como están ahora. No es para memorizar. Cada diapositiva tiene los puntos y, debajo, una versión hablada de cómo unirlos. Los
@@ -6,7 +6,7 @@ números están en la diapositiva y no se leen: se dice lo que significan, con l
 todas», «poco más de la mitad») y nunca más de lo que el número permite. En los puntos, el número va entre paréntesis
 para saber en qué se apoya cada frase.
 
-## 16. Cómo lo hemos evaluado (0:45)
+## 15. Cómo lo hemos evaluado (0:50)
 
 - Al entrar: las dos preguntas juntas, una cualitativa y una empírica.
 - Clic 1, cualitativa: miramos las máquinas que construye cada método para las mismas tareas (266 textos; muchas
@@ -29,7 +29,7 @@ que hace bien la tarea y otros que rompen una regla o una preferencia, y tiene q
 (Clic) En la empírica entrenamos agentes sin máquina, con la de ARM-FM y con la de FARM, en las mismas condiciones, y
 un programa juzga si han aprendido la tarea. Todo ello en estos cuatro entornos.
 
-## 17. Cualitativa: ¿construyen los métodos las máquinas? (0:50)
+## 16. Cualitativa: ¿construyen los métodos las máquinas? (0:50)
 
 - Gráfica: FARM construye prácticamente todas (265 de 266) y todas son correctas: sus cláusulas son las de una
   respuesta aceptada. ARM-FM, poco más de la mitad (152).
@@ -48,7 +48,7 @@ siempre la misma máquina, y ARM-FM casi nunca. Además, las máquinas de ARM-FM
 mientras que las de FARM premian solo lo que la tarea nombra. Y las de ARM-FM solo llevan pasos, sin reglas ni
 preferencias: para los carriles de zombis y la tienda no construye ninguna.
 
-## 18. Empírica: ¿aprenden los agentes? (0:50)
+## 17. Empírica: ¿aprenden los agentes? (1:00)
 
 - Al entrar: entrenamos las mismas tareas con los tres métodos.
 - Clic 1, el total: con FARM se aprenden más tareas que con ARM-FM, y con los dos más que sin máquina (43, 29, 23).
@@ -71,7 +71,7 @@ en cambio, el fallo está al entrenar: en las tareas con objetivo ARM-FM aprende
 máquinas premian también pasos intermedios que la tarea no nombra, y las de FARM solo lo que la tarea pide. Aun así,
 los dos quedan por encima de no usar máquina.
 
-## 19. Los carriles de zombis (0:45)
+## 18. Los carriles de zombis (0:45)
 
 - La tarea: no dejar pasar nunca un zombi por el carril de arriba (hard); intentar que no pasen por los otros (soft);
   intentar no pisar los cactus (soft).
@@ -93,7 +93,7 @@ los mismos zombis, para los dos agentes. Fijaos en la flecha roja: sin máquina,
 mientras el agente está abajo; con la máquina de FARM, el agente lo elimina. (Clic) Sin máquina, el agente sostiene el carril de arriba en menos de la mitad de los episodios; con
 la máquina de FARM, en casi todos. Es decir, con la máquina de FARM el agente pone primero la regla hard.
 
-## 20. La tienda (0:50)
+## 19. La tienda (0:50)
 
 - El agente toma el pedido, cocina y entrega; después se añaden una sirena y comida que se cae.
 - Clic, la tabla: cuanto más pide la tarea y más grande es la tienda, menos se aprende, con máquina o sin ella.
@@ -107,7 +107,7 @@ más grande, se aprende menos, con máquina o sin ella. Con la sirena y con la c
 agente. Es decir, una máquina correcta no basta: cuando el entorno es así de complejo hacen falta otras técnicas
 además de la máquina.
 
-## 21. Conclusiones (0:55)
+## 20. Conclusiones (0:55)
 
 - Los cinco puntos, una frase cada uno, en el orden de la diapositiva.
 - Trabajo futuro: solo si sobra tiempo, en una frase (la diapositiva es la primera de reserva).
@@ -121,6 +121,6 @@ ARM-FM, FARM construye más máquinas y con ellas se aprenden más tareas.
 (Si sobra tiempo) Como trabajo futuro, que el modelo de lenguaje escriba las fórmulas directamente, sin plantillas, y
 conseguir máquinas más pequeñas.
 
-## 22. Cierre (0:05)
+## 21. Cierre (0:05)
 
 Muchas gracias. Quedo a vuestra disposición para las preguntas.

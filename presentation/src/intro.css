@@ -109,20 +109,19 @@
 .why-hard .drawing text.coin.costs { fill: var(--cost); }
 .why-hard .glyph.lost { stroke: var(--cost); }
 
-/* ---- 5: Reward Machines. The tuple over the recording and its RM. Click 1: they rise, the recording a little smaller,
-   u2 is ringed and a note under the RM says that the RM remembers; the lead line, the task line, the name of the longer
-   way and the grey sentence that stood under the RM on entry fade out; the grey sentence does not come back. Click 2: the
-   note and the ring go, the pair (s, u) is named on the drawing and the pair line takes the room. Click 3: the bullet
-   and the product's tuple come in together under that row and nothing moves. */
-.rm-intro .rm-lead, .rm-intro .rm-tuple, .rm-intro .pair { position: absolute; left: var(--pad-x); width: 1140px; margin: 0; }
-/* The line leaves before the tuple rises into it and, going back, returns only once the tuple is out of its way */
-.reveal .rm-intro .rm-lead { top: 135px; font-size: 35px; white-space: nowrap; text-align: left; transition: opacity 0.25s ease-in-out 0.45s; }
-.rm-intro .rm-tuple { top: 215px; translate: 0; transition: translate 0.65s ease-in-out, opacity 0.15s; }
+/* ---- 5: Reward Machines. The tuple over the recording and its RM, which never move. On entry the task stands over the
+   RM and the longer way is named under the recording. Click 1: two bullets under the pictures. Click 2: the bullets, the
+   task and the name go, u2 is ringed and a note under the RM says that the RM remembers. Click 3: the note and the ring
+   go, the pair (s, u) is named on the drawing and the pair line takes the room. Click 4: the bullet and the product's
+   tuple come in together under that row. */
+.rm-intro .rm-tuple, .rm-intro .pair { position: absolute; left: var(--pad-x); width: 1140px; margin: 0; }
+.rm-intro .rm-tuple { top: 110px; }
 .rm-intro .pair { top: 320px; display: flex; align-items: center; gap: 47px; }
 .rm-intro .pair video { flex: none; width: 290px; height: 290px; border: 1.5px solid #bbb; border-radius: 4px; }
 .reveal .rm-intro .pair .drawing { flex: none; margin: 0; }
-/* The recording and the RM move and shrink one by one, each to its place in the layout */
-.reveal .rm-intro .pair :is(video, .drawing) { transform-origin: 0 0; translate: 0; scale: 1; transition: translate 0.65s ease-in-out, scale 0.65s ease-in-out; }
+/* The recording, a little smaller, and the RM stand above the pair's own row, leaving the room under them to the text */
+.reveal .rm-intro .pair video { transform-origin: 0 0; translate: 0 -125px; scale: 0.87; }
+.reveal .rm-intro .pair .drawing { translate: 0 -144px; }
 /* This RM follows a recording: one beat per event. The edge, its label, δu and δr light at once and go out together,
    sooner than the deck's 0.6 s (u3 and F stay lit until the loop restarts). */
 .rm-intro .g-flash,
@@ -130,48 +129,42 @@
 .reveal .slides .rm-intro .rm-graph :is(text[data-label], .state) { transition-duration: 0.2s; }
 .rm-intro .rm-tuple .cell.lit :is(.sym, .word) { transition: none; }
 .reveal .slides .rm-intro .rm-graph text[data-label].gain { fill: #1e8e3e; transition: none; }
-/* The task above the RM, its left edge on the RM's start arrow, and the name of the longer way under the recording: they
-   stand on entry and leave and return with the lead line */
-.reveal .rm-intro .rm-task { position: absolute; left: 419px; top: 338px; width: max-content; margin: 0; line-height: 34px; white-space: nowrap; transition: opacity 0.25s ease-in-out 0.45s; }
-.rm-intro .rm-way { position: absolute; left: 0; top: 0; fill: none; stroke: #9c9c9c; stroke-width: 1.4px; transition: opacity 0.25s ease-in-out 0.45s; }
+/* The task above the RM, its left edge on the RM's start arrow, in the middle of the room between the tuple's words and
+   the RM's labels, and the name of the longer way under the recording: they stand until click 2 */
+.reveal .rm-intro .rm-task { position: absolute; left: 419px; top: 196px; width: max-content; margin: 0; line-height: 34px; white-space: nowrap; transition: opacity 0.25s ease-in-out 0.2s; }
+.rm-intro .rm-way { position: absolute; left: 0; top: 0; fill: none; stroke: #9c9c9c; stroke-width: 1.4px; transition: opacity 0.25s ease-in-out 0.2s; }
 .rm-way text { font: 16px var(--font-text); fill: var(--muted); stroke: none; text-anchor: middle; dominant-baseline: middle; }
-.reveal .rm-intro:has(.rm-memory.visible) :is(.rm-lead, .rm-task, .rm-way) { opacity: 0; transition-delay: 0s; transition-duration: 0.15s; }
+.reveal .rm-intro:has(.rm-memory.visible) :is(.rm-task, .rm-way) { opacity: 0; transition-delay: 0s; transition-duration: 0.15s; }
 /* The loops of the RM: a step that changes nothing, in calm grey with a reward of 0. intro.js lights the current state's
    loop (the deck's highlight) as the agent takes such a step, and its 0 brightens */
 .reveal .slides .rm-intro .rm-graph path.edge.rm-loop:not(.g-lit) { stroke: #a8a8a8; }
 .reveal .slides .rm-intro .rm-graph text[data-label].rm-loop { fill: var(--muted); }
 .reveal .slides .rm-intro .rm-graph text.rm-loop.lit tspan.g-pays { fill: #12a53f; stroke: #12a53f; stroke-width: 1px; }
-.rm-intro:has(.rm-memory.visible) .rm-tuple { translate: 0 -105px; }
-/* The first click's block, placed in slide pixels around the pictures' final places. It fades in once they have stopped
-   and, going back, is gone first. The second click's block waits only for the first one to be gone, the third's comes in
-   at once: nothing moves for them. */
-.reveal .slides section.rm-intro :is(.rm-memory, .rm-click, .rm-more) { position: absolute; inset: 0; transition: opacity 0.15s, visibility 0.15s; }
-.reveal .slides section.rm-intro .rm-memory.visible { transition: opacity 0.4s ease-in-out 0.7s; }
-.reveal .slides section.rm-intro .rm-click.visible { transition: opacity 0.4s ease-in-out 0.2s; }
+/* The clicks' blocks, placed in slide pixels around the pictures. A block that replaces another one waits until that one
+   is gone; the first and the fourth come in at once */
+.reveal .slides section.rm-intro :is(.rm-basics, .rm-memory, .rm-click, .rm-more) { position: absolute; inset: 0; transition: opacity 0.15s, visibility 0.15s; }
+.reveal .slides section.rm-intro .rm-basics.visible { transition: opacity 0.4s ease-in-out; }
+.reveal .slides section.rm-intro :is(.rm-memory, .rm-click).visible { transition: opacity 0.4s ease-in-out 0.2s; }
 .reveal .slides section.rm-intro .rm-more.visible { transition: opacity 0.4s ease-in-out; }
-/* The first click's block stays "visible" for the reveal, so the second click hides it by hand, quickly */
+/* The first and second clicks' blocks stay "visible" for the reveal, so the click that follows hides each by hand, quickly */
+.reveal .slides section.rm-intro:has(.rm-memory.visible) .rm-basics,
 .reveal .slides section.rm-intro:has(.rm-click.visible) .rm-memory { opacity: 0; visibility: hidden; transition: opacity 0.15s, visibility 0.15s; }
 :is(.rm-memory, .rm-click) .rm-brace { position: absolute; left: 0; top: 0; fill: none; stroke: #9c9c9c; stroke-width: 1.4px; }
-/* The ring on u2 lives in the drawing: it comes and goes with the first click's block */
+/* The ring on u2 lives in the drawing: it comes and goes with the second click's block */
 .rm-intro .rm-ring { fill: none; stroke: var(--part); stroke-width: 3px; stroke-linecap: round; opacity: 0; transition: opacity 0.15s; }
-.reveal .slides section.rm-intro:has(.rm-memory.visible):not(:has(.rm-click.visible)) .rm-ring { opacity: 1; transition: opacity 0.4s ease-in-out 0.7s; }
+.reveal .slides section.rm-intro:has(.rm-memory.visible):not(:has(.rm-click.visible)) .rm-ring { opacity: 1; transition: opacity 0.4s ease-in-out 0.2s; }
 /* Every part of the block is centred on its (left, top) point unless a rule below says otherwise */
 :is(.rm-click, .rm-more) :is(.rm-s, .rm-u, .rm-sees, .rm-why, .rm-again, .rm-product) { position: absolute; width: max-content; translate: -50% -50%; }
 .rm-click :is(.rm-s, .rm-u, .rm-sees) { font-size: 26px; line-height: 1.2; white-space: nowrap; }
-/* The grey sentence of the entry: centred under the RM drawing (its svg spans x 409 to 1209, bottom at y 546), muted so that
-   it does not read as one of the bullets. It is no part of a click: the first click fades it out at once, it stays out
-   for the next two, and going back to the entry it returns once the pictures are down. */
-.reveal .rm-intro .rm-moves { position: absolute; left: 809px; top: 546px; width: max-content; margin: 0; translate: -50% 0; color: var(--muted); font-size: 24px; line-height: 29px; text-align: center; white-space: nowrap; transition: opacity 0.25s ease-in-out 0.45s; }
-.reveal .rm-intro:has(.rm-memory.visible) .rm-moves { opacity: 0; transition-delay: 0s; transition-duration: 0.15s; }
-:is(.rm-click, .rm-more) li { position: relative; padding-left: 26px; font-size: 25px; line-height: 34px; white-space: nowrap; }
-:is(.rm-click, .rm-more) li::before { content: ""; position: absolute; left: 2px; top: 13px; width: 9px; height: 9px; border-radius: 50%; background: var(--part); }
+/* The slide's bullets: the two of click 1 and, where the first of them stood, the one of click 4 */
+:is(.rm-basics, .rm-click, .rm-more) li { position: relative; padding-left: 26px; font-size: 25px; line-height: 34px; white-space: nowrap; }
+:is(.rm-basics, .rm-click, .rm-more) li::before { content: ""; position: absolute; left: 2px; top: 13px; width: 9px; height: 9px; border-radius: 50%; background: var(--part); }
+.rm-intro .rm-points { position: absolute; left: var(--pad-x); top: 522px; margin: 0; }
+.rm-points li + li { margin-top: 18px; }
 
-/* Click 1: the pictures rise, the recording a little smaller; the note on u2 stands under the RM, its line going up to the
-   ring. Click 2 names the pair (s, u) under the pictures. Click 3 brings, under that
-   row, the first bullet and the foot: the product's tuple, set smaller than the RM's on top, with its bullet beside it.
-   Everything of click 2 stays where it is. */
-.rm-intro:has(.rm-memory.visible) .pair video { translate: 0 -125px; scale: 0.87; }
-.reveal .rm-intro:has(.rm-memory.visible) .pair .drawing { translate: 0 -144px; }
+/* Click 2: the note on u2 stands under the RM, its line going up to the ring. Click 3 names the pair (s, u) under the
+   pictures. Click 4 brings, under that row, the bullet and the foot: the product's tuple, set smaller than the RM's on
+   top. Everything of click 3 stays where it is. */
 /* The note on u2: two lines, left-aligned, centred under the RM (x 419 to 1201); its line rises from the text to the ring */
 .reveal .rm-memory .rm-remembers { position: absolute; left: 457px; top: 442px; width: max-content; margin: 0; font-size: 25px; line-height: 34px; text-align: left; white-space: nowrap; }
 .rm-memory .rm-remembers b { color: var(--part); font-weight: 600; }

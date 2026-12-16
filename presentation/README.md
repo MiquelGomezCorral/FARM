@@ -1,6 +1,6 @@
 # Defence deck
 
-reveal.js slides in style C: 23 main slides (22 timed, 900 s, then Questions as slide 23 with no time) and 25
+reveal.js slides in style C: 22 main slides (21 timed, 900 s, then Questions as slide 22 with no time) and 26
 backups. Content and notes follow the thesis. `index.html` is built from `src/` by `assemble.py`; the deck itself
 loads nothing from the network.
 
@@ -25,7 +25,7 @@ loads nothing from the network.
 The speaker notes are in Spanish: press `S` for the speaker view, with the timer.
 
 Pointers and recordings run by themselves while their slide shows and loop while you talk. The recordings are
-`media/rec-*.mp4` (slides 3, 5, 7, 19, 20, 22 and 23); on slide 5 the video is the clock of the RM pointer.
+`media/rec-*.mp4` (slides 3, 5, 7, 18, 19, 21 and 22); on slide 5 the video is the clock of the RM pointer.
 
 ## PDF
 
@@ -39,11 +39,11 @@ There is one page per click state, and no motion or video. `checks/deck.pdf` is 
 - Never edit `index.html` or `preview-*.html`: edit `src/NN-<part>.html` and run `python3 assemble.py` (all parts,
   writes `index.html`) or `python3 assemble.py farm-b` (one part, writes `preview-farm-b.html`).
 - Look: `deck.css`, then `graph.css` and `src/<part>.css`. Code: `deck.js` (shared helpers, the joined automaton of
-  slide 11), `graph.js` (automaton drawing), `src/<part>.js`, and `start.js` (runs last).
+  slide 10), `graph.js` (automaton drawing), `src/<part>.js`, and `start.js` (runs last).
 - Speaker notes: the `<aside class="notes">` of each slide.
 - Seconds per slide: `data-timing` (keep the sum at 900; the checker prints it).
 - A recording is a `<video>` that is `muted loop playsinline` with a poster; `data-autoplay` starts it with its
-  slide and `data-rate="0.6"` slows it. The slots of slides 19 and 20 are filled from the list `RECORDED` in
+  slide and `data-rate="0.6"` slows it. The slots of slides 18 and 19 are filled from the list `RECORDED` in
   `src/experiments.js`.
 - Do not name a slide class `ready`, `past`, `present` or `future`: reveal.js sets those itself.
 

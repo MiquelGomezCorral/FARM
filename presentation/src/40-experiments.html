@@ -1,5 +1,5 @@
-<!-- 16 ==================================================================== Experiments -->
-<section class="x-tested" data-part="exp" data-timing="45">
+<!-- 15 ==================================================================== Experiments -->
+<section class="x-tested" data-part="exp" data-timing="50">
   <h2>How we tested</h2>
   <div class="x-q x-q-1">
     <p class="x-ask"><span class="x-n">1.</span><span class="x-tag">Qualitative</span>Does FARM build right RMs with no human?</p>
@@ -42,7 +42,7 @@
   </aside>
 </section>
 
-<!-- 17: the chart is drawn by experiments.js from paper/images/results/fig-res-built.tex -->
+<!-- 16: the chart is drawn by experiments.js from paper/images/results/fig-res-built.tex -->
 <section class="x-built" data-part="exp" data-timing="50">
   <h2>Qualitative: do the methods build the RMs?</h2>
   <svg class="x-chart" data-chart="built" viewBox="0 0 1140 318" width="1140" height="318"role="img" aria-label="RMs built, of 266 asked per method: no RM uses none, ARM-FM 152, FARM 265"></svg>
@@ -71,13 +71,13 @@
       <li>Cómo son las RM construidas: qué recompensan y reglas.</li>
       <li>Fila «What the RM pays for», ARM-FM «Adds extra steps», FARM «Only what the task names». Frase de la tesis: “When the task names only some of the steps, ARM-FM writes in the rest, while FARM's compiler adds nothing beyond the chosen clauses.” Es decir: ARM-FM escribe los pasos que la tarea no nombra; FARM no añade nada fuera de las cláusulas elegidas.</li>
       <li>Fila «Rules and preferences», ARM-FM «Not built», FARM «Built». Frase de la tesis: “the chain holds steps, not rules. Some of its RMs penalise an event, such as losing the key, but none makes any difference between a preference and a requirement”. Es decir: no que ARM-FM no construya RM, sino que sus RM no llevan reglas ni preferencias, solo pasos. FARM sí construye las reglas duras y las preferencias (blandas).</li>
-      <li>La frase de abajo: para las zombie lanes y la shop, ARM-FM no construye ninguna RM. Recuérdalo para las diapositivas 19 y 20.</li>
+      <li>La frase de abajo: para las zombie lanes y la shop, ARM-FM no construye ninguna RM. Recuérdalo para las diapositivas 18 y 19.</li>
     </ul>
   </aside>
 </section>
 
-<!-- 19: the chart is drawn by experiments.js from paper/images/results/fig-res-learned.tex -->
-<section class="x-learned" data-part="exp" data-timing="50">
+<!-- 17: the chart is drawn by experiments.js from paper/images/results/fig-res-learned.tex -->
+<section class="x-learned" data-part="exp" data-timing="60">
   <h2>Empirical: do agents learn with them?</h2>
   <svg class="x-chart" data-chart="learned" viewBox="0 0 1140 465" width="1140" height="465" role="img" aria-label="Tasks learned per task group by no RM, ARM-FM and FARM; over all 60 tasks: no RM 23, ARM-FM 29, FARM 43"></svg>
   <ul class="x-list x-lines">
@@ -92,14 +92,14 @@
       <li>Clic 2, sin objetivo: «Donde pierde es en las tareas sin objetivo: construye 4 de 15, y FARM aprende 14.»</li>
       <li>Clic 3, con objetivo: «Y en las tareas con objetivo gana por poco, 17 frente a 15, porque sus RM añaden pasos intermedios que la tarea no nombra.»</li>
       <li>Son 50 segundos. Si vas largo, quita la razón del clic 3 y di solo «gana por poco, 17 frente a 15».</li>
-      <li>No lo digas, guárdalo para preguntas: las tareas paso a paso, el tipo para el que se hizo ARM-FM (FARM aprende las 11; ARM-FM construye 10 y aprende 8), la shop (nadie aprende a servir; vuelve en la diapositiva 20) y los intervalos.</li>
+      <li>No lo digas, guárdalo para preguntas: las tareas paso a paso, el tipo para el que se hizo ARM-FM (FARM aprende las 11; ARM-FM construye 10 y aprende 8), la shop (nadie aprende a servir; vuelve en la diapositiva 19) y los intervalos.</li>
       <li>Si preguntan: las 7 tareas que solo aprende ARM-FM están en un mismo nivel, BlockedUnlockPickup. La RM de FARM solo da recompensa en los pasos que la tarea nombra, así que en ella el camino hasta la caja tiene poca recompensa o ninguna.</li>
       <li>Si preguntan si está demostrado: todo apunta a que esa es la causa, pero ningún experimento la aísla.</li>
     </ul>
   </aside>
 </section>
 
-<!-- 20: thesis results lines 2330-2372 and the environment lines 1819-1841; the task is that of bundle lanes-rules-scaled of experiments/benchmark/lanes-kill-scaled -->
+<!-- 18: thesis results lines 2330-2372 and the environment lines 1819-1841; the task is that of bundle lanes-rules-scaled of experiments/benchmark/lanes-kill-scaled -->
 <section class="x-lanes" data-part="exp" data-timing="45">
   <h2>Hard rule first: the zombie lanes</h2>
   <!-- Video slots: experiments.js (RECORDED) fills in the sources and the posters. Lanes one row apart: the same
@@ -156,12 +156,12 @@
       <li>No decir que FARM defiende todos los carriles: abandona el de abajo en sus 3 ejecuciones (0 zombis eliminados allí). No decir que la RM le manda dejarlo: la RM solo pone primero el carril de arriba y penaliza cada zombi que pasa por los otros; dejar el de abajo es lo que aprendió el agente, y no hemos demostrado que haga falta. Por qué deja el de abajo y no el del medio está abierto.</li>
       <li>Si preguntan por los carriles más separados (2 y 3 filas): allí los dos agentes se parecen. El agente sin RM deja el carril de abajo en 11 de 12 ejecuciones y nunca el de arriba, aunque nada en las reglas ni en la recompensa distingue los carriles (un episodio en espejo da el resultado en espejo); la causa está en la observación: el agente ve hacia dónde mira como un número, y al intercambiar los números de arriba y abajo abandona el carril de arriba (3 de 3 ejecuciones). Aun así deja pasar un zombi por arriba en 1 de cada 3 episodios, frente a 1 de cada 25 con la RM. No decir que el entorno favorece un carril.</li>
       <li>Si preguntan: es una prueba posterior a la memoria. Allí FARM entrena solo con la RM, defiende el carril de arriba (3.6% de episodios con cruce frente a 8.8%) y casi ignora la preferencia.</li>
-      <li>ARM-FM no construye ninguna RM para estas tareas; ya se vio en la diapositiva 17.</li>
+      <li>ARM-FM no construye ninguna RM para estas tareas; ya se vio en la diapositiva 16.</li>
     </ul>
   </aside>
 </section>
 
-<!-- 22: thesis Table 6.10 (line 2395) and lines 2405-2412 -->
+<!-- 19: thesis Table 6.10 (line 2395) and lines 2405-2412 -->
 <section class="x-shop" data-part="exp" data-timing="50">
   <h2>A right RM is not enough: the shop</h2>
   <ul class="x-list">
@@ -193,7 +193,7 @@
   <aside class="notes">
     <ul>
       <li>El agente lleva una tienda, la shop: toma el pedido, cocina y entrega. Suena una sirena que hay que apagar, y la comida se puede caer.</li>
-      <li>La tabla: cinco niveles, cada uno pide una cosa más, en tres shops. ARM-FM no construye ninguna RM para la shop (ya se vio en la diapositiva 17, en su última frase), así que comparamos sin RM con FARM.</li>
+      <li>La tabla: cinco niveles, cada uno pide una cosa más, en tres shops. ARM-FM no construye ninguna RM para la shop (ya se vio en la diapositiva 16, en su última frase), así que comparamos sin RM con FARM.</li>
       <li>Clic: de las 60 tareas, FARM construye una RM correcta para todas, y aun así sus agentes no aprenden 17.</li>
       <li>Cuanto más pide la tarea, menos se aprende. Cocinar se aprende hasta 5×5, y la sirena y las caídas no se aprenden nunca. Con una RM correcta o sin RM, los agentes se quedan en el mismo nivel.</li>
       <li>El tamaño de la shop también importa: cocinar se aprende en 3×3 y 5×5, no en 7×7.</li>

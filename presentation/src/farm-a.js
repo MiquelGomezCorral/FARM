@@ -1,6 +1,6 @@
 // Slide 7 of the part "farm-a": the shop example, its recording and its RM. The task is in the HTML; the recording,
 // its events and the RM are here. The RM is the compiler's (plans/slide7-example-20261216/v1-food-cook-serve), with its
-// own state names: u2 food in hand, u3 cooked, u4 final, u1 rejecting. Slides 7 and 13 draw it simpler than backup
+// own state names: u2 food in hand, u3 cooked, u4 final, u1 rejecting. Slides 7 and 12 draw it simpler than backup
 // "The shop example in full" does (SLIDE_RM and FULL_RM below).
 // The video is the only clock of the pointer.
 (() => {
@@ -24,7 +24,7 @@
     ring: [3960, 6120], // the siren rings (step 29) until the switch is toggled (step 35): the RM does not move
   };
 
-  // ---- The RM of slides 7 and 13. "part" colours an arrow (farm-a.css): goal, order, preference, or "break" into the
+  // ---- The RM of slides 7 and 12. "part" colours an arrow (farm-a.css): goal, order, preference, or "break" into the
   // rejecting state. One label and one reward per arrow, one case each; u3 to u4 has two arrows, the clean serve and
   // the serve while the siren rings (bent under it). Not drawn here: the arrows that need two events on one step
   // (u0 to u3, u2 to u4, u0 to u4) and the loops of −1 (served_while_ringing without a serve, which the shop never
@@ -93,7 +93,7 @@
     }
     return drawn;
   };
-  // Slide 13 (farm-b.js, click 4) plays its example on this very RM: it takes the description and the drawing from
+  // Slide 12 (farm-b.js, click 4) plays its example on this very RM: it takes the description and the drawing from
   // here, so the states, arrows, labels and rewards, and the arrows left out, have one owner. This file loads first.
   globalThis.ShopRm = { spec: SLIDE_RM, draw: drawRm };
   if (!section) return;
@@ -221,8 +221,8 @@
   for (const event of ["ready", "slidechanged", "fragmentshown"]) Reveal.on(event, measure);
 })();
 
-// Slides 10 and 11 of the part "farm-a": the automata of the careful key (Existence(goal) hard, Absence(key lost) soft)
-// and the Absence automaton of slide 11 that is prepared in front of the audience. Drawn with graph.js; every picture
+// Slides 9 and 10 of the part "farm-a": the automata of the careful key (Existence(goal) hard, Absence(key lost) soft)
+// and the Absence automaton of slide 10 that is prepared in front of the audience. Drawn with graph.js; every picture
 // is a pure function of the time.
 (() => {
   const exist9 = document.getElementById("a9-existence");
@@ -291,7 +291,7 @@
     };
   };
 
-  // ---- Slide 10: the two automata that MONA gives, as the tool gives them, then their intersection.
+  // ---- Slide 9: the two automata that MONA gives, as the tool gives them, then their intersection.
   if (exist9) {
     Graph.draw(exist9, existence(84));
     const absence9 = Graph.draw(document.getElementById("a9-absence"), absence());
@@ -300,11 +300,11 @@
   }
   if (!absence10) return;
 
-  // ---- Slide 11, joined automaton: Existence(goal) and the prepared Absence(key lost), the intersection.
+  // ---- Slide 10, joined automaton: Existence(goal) and the prepared Absence(key lost), the intersection.
   Graph.draw(document.getElementById("p-exist"), existence(95));
   const join = drawJoined(document.getElementById("p-join"), true); // deck.js
 
-  // ---- Slide 11, the Absence automaton: S1 merges into S2, FARM adds two edges at S3, S3 merges into S2. What stays
+  // ---- Slide 10, the Absence automaton: S1 merges into S2, FARM adds two edges at S3, S3 merges into S2. What stays
   // never moves or fades: S2 and S3 keep their place, an edge that stays keeps its side, only what goes fades, and the
   // one start arrow rides with S1 onto S2. Each step plays once when its click arrives and rests on its end; the
   // picture of a moment is drawRule(t), t in ms of the old 14 s walk.

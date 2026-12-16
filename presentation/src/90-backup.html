@@ -92,8 +92,27 @@
   </aside>
 </section>
 
-<!-- The full pipeline, every step: what slide 15 showed before it left out two boxes of Step 3. The class "whole" and
-     the part give it the look of slide 15 (farm-b.css); its arrow tip has its own id. -->
+<!-- Hard and soft, for questions: what each priority does, on the two clauses of the small example (farm-a.css). -->
+<section class="backup priority" data-part="farm" data-visibility="uncounted" data-timing="0">
+  <h2>Hard and soft</h2>
+  <div class="quad two">
+    <div class="head">Hard<span>Must hold. Breaking it fails the task.</span></div>
+    <div class="head">Soft<span>A preference. Breaking it costs a penalty, and the task goes on.</span></div>
+    <div class="cell used g"><div>Reach the goal</div><code>Existence(goal)</code></div>
+    <div class="cell used k"><div>Ideally, never lose the key</div><code>Absence(key lost)</code></div>
+  </div>
+  <p class="closing">The priority is what lets one task carry rules and preferences.</p>
+  <aside class="notes">
+    <ul>
+      <li>Backup. Hay dos prioridades. Hard se tiene que cumplir y romperla hace fallar la tarea; soft es una preferencia: romperla tiene una penalización y la tarea sigue.</li>
+      <li>Nuestro ejemplo: el objetivo es hard y la llave es soft, por «ideally».</li>
+      <li>Con la prioridad, una sola tarea puede llevar reglas y preferencias.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- The full pipeline, every step: what slide 14 showed before it left out two boxes of Step 3. The class "whole" and
+     the part give it the look of slide 14 (farm-b.css); its arrow tip has its own id. -->
 <section class="backup whole" data-part="farm" data-visibility="uncounted" data-timing="0">
   <h2>FARM: the whole pipeline, every step</h2>
   <div class="chain map">
@@ -925,7 +944,7 @@ Si preguntan: en la fórmula, F incluye el paso actual, así que b en el mismo p
   </script>
   <aside class="notes">
     <ul>
-      <li>Backup. La tarea de las zombie lanes con tres reglas, con los cactus, la misma del vídeo de la diapositiva 19: la frase de la tarea, con cada trozo en el color de su cláusula, las tres cláusulas con su fórmula LTLf y la RM.</li>
+      <li>Backup. La tarea de las zombie lanes con tres reglas, con los cactus, la misma del vídeo de la diapositiva 18: la frase de la tarea, con cada trozo en el color de su cláusula, las tres cláusulas con su fórmula LTLf y la RM.</li>
       <li>Cláusulas: Absence(top_breach), hard, y Absence(side_breach) y Absence(plant_trampled), soft. Sus fórmulas son ¬F top_breach, ¬F side_breach y ¬F plant_trampled: ese evento no ocurre nunca.</li>
       <li>La tercera regla, soft: intentar no pisar los cactus (evento plant_trampled). Paga −0.1, igual que dejar pasar un zombi por los otros carriles; si las dos se rompen en el mismo paso, −0.2. En el fichero la tarea dice «plants».</li>
       <li>La RM tiene dos estados y siete transiciones. Un zombi por el carril de arriba lleva a u1, que acaba el episodio, y cuesta −10, pase lo que pase además en ese paso. Uno por los otros carriles cuesta −0,1 (−0,104063 en el fichero) y el episodio sigue.</li>
@@ -964,7 +983,7 @@ Si preguntan: en la fórmula, F incluye el paso actual, así que b en el mismo p
   </script>
   <aside class="notes">
     <ul>
-      <li>Backup. La tarea de la shop completa, la de la grabación de la diapositiva 20 (la tienda de 5×5, nivel de cocinar): la frase tal como la recibe FARM, con cada trozo en el color de su cláusula, las cuatro cláusulas con su fórmula LTLf y el camino principal de la RM.</li>
+      <li>Backup. La tarea de la shop completa, la de la grabación de la diapositiva 19 (la tienda de 5×5, nivel de cocinar): la frase tal como la recibe FARM, con cada trozo en el color de su cláusula, las cuatro cláusulas con su fórmula LTLf y el camino principal de la RM.</li>
       <li>Cláusulas, todas hard: cada cliente que llega recibe su pedido; cada pedido se prepara; cada comida preparada se sirve; y si la comida cae, se tiene en la mano en el paso siguiente. Tres Response y una ChainResponse.</li>
       <li>La RM completa tiene 17 estados y 192 aristas (406 transiciones), demasiado grande para leerla. Se dibujan seis estados: el recorrido de un cliente (u0, u6, u1, u2) y la caída de la comida (u3 y el estado donde acaba el episodio, u14).</li>
       <li>Recompensas: llegar un cliente cuesta −3, porque quedan tres cosas por hacer; cada paso del recorrido las devuelve con +1. Una caída cuesta −1, recogerla en el paso siguiente da +1 y no recogerla cuesta −10 y acaba el episodio.</li>
@@ -1024,5 +1043,5 @@ Si preguntan: en la fórmula, F incluye el paso actual, así que b en el mismo p
     </tbody>
   </table>
   <svg class="se-rm" viewBox="0 0 1140 370" width="912" height="296" role="img"></svg>
-  <aside class="notes">Backup. El ejemplo de la tienda de la diapositiva 7: sus cuatro cláusulas, sus fórmulas y la RM final, con todas las flechas y todos sus casos. «Ringing» es ese mismo paso cuando además se cumple served while ringing, servir con la sirena sonando; los bucles de −1 son ese evento sin servir, que la tienda nunca da. El precio del hard break se muestra fijo en −10, como en la diapositiva 13. Con los ajustes por defecto, al tener una parte soft, FARM le pone el precio del techo.</aside>
+  <aside class="notes">Backup. El ejemplo de la tienda de la diapositiva 7: sus cuatro cláusulas, sus fórmulas y la RM final, con todas las flechas y todos sus casos. «Ringing» es ese mismo paso cuando además se cumple served while ringing, servir con la sirena sonando; los bucles de −1 son ese evento sin servir, que la tienda nunca da. El precio del hard break se muestra fijo en −10, como en la diapositiva 12. Con los ajustes por defecto, al tener una parte soft, FARM le pone el precio del techo.</aside>
 </section>

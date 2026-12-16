@@ -1,6 +1,6 @@
-// Slides of the part "conclusions": two calm loops on the future-work slide, and one recording shared by slides 24 and 25.
-// The recording is one video on each slide, with data-id "rec-shop" so that reveal's auto-animate glides it from its place on 24
-// to its place on 25. Reveal starts a video again from 0 on every visit, so the moment it had reached goes with it here, both ways.
+// Slides of the part "conclusions": two calm loops on the future-work slide, and one recording shared by slides 21 and 22.
+// The recording is one video on each slide, with data-id "rec-shop" so that reveal's auto-animate glides it from its place on 21
+// to its place on 22. Reveal starts a video again from 0 on every visit, so the moment it had reached goes with it here, both ways.
 Reveal.on("slidechanged", ({ previousSlide, currentSlide }) => {
   const from = previousSlide?.querySelector('video[data-id="rec-shop"]');
   const to = currentSlide?.querySelector('video[data-id="rec-shop"]');
