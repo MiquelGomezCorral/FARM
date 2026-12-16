@@ -319,7 +319,10 @@ html.reveal-print .reveal .slides section.backup { padding-top: 36px !important;
 .backup .bk-full.cacti .bk-rm { margin-top: 4px; }
 /* Space sweep of round 12: a backup slide that left an empty band under its content gets a larger table or more air. */
 .backup.bk-big table.booktabs { font-size: 24px; }
-.backup.bk-big table.booktabs th, .backup.bk-big table.booktabs td { padding-block: 8px; }
+.backup.bk-big table.booktabs th, .backup.bk-big table.booktabs td { padding-block: 6px; }
+/* The eight templates: the note on Response against Precedence, under the table. */
+.reveal .backup .bk-diff { margin-top: 14px; text-align: left; }
+.reveal .backup .bk-diff li { font-size: 24px; }
 
 /* The one RM not built: what the Generator wrote beside the expected clauses, row for row in the clause colours, the
    extra clause in the red of a break; under them, what happened to the RM in four bullets. */

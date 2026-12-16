@@ -1,7 +1,7 @@
 # Guía hablada, diapositivas 16 a 23 (5:00)
 
 Experimentos 4:00, conclusiones 0:55, cierre 0:05. Escrita el 16 de diciembre para las diapositivas recortadas tras la
-demo. No es para memorizar. Cada diapositiva tiene los puntos y, debajo, una versión hablada de cómo unirlos. Los
+demo y revisada (13:01) contra las diapositivas tal como están ahora. No es para memorizar. Cada diapositiva tiene los puntos y, debajo, una versión hablada de cómo unirlos. Los
 números que se dicen son solo los que van aquí; el resto está en la diapositiva para quien quiera leerlo.
 
 ## 16. Cómo lo hemos evaluado (0:45)
@@ -25,30 +25,33 @@ juzga si el agente ha aprendido la tarea. Todo ello en estos cuatro entornos.
 - Gráfica: ARM-FM construye 152 de 266; FARM, 265 de 266, todas correctas.
 - Clic, la tabla: recompensa explotable en 24 de las de ARM-FM y en ninguna de FARM; la misma máquina con otras
   palabras en 3 de 29 tareas frente a 47 de 52; ARM-FM añade pasos, FARM premia solo lo que nombra la tarea.
-- Cierre: reglas y preferencias ARM-FM no las construye; para los carriles de zombis y la tienda, ninguna máquina.
+- Cierre: las máquinas de ARM-FM solo llevan pasos, sin reglas ni preferencias; para los carriles de zombis y la
+  tienda no construye ninguna.
 - No decir: porcentajes ni intervalos (están en la gráfica); «a la primera» y «tras otra ronda», solo si preguntan.
 
 En la parte cualitativa, ARM-FM construye 152 de las 266 máquinas, y FARM construye 265, todas correctas. (Clic) Y las
 máquinas son distintas. De las de ARM-FM, 24 tienen una recompensa que el agente puede explotar; de las de FARM,
 ninguna, por construcción. Cuando la misma tarea se escribe con otras palabras, ARM-FM da la misma máquina en 3 de 29
 tareas, y FARM en 47 de 52. Además, las máquinas de ARM-FM añaden pasos que la tarea no pide, mientras que las de FARM
-premian solo lo que la tarea nombra. Y las tareas con reglas y preferencias ARM-FM no las construye: para los carriles
-de zombis y la tienda no construye ninguna máquina.
+premian solo lo que la tarea nombra. Y las máquinas de ARM-FM solo llevan pasos, sin reglas ni
+preferencias: de hecho, para los carriles de zombis y la tienda no construye ninguna.
 
 ## 18. Empírica: ¿aprenden los agentes? (0:50)
 
-- De las 60 tareas: sin máquina se aprenden 23; con las de ARM-FM, 29; con las de FARM, 43.
-- Sin meta: de ahí viene la ventaja de FARM (14 de 15); ARM-FM no pudo construir la mayoría de esas máquinas.
-- Con meta: ARM-FM aprende alguna más (17 frente a 15); son las tareas para las que se diseñó.
-- No decir: los cinco grupos uno por uno; «paso a paso» y «la tienda», solo si preguntan.
-- Ojo: «en todos los grupos se aprenden más tareas» es un recuento frente a sin máquina, no una diferencia probada
-  grupo a grupo (la tienda es 3 frente a 1 de 11). El dato sólido es el total: 43 frente a 23 de 60.
+- Al entrar: entrenamos las 60 tareas con los tres métodos.
+- Clic 1, el total: sin máquina se aprenden 23; con ARM-FM, 29; con FARM, 43. ARM-FM solo construye la máquina de 33
+  de las 60 (lo rayado) y de esas aprende 29: donde construye, funciona.
+- Clic 2, sin objetivo: ahí pierde ARM-FM (construye 4 de 15) y FARM aprende 14.
+- Clic 3, con objetivo: ARM-FM gana por poco, 17 frente a 15; son las tareas para las que se diseñó.
+- No decir: los grupos uno por uno; «paso a paso» y «la tienda», solo si preguntan. Tampoco «en todos los grupos se
+  aprende más»: ya no está en la diapositiva y no es una diferencia probada grupo a grupo.
+- Si vas largo: en el clic 3, solo «gana por poco, 17 frente a 15».
 
-En la parte empírica, de las 60 tareas (Clic) el agente sin máquina aprende 23, con las máquinas de ARM-FM aprende 29,
-y con las de FARM, 43. (Clic) La ventaja de FARM viene sobre todo de las tareas sin meta, las que solo tienen reglas y
-preferencias: FARM aprende 14 de 15, y ARM-FM no pudo construir la mayoría de esas máquinas. (Clic) En las tareas con
-meta, que son para las que ARM-FM se diseñó, ARM-FM aprende alguna más, 17 frente a 15. Y en todos los grupos, con una
-máquina de FARM se aprenden más tareas que sin máquina.
+En la parte empírica entrenamos las 60 tareas con los tres métodos. (Clic) En total, sin máquina se aprenden 23, con
+las de ARM-FM 29 y con las de FARM 43. Pero ARM-FM solo construye la máquina de 33 de las 60, y de esas aprende 29:
+donde construye, funciona. (Clic) Donde pierde es en las tareas sin objetivo, las que solo tienen reglas y
+preferencias: construye 4 de 15, y FARM aprende 14. (Clic) Y en las tareas con objetivo, que son para las que se
+diseñó, ARM-FM gana por poco, 17 frente a 15.
 
 ## 19. Los carriles de zombis (0:45)
 
@@ -60,7 +63,7 @@ máquina de FARM se aprenden más tareas que sin máquina.
 - No decir: muertes ni zombis que pasan. Solo si preguntan el coste: por los otros carriles pasan 9.0 zombis por
   episodio frente a 2.5, y mata 17.2 frente a 24.9; renuncia a muertes para sostener el carril de arriba.
 
-Un ejemplo de esas tareas sin meta son los carriles de zombis. La tarea tiene una regla hard, no dejar pasar nunca un
+Un ejemplo de esas tareas sin objetivo son los carriles de zombis. La tarea tiene una regla hard, no dejar pasar nunca un
 zombi por el carril de arriba, y dos preferencias: intentar que no pasen por los otros carriles e intentar no pisar
 los cactus. Aquí veis el mismo episodio, con los mismos zombis, para el agente sin máquina y para el agente con la
 máquina de FARM. (Clic) Sin máquina, el agente sostiene el carril de arriba en el 46% de los episodios; con la máquina

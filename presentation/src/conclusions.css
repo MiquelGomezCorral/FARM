@@ -10,13 +10,48 @@ html.reveal-print .reveal .slides section.backup.bk-concl { padding-top: var(--p
 .reveal .backup .bk-groups .sub { margin-bottom: 24px; font-size: 32px; font-weight: 600; color: var(--part); }
 .backup .bk-groups > div + div { margin-top: 28px; }
 
-/* ---- 21: the conclusions, one column centred in the room under the title */
+/* ---- The bullets of the backup slides */
 .points li { position: relative; padding-left: 38px; margin-bottom: 24px; line-height: 1.3; }
 .points li::before { content: ""; position: absolute; left: 4px; top: 0.48em; width: 11px; height: 11px; border-radius: 50%; background: var(--part); }
-.reveal .conclusions ul.points { position: absolute; left: var(--pad-x); top: 402px; width: max-content; translate: 0 -50%; font-size: 32px; }
-.conclusions .points li { margin-bottom: 40px; }
-.conclusions .points li:last-child { margin-bottom: 0; }
 .nb { white-space: nowrap; } /* "ARM-FM" never breaks at its hyphen */
+
+/* ---- 21: the conclusions, one row each, the sentence at the left and a small drawing at the right. Five rows of one
+   height fill y 148 (under the shape behind the emblem) to 690; the band is the pale box of slide 13. */
+.reveal .conclusions ul.concl-rows { position: absolute; left: var(--pad-x); top: 148px; width: 1140px; height: 542px; display: flex; flex-direction: column; gap: 14px; }
+.concl-rows li { flex: 1; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; border-radius: 10px; background: color-mix(in srgb, var(--part) 5%, transparent); font-size: 32px; line-height: 1.3; }
+.reveal .conclusions .concl-art { flex: none; width: 280px; margin: 0; }
+/* the chips, links and names of slide 7's chain (farm-a.css) */
+.concl-art .cl-chip { stroke-width: 1.3; }
+.concl-art .cl-text { fill: var(--text-data); stroke: #a9a9a9; }
+.concl-art .cl-ours { fill: color-mix(in srgb, var(--part) 8%, #fff); stroke: var(--part); stroke-width: 1.6; }
+.concl-art .cl-rm { fill: var(--rm-data); stroke: #7fbcbc; }
+.concl-art text.cl-name { fill: #262626; }
+.concl-art .cl-link { fill: none; stroke: #9c9c9c; stroke-width: 1.4; }
+.concl-art .cl-head { fill: #9c9c9c; }
+.concl-art .cl-strike { fill: none; stroke: #c5392f; stroke-width: 3; stroke-linecap: round; } /* the break red of the RMs */
+.cl-kinds { display: flex; align-items: center; justify-content: flex-end; font-size: 24px; }
+.cl-kinds b { color: var(--goal); font-weight: 600; }
+.concl-art .cl-words { fill: #c9c9c9; }
+.concl-art .cl-arm { fill: var(--plot-arm); }
+.concl-art .cl-farm { fill: var(--plot-farm); }
+.concl-art text.cl-arm-name { fill: var(--armfm); font-weight: 600; }
+.concl-art text.cl-farm-name { fill: var(--farm); font-weight: 600; }
+.concl-art text.cl-pair { fill: var(--muted); }
+.concl-art .cl-grow { transform-box: fill-box; transform-origin: bottom; }
+/* Once per visit, with no click: the rows come in from the top and each drawing makes one move as its row lands. All at
+   rest within 3 s; print, overview and reduced motion show the end state. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.reveal-print) .reveal:not(.overview) .conclusions.present li { --t: calc(0.3s + var(--i) * 0.25s); animation: cl-rise 0.45s ease-out var(--t) backwards; }
+  html:not(.reveal-print) .reveal:not(.overview) .conclusions.present :is(.cl-link, .cl-strike) { animation: cl-draw 0.45s ease-out calc(var(--t) + 0.35s) backwards; }
+  html:not(.reveal-print) .reveal:not(.overview) .conclusions.present .cl-head { animation: cl-fade 0.15s linear calc(var(--t) + 0.7s) backwards; }
+  html:not(.reveal-print) .reveal:not(.overview) .conclusions.present .pill { animation: cl-pop 0.4s ease-out calc(var(--t) + 0.35s) backwards; }
+  html:not(.reveal-print) .reveal:not(.overview) .conclusions.present .cl-grow { animation: cl-grow 0.6s ease-out calc(var(--t) + 0.35s) backwards; }
+}
+@keyframes cl-rise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes cl-fade { from { opacity: 0; } }
+@keyframes cl-draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+@keyframes cl-pop { from { opacity: 0; transform: scale(0.6); } }
+@keyframes cl-grow { from { transform: scaleY(0); } }
 
 /* ---- Backup "Future work": two points, each with a figure beside it, one above the other with the same left and right edges.
    The points are ".point", not ".item": ".item" is a box of the chain. */

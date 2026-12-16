@@ -1174,12 +1174,76 @@
 <!-- 21 ==================================================================== Conclusions -->
 <section class="conclusions" data-part="concl" data-timing="55">
   <h2>Conclusions</h2>
-  <ul class="points">
-    <li>RMs from plain language, with no human expert</li>
-    <li>Guarantees by construction: no rewarding exploits</li>
-    <li>Goals, rules and preferences in one task</li>
-    <li>The same RM whatever the wording</li>
-    <li>More RMs built than <span class="nb">ARM-FM</span>, and more tasks learned</li>
+  <!-- One row each: the sentence and a small drawing of where the talk showed it (conclusions.css). -->
+  <ul class="concl-rows">
+    <li style="--i: 0">
+      <span>RMs from plain language, with no human expert</span>
+      <!-- The chain at the top of slide 7: Task, FARM, RM. -->
+      <svg class="drawing concl-art" viewBox="0 0 280 64" width="280" height="64" aria-hidden="true">
+        <rect class="cl-chip cl-text" x="3" y="12" width="72" height="40" rx="9"/>
+        <path class="cl-link" pathLength="1" d="M75,32 H97"/>
+        <polygon class="cl-head" points="96,26.5 105,32 96,37.5"/>
+        <rect class="cl-chip cl-ours part-farm" x="105" y="12" width="86" height="40" rx="9"/>
+        <path class="cl-link" pathLength="1" d="M191,32 H213"/>
+        <polygon class="cl-head" points="212,26.5 221,32 212,37.5"/>
+        <rect class="cl-chip cl-rm" x="221" y="12" width="58" height="40" rx="9"/>
+        <text class="cl-name" x="39" y="33">Task</text>
+        <text class="cl-name" x="148" y="33">FARM</text>
+        <text class="cl-name" x="250" y="33">RM</text>
+      </svg>
+    </li>
+    <li style="--i: 1">
+      <span>Guarantees by construction: no rewarding exploits</span>
+      <!-- One state with a loop that pays, struck out. -->
+      <svg class="drawing concl-art" viewBox="0 0 280 64" width="280" height="64" aria-hidden="true">
+        <path class="edge" d="M212,22 C264,-12 264,76 212,42"/>
+        <circle class="state" cx="198" cy="32" r="17"/>
+        <text class="pays" x="266" y="33">+1</text>
+        <path class="cl-strike" pathLength="1" d="M224,57 L256,7"/>
+      </svg>
+    </li>
+    <li style="--i: 2">
+      <span>Goals, rules and preferences in one task</span>
+      <!-- The goal colour and the two pills of slides 7 and 9. -->
+      <span class="concl-art cl-kinds part-farm" aria-hidden="true"><b>Goal</b><span class="pill fixed">Hard</span><span class="pill fixed">Soft</span></span>
+    </li>
+    <li style="--i: 3">
+      <span>The same RM whatever the wording</span>
+      <!-- Three wordings, one RM. -->
+      <svg class="drawing concl-art" viewBox="0 0 280 64" width="280" height="64" aria-hidden="true">
+        <rect class="cl-words" x="66" y="8" width="66" height="8" rx="4"/>
+        <rect class="cl-words" x="66" y="28" width="46" height="8" rx="4"/>
+        <rect class="cl-words" x="66" y="48" width="80" height="8" rx="4"/>
+        <path class="cl-link" pathLength="1" d="M140,12 L184.8,24.6"/>
+        <polygon class="cl-head" points="0,0 -11,-4.5 -11,4.5" transform="translate(193.5 27) rotate(15.7)"/>
+        <path class="cl-link" pathLength="1" d="M120,32 H182.5"/>
+        <polygon class="cl-head" points="0,0 -11,-4.5 -11,4.5" transform="translate(191.5 32)"/>
+        <path class="cl-link" pathLength="1" d="M154,52 L185.1,40.2"/>
+        <polygon class="cl-head" points="0,0 -11,-4.5 -11,4.5" transform="translate(193.5 37) rotate(-20.8)"/>
+        <path class="edge" d="M207,32 H229"/>
+        <path class="edge" d="M243,32 H265"/>
+        <circle class="state" cx="200" cy="32" r="7"/>
+        <circle class="state" cx="236" cy="32" r="7"/>
+        <circle class="state" cx="272" cy="32" r="7"/>
+      </svg>
+    </li>
+    <li style="--i: 4">
+      <span>More RMs built than <span class="nb">ARM-FM</span>, and more tasks learned</span>
+      <!-- ARM-FM and FARM, in the colours of slides 17 and 18; each pair to its own scale: built 152 to 265, learned 29 to 43. -->
+      <svg class="drawing concl-art" viewBox="0 0 280 64" width="280" height="64" aria-hidden="true">
+        <rect class="cl-arm" x="20" y="9" width="12" height="12"/>
+        <rect class="cl-farm" x="20" y="35" width="12" height="12"/>
+        <text class="sans start cl-arm-name" x="38" y="16">ARM-FM</text>
+        <text class="sans start cl-farm-name" x="38" y="42">FARM</text>
+        <rect class="cl-arm cl-grow" x="147" y="18.5" width="16" height="19.5"/>
+        <rect class="cl-farm cl-grow" x="167" y="4" width="16" height="34"/>
+        <rect class="cl-arm cl-grow" x="225" y="15.1" width="16" height="22.9"/>
+        <rect class="cl-farm cl-grow" x="245" y="4" width="16" height="34"/>
+        <path class="rule" d="M141,38.5 H267"/>
+        <text class="sans cl-pair" x="165" y="53">Built</text>
+        <text class="sans cl-pair" x="243" y="53">Learned</text>
+      </svg>
+    </li>
   </ul>
   <aside class="notes">
     <ul>
@@ -1387,19 +1451,27 @@
   <table class="booktabs">
     <thead><tr><th>Template</th><th>LTL<sub>f</sub></th><th>Reads as</th><th>Kind</th></tr></thead>
     <tbody>
-      <tr><td><a href="#/tpl-existence">Existence</a>$(a)$</td><td>$\mathrm{F}\,a$</td><td>$a$ happens at some point</td><td>Goal</td></tr>
+      <tr><td><a href="#/tpl-existence">Existence</a>$(a)$</td><td>$\mathrm{F}\,a$</td><td>$a$ happens at least once</td><td>Goal</td></tr>
       <tr><td><a href="#/tpl-existence-two">ExistenceTwo</a>$(a)$</td><td>$\mathrm{F}\,(a \land \mathrm{X}\,\mathrm{F}\,a)$</td><td>$a$ happens at least twice</td><td>Goal</td></tr>
       <tr><td><a href="#/tpl-absence">Absence</a>$(a)$</td><td>$\neg\,\mathrm{F}\,a$</td><td>$a$ never happens</td><td>Rule</td></tr>
-      <tr><td><a href="#/tpl-responded-existence">RespondedExistence</a>$(a,b)$</td><td>$\mathrm{F}\,a \rightarrow \mathrm{F}\,b$</td><td>If $a$ ever happens, $b$ happens too</td><td>Rule</td></tr>
-      <tr><td><a href="#/tpl-response">Response</a>$(a,b)$</td><td>$\mathrm{G}\,(a \rightarrow \mathrm{F}\,b)$</td><td>Every $a$ is answered by $b$ at the same step or later</td><td>Rule</td></tr>
-      <tr><td><a href="#/tpl-precedence">Precedence</a>$(a,b)$</td><td>$(\neg b\ \mathrm{U}\ a) \lor \mathrm{G}\,\neg b$</td><td>$b$ cannot happen before $a$</td><td>Rule</td></tr>
-      <tr><td><a href="#/tpl-chain-response">ChainResponse</a>$(a,b)$</td><td>$\mathrm{G}\,(a \rightarrow \mathrm{X}\,b)$</td><td>Every $a$ is followed by $b$ at the next step</td><td>Rule</td></tr>
-      <tr><td><a href="#/tpl-not-co-existence">NotCoExistence</a>$(a,b)$</td><td>$\mathrm{F}\,a \rightarrow \neg\,\mathrm{F}\,b$</td><td>If $a$ ever happens, $b$ never does</td><td>Rule</td></tr>
+      <tr><td><a href="#/tpl-responded-existence">RespondedExistence</a>$(a,b)$</td><td>$\mathrm{F}\,a \rightarrow \mathrm{F}\,b$</td><td>If $a$ happens, $b$ must happen somewhere, before or after</td><td>Rule</td></tr>
+      <tr><td><a href="#/tpl-response">Response</a>$(a,b)$</td><td>$\mathrm{G}\,(a \rightarrow \mathrm{F}\,b)$</td><td>Every occurrence of $a$ must eventually be followed by $b$</td><td>Rule</td></tr>
+      <tr><td><a href="#/tpl-precedence">Precedence</a>$(a,b)$</td><td>$(\neg b\ \mathrm{U}\ a) \lor \mathrm{G}\,\neg b$</td><td>$b$ cannot occur unless $a$ has occurred</td><td>Rule</td></tr>
+      <tr><td><a href="#/tpl-chain-response">ChainResponse</a>$(a,b)$</td><td>$\mathrm{G}\,(a \rightarrow \mathrm{X}\,b)$</td><td>Every $a$ must be immediately followed by $b$</td><td>Rule</td></tr>
+      <tr><td><a href="#/tpl-not-co-existence">NotCoExistence</a>$(a,b)$</td><td>$\mathrm{F}\,a \rightarrow \neg\,\mathrm{F}\,b$</td><td>$a$ and $b$ cannot both occur</td><td>Rule</td></tr>
     </tbody>
   </table>
+  <div class="bk-diff">
+    <p>Response and Precedence are not the same:</p>
+    <ul class="plain">
+      <li>Response$(a,b)$: $b$ may happen without $a$. But if $a$ happens, $b$ must happen later.</li>
+      <li>Precedence$(a,b)$: $a$ may happen without $b$. But if $b$ happens, $a$ must have happened before.</li>
+    </ul>
+  </div>
   <p class="src">Each name opens its automaton and RM.</p>
   <p class="src">Thesis Tables 3.1 and 3.3.</p>
-  <aside class="notes">Backup. Tablas 3.1 (plantillas y fórmulas) y 3.3 (objetivo o regla) de la memoria, unidas en una sola. Cada nombre abre la diapositiva con su autómata y su RM (28 a 35).</aside>
+  <aside class="notes">Backup. Tablas 3.1 (plantillas y fórmulas) y 3.3 (objetivo o regla) de la memoria, unidas en una sola. Cada nombre abre la diapositiva con su autómata y su RM (28 a 35).<br>
+Si preguntan: en la fórmula, F incluye el paso actual, así que b en el mismo paso que a también cumple Response.</aside>
 </section>
 
 <!-- One backup slide per template, linked from "The eight templates". Every state and every transition of the compiler's
@@ -1409,7 +1481,7 @@
   <h2>The eight templates: Existence</h2>
   <div class="bk-tpl-head">
     <p>Existence$(a)$<span class="bk-tpl-ltl">$\mathrm{F}\,a$</span></p>
-    <p>Reads as: $a$ happens at some point</p>
+    <p>Reads as: $a$ happens at least once</p>
     <p>Kind: Goal</p>
   </div>
   <div class="bk-tpl">
@@ -1514,7 +1586,7 @@
   <h2>The eight templates: RespondedExistence</h2>
   <div class="bk-tpl-head">
     <p>RespondedExistence$(a,b)$<span class="bk-tpl-ltl">$\mathrm{F}\,a \rightarrow \mathrm{F}\,b$</span></p>
-    <p>Reads as: If $a$ ever happens, $b$ happens too</p>
+    <p>Reads as: If $a$ happens, $b$ must happen somewhere, before or after</p>
     <p>Kind: Rule</p>
   </div>
   <div class="bk-tpl">
@@ -1552,7 +1624,7 @@
   <h2>The eight templates: Response</h2>
   <div class="bk-tpl-head">
     <p>Response$(a,b)$<span class="bk-tpl-ltl">$\mathrm{G}\,(a \rightarrow \mathrm{F}\,b)$</span></p>
-    <p>Reads as: Every $a$ is answered by $b$ at the same step or later</p>
+    <p>Reads as: Every occurrence of $a$ must eventually be followed by $b$</p>
     <p>Kind: Rule</p>
   </div>
   <div class="bk-tpl">
@@ -1578,14 +1650,15 @@
    "edges": [{"from": "u0", "to": "u1", "bend": 26, "label": "`a`, not `b` / −1"},
     {"from": "u1", "to": "u0", "bend": 26, "label": "`b` / +1"}]}
   </script>
-  <aside class="notes">Backup. Response(a, b) pide que cada a tenga un b en ese paso o después. El autómata de MONA tiene 3 estados. La RM, igual en hard y en soft, paga −1 cuando ocurre a sin b y +1 cuando llega b; no tiene estado final ni de rechazo.</aside>
+  <aside class="notes">Backup. Response(a, b) pide que cada a tenga un b en ese paso o después. El autómata de MONA tiene 3 estados. La RM, igual en hard y en soft, paga −1 cuando ocurre a sin b y +1 cuando llega b; no tiene estado final ni de rechazo.<br>
+Si preguntan: en la fórmula, F incluye el paso actual, así que b en el mismo paso que a también cumple Response.</aside>
 </section>
 
 <section id="tpl-precedence" class="backup" data-visibility="uncounted" data-timing="0">
   <h2>The eight templates: Precedence</h2>
   <div class="bk-tpl-head">
     <p>Precedence$(a,b)$<span class="bk-tpl-ltl">$(\neg b\ \mathrm{U}\ a) \lor \mathrm{G}\,\neg b$</span></p>
-    <p>Reads as: $b$ cannot happen before $a$</p>
+    <p>Reads as: $b$ cannot occur unless $a$ has occurred</p>
     <p>Kind: Rule</p>
   </div>
   <div class="bk-tpl">
@@ -1625,7 +1698,7 @@
   <h2>The eight templates: ChainResponse</h2>
   <div class="bk-tpl-head">
     <p>ChainResponse$(a,b)$<span class="bk-tpl-ltl">$\mathrm{G}\,(a \rightarrow \mathrm{X}\,b)$</span></p>
-    <p>Reads as: Every $a$ is followed by $b$ at the next step</p>
+    <p>Reads as: Every $a$ must be immediately followed by $b$</p>
     <p>Kind: Rule</p>
   </div>
   <div class="bk-tpl">
@@ -1670,7 +1743,7 @@
   <h2>The eight templates: NotCoExistence</h2>
   <div class="bk-tpl-head">
     <p>NotCoExistence$(a,b)$<span class="bk-tpl-ltl">$\mathrm{F}\,a \rightarrow \neg\,\mathrm{F}\,b$</span></p>
-    <p>Reads as: If $a$ ever happens, $b$ never does</p>
+    <p>Reads as: $a$ and $b$ cannot both occur</p>
     <p>Kind: Rule</p>
   </div>
   <div class="bk-tpl">

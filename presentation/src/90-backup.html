@@ -165,19 +165,27 @@
   <table class="booktabs">
     <thead><tr><th>Template</th><th>LTL<sub>f</sub></th><th>Reads as</th><th>Kind</th></tr></thead>
     <tbody>
-      <tr><td><a href="#/tpl-existence">Existence</a>$(a)$</td><td>$\mathrm{F}\,a$</td><td>$a$ happens at some point</td><td>Goal</td></tr>
+      <tr><td><a href="#/tpl-existence">Existence</a>$(a)$</td><td>$\mathrm{F}\,a$</td><td>$a$ happens at least once</td><td>Goal</td></tr>
       <tr><td><a href="#/tpl-existence-two">ExistenceTwo</a>$(a)$</td><td>$\mathrm{F}\,(a \land \mathrm{X}\,\mathrm{F}\,a)$</td><td>$a$ happens at least twice</td><td>Goal</td></tr>
       <tr><td><a href="#/tpl-absence">Absence</a>$(a)$</td><td>$\neg\,\mathrm{F}\,a$</td><td>$a$ never happens</td><td>Rule</td></tr>
-      <tr><td><a href="#/tpl-responded-existence">RespondedExistence</a>$(a,b)$</td><td>$\mathrm{F}\,a \rightarrow \mathrm{F}\,b$</td><td>If $a$ ever happens, $b$ happens too</td><td>Rule</td></tr>
-      <tr><td><a href="#/tpl-response">Response</a>$(a,b)$</td><td>$\mathrm{G}\,(a \rightarrow \mathrm{F}\,b)$</td><td>Every $a$ is answered by $b$ at the same step or later</td><td>Rule</td></tr>
-      <tr><td><a href="#/tpl-precedence">Precedence</a>$(a,b)$</td><td>$(\neg b\ \mathrm{U}\ a) \lor \mathrm{G}\,\neg b$</td><td>$b$ cannot happen before $a$</td><td>Rule</td></tr>
-      <tr><td><a href="#/tpl-chain-response">ChainResponse</a>$(a,b)$</td><td>$\mathrm{G}\,(a \rightarrow \mathrm{X}\,b)$</td><td>Every $a$ is followed by $b$ at the next step</td><td>Rule</td></tr>
-      <tr><td><a href="#/tpl-not-co-existence">NotCoExistence</a>$(a,b)$</td><td>$\mathrm{F}\,a \rightarrow \neg\,\mathrm{F}\,b$</td><td>If $a$ ever happens, $b$ never does</td><td>Rule</td></tr>
+      <tr><td><a href="#/tpl-responded-existence">RespondedExistence</a>$(a,b)$</td><td>$\mathrm{F}\,a \rightarrow \mathrm{F}\,b$</td><td>If $a$ happens, $b$ must happen somewhere, before or after</td><td>Rule</td></tr>
+      <tr><td><a href="#/tpl-response">Response</a>$(a,b)$</td><td>$\mathrm{G}\,(a \rightarrow \mathrm{F}\,b)$</td><td>Every occurrence of $a$ must eventually be followed by $b$</td><td>Rule</td></tr>
+      <tr><td><a href="#/tpl-precedence">Precedence</a>$(a,b)$</td><td>$(\neg b\ \mathrm{U}\ a) \lor \mathrm{G}\,\neg b$</td><td>$b$ cannot occur unless $a$ has occurred</td><td>Rule</td></tr>
+      <tr><td><a href="#/tpl-chain-response">ChainResponse</a>$(a,b)$</td><td>$\mathrm{G}\,(a \rightarrow \mathrm{X}\,b)$</td><td>Every $a$ must be immediately followed by $b$</td><td>Rule</td></tr>
+      <tr><td><a href="#/tpl-not-co-existence">NotCoExistence</a>$(a,b)$</td><td>$\mathrm{F}\,a \rightarrow \neg\,\mathrm{F}\,b$</td><td>$a$ and $b$ cannot both occur</td><td>Rule</td></tr>
     </tbody>
   </table>
+  <div class="bk-diff">
+    <p>Response and Precedence are not the same:</p>
+    <ul class="plain">
+      <li>Response$(a,b)$: $b$ may happen without $a$. But if $a$ happens, $b$ must happen later.</li>
+      <li>Precedence$(a,b)$: $a$ may happen without $b$. But if $b$ happens, $a$ must have happened before.</li>
+    </ul>
+  </div>
   <p class="src">Each name opens its automaton and RM.</p>
   <p class="src">Thesis Tables 3.1 and 3.3.</p>
-  <aside class="notes">Backup. Tablas 3.1 (plantillas y fórmulas) y 3.3 (objetivo o regla) de la memoria, unidas en una sola. Cada nombre abre la diapositiva con su autómata y su RM (28 a 35).</aside>
+  <aside class="notes">Backup. Tablas 3.1 (plantillas y fórmulas) y 3.3 (objetivo o regla) de la memoria, unidas en una sola. Cada nombre abre la diapositiva con su autómata y su RM (28 a 35).<br>
+Si preguntan: en la fórmula, F incluye el paso actual, así que b en el mismo paso que a también cumple Response.</aside>
 </section>
 
 <!-- One backup slide per template, linked from "The eight templates". Every state and every transition of the compiler's
@@ -187,7 +195,7 @@
   <h2>The eight templates: Existence</h2>
   <div class="bk-tpl-head">
     <p>Existence$(a)$<span class="bk-tpl-ltl">$\mathrm{F}\,a$</span></p>
-    <p>Reads as: $a$ happens at some point</p>
+    <p>Reads as: $a$ happens at least once</p>
     <p>Kind: Goal</p>
   </div>
   <div class="bk-tpl">
@@ -292,7 +300,7 @@
   <h2>The eight templates: RespondedExistence</h2>
   <div class="bk-tpl-head">
     <p>RespondedExistence$(a,b)$<span class="bk-tpl-ltl">$\mathrm{F}\,a \rightarrow \mathrm{F}\,b$</span></p>
-    <p>Reads as: If $a$ ever happens, $b$ happens too</p>
+    <p>Reads as: If $a$ happens, $b$ must happen somewhere, before or after</p>
     <p>Kind: Rule</p>
   </div>
   <div class="bk-tpl">
@@ -330,7 +338,7 @@
   <h2>The eight templates: Response</h2>
   <div class="bk-tpl-head">
     <p>Response$(a,b)$<span class="bk-tpl-ltl">$\mathrm{G}\,(a \rightarrow \mathrm{F}\,b)$</span></p>
-    <p>Reads as: Every $a$ is answered by $b$ at the same step or later</p>
+    <p>Reads as: Every occurrence of $a$ must eventually be followed by $b$</p>
     <p>Kind: Rule</p>
   </div>
   <div class="bk-tpl">
@@ -356,14 +364,15 @@
    "edges": [{"from": "u0", "to": "u1", "bend": 26, "label": "`a`, not `b` / −1"},
     {"from": "u1", "to": "u0", "bend": 26, "label": "`b` / +1"}]}
   </script>
-  <aside class="notes">Backup. Response(a, b) pide que cada a tenga un b en ese paso o después. El autómata de MONA tiene 3 estados. La RM, igual en hard y en soft, paga −1 cuando ocurre a sin b y +1 cuando llega b; no tiene estado final ni de rechazo.</aside>
+  <aside class="notes">Backup. Response(a, b) pide que cada a tenga un b en ese paso o después. El autómata de MONA tiene 3 estados. La RM, igual en hard y en soft, paga −1 cuando ocurre a sin b y +1 cuando llega b; no tiene estado final ni de rechazo.<br>
+Si preguntan: en la fórmula, F incluye el paso actual, así que b en el mismo paso que a también cumple Response.</aside>
 </section>
 
 <section id="tpl-precedence" class="backup" data-visibility="uncounted" data-timing="0">
   <h2>The eight templates: Precedence</h2>
   <div class="bk-tpl-head">
     <p>Precedence$(a,b)$<span class="bk-tpl-ltl">$(\neg b\ \mathrm{U}\ a) \lor \mathrm{G}\,\neg b$</span></p>
-    <p>Reads as: $b$ cannot happen before $a$</p>
+    <p>Reads as: $b$ cannot occur unless $a$ has occurred</p>
     <p>Kind: Rule</p>
   </div>
   <div class="bk-tpl">
@@ -403,7 +412,7 @@
   <h2>The eight templates: ChainResponse</h2>
   <div class="bk-tpl-head">
     <p>ChainResponse$(a,b)$<span class="bk-tpl-ltl">$\mathrm{G}\,(a \rightarrow \mathrm{X}\,b)$</span></p>
-    <p>Reads as: Every $a$ is followed by $b$ at the next step</p>
+    <p>Reads as: Every $a$ must be immediately followed by $b$</p>
     <p>Kind: Rule</p>
   </div>
   <div class="bk-tpl">
@@ -448,7 +457,7 @@
   <h2>The eight templates: NotCoExistence</h2>
   <div class="bk-tpl-head">
     <p>NotCoExistence$(a,b)$<span class="bk-tpl-ltl">$\mathrm{F}\,a \rightarrow \neg\,\mathrm{F}\,b$</span></p>
-    <p>Reads as: If $a$ ever happens, $b$ never does</p>
+    <p>Reads as: $a$ and $b$ cannot both occur</p>
     <p>Kind: Rule</p>
   </div>
   <div class="bk-tpl">
