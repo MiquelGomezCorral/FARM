@@ -30,6 +30,33 @@
     Reveal.on("slidechanged", shown);
   }
 
+  // Slide 19, the No RM clip: the zombie that gets through the top lane. [time in s, its head's centre as a share of the
+  // picture's width], measured on the recording's frames (the black outline of the head). It jumps one cell every 3
+  // frames, so each place holds until the next one. At GONE it has left (the red flash) and the label takes over.
+  const THROUGH = [[7.44, 0.8576], [7.62, 0.7667], [7.80, 0.6757], [7.98, 0.5847], [8.16, 0.4944], [8.34, 0.4028], [8.52, 0.3118], [8.70, 0.2215], [8.88, 0.1306]];
+  const GONE = 9.06;
+  const through = document.querySelector(".x-through");
+  if (through) {
+    const clip = through.parentElement.querySelector("video");
+    const arrow = through.querySelector(".x-arrow");
+    const label = through.querySelector(".x-gone");
+    const mark = () => {
+      const time = clip.currentTime;
+      const place = THROUGH.findLast(([from]) => from <= time);
+      if (place) arrow.style.left = `${100 * place[1]}%`;
+      arrow.classList.toggle("on", !!place && time < GONE);
+      label.classList.toggle("on", time >= GONE);
+    };
+    let next = 0;
+    const follow = () => {
+      mark();
+      cancelAnimationFrame(next);
+      if (!clip.paused) next = requestAnimationFrame(follow); // Reveal pauses the clip when the slide is left
+    };
+    clip.addEventListener("playing", follow);
+    clip.addEventListener("seeked", mark);
+  }
+
   const builtChart = document.querySelector('[data-chart="built"]');
   const learnedChart = document.querySelector('[data-chart="learned"]');
   if (!builtChart && !learnedChart) return;

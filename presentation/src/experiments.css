@@ -10,8 +10,9 @@
 .reveal .slides section :is(.x-list li, .x-row).fragment.visible, .reveal .slides section .fragment.x-take.visible { transition-delay: var(--d, 0s); }
 
 /* ---- 16: how we tested. The two questions enter together at the top. Click 1: question 2 glides down to its place, the
-   Qualitative bullets come once it has cleared their room, with the source. Click 2: the Empirical bullets, the
-   environments and the methods. Back, the Qualitative bullets leave first. Overview shows the final places. */
+   Qualitative bullets come once it has cleared their room, with the source and the two methods that build RMs. Click 2:
+   the Empirical bullets, the environments and no RM, which only the training compares. Back, the Qualitative bullets
+   leave first. Overview shows the final places. */
 .x-q { position: absolute; left: var(--pad-x); width: 1140px; }
 .x-q-1 { top: 132px; }
 .x-q-2 { top: 318px; }
@@ -33,7 +34,9 @@
 .reveal .x-strip figcaption { margin-top: 4px; font-size: 22px; line-height: 1.2; }
 .reveal .x-cite { position: absolute; left: var(--pad-x); bottom: 18px; margin: 0; color: var(--muted); font-size: 22px; line-height: 1.2; }
 .reveal .slides section.x-tested :is(.x-strip, .x-cite, .x-methods).fragment { transition: opacity 0.6s ease-in-out, visibility 0.6s; }
-/* The three methods, at the right of the two questions and centred on them, each in its colour of the plots. */
+/* The three methods, at the right of the two questions and centred on them, each in its colour of the plots. Until
+   click 2 the header stands right above ARM-FM, 58px down (the No RM box and the gap); click 2 glides it up and then
+   shows No RM in the room it left. Back, No RM leaves first. */
 .x-methods { position: absolute; right: var(--pad-x); top: 132px; height: 347px; width: 190px; display: flex; flex-direction: column; justify-content: center; gap: 10px; text-align: center; }
 .reveal .x-methods p { margin: 0; }
 .reveal .x-methods .x-head { margin-bottom: -2px; color: var(--muted); font-size: 22px; line-height: 1.2; }
@@ -41,6 +44,14 @@
 .x-methods .m-norm { --method: var(--plot-norm); --method-ink: var(--norm); }
 .x-methods .m-arm { --method: var(--plot-arm); --method-ink: var(--armfm); }
 .x-methods .m-farm { --method: var(--plot-farm); --method-ink: var(--farm); }
+.reveal .slides section.x-tested .x-methods.fragment.visible { transition-delay: 0.3s; } /* with the Qualitative bullets */
+.reveal:not(.overview) .x-tested .x-methods:not(:has(.m-norm.visible)) .x-head { translate: 0 58px; }
+.x-tested .x-methods .x-head { transition: translate 0.5s ease; }
+.x-tested .x-methods:not(:has(.m-norm.visible)) .x-head { transition-delay: 0.2s; }
+@media (prefers-reduced-motion: reduce) { .x-tested .x-methods .x-head { transition-duration: 0s; } }
+/* will-change: no layer of its own, which would smooth its letters unlike its neighbours'. */
+.reveal .slides section.x-tested .m-norm.fragment { will-change: auto; transition: opacity 0.2s ease-in-out, visibility 0.2s; }
+.reveal .slides section.x-tested .m-norm.fragment.visible { transition: opacity 0.3s ease-in-out 0.5s, visibility 0s linear 0.5s; } /* once the header has left its slot */
 
 /* ---- Plots (17 and 18), redrawn from the thesis figure sources */
 .reveal .x-chart { display: block; margin: 0 auto; }
@@ -165,10 +176,10 @@
 .x-k { color: var(--key); }
 .x-c { color: #6a3d8f; } /* a third clause: the violet of slide 13 */
 .x-pill { display: inline-block; width: 68px; border-radius: 999px; background: var(--part); color: #fff; font: 600 22px/1.3 var(--font-text); text-align: center; }
-/* The two clips (720 x 458) side by side over the whole width with the task under them, each block placed by hand.
-   The click shrinks the pair (554px clips to 450px), slides the task to the left and brings the result at its right,
-   both centred on one line, y 574 (the -50%), with the takeaway centred under them. Forward the blocks move at once;
-   back, the result leaves first. */
+/* The two clips (720 x 458) side by side over the whole width, each block placed by hand. The task stands at the right,
+   under the FARM clip, whose task it is. The click shrinks the pair (554px clips to 450px), lifts the task and brings the
+   result at its left, both centred on one line, y 574 (the -50%), with the takeaway centred under them. Forward the
+   blocks move at once; back, the result leaves first. */
 .x-lanes :where(.x-pair, .x-same, .x-task) { position: absolute; left: var(--pad-x); transition: translate 0.7s ease-in-out 0.3s, width 0.7s ease-in-out 0.3s; }
 .x-lanes:has(.x-result.visible) :where(.x-pair, .x-same, .x-task) { transition-delay: 0s; }
 .x-lanes .x-pair { top: 122px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; width: 1140px; }
@@ -177,8 +188,19 @@
 .x-lanes .x-who.norm { color: var(--norm); }
 .x-lanes .x-who.farm { color: var(--farm); }
 .reveal .x-lanes .x-frame video { width: 100%; height: auto; aspect-ratio: 720 / 458; max-width: none; max-height: none; margin: 0; }
+/* The mark over the No RM clip: its box is the picture (the video without its border), so the places are shares of the
+   picture and follow the clip when it shrinks. */
+.x-lanes .x-shot { position: relative; }
+.x-lanes .x-through { position: absolute; inset: 1.5px; pointer-events: none; }
+.x-through > * { position: absolute; visibility: hidden; opacity: 0; }
+.x-through > .on { visibility: visible; opacity: 1; transition: opacity 0.15s ease-out; } /* only the way in fades */
+.x-through .x-arrow { top: 1.5%; width: 6%; height: 9%; translate: -50% 0; overflow: visible; fill: var(--violated); }
+.x-through .x-arrow path { stroke: #fff; stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.x-through .x-gone { top: 0; left: 1%; padding: 0 10px; border: 2px solid #fff; border-radius: 999px; background: var(--violated); color: #fff; font: 600 22px/21px var(--font-text); white-space: nowrap; } /* 25px: clear of the recording's star */
+.reveal.overview .x-through, html.reveal-print .x-through { display: none; }
+@media (prefers-reduced-motion: reduce) { .x-through > .on { transition: none; } }
 .x-lanes .x-same { top: 518px; width: 1140px; }
-.x-lanes .x-task { top: 578px; display: flex; align-items: stretch; gap: 10px; width: max-content; margin: 0; translate: calc(570px - 50%) 0; }
+.x-lanes .x-task { top: 578px; left: auto; right: var(--pad-x); display: flex; align-items: stretch; gap: 10px; width: max-content; margin: 0; }
 .x-lanes:has(.x-result.visible) .x-pair { width: 932px; translate: 104px 0; }
 .x-lanes:has(.x-result.visible) .x-same { translate: 0 -66px; }
 .x-lanes:has(.x-result.visible) .x-task { translate: 0 calc(-4px - 50%); }
@@ -191,7 +213,7 @@
 .x-lanes .x-pill { margin-left: 10px; }
 .reveal .x-lanes .x-note { margin: 0; color: var(--muted); font-size: 22px; line-height: 1.25; text-align: center; text-wrap: balance; }
 /* The result: one label, the two numbers in the colour of their method, how they were measured. */
-.x-lanes .x-result { position: absolute; left: 734px; top: 574px; width: 476px; translate: 0 -50%; text-align: center; }
+.x-lanes .x-result { position: absolute; left: var(--pad-x); top: 574px; width: 476px; translate: 0 -50%; text-align: center; }
 .reveal .x-lanes p.x-take { left: var(--pad-x); right: var(--pad-x); text-align: center; }
 .reveal .x-lanes p.x-result-label { margin: 0; font-size: 26px; font-weight: 600; line-height: 1.3; }
 .x-result-pair { display: grid; grid-template-columns: repeat(2, 1fr); }
@@ -202,7 +224,7 @@
 .x-result-one.farm { color: var(--farm); }
 .reveal .x-lanes .x-result .x-note { margin-top: 4px; } /* clear of the big figures */
 .reveal .slides .x-lanes .x-result.fragment { transition: opacity 0.3s ease-in-out, visibility 0.3s; }
-.reveal .slides .x-lanes .x-result.fragment.visible { transition: opacity 0.6s ease-in-out 0.6s, visibility 0.6s linear 0.6s; } /* after the task has moved left */
+.reveal .slides .x-lanes .x-result.fragment.visible { transition: opacity 0.6s ease-in-out 0.6s, visibility 0.6s linear 0.6s; } /* after the task has moved up */
 
 /* ---- 20: the shop */
 .reveal .x-shop ul.x-list { gap: 14px; }

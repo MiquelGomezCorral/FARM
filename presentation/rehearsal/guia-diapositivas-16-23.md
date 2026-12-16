@@ -15,6 +15,8 @@ para saber en qué se apoya cada frase.
   uno que hace bien la tarea y otros que rompen una regla o una preferencia, y la máquina responde como pide la tarea.
 - Clic 2, empírica: entrenamos agentes sin máquina, con la de ARM-FM y con la de FARM (60 tareas), en las mismas
   condiciones; un programa juzga si han aprendido. Los cuatro entornos.
+- A la derecha, los métodos: ARM-FM y FARM salen con el clic 1 (los dos que construyen máquinas); No RM se añade
+  con el clic 2 (los tres se entrenan).
 - No decir: los entornos uno por uno, ni los números (están escritos).
 - Solo si preguntan cómo es la prueba: el episodio que resuelve la tarea termina; los que rompen una regla nunca
   terminan; los que rompen solo una preferencia se penalizan.
@@ -73,19 +75,23 @@ los dos quedan por encima de no usar máquina.
 
 - La tarea: no dejar pasar nunca un zombi por el carril de arriba (hard); intentar que no pasen por los otros (soft);
   intentar no pisar los cactus (soft).
+- La tarea está debajo del vídeo de FARM: solo FARM la recibe y construye con ella su máquina. Sin máquina, el
+  agente solo recibe +1 por zombi eliminado.
 - Los dos agentes en el mismo episodio, con los mismos zombis.
+- En el vídeo sin máquina, una flecha roja sigue al zombi que entra por el carril de arriba hasta que pasa (a los 7
+  segundos de cada vuelta); entonces sale el rótulo «Zombie through the top lane». Con FARM, el agente elimina a ese
+  mismo zombi.
 - Clic: sin máquina el carril de arriba se sostiene en menos de la mitad de los episodios (46%); con la máquina de
   FARM, en casi todos (94%).
 - Idea: con la máquina de FARM el agente pone primero la regla hard.
 - No decir: muertes ni zombis que pasan. Solo si preguntan el coste: por los otros carriles pasan 9.0 zombis por
   episodio frente a 2.5, y mata 17.2 frente a 24.9; renuncia a muertes para sostener el carril de arriba.
 
-Un ejemplo de esas tareas sin objetivo son los carriles de zombis. La tarea tiene una regla hard, no dejar pasar nunca un
-zombi por el carril de arriba, y dos preferencias: intentar que no pasen por los otros carriles e intentar no pisar
-los cactus. Aquí veis el mismo episodio, con los mismos zombis, para el agente sin máquina y para el agente con la
-máquina de FARM. (Clic) Sin máquina, el agente sostiene el carril de arriba en menos de la mitad de los episodios; con
-la máquina de FARM, en casi todos. Es decir, con la máquina de FARM el agente pone primero la regla hard, que es lo que pide la
-tarea.
+Un ejemplo de esas tareas sin objetivo son los carriles de zombis. La tarea que recibe FARM tiene una regla hard, no dejar pasar nunca un
+zombi por el carril de arriba, y dos preferencias, sobre los otros carriles y los cactus. Aquí veis el mismo episodio, con
+los mismos zombis, para los dos agentes. Fijaos en la flecha roja: sin máquina, ese zombi cruza el carril de arriba
+mientras el agente está abajo; con la máquina de FARM, el agente lo elimina. (Clic) Sin máquina, el agente sostiene el carril de arriba en menos de la mitad de los episodios; con
+la máquina de FARM, en casi todos. Es decir, con la máquina de FARM el agente pone primero la regla hard.
 
 ## 20. La tienda (0:50)
 

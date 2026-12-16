@@ -17,9 +17,9 @@
       <li class="fragment" data-fragment-index="1"><b>Learned</b>: a program judges the trained agents.</li>
     </ul>
   </div>
-  <div class="x-methods fragment" data-fragment-index="1">
+  <div class="x-methods fragment" data-fragment-index="0">
     <p class="x-head">Methods compared</p>
-    <p class="x-box m-norm">No RM</p>
+    <p class="x-box m-norm fragment" data-fragment-index="1">No RM</p>
     <p class="x-box m-arm">ARM-FM</p>
     <p class="x-box m-farm">FARM</p>
   </div>
@@ -108,7 +108,14 @@
   <div class="x-pair">
     <figure class="x-frame" data-rec="rec-lanes-norm-gap1">
       <p class="x-who norm">No RM</p>
-      <video width="720" height="458" muted playsinline></video>
+      <div class="x-shot">
+        <video width="720" height="458" muted playsinline></video>
+        <!-- The zombie that gets through the top lane: experiments.js shows the arrow over it, then the label. -->
+        <div class="x-through">
+          <svg class="x-arrow" viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true"><path d="M12 0 H28 V19 H40 L20 40 L0 19 H12 Z"/></svg>
+          <span class="x-gone">Zombie through the top lane</span>
+        </div>
+      </div>
     </figure>
     <figure class="x-frame" data-rec="rec-lanes-farm-gap1">
       <p class="x-who farm">FARM</p>
@@ -141,7 +148,7 @@
     <ul>
       <li>Los zombis avanzan por tres carriles. La tarea: una regla hard, que ningún zombi pase por el carril de arriba, y dos preferencias, parar también a los de los otros carriles y no pisar los cactus.</li>
       <li>Al entrar: «Los dos agentes reciben +1 por zombi eliminado; FARM añade su RM. Fijaos en cómo se mueven: sin RM el agente recorre los tres carriles; con FARM se queda en los dos de arriba.»</li>
-      <li>El vídeo, 10 segundos, el mismo episodio con los mismos zombis: a los 7 s entra un zombi por el carril de arriba. FARM lo elimina (8,4 s). Sin RM el agente está en el carril de abajo, junto a otro zombi, y el de arriba pasa (9 s, destello rojo). «Sin RM cada zombi vale lo mismo, así que va a por los de abajo mientras se le escapa el de arriba.»</li>
+      <li>El vídeo, 10 segundos, el mismo episodio con los mismos zombis: a los 7 s entra un zombi por el carril de arriba. FARM lo elimina (8,4 s). Sin RM el agente está en el carril de abajo, junto a otro zombi, y el de arriba pasa (9 s, destello rojo). «Sin RM cada zombi vale lo mismo, así que va a por los de abajo mientras se le escapa el de arriba.» Una flecha roja señala a ese zombi desde que entra hasta que pasa.</li>
       <li>Clic 1: con la RM de FARM el agente sostiene el carril de arriba en el 94% de los episodios; sin RM, en el 46%.</li>
       <li>Idea clave: con la RM de FARM el agente pone primero la regla hard.</li>
       <li>Si preguntan el coste: con la RM de FARM pasan 9.0 zombis por episodio por los otros carriles frente a 2.5, y mata 17.2 frente a 24.9: renuncia a muertes para sostener el carril de arriba.</li>

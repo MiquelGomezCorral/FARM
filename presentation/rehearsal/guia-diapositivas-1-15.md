@@ -49,6 +49,9 @@ diseñarla es lo más difícil.
 - Tareas no markovianas: el MDP es markoviano, así que la recompensa solo depende de lo que pasa ahora. Hay tareas en
   las que saber dónde estás ahora no basta: importa lo que ha pasado antes (las acciones y los estados anteriores), y
   eso no se puede recompensar así.
+- En la diapositiva, bajo «Non-Markovian tasks», tres puntos que son la misma frase en tres pasos: la recompensa
+  habitual solo mira el paso actual; con el mismo estado y otro pasado la recompensa debería ser distinta; falta
+  información: el estado solo no basta. No se leen uno a uno.
 - No decir: los dibujos, ni un ejemplo por cada problema.
 
 Es difícil porque hay que comprimir en unos pocos números todo el comportamiento que queremos. Por eso se hace a mano,

@@ -133,6 +133,11 @@
     <div class="txt">
     <h3>Non-Markovian tasks</h3>
     <p>The reward depends on what happened before.</p>
+    <ul>
+      <li><b>Usual reward:</b> it looks only at the current step.</li>
+      <li><b>Same state, other past:</b> the reward should differ.</li>
+      <li><b>Missing information:</b> the state alone is not enough.</li>
+    </ul>
     </div>
     <!-- Two episodes that end the same: above, key then goal; below, the key is lost (crossed out) on the way. -->
     <svg class="drawing way-d" viewBox="22 0 284 130" width="284" height="130" role="img" aria-label="Two episodes end at the goal with the key; in one the key was lost on the way, and the reward differs">
@@ -153,7 +158,7 @@
       <li>Definir esa función de recompensa es difícil: hay que comprimir en unos pocos números el comportamiento que queremos.</li>
       <li>Por eso se hace a prueba y error: el experto escribe la función, entrena, mira qué hace el agente y la ajusta, con muchos experimentos.</li>
       <li>Por el camino puede caer en varios problemas. Si da poca recompensa, solo al final, el agente tiene que actuar mucho para encontrar muy poca señal. Si la da por el camino, tiene que saber cuándo darla y cuánta. Y si la función queda mal escrita, el agente la explota.</li>
-      <li>Y además hay tareas no markovianas: la recompensa depende de lo que ha pasado antes, no solo del estado actual. En el dibujo: los dos episodios acaban igual, en la meta y con la llave, pero en uno la llave se perdió por el camino. Hace falta memoria de lo ocurrido.</li>
+      <li>Y además hay tareas no markovianas: la recompensa depende de lo que ha pasado antes, no solo del estado actual. En el dibujo: los dos episodios acaban igual, en la meta y con la llave, pero en uno la llave se perdió por el camino. Hace falta memoria de lo ocurrido. La recompensa habitual solo mira el paso actual; con el mismo estado y otro pasado la recompensa debería ser distinta, y al agente le falta información para decidir.</li>
     </ul>
   </aside>
 </section>
