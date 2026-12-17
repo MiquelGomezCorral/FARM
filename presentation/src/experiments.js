@@ -58,8 +58,9 @@
   }
 
   const builtChart = document.querySelector('[data-chart="built"]');
+  const roundsChart = document.querySelector('[data-chart="built-rounds"]');
   const learnedChart = document.querySelector('[data-chart="learned"]');
-  if (!builtChart && !learnedChart) return;
+  if (!builtChart && !roundsChart && !learnedChart) return;
 
   // The methods always come in this order: no RM, ARM-FM, FARM. The hatch patterns live in the always-present defs.
   const METHODS = [["norm", "No RM", "#808080"], ["arm", "ARM-FM", "#932693"], ["farm", "FARM", "#3e8aab"]];
@@ -73,8 +74,38 @@
   // Pieces that enter together when the slide opens; experiments.css animates the class after `delay` seconds.
   const enter = (cls, delay, content) => `<g class="${cls}" style="--d: ${delay}s">${content}</g>`;
 
-  // fig-res-built.tex: RMs built, of 266 asked per method. No RM uses none, so its row has no bar.
+  // One coding on every chart of the part (slides 16 and 17 and the backup of the rounds): solid in the method's colour is
+  // what was made (built, learned); hatched is "trained, not learned"; white with a thin outline is what was not built.
+
+  // Slide 16, from fig-res-built.tex: RMs built, of 266 asked per method, the total only. No RM uses none, so it has no row.
+  // The split by round, the percentages and the intervals are in the backup (drawBuiltRounds).
   function drawBuilt(chart) {
+    const left = 122;
+    const unit = (1136 - left) / 274;
+    const x = (value) => left + value * unit;
+    const bar = (cls, y, from, to) => rect(cls, x(from), y, (to - from) * unit, 52);
+
+    let out = rect("bar-learned m-arm", 431, 4, 17, 24) + rect("bar-learned m-farm", 448, 4, 17, 24) + text("start", 477, 17, "Built");
+    out += rect("bar-open m-arm", 641, 4, 17, 24) + rect("bar-open m-farm", 658, 4, 17, 24) + text("start", 687, 17, "Not built");
+    out += text("end", left - 12, 88, "ARM-FM") + text("end", left - 12, 172, "FARM");
+
+    // The rows grow one after the other (ARM-FM, FARM), then their numbers appear. FARM's one unbuilt RM is a sliver: its
+    // number stands beside the end of the bar.
+    out += enter("x-grow-right", 0, bar("bar-learned m-arm", 62, 0, 152) + bar("bar-open m-arm", 62, 152, 266));
+    out += enter("x-grow-right", 0.35, bar("bar-learned m-farm", 146, 0, 265) + bar("bar-open m-farm", 146, 265, 266));
+    out += enter("x-late", 0.9, text("on-bar", x(76), 89, "152") + text("", x(209), 89, "114") + text("on-bar", x(132.5), 173, "265") + text("start", x(266) + 10, 173, "1"));
+
+    out += `<path class="axis" d="M${left},46 V226 H${x(274)}"/>`;
+    for (const tick of [0, 50, 100, 150, 200, 250, 266]) {
+      out += `<path class="axis" d="M${x(tick)},226 v6"/>` + text("", x(tick), 254, tick);
+    }
+    out += text("", x(137), 298, "RMs built, of 266 asked per method");
+    chart.innerHTML = out;
+  }
+
+  // The backup of slide 16: the same figure with the built RMs split by round, the share built and its interval. Not built
+  // is white with an outline, as on the main slides.
+  function drawBuiltRounds(chart) {
     const left = 122;
     const unit = (1136 - left) / 274;
     const x = (value) => left + value * unit;
@@ -84,18 +115,18 @@
 
     let out = rect("bar-learned m-arm", 190, 3, 15, 18) + rect("bar-learned m-farm", 205, 3, 15, 18) + text("start", 228, 12, "Built at the first round");
     out += rect("bar-light m-arm", 490, 3, 15, 18) + rect("bar-light m-farm", 505, 3, 15, 18) + text("start", 528, 12, "Built after a further round");
-    out += rect("bar-unbuilt m-arm", 822, 3, 15, 18, hatch("arm")) + rect("bar-unbuilt m-farm", 837, 3, 15, 18, hatch("farm")) + text("start", 860, 12, "Not built");
+    out += rect("bar-open m-arm", 822, 3, 15, 18) + rect("bar-open m-farm", 837, 3, 15, 18) + text("start", 860, 12, "Not built");
 
     // The heights keep the legend, the plot, the tick numbers and the axis title about 10px apart when the plot is shrunk.
     out += text("end", left - 12, 51, "No RM") + text("end", left - 12, 93, "ARM-FM") + text("end", left - 12, 187, "FARM");
 
     // The rows grow one after the other (no RM, ARM-FM, FARM), then their numbers and built rates appear.
     out += enter("x-grow-right", 0, text("start note", left + 14, 51, "Uses no RM, so there is nothing to build"));
-    out += enter("x-grow-right", 0.35, bar("bar-learned m-arm", 76, 0, 132) + bar("bar-light m-arm", 76, 132, 152) + bar("bar-unbuilt m-arm", 76, 152, 266, hatch("arm")));
-    out += enter("x-grow-right", 0.7, bar("bar-learned m-farm", 170, 0, 262) + bar("bar-light m-farm", 170, 262, 265) + bar("bar-unbuilt m-farm", 170, 265, 266, hatch("farm")));
+    out += enter("x-grow-right", 0.35, bar("bar-learned m-arm", 76, 0, 132) + bar("bar-light m-arm", 76, 132, 152) + bar("bar-open m-arm", 76, 152, 266));
+    out += enter("x-grow-right", 0.7, bar("bar-learned m-farm", 170, 0, 262) + bar("bar-light m-farm", 170, 262, 265) + bar("bar-open m-farm", 170, 265, 266));
 
     let numbers = text("on-bar", x(66), 94, "132") + text("", x(142), 94, "20");
-    numbers += `<rect x="${x(209) - 24}" y="82" width="48" height="22" fill="#fff"/>` + text("", x(209), 94, "114");
+    numbers += text("", x(209), 94, "114");
     numbers += whisker(129, 136.0211, 167.4379, 152) + text("end", x(134), 130, "57.1% built [51.1%, 62.9%]");
     numbers += text("end on-bar", x(258), 188, "262") + text("end", x(250) + 10, 153, "3 after a further round, 1 not built");
     numbers += `<path class="axis" d="M${x(250) + 16},153 L${x(263.5)},169"/>`;
@@ -146,7 +177,7 @@
         const key = METHODS[m][0];
         const mid = x(g + 1 + 0.28 * (m - 1));
         const x0 = mid - 0.12 * unit;
-        bars += bar(`bar-learned m-${key}`, x0, 0, learned) + bar(`bar-open m-${key}`, x0, learned, trained) + bar(`bar-unbuilt m-${key}`, x0, trained, 100, hatch(key));
+        bars += bar(`bar-learned m-${key}`, x0, 0, learned) + bar(`bar-hatch m-${key}`, x0, learned, trained, hatch(key)) + bar(`bar-open m-${key}`, x0, trained, 100);
         counts += `<path class="whisker" d="M${mid},${y(low)} V${y(high)} M${mid - 8},${y(low)} H${mid + 8} M${mid - 8},${y(high)} H${mid + 8}"/>`;
         counts += text("", mid, y(106.5), count);
       });
@@ -154,18 +185,20 @@
       out += text("", x(g + 1), bottom + 22, group.name) + text("", x(g + 1), bottom + 49, `(n=${group.n})`) + "</g>";
     });
 
-    // Both legend rows share three columns: a 39px swatch, then its text.
-    const columns = [285, 500, 790];
+    // Both legend rows share three columns: a 48px swatch, then its text (26px, to read from the back of the room). The
+    // second row draws each coding once per method, in the order of the stack: solid, hatched, white with an outline.
+    const columns = [210, 430, 800];
     METHODS.forEach(([key, label], m) => {
-      out += rect(`bar-learned m-${key}`, columns[m], 5, 39, 18) + text("start", columns[m] + 49, 14, label);
+      out += rect(`bar-learned m-${key}`, columns[m], 2, 48, 26) + text("start legend", columns[m] + 60, 16, label);
     });
-    [["bar-learned", "Learned"], ["bar-open", "Trained, not learned"], ["bar-unbuilt", "RM not built"]].forEach(([cls, label], c) => {
-      out += METHODS.map(([key], m) => rect(`${cls} m-${key}`, columns[c] + m * 13, 35, 13, 18, cls === "bar-unbuilt" ? hatch(key) : "")).join("");
-      out += text("start", columns[c] + 49, 44, label);
+    [["bar-learned", "Learned"], ["bar-hatch", "Trained, not learned"], ["bar-open", "RM not built"]].forEach(([cls, label], c) => {
+      out += METHODS.map(([key], m) => rect(`${cls} m-${key}`, columns[c] + m * 16, 36, 16, 26, cls === "bar-hatch" ? hatch(key) : "")).join("");
+      out += text("start legend", columns[c] + 60, 50, label);
     });
     chart.innerHTML = out;
   }
 
   if (builtChart) drawBuilt(builtChart);
+  if (roundsChart) drawBuiltRounds(roundsChart);
   if (learnedChart) drawLearned(learnedChart);
 })();

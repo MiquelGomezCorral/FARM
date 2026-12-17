@@ -696,6 +696,14 @@ Si preguntan: en la fórmula, F incluye el paso actual, así que b en el mismo p
   <aside class="notes">Backup. Sección 3.5 de la memoria: las pistas y los avisos del compilador, la medición sobre 41 errores conocidos y el ejemplo de reparación guardado. La primera cifra, sin las pistas, es la media de seis repeticiones; por eso su rango es más estrecho. El comentario del Critic termina así: add soft Existence(blocker_moved). La respuesta aceptada: Existence(target_picked_up), hard; Precedence(blocker_moved, has_door_key), soft; y el nuevo Existence(blocker_moved), soft.</aside>
 </section>
 
+<!-- The plot of slide 16 with the built RMs split by round, the share built and its interval, and the No RM row (thesis
+     fig-res-built.tex). experiments.js draws it (data-chart="built-rounds"). Not built is white with an outline, as on slides 16 and 17. -->
+<section class="backup x-rounds" data-part="exp" data-visibility="uncounted" data-timing="0">
+  <h2>Qualitative: built at the first round or after a further one</h2>
+  <svg class="x-chart" data-chart="built-rounds" viewBox="0 0 1140 318" width="1140" height="318" role="img" aria-label="RMs built, of 266 asked per method, by round: no RM uses none; ARM-FM 132 at the first round, 20 after a further round, 114 not built; FARM 262, 3 and 1"></svg>
+  <aside class="notes">Backup. La gráfica de la diapositiva 16 con todo su detalle. A cada método le pedimos 266 RM: cada tarea y sus reformulaciones. Sin RM no construye ninguna, porque no usa RM. Lo construido va partido en dos: lo que se construye en la primera ronda y lo que se construye tras una ronda más; en blanco, lo que no se construye. ARM-FM: 132 en la primera ronda, 20 tras una ronda más y 114 sin construir; es el 57.1% construido, con un intervalo de 51.1% a 62.9%. FARM: 262 en la primera ronda, 3 tras una ronda más y 1 sin construir; es el 99.6% construido, con un intervalo de 97.9% a 99.9%.</aside>
+</section>
+
 <section class="backup" data-visibility="uncounted" data-timing="0">
   <h2>Language models and thinking</h2>
   <div class="cols" style="gap:16px">
@@ -848,7 +856,7 @@ Si preguntan: en la fórmula, F incluye el paso actual, así que b en el mismo p
     {"from": "u1", "to": "u2", "label": "+12", "side": "right", "t": 0.3},
     {"from": "u3", "to": "u2", "label": "+11", "side": "right"}]}
   </script>
-  <aside class="notes">Backup. Figura 6.2 y tabla 6.3 de la memoria. La tarea de la shop y la de las zombie lanes, completas, están en las diapositivas de reserva 45 y 46.</aside>
+  <aside class="notes">Backup. Figura 6.2 y tabla 6.3 de la memoria. La tarea de la shop y la de las zombie lanes, completas, están en las diapositivas de reserva 46 y 47.</aside>
 </section>
 
 <!-- How big are the RMs: thesis lines 1990-1991 (the medians) and 2023-2025 (the DoorKey task, card base-doorkey). The two RMs are the ones of backup

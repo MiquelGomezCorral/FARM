@@ -195,8 +195,8 @@
        product's tuple together. -->
   <div class="rm-basics fragment" data-fragment-index="0">
     <ul class="rm-points">
-      <li>The answer to non-Markovian tasks: a graph that pays the steps of the task.</li>
-      <li>The RM steps with the agent: a loop with reward 0 until an event of the task happens.</li>
+      <li>A structure parallel to the MDP: it follows the task.</li>
+      <li>It decomposes the task and its reward, which makes learning easier.</li>
     </ul>
   </div>
   <div class="rm-memory fragment" data-fragment-index="1">
@@ -228,8 +228,8 @@
   <p class="cite">Toro Icarte et al., ICML 2018; JAIR 2022</p>
   <aside class="notes">
     <ul>
-      <li>Al entrar: el ejemplo. La tarea es llevar la caja a la salida abriendo la puerta: coger la caja da +1, abrir la puerta +1 y llegar a la salida +11. Arriba, la definición formal: unos estados, un estado inicial, unos estados finales, y las funciones de transición y de recompensa.</li>
-      <li>Clic 1: para las tareas no markovianas, la literatura propone las máquinas de recompensas (Toro Icarte y otros, 2018): un grafo pequeño que sigue la tarea y da recompensa cuando se completan sus pasos. La máquina avanza a la vez que el agente: en cada paso del agente la máquina también da un paso. Si no ocurre nada que la tarea nombre, es un bucle con recompensa 0; cuando ocurre un evento, cambia de estado y da su recompensa.</li>
+      <li>Al entrar: para las tareas no markovianas, la literatura propone las máquinas de recompensas (Toro Icarte y otros, 2018). El ejemplo: la tarea es llevar la caja a la salida abriendo la puerta: coger la caja da +1, abrir la puerta +1 y llegar a la salida +11. Arriba, la definición formal: unos estados, un estado inicial, unos estados finales, y las funciones de transición y de recompensa.</li>
+      <li>Clic 1: la máquina es una estructura paralela al MDP: avanza a la vez que el agente, con los eventos del entorno. Si no ocurre nada que la tarea nombre, es un bucle con recompensa 0; cuando ocurre un evento, cambia de estado y da su recompensa. Así descompone la tarea y su recompensa en pasos, y eso facilita el aprendizaje.</li>
       <li>Clic 2: si la máquina está en u2, ya se ha cogido la caja y se ha abierto la puerta: la máquina recuerda lo que el estado del entorno solo no dice. Esa es la memoria que necesita una tarea no markoviana.</li>
       <li>Clic 3: para aprovecharlo, le hacemos visible la función de recompensa, que normalmente es una caja negra para el agente: ve una pareja, el estado del entorno y el estado de la RM.</li>
       <li>Clic 4: formalmente es el producto cartesiano del MDP con la RM, que da un MDP nuevo (MDP′): sus estados son las combinaciones del estado del entorno y del estado de la máquina. El entorno sigue mandando: cada cambio en el entorno hace transicionar a la máquina, van sincronizados, y sobre esas parejas la recompensa vuelve a ser markoviana, así que cualquier algoritmo de RL puede entrenarlo.</li>

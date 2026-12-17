@@ -1,6 +1,6 @@
 # Defence deck
 
-reveal.js slides in style C: 22 main slides (21 timed, 900 s, then Questions as slide 22 with no time) and 26
+reveal.js slides in style C: 22 main slides (21 timed, 900 s, then Questions as slide 22 with no time) and 27
 backups. Content and notes follow the thesis. `index.html` is built from `src/` by `assemble.py`; the deck itself
 loads nothing from the network.
 

@@ -1,41 +1,42 @@
 <!-- 15 ==================================================================== Experiments -->
-<section class="x-tested" data-part="exp" data-timing="50">
+<section class="x-tested" data-part="exp" data-timing="30">
   <h2>How we tested</h2>
+  <!-- One state, no clicks. Under each question what it evaluates, with the methods that take part: the RMs of the two
+       methods that build them, then the agents trained with those RMs and with none. The bullets that stood here are the
+       entry of slides 16 and 17. -->
   <div class="x-q x-q-1">
     <p class="x-ask"><span class="x-n">1.</span><span class="x-tag">Qualitative</span>Does FARM build right RMs with no human?</p>
-    <ul class="x-list">
-      <li class="fragment" data-fragment-index="0">We look at the RMs themselves: one per task text, from ARM-FM and from FARM.</li>
-      <li class="fragment" data-fragment-index="0"><b>266 task texts</b>: 111 tasks, 52 of them also written in other words.</li>
-      <li class="fragment" data-fragment-index="0"><b>Built</b>: the RM passes its Critic and the checks, with no human intervention.</li>
-    </ul>
+    <div class="x-what">
+      <p class="x-line">The RMs each method builds for the same tasks.</p>
+      <div class="x-methods">
+        <p class="x-box m-arm">ARM-FM</p>
+        <p class="x-box m-farm">FARM</p>
+      </div>
+    </div>
   </div>
   <div class="x-q x-q-2">
     <p class="x-ask"><span class="x-n">2.</span><span class="x-tag">Empirical</span>Do agents learn with them?</p>
-    <ul class="x-list">
-      <li class="fragment" data-fragment-index="1">We train agents: with no RM, with ARM-FM’s RM and with FARM’s RM.</li>
-      <li class="fragment" data-fragment-index="1"><b>60 tasks</b>, the same learner and training for all three.</li>
-      <li class="fragment" data-fragment-index="1"><b>Learned</b>: a program judges the trained agents.</li>
-    </ul>
+    <div class="x-what">
+      <p class="x-line">The agents trained with those RMs, and with none.</p>
+      <div class="x-methods">
+        <p class="x-box m-norm">No RM</p>
+        <p class="x-box m-arm">ARM-FM</p>
+        <p class="x-box m-farm">FARM</p>
+      </div>
+    </div>
   </div>
-  <div class="x-methods fragment" data-fragment-index="0">
-    <p class="x-head">Methods compared</p>
-    <p class="x-box m-norm fragment" data-fragment-index="1">No RM</p>
-    <p class="x-box m-arm">ARM-FM</p>
-    <p class="x-box m-farm">FARM</p>
-  </div>
-  <div class="x-strip fragment" data-fragment-index="1">
+  <div class="x-strip">
     <figure><img src="media/exp-doorkey.png" width="128" height="128" alt="A key level: the agent, a key, a locked door and the goal"><figcaption class="env">Key levels</figcaption></figure>
     <figure><img src="media/env-lanes.png" width="128" height="128" alt="The zombie lanes environment"><figcaption class="env">Zombie lanes</figcaption></figure>
     <figure><img src="media/exp-room.png" width="128" height="128" alt="The service room: the agent, a fallen box, the exit and the siren switch"><figcaption class="env">Service room</figcaption></figure>
     <figure><img src="media/env-shop.png" width="128" height="128" alt="The shop environment"><figcaption class="env">Shop</figcaption></figure>
   </div>
-  <p class="x-cite fragment" data-fragment-index="0">ARM-FM: Creus Castanyer et al., ICLR 2026</p>
+  <p class="x-cite">ARM-FM: Creus Castanyer et al., ICLR 2026</p>
   <aside class="notes">
     <ul>
-      <li>Hemos evaluado FARM con dos preguntas.</li>
-      <li>Clic 1: la primera es cualitativa: ¿construye FARM las RMs correctas sin intervención humana? Miramos las propias RMs. 266 textos de tarea: 111 tareas, 52 de ellas escritas también con otras palabras. Cada método, ARM-FM y FARM, construye una RM por texto, con los mismos modelos de lenguaje. Una RM cuenta como construida si pasa su crítico y las comprobaciones sin intervención humana.</li>
-      <li>Clic 2: la segunda es empírica: ¿aprenden los agentes con esas RMs? 60 tareas; en cada una se entrena un agente sin RM, otro con la RM de ARM-FM y otro con la de FARM, con el mismo algoritmo y el mismo entrenamiento. Un programa juzga si el agente entrenado ha aprendido la tarea.</li>
-      <li>Los entornos: niveles con llave, carriles de zombis, la sala de servicio y la tienda.</li>
+      <li>Hemos evaluado FARM con dos preguntas. Una cualitativa: si construye las máquinas correctas sin intervención humana. Ahí miramos las máquinas mismas, las que construyen ARM-FM y FARM para las mismas tareas.</li>
+      <li>Y una empírica: si los agentes aprenden con ellas. Ahí miramos agentes entrenados con esas máquinas y sin ninguna.</li>
+      <li>Todo en estos cuatro entornos.</li>
       <li>Si preguntan qué es una RM correcta: sus cláusulas coinciden con una respuesta aceptada de la tarea.</li>
       <li>ARM-FM es el método de Creus Castanyer y otros (ICLR 2026), reconstruido a partir de su artículo.</li>
     </ul>
@@ -43,10 +44,17 @@
 </section>
 
 <!-- 16: the chart is drawn by experiments.js from paper/images/results/fig-res-built.tex -->
-<section class="x-built" data-part="exp" data-timing="50">
+<section class="x-built" data-part="exp" data-timing="60">
   <h2>Qualitative: do the methods build the RMs?</h2>
-  <svg class="x-chart" data-chart="built" viewBox="0 0 1140 318" width="1140" height="318"role="img" aria-label="RMs built, of 266 asked per method: no RM uses none, ARM-FM 152, FARM 265"></svg>
-  <div class="x-panel fragment" data-fragment-index="0">
+  <!-- Entry: the three points of the question. Click 1: they leave and the chart comes, large. Click 2: the chart shrinks
+       and the table comes. -->
+  <ul class="x-list x-points fragment fade-out" data-fragment-index="0">
+    <li>We look at the RMs themselves: one per task text, from ARM-FM and from FARM.</li>
+    <li><b>266 task texts</b>: 111 tasks, 52 of them also written in other words.</li>
+    <li><b>Built</b>: the RM passes its Critic and the checks, with no human intervention.</li>
+  </ul>
+  <svg class="x-chart fragment" data-fragment-index="0" data-chart="built" viewBox="0 0 1140 318" width="1140" height="318" role="img" aria-label="RMs built, of 266 asked per method: ARM-FM 152, FARM 265"></svg>
+  <div class="x-panel fragment" data-fragment-index="1">
     <table class="booktabs">
       <thead>
         <tr><th></th><th class="num armfm">ARM-FM</th><th class="num farm">FARM</th></tr>
@@ -60,11 +68,12 @@
       </tbody>
     </table>
   </div>
-  <p class="x-take fragment" data-fragment-index="0" style="--d: 0.8s">For the Zombie Lanes and the Shop, ARM-FM builds no RM.</p>
+  <p class="x-take fragment" data-fragment-index="1" style="--d: 0.8s">For the Zombie Lanes and the Shop, ARM-FM builds no RM.</p>
   <aside class="notes">
     <ul>
-      <li>Al entrar, la gráfica: a cada método le pedimos 266 RM: cada tarea y sus reformulaciones. Sin RM no construye ninguna, porque no usa RM.</li>
-      <li>Clic 1, la tabla; RM construidas: ARM-FM construye 152, algo más de la mitad. FARM construye 265, todas correctas y ninguna editada a mano.</li>
+      <li>Al entrar: qué miramos. Las máquinas mismas, una por cada texto de tarea, de ARM-FM y de FARM. Las tareas: un grupo base con las de ARM-FM, y el resto nuevas, con reglas y preferencias, con objetivo y sin él, la mayoría en entornos pequeños hechos para este trabajo; casi la mitad están escritas también con otras palabras. Una máquina cuenta como construida si, sin que intervenga nadie, pasa su crítico y las comprobaciones.</li>
+      <li>Clic 1: cuántas construye cada método. FARM construye prácticamente todas, y todas son correctas; ARM-FM, poco más de la mitad. En blanco, las que no se construyen.</li>
+      <li>Clic 2: la tabla; RM construidas: ARM-FM construye 152, algo más de la mitad. FARM construye 265, todas correctas y ninguna editada a mano.</li>
       <li>ARM-FM falla sobre todo en las tareas sin objetivo.</li>
       <li>Bucles de recompensa: un bucle que da recompensa en cada vuelta hace que el agente repita en lugar de terminar. Lo tienen 24 de las 152 RM de ARM-FM y ninguna de las 265 de FARM, porque el compilador los rechaza.</li>
       <li>La misma RM se redacte como se redacte la tarea: ARM-FM, en 3 de las 29 tareas en las que construyó al menos dos; FARM, en 47 de 52 tareas.</li>
@@ -77,21 +86,29 @@
 </section>
 
 <!-- 17: the chart is drawn by experiments.js from paper/images/results/fig-res-learned.tex -->
-<section class="x-learned" data-part="exp" data-timing="60">
+<section class="x-learned" data-part="exp" data-timing="70">
   <h2>Empirical: do agents learn with them?</h2>
-  <svg class="x-chart" data-chart="learned" viewBox="0 0 1140 465" width="1140" height="465" role="img" aria-label="Tasks learned per task group by no RM, ARM-FM and FARM; over all 60 tasks: no RM 23, ARM-FM 29, FARM 43"></svg>
+  <!-- Entry: the three points of the question. Click 1: they leave and the chart comes (nothing lit). Clicks 2 to 4: the
+       three bullets, each lighting its group. -->
+  <ul class="x-list x-points fragment fade-out" data-fragment-index="0">
+    <li>We train agents: with no RM, with ARM-FM’s RM and with FARM’s RM.</li>
+    <li><b>60 tasks</b>, the same learner and training for all three.</li>
+    <li><b>Learned</b>: a program judges the trained agents.</li>
+  </ul>
+  <svg class="x-chart fragment" data-fragment-index="0" data-chart="learned" viewBox="0 0 1140 465" width="1140" height="465" role="img" aria-label="Tasks learned per task group by no RM, ARM-FM and FARM; over all 60 tasks: no RM 23, ARM-FM 29, FARM 43"></svg>
   <ul class="x-list x-lines">
-    <li class="fragment" data-fragment-index="0" data-focus="all">All 60 tasks: no RM learns 23, ARM-FM 29 of the 33 RMs it builds, FARM 43.</li>
-    <li class="fragment" data-fragment-index="1" data-focus="nogoal">No goal: most of FARM’s lead; ARM-FM could not build most of those RMs.</li>
-    <li class="fragment" data-fragment-index="2" data-focus="goal">With a goal: ARM-FM learns a few more.</li>
+    <li class="fragment" data-fragment-index="1" data-focus="all">All 60 tasks: no RM learns 23, ARM-FM 29 of the 33 RMs it builds, FARM 43.</li>
+    <li class="fragment" data-fragment-index="2" data-focus="nogoal">No goal: most of FARM’s lead; ARM-FM could not build most of those RMs.</li>
+    <li class="fragment" data-fragment-index="3" data-focus="goal">With a goal: ARM-FM learns a few more.</li>
   </ul>
   <aside class="notes">
     <ul>
-      <li>Al entrar: «Entrenamos 60 tareas con los tres métodos.»</li>
-      <li>Clic 1, las 60 tareas: «En total, sin RM se aprenden 23, con ARM-FM 29 y con FARM 43. Pero ARM-FM solo construye la RM de 33 de las 60, lo rayado, y de esas aprende 29: donde construye, funciona.»</li>
-      <li>Clic 2, sin objetivo: «Donde pierde es en las tareas sin objetivo: construye 4 de 15, y FARM aprende 14.»</li>
-      <li>Clic 3, con objetivo: «Y en las tareas con objetivo gana por poco, 17 frente a 15, porque sus RM añaden pasos intermedios que la tarea no nombra.»</li>
-      <li>Son 50 segundos. Si vas largo, quita la razón del clic 3 y di solo «gana por poco, 17 frente a 15».</li>
+      <li>Al entrar: qué entrenamos. Agentes sin máquina, con la de ARM-FM y con la de FARM, en 60 tareas y en las mismas condiciones. Un programa juzga si han aprendido la tarea.</li>
+      <li>Clic 1: la gráfica y su leyenda. El color es el método. Relleno: tareas aprendidas. Rayado: el agente entrenó, pero no aprendió la tarea. En blanco: no se construyó la máquina.</li>
+      <li>Clic 2, las 60 tareas: «En total, sin RM se aprenden 23, con ARM-FM 29 y con FARM 43. Pero ARM-FM solo construye la RM de 33 de las 60, el resto va en blanco, y de esas aprende 29: donde construye, funciona.»</li>
+      <li>Clic 3, sin objetivo: «Donde pierde es en las tareas sin objetivo: construye 4 de 15, y FARM aprende 14.»</li>
+      <li>Clic 4, con objetivo: «Y en las tareas con objetivo gana por poco, 17 frente a 15, porque sus RM añaden pasos intermedios que la tarea no nombra.»</li>
+      <li>Son 70 segundos. Si vas largo, quita la razón del clic 4 y di solo «gana por poco, 17 frente a 15».</li>
       <li>No lo digas, guárdalo para preguntas: las tareas paso a paso, el tipo para el que se hizo ARM-FM (FARM aprende las 11; ARM-FM construye 10 y aprende 8), la shop (nadie aprende a servir; vuelve en la diapositiva 19) y los intervalos.</li>
       <li>Si preguntan: las 7 tareas que solo aprende ARM-FM están en un mismo nivel, BlockedUnlockPickup. La RM de FARM solo da recompensa en los pasos que la tarea nombra, así que en ella el camino hasta la caja tiene poca recompensa o ninguna.</li>
       <li>Si preguntan si está demostrado: todo apunta a que esa es la causa, pero ningún experimento la aísla.</li>
