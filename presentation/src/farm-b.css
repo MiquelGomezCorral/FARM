@@ -117,6 +117,14 @@
 .reveal .rewards .view-steps .eg { font-size: 25px; white-space: nowrap; }
 .reveal .rewards .view-steps .drawing.g-calm text.total-name { font-size: 26px; }
 .reveal .rewards .view-steps .drawing.g-calm text.total-value { font-size: 44px; }
+/* The "*" of the siren label (+10) and the sum that explains it, left of the Total block: 22.8 units are 22 px at the
+   drawing's 0.965 (20 px at click 5, when it shrinks), never faint. The hidden "*" only keeps the label centred. */
+.rewards .view-steps .drawing tspan.star-spacer { visibility: hidden; }
+.reveal .rewards .view-steps .drawing.g-calm .shop-note text { font-size: 22.8px; dominant-baseline: alphabetic; }
+.reveal .rewards .view-steps .drawing.g-calm .shop-note text.note-word { font-family: var(--font-text); }
+.reveal .rewards .view-steps .drawing.g-calm .shop-note text.note-pays { fill: #1b7a34; }
+.reveal .rewards .view-steps .drawing.g-calm .shop-note text.note-costs { fill: #b3302a; }
+.rewards .view-steps .drawing .shop-note line { stroke: #5c5c5c; stroke-width: 1.3px; }
 /* Click 5: the example line goes, the panel moves up into its place with its drawing at 0.8 (edge labels 16.6 px), and
    the closing line, in the style of the one of slide 11, comes in below it. */
 .rewards .view-steps .eg { transition: opacity 0.25s ease-in-out 0.35s; }

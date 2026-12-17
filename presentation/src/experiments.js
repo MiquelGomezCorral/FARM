@@ -30,6 +30,17 @@
     Reveal.on("slidechanged", shown);
   }
 
+  // Slide 16, the step back from click 5: the example and the fourth point leave before the three earlier points return.
+  // Their transition is the one they have when they first come, which CSS cannot tell from a return, so from that step to the
+  // next one the slide carries "x-back" and experiments.css gives them the later delay.
+  const builtSlide = document.querySelector(".x-built");
+  const lastPoint = builtSlide?.querySelector(".x-focus > li:last-child");
+  if (lastPoint) {
+    Reveal.on("fragmenthidden", ({ fragments }) => { if (fragments.includes(lastPoint)) builtSlide.classList.add("x-back"); });
+    Reveal.on("fragmentshown", () => builtSlide.classList.remove("x-back"));
+    Reveal.on("slidechanged", () => builtSlide.classList.remove("x-back"));
+  }
+
   // Slide 18, the No RM clip: the zombie that gets through the top lane. [time in s, its head's centre as a share of the
   // picture's width], measured on the recording's frames (the black outline of the head). It jumps one cell every 3
   // frames, so each place holds until the next one. At GONE it has left (the red flash) and the label takes over.
@@ -97,9 +108,9 @@
 
     out += `<path class="axis" d="M${left},46 V226 H${x(274)}"/>`;
     for (const tick of [0, 50, 100, 150, 200, 250, 266]) {
-      out += `<path class="axis" d="M${x(tick)},226 v6"/>` + text("", x(tick), 254, tick);
+      out += `<path class="axis x-tick" d="M${x(tick)},226 v6"/>` + text("x-tick", x(tick), 254, tick);
     }
-    out += text("", x(137), 298, "RMs built, of 266 asked per method");
+    out += text("x-tick", x(137), 298, "RMs built, of 266 asked per method");
     chart.innerHTML = out;
   }
 

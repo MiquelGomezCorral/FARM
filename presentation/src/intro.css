@@ -121,7 +121,10 @@
 .reveal .rm-intro .pair .drawing { flex: none; margin: 0; }
 /* The recording, a little smaller, and the RM stand above the pair's own row, leaving the room under them to the text */
 .reveal .rm-intro .pair video { transform-origin: 0 0; translate: 0 -125px; scale: 0.87; }
-.reveal .rm-intro .pair .drawing { translate: 0 -144px; }
+/* The RM stands 36 px lower with the task over it until click 2, then rises to its place (and sinks back going backwards):
+   the task line (top below) and the drawing keep the same distance. */
+.reveal .rm-intro .pair .drawing { translate: 0 -108px; transition: translate 0.4s ease-in-out; }
+.reveal .slides section.rm-intro:has(.rm-memory.visible) .pair .drawing { translate: 0 -144px; }
 /* This RM follows a recording: one beat per event. The edge, its label, δu and δr light at once and go out together,
    sooner than the deck's 0.6 s (u3 and F stay lit until the loop restarts). */
 .rm-intro .g-flash,
@@ -129,9 +132,9 @@
 .reveal .slides .rm-intro .rm-graph :is(text[data-label], .state) { transition-duration: 0.2s; }
 .rm-intro .rm-tuple .cell.lit :is(.sym, .word) { transition: none; }
 .reveal .slides .rm-intro .rm-graph text[data-label].gain { fill: #1e8e3e; transition: none; }
-/* The task above the RM, its left edge on the RM's start arrow, in the middle of the room between the tuple's words and
-   the RM's labels, and the name of the longer way under the recording: they stand until click 2 */
-.reveal .rm-intro .rm-task { position: absolute; left: 419px; top: 196px; width: max-content; margin: 0; line-height: 34px; white-space: nowrap; transition: opacity 0.25s ease-in-out 0.2s; }
+/* The task above the RM, its left edge on the RM's start arrow, with more room over it than under it (the RM stands 36 px
+   lower until click 2, above), and the name of the longer way under the recording: they stand until click 2 */
+.reveal .rm-intro .rm-task { position: absolute; left: 419px; top: 232px; width: max-content; margin: 0; line-height: 34px; white-space: nowrap; transition: opacity 0.25s ease-in-out 0.2s; }
 .rm-intro .rm-way { position: absolute; left: 0; top: 0; fill: none; stroke: #9c9c9c; stroke-width: 1.4px; transition: opacity 0.25s ease-in-out 0.2s; }
 .rm-way text { font: 16px var(--font-text); fill: var(--muted); stroke: none; text-anchor: middle; dominant-baseline: middle; }
 .reveal .rm-intro:has(.rm-memory.visible) :is(.rm-task, .rm-way) { opacity: 0; transition-delay: 0s; transition-duration: 0.15s; }

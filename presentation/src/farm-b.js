@@ -141,6 +141,25 @@
     const value = text(svg, "total-value", 1010, 246);
     const which = text(svg, "total-name", 1010, 282);
 
+    // The +10 of the siren arrow is the +11 of finishing less the 1 of the broken preference: it wears a "*", and a
+    // three-line sum under the RM, left of the Total block, says so. Slide 7 draws the same RM and shows neither. The
+    // sum is real text in this drawing, so it comes, scales and moves with it (sizes and colours in farm-b.css).
+    const ring = handle.edges["u3-u4-ring"].label;
+    ring.querySelector(".g-pays").append("*");
+    // A hidden "*" before the words keeps the label centred where graph.js put it (as on slide 11).
+    const spacer = make(ring.firstChild, "tspan", { class: "star-spacer" });
+    spacer.textContent = "*";
+    ring.firstChild.prepend(spacer);
+    const note = make(svg, "g", { class: "shop-note" });
+    const SUM = { star: 701, words: 723, numbers: 898, rule: 228 }; // viewBox units: the "*", the words, the right edge of the numbers
+    const sign = (value) => (value > 0 ? "note-pays" : "note-costs");
+    text(note, `${sign(1)} start`, SUM.star, 195).textContent = "*";
+    for (const [word, value, y] of [["Finished", 11, 195], ["Soft break", -1, 220], ["", 10, 251]]) {
+      if (word) text(note, "note-word start", SUM.words, y).textContent = word;
+      text(note, `${sign(value)} end`, SUM.numbers, y).textContent = signed(value);
+    }
+    make(note, "line", { x1: SUM.words, x2: SUM.numbers, y1: SUM.rule, y2: SUM.rule });
+
     // The reward of an arrow is the number that ends its label ("served +11", "served uncooked −11").
     const arrow = Object.fromEntries(spec.edges.map((edge) => [edge.id, edge]));
     const rewardOf = ({ label }) => Number(label.match(/[+−]?\d+$/)[0].replace("−", "-"));

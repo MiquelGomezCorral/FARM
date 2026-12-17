@@ -107,6 +107,10 @@
 :is(.farm-intro, .shop-full) .p-order { color: var(--c-order); }
 :is(.farm-intro, .shop-full) .p-pref { color: var(--c-pref); }
 
+/* The title spells where the name comes from: FARM: and the four initials stay bold, the rest is regular. */
+.reveal .farm-intro h2 { font-weight: 400; }
+.reveal .farm-intro h2 b { font-weight: var(--r-heading-font-weight); }
+
 .farm-intro :is(.fi-first, .fi-example, .fi-next) { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transition: opacity 0.35s ease-in-out, visibility 0.35s; }
 .farm-intro :is(.fi-example, .fi-next) { opacity: 0; visibility: hidden; }
 /* The example waits for the chain to clear its place */
