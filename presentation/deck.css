@@ -45,8 +45,10 @@
 }
 
 .part-intro { --part: #6a3d8f; } /* violet, the language model boxes */
-.part-farm { --part: #006d75; } /* cyan, the machines */
-.part-exp { --part: #8c4600; } /* orange, the clauses */
+/* Three backups came from main slides and keep their part's colour inside their content, but have no data-part: they take the
+   plain backup look (no side bar, corner icons or part name). */
+.part-farm, .backup.priority, .backup.whole { --part: #006d75; } /* cyan, the machines */
+.part-exp, .backup.x-rounds { --part: #8c4600; } /* orange, the clauses */
 .part-concl { --part: #274b8f; } /* blue, the deterministic steps */
 
 /* The part colour is the focus colour of its drawings and tables */
@@ -144,10 +146,6 @@ html.reveal-print .title-slide .corners { inset: 0; overflow: hidden; }
 .parts .num { color: var(--muted); font-variant-numeric: tabular-nums; }
 .parts .name { color: var(--part); font-weight: 600; }
 .parts svg { width: 72px; height: 72px; justify-self: center; color: var(--part); opacity: 0.45; }
-
-/* ---- Placeholders: something still to produce */
-.ph { box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 10px 14px; border: 2px dashed color-mix(in srgb, var(--part) 65%, #fff); border-radius: 8px; background: color-mix(in srgb, var(--part) 4%, #fff); color: var(--muted); font-size: 22px; line-height: 1.25; text-align: center; text-wrap: balance; }
-.ph b { color: var(--part); font-weight: 600; }
 
 /* ---- Drawings: thin strokes, KaTeX fonts, small plain arrowheads */
 .reveal .drawing { display: block; margin: 0 auto; overflow: visible; }
@@ -273,24 +271,33 @@ html.reveal-print .reveal .slides section.backup { padding-top: 36px !important;
 .reveal .backup .bk-page th, .reveal .backup .bk-page td { padding: 2px 4px; border: 1px solid #d4d4d4; text-align: left; vertical-align: top; }
 .reveal .backup .bk-page code { padding: 0 2px; border-radius: 2px; background: #ececee; font-family: var(--mono); font-size: 8.6px; }
 
-/* The Critic: clue cards, two bars, the repair as a flow */
-.backup .bk-critic { display: grid; grid-template-columns: 270px 330px 500px; column-gap: 20px; align-items: start; margin: 26px 0 8px; }
+/* The Critic: the clues and the chart on the left, the repair on the right, a soft grey line between the ideas.
+   The grid runs from y 101 to 704; the repair stops at y 678 so that the Backup mark stays free. */
+.backup .bk-critic { display: grid; grid-template-columns: 619px 1px 492px; column-gap: 14px; align-items: start; height: 603px; margin-top: 4px; }
 .reveal .backup .bk-critic p { margin: 0; font-size: 22px; line-height: 1.28; }
-.reveal .backup .bk-critic h3 { min-height: 66px; margin-bottom: 10px; line-height: 1.25; }
-.backup .bk-card { box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; min-height: 96px; margin-bottom: 22px; padding: 12px 18px; border: 1.5px solid color-mix(in srgb, var(--farm) 50%, #fff); border-radius: 8px; background: #fff; color: var(--farm); font-size: 24px; font-weight: 600; line-height: 1.25; text-align: left; }
-.reveal .backup .bk-critic .bk-warnings { margin-top: 30px; color: var(--muted); text-align: left; }
+.reveal .backup .bk-critic h3 { margin: 0 0 8px; line-height: 1.25; }
+.backup .bk-left { display: flex; flex-direction: column; height: 100%; text-align: left; }
+.reveal .backup .bk-critic .bk-task { margin-bottom: 12px; color: var(--muted); }
+.backup .bk-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.backup .bk-card { box-sizing: border-box; padding: 10px 10.5px 12px; border: 1.5px solid color-mix(in srgb, var(--farm) 50%, #fff); border-radius: 8px; background: #fff; }
+.reveal .backup .bk-card b { display: block; color: var(--farm); font-size: 24px; font-weight: 600; line-height: 1.25; text-wrap: balance; }
+.reveal .backup .bk-critic .bk-card p { margin-top: 4px; }
+/* Warnings are a note the compiler adds, not a clue: the tint and left edge of the Critic's comment */
+.backup .bk-card.bk-note { padding-left: 7px; border-color: #ead9bd; border-left: 5px solid #b36b00; background: #fdf6ec; }
+.reveal .backup .bk-card.bk-note b { color: var(--ink); }
 .backup .bk-nowrap { white-space: nowrap; }
-/* The heading stays level with its neighbours; the chart sits in the middle of what is left of the row. */
-.backup .bk-bars { align-self: stretch; display: flex; flex-direction: column; }
-.backup .bk-bars svg { display: block; flex: none; margin: auto 0; }
+.backup .bk-hline { height: 1px; margin: 16px 0; background: #d9d9d9; }
+.backup .bk-vline { width: 1px; height: 577px; background: #d9d9d9; }
+.backup .bk-bars svg { display: block; }
 .bk-bars text { fill: #222; font-size: 22px; }
-.backup .bk-flow { display: flex; flex-direction: column; align-items: stretch; text-align: left; }
+.reveal .backup .bk-critic .src { margin-top: auto; }
+.backup .bk-flow { display: flex; flex-direction: column; align-items: stretch; height: 577px; text-align: left; }
 .backup .bk-step { padding: 12px 14px; border: 1.2px solid #bbb; border-radius: 8px; background: #f6f6f6; }
-.backup .bk-arrow { align-self: center; width: 2px; height: 16px; margin: 6px 0 12px; background: #888; position: relative; }
+.backup .bk-arrow { flex: 1 1 16px; align-self: center; width: 2px; min-height: 16px; max-height: 48px; margin: 6px 0 14px; background: #888; position: relative; }
 .reveal .backup .bk-step i { font-style: italic; }
 .backup .bk-arrow::after { content: ""; position: absolute; left: -5px; bottom: -8px; border: 6px solid transparent; border-top: 8px solid #888; border-bottom: 0; }
 .reveal .backup .bk-flow .bk-label { color: var(--muted); font-weight: 600; }
-.backup .bk-chip { margin-top: 8px; padding: 6px 10px; border: 1.2px solid color-mix(in srgb, var(--farm) 55%, #fff); border-radius: 6px; background: #fff; font-size: 22px; line-height: 1.25; }
+.backup .bk-chip { margin-top: 8px; padding: 6px 11px; border: 1.2px solid color-mix(in srgb, var(--farm) 55%, #fff); border-radius: 6px; background: #fff; font-size: 22px; line-height: 1.25; }
 .backup .bk-chip.new { border: 2px solid var(--farm); background: color-mix(in srgb, var(--farm) 16%, #fff); }
 .backup .bk-comment { padding: 12px 14px; border-left: 5px solid #b36b00; border-radius: 4px; background: #fdf6ec; }
 
@@ -320,6 +327,16 @@ html.reveal-print .reveal .slides section.backup { padding-top: 36px !important;
 /* Space sweep of round 12: a backup slide that left an empty band under its content gets a larger table or more air. */
 .backup.bk-big table.booktabs { font-size: 24px; }
 .backup.bk-big table.booktabs th, .backup.bk-big table.booktabs td { padding-block: 6px; }
+/* Every model at every thinking level (thesis Table 6.5): each level has two columns, the right RMs and, in grey, the median time. */
+.reveal .backup.bk-models table.booktabs { table-layout: fixed; font-size: 24px; font-variant-numeric: tabular-nums; }
+.reveal .backup.bk-models table.booktabs th, .reveal .backup.bk-models table.booktabs td { padding: 0.5px 10px; white-space: nowrap; } /* 0.5 px, not 1: room for the second note line under the table */
+.reveal .backup.bk-models table.booktabs thead th { text-align: center; }
+.reveal .backup.bk-models table.booktabs thead th:first-child { width: 236px; text-align: left; }
+.reveal .backup.bk-models table.booktabs td.time { padding-left: 8px; font-family: var(--math); color: var(--muted); text-align: left; }
+.reveal .backup.bk-models table.booktabs td.none { color: var(--muted); text-align: center; }
+.reveal .backup.bk-models table.booktabs tr.grp td { font-weight: 600; }
+.reveal .backup.bk-models .src { max-width: 1100px; margin-top: 16px; } /* one line, and clear of the Backup mark (from x 1175) */
+.reveal .backup.bk-models .src + .src { margin-top: 4px; } /* caption, note on the 138 runs and source read as one block */
 /* The eight templates: the note on Response against Precedence, under the table. */
 .reveal .backup .bk-diff { margin-top: 14px; text-align: left; }
 .reveal .backup .bk-diff li { font-size: 24px; }

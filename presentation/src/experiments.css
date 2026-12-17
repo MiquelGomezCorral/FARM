@@ -62,9 +62,9 @@
 .x-chart .whisker { fill: none; stroke: #000; stroke-width: 1.4; }
 .x-chart text.legend { font-size: 26px; }
 
-/* ---- Entrance of the plots (16, 17 and the backup of 16), played each time the plot comes: on 16 and 17 when the click
-   brings it (after the bullets have left: --wait), on the backup when the slide is shown; not in the PDF and not with
-   reduced motion, which both show the finished plot. experiments.js groups what comes together and sets its delay in --d. */
+/* ---- Entrance of the plots (16 and 17), played each time the plot comes, when the click brings it (after the bullets
+   have left: --wait); not in the PDF and not with reduced motion, which both show the finished plot. The backup of 16
+   has no entrance: it is whole at its first frame. experiments.js groups what comes together and sets its delay in --d. */
 @keyframes x-grow-right { from { clip-path: inset(-2px 100% -2px -2px); } to { clip-path: inset(-2px); } }
 @keyframes x-grow-up { from { clip-path: inset(100% -2px -2px -2px); } to { clip-path: inset(-2px); } }
 @keyframes x-appear { from { opacity: 0; } }
@@ -73,8 +73,6 @@
   html:not(.reveal-print) .x-built.present:has(.x-chart.visible) .x-grow-right { animation: x-grow-right 0.5s ease-in-out calc(var(--wait) + var(--d)) backwards; }
   html:not(.reveal-print) .x-learned.present:has(.x-chart.visible) .x-grow-up { animation: x-grow-up 0.7s ease-in-out calc(var(--wait) + var(--d)) backwards; }
   html:not(.reveal-print) :is(.x-built, .x-learned).present:has(.x-chart.visible) .x-late { animation: x-appear 0.6s ease-in-out calc(var(--wait) + var(--d)) backwards; }
-  html:not(.reveal-print) .x-rounds.present .x-grow-right { animation: x-grow-right 0.5s ease-in-out var(--d) backwards; }
-  html:not(.reveal-print) .x-rounds.present .x-late { animation: x-appear 0.6s ease-in-out var(--d) backwards; }
 }
 
 /* ---- 16 and 17, the entry: the three points of the question, as a list at the left edge in the size of the body text.
@@ -86,15 +84,16 @@
 .reveal .slides section.x-built ul.x-points.fragment { will-change: auto; transition: opacity 0.5s ease-in-out 0.3s, visibility 0.5s linear 0.3s; }
 .reveal .slides section.x-built ul.x-points.fragment.visible { transition: opacity 0.3s ease-in-out, visibility 0.3s linear; }
 
-/* ---- 16: the entry is the data set and what "built" means (the list at the left edge). Click 1 brings the plot under it, full
-   size, and the list stays. Click 2: the list leaves, the plot goes to the top and shrinks (its axis numbers and caption fade
+/* ---- 16: the entry is the data set and what "built" means, in three points (the list at the left edge). Click 1 brings the plot
+   under it, as large as fits above y 704 (--chart-entry, 40px under the list, as before the three points came), and the list
+   stays. Click 2: the list leaves, the plot goes to the top and shrinks (its axis numbers and caption fade
    out) and the first of four points comes under it; clicks 3 to 5 bring one point each, the newest in the normal ink and the
    earlier ones in a lighter grey. Click 5 takes the three earlier points away, lifts the fourth to the first one's place and
    brings the task and its two RMs under it. Forward, a thing waits until the room is free;
    back, the later thing leaves first. At 0.64 the plot's 26px labels are 16.6px (the plot's labels, as on slide 17's backup). */
-.x-built { --chart-top: 108px; --chart-drop: 234px; --chart-small: 0.64; }
+.x-built { --chart-top: 108px; --chart-drop: 348px; --chart-entry: 0.779; --chart-small: 0.64; }
 .reveal ul.x-entry { top: 130px; }
-.reveal .x-built .x-chart { position: absolute; left: var(--pad-x); top: var(--chart-top); margin: 0; transform-origin: 50% 0; translate: 0 var(--chart-drop); will-change: auto; transition: translate 1s ease-in-out 0.3s, scale 1s ease-in-out 0.3s, opacity 0.5s ease-in-out, visibility 0.5s linear; }
+.reveal .x-built .x-chart { position: absolute; left: var(--pad-x); top: var(--chart-top); margin: 0; transform-origin: 50% 0; translate: 0 var(--chart-drop); scale: var(--chart-entry); will-change: auto; transition: translate 1s ease-in-out 0.3s, scale 1s ease-in-out 0.3s, opacity 0.5s ease-in-out, visibility 0.5s linear; }
 .reveal .x-built:has(.x-focus > li.visible) .x-chart { translate: 0 0; scale: var(--chart-small); transition: translate 1s ease-in-out 0.3s, scale 1s ease-in-out 0.3s, opacity 0.5s ease-in-out, visibility 0.5s linear; }
 .reveal .slides .x-built .x-chart.fragment { --wait: 0.2s; }
 .x-built .x-chart text { font-size: 26px; }
@@ -143,19 +142,32 @@
 .reveal .x-built .x-rm-arm .drawing.g-calm text:is([data-label="u0-u1"], [data-label="u1-u2"], [data-label="u2-u3"]) { fill: var(--armfm); font-weight: 600; }
 .reveal .x-built .x-rm-arm .drawing.g-calm text:is([data-label="u0-u1"], [data-label="u1-u2"], [data-label="u2-u3"]) tspan { fill: var(--armfm); }
 
-/* ---- Backup of 16: the plot with the built RMs split by round, the share built and its interval; the whole plot, nothing shrunk. */
-.reveal .slides > section.backup.x-rounds { padding-top: var(--pad-top); }
-html.reveal-print .reveal .slides section.backup.x-rounds { padding-top: var(--pad-top) !important; }
-.reveal .backup.x-rounds h2 { margin-bottom: 10px; font-size: var(--r-heading2-size); }
+/* ---- Backup of 16: the plot with the built RMs split by round, the share built and its interval; the whole plot, nothing shrunk.
+   No motion: the bars and numbers are there at the first frame. */
 .reveal .x-rounds .x-chart { position: absolute; left: var(--pad-x); top: 240px; margin: 0; }
 
-/* ---- Backup: how big are the RMs? The task line and the two RMs (drawn by graph.js in pixels: viewBox = size, so their labels are exact)
-   sit lower on entry and glide up on the click, which brings the marks on FARM's arrows (wrong order in red, steps on the same move in
-   orange: a coloured stroke and a 22px label, as the bands of slide 7 name the parts of its RM), the table and the takeaway. Back, those
-   leave first. */
+/* ---- Backup: a rewarding exploit of ARM-FM. No clicks, no motion. In the flow, top to bottom: the task line, the
+   RM of ARM-FM drawn by graph.js in pixels (viewBox = size; the look of the RMs of slide 16), its caption with the key of the loop,
+   and the four points. The two arrows of the loop take ARM-FM's colour a little heavier (under 2.2px, so graph.js does not light
+   them with a copy of their own), as slide 16 marks its extra steps. */
+.reveal .x-loop .x-task-line { margin: 0 0 14px; font-size: 26px; line-height: 1.25; text-align: left; }
+.x-loop .x-task-line b { color: var(--part); font-weight: 600; }
+.reveal .x-loop .x-who { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.1; text-align: left; }
+.x-loop .x-rm svg { display: block; overflow: visible; margin-bottom: 16px; }
+.reveal .x-loop .x-cap { display: flex; align-items: baseline; column-gap: 44px; margin: 0; color: var(--muted); font-size: 24px; line-height: 1.2; text-align: left; }
+.reveal .x-loop .x-loop-key { color: var(--armfm); font-weight: 600; }
+.x-loop .x-loop-key::before { content: ""; display: inline-block; width: 38px; height: 2.1px; margin-right: 12px; vertical-align: middle; background: var(--armfm); }
+.reveal .x-loop .drawing.g-calm path.edge:is([data-edge="u0-u1"], [data-edge="u1-u0"]) { stroke: var(--armfm); stroke-width: 2.1px; }
+.reveal .x-loop .drawing.g-calm text:is([data-label="u0-u1"], [data-label="u1-u0"]) { fill: var(--armfm); font-weight: 600; }
+.reveal .x-loop .drawing.g-calm text:is([data-label="u0-u1"], [data-label="u1-u0"]) tspan { fill: var(--armfm); }
+.reveal .x-loop ul.x-loop-points { max-width: 1120px; margin-top: 15px; gap: 8px; } /* ends at x 1190, where the page mark begins */
+.x-loop .x-loop-points li { color: var(--ink); }
+
+/* ---- Backup: how big are the RMs? No clicks, no motion: the task line and the two RMs (drawn by graph.js in pixels: viewBox = size, so their
+   labels are exact), the marks on FARM's arrows (wrong order in red, steps on the same move in orange: a coloured stroke and a 22px label,
+   as the bands of slide 7 name the parts of its RM), the table and the takeaway are all there at the first frame. */
 .x-size { --mark-wrong: #c5392f; --mark-steps: var(--key); }
-.x-size .x-top { position: absolute; left: var(--pad-x); top: 104px; width: 1140px; translate: 0 100px; transition: translate 0.7s ease-in-out 0.3s; }
-.x-size:has(.x-at1.visible) .x-top { translate: 0 0; transition-delay: 0s; }
+.x-size .x-top { position: absolute; left: var(--pad-x); top: 104px; width: 1140px; }
 .reveal .x-size .x-sentence { margin: 0 0 4px; font-size: 26px; line-height: 1.3; text-align: center; }
 .x-size .x-sentence b { color: var(--part); font-weight: 600; }
 .x-size .x-rms { display: grid; grid-template-columns: repeat(2, 1fr); }
@@ -164,33 +176,29 @@ html.reveal-print .reveal .slides section.backup.x-rounds { padding-top: var(--p
 .reveal .x-size .x-count { margin: 0; font-size: 24px; line-height: 1.25; text-align: center; }
 .x-size .x-draw { position: relative; }
 .x-size .x-draw svg { display: block; }
-.reveal .x-size .x-mark { position: absolute; margin: 0; font: 600 22px/1.25 var(--font-text); white-space: nowrap; opacity: 0; transition: opacity 0.3s ease-in-out; }
-.x-size:has(.x-at1.visible) .x-mark { opacity: 1; transition: opacity 0.6s ease-in-out 0.8s; }
+.reveal .x-size .x-mark { position: absolute; margin: 0; font: 600 22px/1.25 var(--font-text); white-space: nowrap; }
 .x-size .x-mark-wrong { left: 279px; top: 248px; color: var(--mark-wrong); }
 .x-size .x-mark-steps { left: 240px; top: 0; translate: -50% 0; color: var(--mark-steps); }
 /* The strokes stay under 2.2px: from there on graph.js lights an edge with a copy of its own. */
-.reveal .x-size .drawing.g-calm path.edge { transition: stroke 0.3s ease-in-out, stroke-width 0.3s ease-in-out; }
-.reveal .x-size:has(.x-at1.visible) .x-farm .drawing.g-calm path.edge:is([data-edge="u0-u2"], [data-edge="u1-u2"], [data-edge="u0-u3"], [data-edge="u0-u4"], [data-edge="u1-u4"]) { stroke-width: 2.1px; transition: stroke 0.6s ease-in-out 0.8s, stroke-width 0.6s ease-in-out 0.8s; }
-.reveal .x-size:has(.x-at1.visible) .x-farm .drawing.g-calm path.edge:is([data-edge="u0-u2"], [data-edge="u1-u2"]) { stroke: var(--mark-wrong); }
-.reveal .x-size:has(.x-at1.visible) .x-farm .drawing.g-calm path.edge:is([data-edge="u0-u3"], [data-edge="u0-u4"], [data-edge="u1-u4"]) { stroke: var(--mark-steps); }
+.reveal .x-size .x-farm .drawing.g-calm path.edge:is([data-edge="u0-u2"], [data-edge="u1-u2"], [data-edge="u0-u3"], [data-edge="u0-u4"], [data-edge="u1-u4"]) { stroke-width: 2.1px; }
+.reveal .x-size .x-farm .drawing.g-calm path.edge:is([data-edge="u0-u2"], [data-edge="u1-u2"]) { stroke: var(--mark-wrong); }
+.reveal .x-size .x-farm .drawing.g-calm path.edge:is([data-edge="u0-u3"], [data-edge="u0-u4"], [data-edge="u1-u4"]) { stroke: var(--mark-steps); }
 .x-size .x-panel { position: absolute; left: 230px; width: 820px; top: 510px; }
 .reveal .x-size table.booktabs { width: 100%; font-size: 24px; }
 .reveal .x-size table.booktabs td, .reveal .x-size table.booktabs th { padding-top: 3px; padding-bottom: 3px; }
 .x-size th.num, .x-size td.num { width: 190px; }
 .reveal .x-size .x-src { margin: 6px 0 0; color: var(--muted); font-size: 22px; line-height: 1.25; text-align: left; }
-.reveal .slides .x-size .x-panel.fragment { transition: opacity 0.3s ease-in-out, visibility 0.3s; }
-.reveal .slides .x-size .x-panel.fragment.visible { transition: opacity 0.6s ease-in-out 0.8s, visibility 0.6s 0.8s; }
-.reveal .slides section.x-size .fragment.x-take:not(.visible) { transition-duration: 0.3s; } /* back, the takeaway leaves with the table */
 
 /* ---- 17: the entry is the three points; click 1 keeps them and brings the plot under them; clicks 2 to 4 are three bullets, each with the group it speaks of */
 /* The plot stays in the flow at its full place, so from click 2 on the slide is as it stands without the points. At click 1 the
-   points move up to 130px (0.5s, their gap closes to 12px) and the plot, dropped by --chart-drop and shrunk to --chart-small from
-   its top centre, fades in under them (350px to 703px). Click 2: the points leave (0.3s), the plot goes up and grows (0.7s) and the
-   first bullet waits for it. Back, the later thing leaves first: the bullet (0.6s), then the plot goes down (0.7s), then the
-   points come back. */
-.x-learned { --chart-drop: 236px; --chart-small: 0.76; }
+   points move up to 112px (0.5s, their gap closes to 8px) and the plot, dropped by --chart-drop and shrunk to --chart-small from
+   its top centre, fades in under them (361px to 703px, 14px under the list). Click 2: the points leave (0.3s), the plot goes up and
+   grows (0.7s) and the first bullet waits for it. Back, the later thing leaves first: the bullet (0.6s), then the plot goes down
+   (0.7s), then the points come back. At the entry the list (three points, each with its sub-point) is centred as before: 232.1px. */
+.x-learned { --chart-drop: 246.6px; --chart-small: 0.737; }
+.reveal .slides section.x-learned ul.x-points { top: 232.1px; }
 .reveal .slides section.x-learned ul.x-points.fragment { will-change: auto; transition: top 0.5s ease-in-out 0.3s, gap 0.5s ease-in-out 0.3s, opacity 0.5s ease-in-out 1.3s, visibility 0.5s linear 1.3s; }
-.reveal .slides section.x-learned:has(.x-chart.visible) ul.x-points { top: 130px; gap: 12px; }
+.reveal .slides section.x-learned:has(.x-chart.visible) ul.x-points { top: 112px; gap: 8px; }
 .reveal .slides section.x-learned:has(.x-chart.visible) ul.x-points.fragment { transition: top 0.5s ease-in-out, gap 0.5s ease-in-out, opacity 0.5s ease-in-out 1.3s, visibility 0.5s linear 1.3s; }
 .reveal .slides section.x-learned:has(.x-chart.visible) ul.x-points.fragment.visible { transition: top 0.5s ease-in-out, gap 0.5s ease-in-out, opacity 0.3s ease-in-out, visibility 0.3s linear; }
 .reveal .x-learned .x-chart { margin-top: 10px; translate: 0 var(--chart-drop); scale: var(--chart-small); transform-origin: 50% 0; will-change: auto; transition: opacity 0.3s ease-in-out, visibility 0.3s linear, translate 0.7s ease-in-out 0.6s, scale 0.7s ease-in-out 0.6s; }

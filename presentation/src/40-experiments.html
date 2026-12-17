@@ -57,10 +57,16 @@
     <li><b>266 task texts</b>.
       <ul class="x-list x-sub">
         <li>111 tasks; 52 of them are also written in other words.</li>
-        <li>Gathered for this evaluation: from ARM-FM’s lists of steps to rules and events.</li>
+        <li>Devised on purpose for this evaluation: from step-by-step tasks to rules and priorities.</li>
       </ul>
     </li>
-    <li><b>Built</b>: the RM passes its Critic and the checks, with no human intervention.</li>
+    <li><b>Built</b>:
+      <ul class="x-list x-sub">
+        <li>The RM encodes the task properly.</li>
+        <li>It passes its method’s checks.</li>
+        <li>Synthetic traces give the proper reward.</li>
+      </ul>
+    </li>
   </ul>
   <svg class="x-chart fragment" data-fragment-index="0" data-chart="built" viewBox="0 0 1140 318" width="1140" height="318" role="img" aria-label="RMs built, of 266 asked per method: ARM-FM 152, FARM 265"></svg>
   <ul class="x-list x-points x-focus">
@@ -69,8 +75,8 @@
         <li>For the Zombie Lanes and the Shop, ARM-FM builds no RM.</li>
       </ul>
     </li>
-    <li class="fragment" data-fragment-index="2">Rewarding exploits: 24 of the 152 RMs it builds. FARM: 0 of 265.</li>
-    <li class="fragment" data-fragment-index="3">The same RM whatever the wording: 3 of 29 tasks. FARM: 47 of 52.</li>
+    <li class="fragment" data-fragment-index="2">Rewarding exploits. ARM-FM: 24 of the 152 RMs it builds. FARM: 0 of 265.</li>
+    <li class="fragment" data-fragment-index="3">The same RM whatever the wording. ARM-FM: 3 of 29 tasks. FARM: 47 of 52.</li>
     <li class="fragment" data-fragment-index="4">Extra steps: its RMs also reward steps the task does not name.</li>
   </ul>
   <!-- Click 5: the task "Blocked box" in full (the task of experiments/benchmark/templates/bundles/farm/tpl-not-co-existence-soft-1-goal/
@@ -111,7 +117,7 @@
   </script>
   <aside class="notes">
     <ul>
-      <li>Al entrar: en la parte cualitativa miramos las máquinas mismas, una por cada texto de tarea, de ARM-FM y de FARM. Son 266 textos: 111 tareas, y 52 de ellas escritas también con otras palabras. Las tareas las hemos reunido para esta evaluación: van desde las listas de pasos para las que se diseñó ARM-FM hasta las reglas y los eventos que añade FARM. Una máquina cuenta como construida si, sin intervención humana, pasa su crítico y las comprobaciones.</li>
+      <li>Al entrar: en la parte cualitativa miramos las máquinas mismas, una por cada texto de tarea, de ARM-FM y de FARM. Son 266 textos: 111 tareas, y 52 de ellas escritas también con otras palabras. Las tareas las hemos definido aposta para esta evaluación: van desde las tareas por pasos hasta las reglas y las prioridades. Una RM cuenta como construida cuando cumple tres cosas: codifica bien la tarea, según su Critic; pasa las comprobaciones de su método; y, al pasarle trazas sintéticas de la tarea, da la recompensa correcta. Todo sin que nadie la revise.</li>
       <li>Clic 1: FARM construye prácticamente todas, y todas correctas (265 de 266). ARM-FM, poco más de la mitad (152).</li>
       <li>Clic 2: las que ARM-FM no construye son sobre todo tareas sin objetivo: da por hecho que toda tarea termina en una meta. Para los carriles de zombis y la tienda no construye ninguna.</li>
       <li>Clic 3: de las que sí construye, una parte se puede explotar (24 de 152); las de FARM no, por construcción.</li>
@@ -139,7 +145,11 @@
         <li>The same learner and training for all three.</li>
       </ul>
     </li>
-    <li><b>Learned</b>: a program judges the trained agents.</li>
+    <li><b>Learned</b>: after training, the agent does the task in at least 80% of its test episodes.
+      <ul class="x-list x-sub">
+        <li>The same check for the three methods, on the environment itself, not on any reward.</li>
+      </ul>
+    </li>
   </ul>
   <svg class="x-chart fragment" data-fragment-index="0" data-chart="learned" viewBox="0 0 1140 465" width="1140" height="465" role="img" aria-label="Tasks learned per task group by no RM, ARM-FM and FARM; over all 60 tasks: no RM 23, ARM-FM 29, FARM 43"></svg>
   <ul class="x-list x-lines">
@@ -149,7 +159,7 @@
   </ul>
   <aside class="notes">
     <ul>
-      <li>Al entrar: en la parte empírica entrenamos agentes. Para construir pedimos una máquina por cada texto de tarea, 266; para entrenar tomamos 60 tareas, elegidas para representar al resto, y fuera quedan las que un agente parado ya cumple. Cada tarea se entrena de tres formas: sin máquina, solo con la recompensa del entorno; con la máquina de ARM-FM; y con la de FARM, con el mismo algoritmo y el mismo entrenamiento. Una tarea cuenta como aprendida si un programa juzga que el agente entrenado la cumple.</li>
+      <li>Al entrar: en la parte empírica entrenamos agentes. Para construir pedimos una máquina por cada texto de tarea, 266; para entrenar tomamos 60 tareas, elegidas para representar al resto, y fuera quedan las que un agente parado ya cumple. Cada tarea se entrena de tres formas: sin máquina, solo con la recompensa del entorno; con la máquina de ARM-FM; y con la de FARM, con el mismo algoritmo y el mismo entrenamiento. Después de entrenar, comprobamos en el propio entorno si el agente hace la tarea: llega al objetivo y no rompe ninguna regla. Es la misma prueba para los tres métodos y no mira la recompensa, porque cada método entrena con la suya. Una tarea cuenta como aprendida si el agente la hace al menos en cuatro de cada cinco episodios.</li>
       <li>Clic 1: la gráfica y su leyenda. El color es el método. Relleno: tareas aprendidas. Rayado: el agente entrenó, pero no aprendió la tarea. En blanco: no se construyó la máquina.</li>
       <li>Clic 2, las 60 tareas: «En total, sin RM se aprenden 23, con ARM-FM 29 y con FARM 43. Pero ARM-FM solo construye la RM de 33 de las 60, el resto va en blanco, y de esas aprende 29: donde construye, funciona.»</li>
       <li>Clic 3, sin objetivo: «Donde pierde es en las tareas sin objetivo: construye 4 de 15, y FARM aprende 14.»</li>
@@ -158,6 +168,7 @@
       <li>No lo digas, guárdalo para preguntas: las tareas paso a paso, el tipo para el que se hizo ARM-FM (FARM aprende las 11; ARM-FM construye 10 y aprende 8), la shop (nadie aprende a servir; vuelve en la diapositiva 19) y los intervalos.</li>
       <li>Si preguntan: las 7 tareas que solo aprende ARM-FM están en un mismo nivel, BlockedUnlockPickup. La RM de FARM solo da recompensa en los pasos que la tarea nombra, así que en ella el camino hasta la caja tiene poca recompensa o ninguna.</li>
       <li>Si preguntan si está demostrado: todo apunta a que esa es la causa, pero ningún experimento la aísla.</li>
+      <li>Si preguntan quién lo comprueba: un programa del benchmark, escrito a mano para cada entorno; no es un modelo de lenguaje ni depende de la RM de ningún método. Son cien episodios por ejecución; la ejecución pasa con el ochenta por ciento, y la tarea cuenta como aprendida si pasan al menos dos de sus tres ejecuciones. Las tareas que solo tienen preferencias se comparan con un agente parado: tiene que actuar y romper menos preferencias que él.</li>
     </ul>
   </aside>
 </section>

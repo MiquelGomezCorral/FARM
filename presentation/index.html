@@ -1024,10 +1024,16 @@
     <li><b>266 task texts</b>.
       <ul class="x-list x-sub">
         <li>111 tasks; 52 of them are also written in other words.</li>
-        <li>Gathered for this evaluation: from ARM-FM’s lists of steps to rules and events.</li>
+        <li>Devised on purpose for this evaluation: from step-by-step tasks to rules and priorities.</li>
       </ul>
     </li>
-    <li><b>Built</b>: the RM passes its Critic and the checks, with no human intervention.</li>
+    <li><b>Built</b>:
+      <ul class="x-list x-sub">
+        <li>The RM encodes the task properly.</li>
+        <li>It passes its method’s checks.</li>
+        <li>Synthetic traces give the proper reward.</li>
+      </ul>
+    </li>
   </ul>
   <svg class="x-chart fragment" data-fragment-index="0" data-chart="built" viewBox="0 0 1140 318" width="1140" height="318" role="img" aria-label="RMs built, of 266 asked per method: ARM-FM 152, FARM 265"></svg>
   <ul class="x-list x-points x-focus">
@@ -1036,8 +1042,8 @@
         <li>For the Zombie Lanes and the Shop, ARM-FM builds no RM.</li>
       </ul>
     </li>
-    <li class="fragment" data-fragment-index="2">Rewarding exploits: 24 of the 152 RMs it builds. FARM: 0 of 265.</li>
-    <li class="fragment" data-fragment-index="3">The same RM whatever the wording: 3 of 29 tasks. FARM: 47 of 52.</li>
+    <li class="fragment" data-fragment-index="2">Rewarding exploits. ARM-FM: 24 of the 152 RMs it builds. FARM: 0 of 265.</li>
+    <li class="fragment" data-fragment-index="3">The same RM whatever the wording. ARM-FM: 3 of 29 tasks. FARM: 47 of 52.</li>
     <li class="fragment" data-fragment-index="4">Extra steps: its RMs also reward steps the task does not name.</li>
   </ul>
   <!-- Click 5: the task "Blocked box" in full (the task of experiments/benchmark/templates/bundles/farm/tpl-not-co-existence-soft-1-goal/
@@ -1078,7 +1084,7 @@
   </script>
   <aside class="notes">
     <ul>
-      <li>Al entrar: en la parte cualitativa miramos las máquinas mismas, una por cada texto de tarea, de ARM-FM y de FARM. Son 266 textos: 111 tareas, y 52 de ellas escritas también con otras palabras. Las tareas las hemos reunido para esta evaluación: van desde las listas de pasos para las que se diseñó ARM-FM hasta las reglas y los eventos que añade FARM. Una máquina cuenta como construida si, sin intervención humana, pasa su crítico y las comprobaciones.</li>
+      <li>Al entrar: en la parte cualitativa miramos las máquinas mismas, una por cada texto de tarea, de ARM-FM y de FARM. Son 266 textos: 111 tareas, y 52 de ellas escritas también con otras palabras. Las tareas las hemos definido aposta para esta evaluación: van desde las tareas por pasos hasta las reglas y las prioridades. Una RM cuenta como construida cuando cumple tres cosas: codifica bien la tarea, según su Critic; pasa las comprobaciones de su método; y, al pasarle trazas sintéticas de la tarea, da la recompensa correcta. Todo sin que nadie la revise.</li>
       <li>Clic 1: FARM construye prácticamente todas, y todas correctas (265 de 266). ARM-FM, poco más de la mitad (152).</li>
       <li>Clic 2: las que ARM-FM no construye son sobre todo tareas sin objetivo: da por hecho que toda tarea termina en una meta. Para los carriles de zombis y la tienda no construye ninguna.</li>
       <li>Clic 3: de las que sí construye, una parte se puede explotar (24 de 152); las de FARM no, por construcción.</li>
@@ -1106,7 +1112,11 @@
         <li>The same learner and training for all three.</li>
       </ul>
     </li>
-    <li><b>Learned</b>: a program judges the trained agents.</li>
+    <li><b>Learned</b>: after training, the agent does the task in at least 80% of its test episodes.
+      <ul class="x-list x-sub">
+        <li>The same check for the three methods, on the environment itself, not on any reward.</li>
+      </ul>
+    </li>
   </ul>
   <svg class="x-chart fragment" data-fragment-index="0" data-chart="learned" viewBox="0 0 1140 465" width="1140" height="465" role="img" aria-label="Tasks learned per task group by no RM, ARM-FM and FARM; over all 60 tasks: no RM 23, ARM-FM 29, FARM 43"></svg>
   <ul class="x-list x-lines">
@@ -1116,7 +1126,7 @@
   </ul>
   <aside class="notes">
     <ul>
-      <li>Al entrar: en la parte empírica entrenamos agentes. Para construir pedimos una máquina por cada texto de tarea, 266; para entrenar tomamos 60 tareas, elegidas para representar al resto, y fuera quedan las que un agente parado ya cumple. Cada tarea se entrena de tres formas: sin máquina, solo con la recompensa del entorno; con la máquina de ARM-FM; y con la de FARM, con el mismo algoritmo y el mismo entrenamiento. Una tarea cuenta como aprendida si un programa juzga que el agente entrenado la cumple.</li>
+      <li>Al entrar: en la parte empírica entrenamos agentes. Para construir pedimos una máquina por cada texto de tarea, 266; para entrenar tomamos 60 tareas, elegidas para representar al resto, y fuera quedan las que un agente parado ya cumple. Cada tarea se entrena de tres formas: sin máquina, solo con la recompensa del entorno; con la máquina de ARM-FM; y con la de FARM, con el mismo algoritmo y el mismo entrenamiento. Después de entrenar, comprobamos en el propio entorno si el agente hace la tarea: llega al objetivo y no rompe ninguna regla. Es la misma prueba para los tres métodos y no mira la recompensa, porque cada método entrena con la suya. Una tarea cuenta como aprendida si el agente la hace al menos en cuatro de cada cinco episodios.</li>
       <li>Clic 1: la gráfica y su leyenda. El color es el método. Relleno: tareas aprendidas. Rayado: el agente entrenó, pero no aprendió la tarea. En blanco: no se construyó la máquina.</li>
       <li>Clic 2, las 60 tareas: «En total, sin RM se aprenden 23, con ARM-FM 29 y con FARM 43. Pero ARM-FM solo construye la RM de 33 de las 60, el resto va en blanco, y de esas aprende 29: donde construye, funciona.»</li>
       <li>Clic 3, sin objetivo: «Donde pierde es en las tareas sin objetivo: construye 4 de 15, y FARM aprende 14.»</li>
@@ -1125,6 +1135,7 @@
       <li>No lo digas, guárdalo para preguntas: las tareas paso a paso, el tipo para el que se hizo ARM-FM (FARM aprende las 11; ARM-FM construye 10 y aprende 8), la shop (nadie aprende a servir; vuelve en la diapositiva 19) y los intervalos.</li>
       <li>Si preguntan: las 7 tareas que solo aprende ARM-FM están en un mismo nivel, BlockedUnlockPickup. La RM de FARM solo da recompensa en los pasos que la tarea nombra, así que en ella el camino hasta la caja tiene poca recompensa o ninguna.</li>
       <li>Si preguntan si está demostrado: todo apunta a que esa es la causa, pero ningún experimento la aísla.</li>
+      <li>Si preguntan quién lo comprueba: un programa del benchmark, escrito a mano para cada entorno; no es un modelo de lenguaje ni depende de la RM de ningún método. Son cien episodios por ejecución; la ejecución pasa con el ochenta por ciento, y la tarea cuenta como aprendida si pasan al menos dos de sus tres ejecuciones. Las tareas que solo tienen preferencias se comparan con un agente parado: tiene que actuar y romper menos preferencias que él.</li>
     </ul>
   </aside>
 </section>
@@ -1422,8 +1433,9 @@
   </aside>
 </section>
 
-<!-- Hard and soft, for questions: what each priority does, on the two clauses of the small example (farm-a.css). -->
-<section class="backup priority" data-part="farm" data-visibility="uncounted" data-timing="0">
+<!-- Hard and soft, for questions: what each priority does, on the two clauses of the small example (farm-a.css). It has
+     no data-part: the plain backup look (no side bar, corner icons or part name), with the FARM colour set in deck.css. -->
+<section class="backup priority" data-visibility="uncounted" data-timing="0">
   <h2>Hard and soft</h2>
   <div class="quad two">
     <div class="head">Hard<span>Must hold. Breaking it fails the task.</span></div>
@@ -1441,9 +1453,10 @@
   </aside>
 </section>
 
-<!-- The full pipeline, every step: what slide 14 showed before it left out two boxes of Step 3. The class "whole" and
-     the part give it the look of slide 14 (farm-b.css); its arrow tip has its own id. -->
-<section class="backup whole" data-part="farm" data-visibility="uncounted" data-timing="0">
+<!-- The full pipeline, every step: what slide 14 showed before it left out two boxes of Step 3. The class "whole" gives
+     it the drawing of slide 14 (farm-b.css), with no motion; its arrow tip has its own id. It has no data-part: the plain
+     backup look, with the FARM colour set in deck.css. -->
+<section class="backup whole" data-visibility="uncounted" data-timing="0">
   <h2>FARM: the whole pipeline, every step</h2>
   <div class="chain map">
     <svg class="wires" viewBox="0 0 1180 580" width="1180" height="580" aria-hidden="true">
@@ -1984,30 +1997,36 @@ Si preguntan: en la fórmula, F incluye el paso actual, así que b en el mismo p
 <section class="backup" data-visibility="uncounted" data-timing="0">
   <h2>The Critic: its clues and what they add</h2>
   <div class="bk-critic">
-    <div>
+    <div class="bk-left">
       <h3>Clues for the Critic</h3>
-      <div class="bk-card">Each clause in plain words</div>
-      <div class="bk-card">Redundant hard clauses</div>
-      <div class="bk-card">Events needed to finish</div>
-      <p class="bk-warnings">Warnings: <span class="bk-nowrap">no hard goal</span> <span class="bk-nowrap">· soft clause with no effect</span></p>
+      <p class="bk-task">Example task: get the key, open the door, reach the goal.</p>
+      <div class="bk-cards">
+        <div class="bk-card"><b>Each clause in plain words</b><p>“<code>door_open</code> may not happen before the first <code>has_key</code>”</p></div>
+        <div class="bk-card"><b>Redundant hard clauses</b><p>A hard Existence(<code>door_open</code>): reaching the goal already needs the door open.</p></div>
+        <div class="bk-card"><b>Events needed to finish</b><p><code>has_key</code>, <code>door_open</code>, <code>at_goal</code></p></div>
+        <div class="bk-card bk-note"><b>Warnings</b><p>No hard goal<br>Soft clause with no effect</p></div>
+      </div>
+      <div class="bk-hline"></div>
+      <div class="bk-bars">
+        <h3>Known mistakes flagged at the first call</h3>
+        <!-- 0 to 100% is x 0 to 460 from the axis at x 200 -->
+        <svg viewBox="0 0 619 128" width="619" height="128" role="img" aria-label="Known mistakes flagged: 30% without the clues, 56% with the clues">
+          <text x="0" y="24" style="fill:var(--norm)">Without the clues</text>
+          <rect x="200" y="8" width="134.63" height="40" fill="var(--norm)" opacity="0.55"/>
+          <path d="M315,28 H365.6 M315,19 v18 M365.6,19 v18" fill="none" stroke="#222" stroke-width="1.6"/>
+          <text x="377.6" y="37" style="font-weight:700; font-size:26px">30%</text>
+          <text x="0" y="52" style="fill:var(--muted)">12 of 41 on average</text>
+          <text x="0" y="96" style="fill:var(--farm); font-weight:600">With the clues</text>
+          <rect x="200" y="80" width="258.06" height="40" fill="var(--farm)"/>
+          <path d="M388.6,100 H522 M388.6,91 v18 M522,91 v18" fill="none" stroke="#222" stroke-width="1.6"/>
+          <text x="534" y="109" style="font-weight:700; font-size:26px; fill:var(--farm)">56%</text>
+          <text x="0" y="124" style="fill:var(--muted)">23 of 41</text>
+          <path d="M199,4 V52 M199,76 V124" stroke="#555" stroke-width="1.4"/>
+        </svg>
+      </div>
+      <p class="src">Thesis Section 3.5 (the Critic).</p>
     </div>
-    <div class="bk-bars">
-      <h3>Known mistakes flagged at the first call</h3>
-      <!-- 0 to 100% is x 0 to 300 -->
-      <svg viewBox="-8 0 330 300" width="330" height="300" role="img" aria-label="Known mistakes flagged: 30% without the clues, 56% with the clues">
-        <text x="0" y="30" style="fill:var(--norm)">Without the clues</text>
-        <rect x="0" y="42" width="87.8" height="54" fill="var(--norm)" opacity="0.55"/>
-        <path d="M75,69 H108 M75,60 v18 M108,60 v18" fill="none" stroke="#222" stroke-width="1.6"/>
-        <text x="120" y="77" style="font-weight:700; font-size:26px">30%</text>
-        <text x="0" y="122" style="fill:var(--muted)">12 of 41 on average</text>
-        <text x="0" y="176" style="fill:var(--farm); font-weight:600">With the clues</text>
-        <rect x="0" y="188" width="168.3" height="54" fill="var(--farm)"/>
-        <path d="M123,215 H210 M123,206 v18 M210,206 v18" fill="none" stroke="#222" stroke-width="1.6"/>
-        <text x="222" y="223" style="font-weight:700; font-size:26px; fill:var(--farm)">56%</text>
-        <text x="0" y="268" style="fill:var(--muted)">23 of 41</text>
-        <path d="M-1,38 V100 M-1,184 V246" stroke="#555" stroke-width="1.4"/>
-      </svg>
-    </div>
+    <div class="bk-vline"></div>
     <div class="bk-flow">
       <h3>A repair</h3>
       <div class="bk-step"><p><i>Try to move the ball off the door before taking the key. Pick up the box in the other room.</i></p></div>
@@ -2022,13 +2041,13 @@ Si preguntan: en la fórmula, F incluye el paso actual, así que b en el mismo p
       <div class="bk-chip new">Existence(<code>blocker_moved</code>), soft</div>
     </div>
   </div>
-  <p class="src">Thesis Section 3.5 (the Critic).</p>
-  <aside class="notes">Backup. Sección 3.5 de la memoria: las pistas y los avisos del compilador, la medición sobre 41 errores conocidos y el ejemplo de reparación guardado. La primera cifra, sin las pistas, es la media de seis repeticiones; por eso su rango es más estrecho. El comentario del Critic termina así: add soft Existence(blocker_moved). La respuesta aceptada: Existence(target_picked_up), hard; Precedence(blocker_moved, has_door_key), soft; y el nuevo Existence(blocker_moved), soft.</aside>
+  <aside class="notes">Backup. Sección 3.5 de la memoria: las pistas y los avisos del compilador, la medición sobre 41 errores conocidos y el ejemplo de reparación guardado. Los ejemplos de las pistas son de la tarea de la llave, la puerta y la meta. Cada cláusula en palabras: Precedence(has_key, door_open) se lee «door_open no puede ocurrir antes del primer has_key». Cláusula dura redundante: un Existence(door_open) duro no añade nada, porque la meta hay que alcanzarla y no se alcanza sin abrir la puerta. Se calcula sobre los autómatas, sin lista de casos: el compilador junta los autómatas de las cláusulas duras y busca una situación alcanzable en la que todas las demás se cumplen y esa no; si no existe, la cláusula es redundante. Como se miran todas a la vez, las cadenas salen solas: si la meta necesita la puerta y la puerta necesita la llave, un Existence(has_key) duro también sale redundante. Eventos necesarios para terminar: los que tiene cualquier episodio terminado, aquí has_key, door_open y at_goal; así el Critic ve de un vistazo qué exigen las cláusulas juntas. Avisos: sin objetivo duro, la RM no tiene estado final, lo cual es correcto si la tarea solo pone reglas y un error si manda que algo ocurra; cláusula blanda sin efecto, una que las duras ya cubren y que nunca cambia una recompensa. La primera cifra, sin las pistas, es la media de seis repeticiones; por eso su rango es más estrecho. El comentario del Critic termina así: add soft Existence(blocker_moved). La respuesta aceptada: Existence(target_picked_up), hard; Precedence(blocker_moved, has_door_key), soft; y el nuevo Existence(blocker_moved), soft.</aside>
 </section>
 
 <!-- The plot of slide 16 with the built RMs split by round, the share built and its interval, and the No RM row (thesis
-     fig-res-built.tex). experiments.js draws it (data-chart="built-rounds"). Not built is white with an outline, as on slides 16 and 17. -->
-<section class="backup x-rounds" data-part="exp" data-visibility="uncounted" data-timing="0">
+     fig-res-built.tex). experiments.js draws it (data-chart="built-rounds"). Not built is white with an outline, as on slides 16 and 17.
+     It has no data-part: the plain backup look, with the Experiments colour set in deck.css. -->
+<section class="backup x-rounds" data-visibility="uncounted" data-timing="0">
   <h2>Qualitative: built at the first round or after a further one</h2>
   <svg class="x-chart" data-chart="built-rounds" viewBox="0 0 1140 318" width="1140" height="318" role="img" aria-label="RMs built, of 266 asked per method, by round: no RM uses none; ARM-FM 132 at the first round, 20 after a further round, 114 not built; FARM 262, 3 and 1"></svg>
   <aside class="notes">Backup. La gráfica de la diapositiva 16 con todo su detalle. A cada método le pedimos 266 RM: cada tarea y sus reformulaciones. Sin RM no construye ninguna, porque no usa RM. Lo construido va partido en dos: lo que se construye en la primera ronda y lo que se construye tras una ronda más; en blanco, lo que no se construye. ARM-FM: 132 en la primera ronda, 20 tras una ronda más y 114 sin construir; es el 57.1% construido, con un intervalo de 51.1% a 62.9%. FARM: 262 en la primera ronda, 3 tras una ronda más y 1 sin construir; es el 99.6% construido, con un intervalo de 97.9% a 99.9%.</aside>
@@ -2040,9 +2059,14 @@ Si preguntan: en la fórmula, F incluye el paso actual, así que b en el mismo p
     <figure class="fig"><img src="media/res-thinking.svg" width="562" height="395" alt="Thesis figure: models called through a provider"></figure>
     <figure class="fig"><img src="media/res-open-models.svg" width="562" height="397" alt="Thesis figure: open-weight models"></figure>
   </div>
-  <div class="ph" style="margin-top:30px; height:112px">Table 6.5 of the thesis: right RMs and time of every model (to typeset if needed)</div>
-  <p class="src">Thesis Figures 6.3 and 6.4, Table 6.5.</p>
-  <aside class="notes">Backup. Figuras 6.3 (modelos llamados a través de un proveedor) y 6.4 (modelos de pesos abiertos) de la memoria; la tabla 6.5 es aquí un hueco por rellenar.</aside>
+  <p class="src">138 runs = 46 hard task texts (where the Generator had made mistakes) × 3 runs each. Generation only.</p>
+  <p class="src">Thesis Figures 6.3 and 6.4.</p>
+  <aside class="notes">
+    <ul>
+      <li>Backup. Figuras 6.3 (modelos llamados a través de un proveedor) y 6.4 (modelos de pesos abiertos) de la memoria. La tabla 6.5, con todos los modelos y niveles, está en la última diapositiva de backup.</li>
+      <li>Si preguntan por qué 138 y no 266: este estudio usa solo los 46 textos difíciles, aquellos en los que el Generador se había equivocado, y cada uno se genera tres veces: 46 por 3, 138. Solo se genera la RM, no se entrena.</li>
+    </ul>
+  </aside>
 </section>
 
 <section class="backup" data-visibility="uncounted" data-timing="0">
@@ -2192,7 +2216,7 @@ Si preguntan: en la fórmula, F incluye el paso actual, así que b en el mismo p
 <!-- How big are the RMs: thesis lines 1990-1991 (the medians) and 2023-2025 (the DoorKey task, card base-doorkey). The two RMs are the ones of backup
      slide "More tasks, their clauses, and ARM-FM against FARM", drawn bigger from the files experiments/benchmark/base/bundles/
      {arm-fm,farm}/base-doorkey/reward_machine.txt: ARM-FM 4 states and 3 edges, FARM 5 states and 8 edges (an edge joins two different
-     states and counts once). Click 1: the marks on FARM's arrows, the table and the takeaway; the whole block glides up for them. -->
+     states and counts once). No click: the marks on FARM's arrows, the table and the takeaway are there from the first frame. -->
 <section class="backup x-size" data-visibility="uncounted" data-timing="0">
   <h2>Qualitative: how big are the RMs?</h2>
   <div class="x-top">
@@ -2216,8 +2240,7 @@ Si preguntan: en la fórmula, F incluye el paso actual, así que b en el mismo p
       </figure>
     </div>
   </div>
-  <span class="fragment x-at1" data-fragment-index="0"></span>
-  <div class="x-panel fragment" data-fragment-index="0">
+  <div class="x-panel">
     <table class="booktabs">
       <thead>
         <tr><th>Median number of edges</th><th class="num armfm">ARM-FM</th><th class="num farm">FARM</th></tr>
@@ -2229,7 +2252,7 @@ Si preguntan: en la fórmula, F incluye el paso actual, así que b en el mismo p
     </table>
     <p class="x-src">Over the 152 RMs that both methods built.</p>
   </div>
-  <p class="x-take fragment" data-fragment-index="0" style="--d: 1s">FARM’s RMs grow with the number of clauses.</p>
+  <p class="x-take">FARM’s RMs grow with the number of clauses.</p>
   <!-- The RMs of backup slide "More tasks, ..." at 1.4 times its size, in pixels (viewBox = size on the slide), so that the labels are
        exactly 28 px (states) and 22.4 px (rewards). ARM-FM's last state is u3 as in its reward_machine.txt (the backup slide calls it uF). -->
   <script type="application/json" data-graph="sz-doorkey-arm">
@@ -2252,7 +2275,7 @@ Si preguntan: en la fórmula, F incluye el paso actual, así que b en el mismo p
   <aside class="notes">
     <ul>
       <li>La misma tarea de DoorKey con los dos métodos. ARM-FM escribe una cadena: llave, puerta, meta; 4 estados y 3 aristas. La RM de FARM tiene esa misma cadena y, además, un estado de fallo para el orden incorrecto y aristas para los pasos que ocurren en el mismo movimiento: 5 estados y 8 aristas. La RM de ARM-FM no tiene estado para el orden incorrecto; no es un problema en sí, pero no lo penaliza.</li>
-      <li>Clic 1: con una o dos cláusulas las RM de los dos métodos tienen el mismo tamaño, 4 aristas de mediana; con tres o más, 11 en FARM frente a 5 en ARM-FM, sobre las 152 RM que construyen los dos. Las RM de FARM crecen con el número de cláusulas, las de ARM-FM apenas: la tarea más grande de la tienda tiene 65 estados. Parte de ese tamaño son aristas que el entorno nunca puede tomar, y de ahí sale el trabajo futuro de RM más pequeñas.</li>
+      <li>Con una o dos cláusulas las RM de los dos métodos tienen el mismo tamaño, 4 aristas de mediana; con tres o más, 11 en FARM frente a 5 en ARM-FM, sobre las 152 RM que construyen los dos. Las RM de FARM crecen con el número de cláusulas, las de ARM-FM apenas: la tarea más grande de la tienda tiene 65 estados. Parte de ese tamaño son aristas que el entorno nunca puede tomar, y de ahí sale el trabajo futuro de RM más pequeñas.</li>
     </ul>
   </aside>
 </section>
@@ -2382,6 +2405,88 @@ Si preguntan: en la fórmula, F incluye el paso actual, así que b en el mismo p
   </table>
   <svg class="se-rm" viewBox="0 0 1140 370" width="912" height="296" role="img"></svg>
   <aside class="notes">Backup. El ejemplo de la tienda de la diapositiva 7: sus cuatro cláusulas, sus fórmulas y la RM final, con todas las flechas y todos sus casos. «Ringing» es ese mismo paso cuando además se cumple served while ringing, servir con la sirena sonando; los bucles de −1 son ese evento sin servir, que la tienda nunca da. El precio del hard break se muestra fijo en −10, como en la diapositiva 12. Con los ajustes por defecto, al tener una parte soft, FARM le pone el precio del techo.</aside>
+</section>
+
+<!-- A backup with no clicks: everything is on the slide from its first frame. One of the 24 RMs of ARM-FM with a rewarding exploit
+     (slide 16), the RM of experiments/benchmark/box-carry/bundles/arm-fm/cx-box-carry/reward_machine.txt: u0 start, uF final;
+     (u0, at_exit & holding_box) -> uF reward 1; (u0, box_fell) -> u1 no reward; (u1, holding_box) -> u0 reward 0.1; the stay
+     transitions (else) are not drawn, as everywhere in the deck. graph.js draws it in pixels (viewBox = size), as on slide 16; the loop
+     (u0 to u1 and back) takes ARM-FM's colour, as slide 16 marks its extra steps. FARM's RM for this task
+     (.../farm/cx-box-carry/reward_machine.txt) has no reward line for (u0, !at_exit&box_fell&!holding_box) -> u1 nor for
+     (u1, !at_exit&holding_box) -> u0. -->
+<section class="backup x-loop" data-visibility="uncounted" data-timing="0">
+  <h2>ARM-FM in detail: a rewarding exploit</h2>
+  <p class="x-task-line"><b>Task:</b> Carry the box to the exit, and whenever the box falls, pick it up again.</p>
+  <figure class="x-rm">
+    <p class="x-who armfm-name">ARM-FM</p>
+    <svg id="x-loop-arm" viewBox="0 0 1140 168" width="1140" height="168" role="img" aria-label="The RM of ARM-FM for the task: from u0, box fell leads to u1 with no reward; from u1, holding box leads back to u0 with +0.1; from u0, at exit and holding box leads to uF with +1"></svg>
+    <figcaption class="x-cap">One of ARM-FM’s 24 RMs with a rewarding exploit<span class="x-loop-key">The loop</span></figcaption>
+  </figure>
+  <ul class="x-list x-loop-points">
+    <li>Rewarding exploit: each time the box falls and the agent picks it up again, the RM gives +0.1. The RM sets no limit.</li>
+    <li>In this environment the box falls at most twice per episode: the trained agents take the loop once or twice and then reach the exit.</li>
+    <li>In development runs on <span class="env">DoorKey</span>, a loop the agent could repeat on its own was exploited: it took the key again and again and never opened the door.</li>
+    <li>FARM: 0 of 265. Its compiler refuses any RM with a rewarding exploit.
+      <ul class="x-list x-sub">
+        <li>In FARM’s RM for this task, the fall and picking the box up again give no reward.</li>
+      </ul>
+    </li>
+  </ul>
+  <script type="application/json" data-graph="x-loop-arm">
+  {"r": 26, "size": 28, "startLength": 20,
+   "states": {"u1": {"x": 110, "y": 93}, "u0": {"x": 560, "y": 93, "start": "above"}, "uF": {"x": 1030, "y": 93, "mark": "goal"}},
+   "edges": [{"id": "u0-u1", "from": "u0", "to": "u1", "bend": -18, "label": "box fell"},
+    {"id": "u1-u0", "from": "u1", "to": "u0", "bend": -18, "label": "holding box +0.1"},
+    {"id": "u0-uF", "from": "u0", "to": "uF", "label": "at exit & holding box +1"}]}
+  </script>
+  <aside class="notes">
+    <ul>
+      <li>Backup. La tarea es llevar la caja a la salida y, cada vez que se cae, volver a cogerla. Esta es la RM que construye ARM-FM para esa tarea.</li>
+      <li>El bucle: cada vez que la caja se cae y el agente la vuelve a coger, la RM da una recompensa pequeña y vuelve al estado inicial. Nada en la RM limita cuántas veces: esa recompensa se puede explotar.</li>
+      <li>En nuestro entorno la caja se cae como mucho dos veces por episodio, así que los agentes entrenados recorren el bucle una o dos veces y después llegan a la salida.</li>
+      <li>En pruebas durante el desarrollo sí lo vimos, en DoorKey. Una RM de ARM-FM daba recompensa por coger la llave y volvía atrás al soltarla: el agente cogía y soltaba la llave cientos de veces por episodio y nunca abría la puerta. Con la RM de FARM, esa misma tarea se aprendía. No son datos del experimento final.</li>
+      <li>El compilador de FARM rechaza cualquier RM con un bucle así. En la RM de FARM para esta misma tarea, la caída y volver a coger la caja no dan recompensa.</li>
+      <li>Si preguntan si algún agente lo explotó en el experimento final: no. Los 24 bucles pasan por un evento que pone el entorno, la caída de la caja o la sirena, y el entorno lo produce como mucho dos veces por episodio; soltar la caja a propósito no cuenta como caída.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- The last slide of the deck, a backup with no click and no motion: thesis Table 6.5 (tab:res-llms, paper/plantillatfg.tex lines
+     2110 to 2136), every model at every thinking level, cell for cell. Each level has two columns: the right RMs of 138 (bold when
+     all 138 are right) and, in grey, the median time of a run. A dash is a level that the model does not offer or that was not run.
+     Slide 41, with the two figures of the same section, points here. -->
+<section class="backup bk-models" data-visibility="uncounted" data-timing="0">
+  <h2>Language models and thinking: every model and level</h2>
+  <table class="booktabs">
+    <thead>
+      <tr><th>Model</th><th colspan="2">none</th><th colspan="2">low</th><th colspan="2">medium</th><th colspan="2">high</th><th colspan="2">max</th></tr>
+    </thead>
+    <tbody>
+      <tr class="grp"><td colspan="11">Called through a provider</td></tr>
+      <tr><td>Default pair</td><td class="num">105</td><td class="time">4 s</td><td class="num">134</td><td class="time">12 s</td><td class="num">136</td><td class="time">18 s</td><td class="num"><b>138</b></td><td class="time">20 s</td><td class="num"><b>138</b></td><td class="time">88 s</td></tr>
+      <tr><td>Haiku 5.5</td><td class="none" colspan="2">–</td><td class="num">132</td><td class="time">10 s</td><td class="num">134</td><td class="time">11 s</td><td class="num">137</td><td class="time">14 s</td><td class="num"><b>138</b></td><td class="time">111 s</td></tr>
+      <tr><td>GPT-6 Luna</td><td class="num">94</td><td class="time">19 s</td><td class="num">89</td><td class="time">18 s</td><td class="num">100</td><td class="time">20 s</td><td class="num">134</td><td class="time">22 s</td><td class="num">137</td><td class="time">32 s</td></tr>
+      <tr class="grp sep"><td colspan="11">On the university’s cluster</td></tr>
+      <tr><td>Muse Glimmer 30B</td><td class="none" colspan="2">–</td><td class="num">122</td><td class="time">82 s</td><td class="num">132</td><td class="time">155 s</td><td class="num">133</td><td class="time">229 s</td><td class="num">130</td><td class="time">271 s</td></tr>
+      <tr><td>Gemma 4 31B</td><td class="num">109</td><td class="time">18 s</td><td class="none" colspan="2">–</td><td class="none" colspan="2">–</td><td class="num">132</td><td class="time">168 s</td><td class="none" colspan="2">–</td></tr>
+      <tr><td>Qwen3.8 27B</td><td class="num">97</td><td class="time">38 s</td><td class="num">133</td><td class="time">128 s</td><td class="num">135</td><td class="time">155 s</td><td class="none" colspan="2">–</td><td class="num"><b>138</b></td><td class="time">381 s</td></tr>
+      <tr><td>gpt-oss-120b</td><td class="none" colspan="2">–</td><td class="num">100</td><td class="time">15 s</td><td class="num">118</td><td class="time">33 s</td><td class="num">126</td><td class="time">117 s</td><td class="none" colspan="2">–</td></tr>
+      <tr class="grp sep"><td colspan="11">On the PC used for this thesis</td></tr>
+      <tr><td>Qwen3.5 9B</td><td class="num">34</td><td class="time">15 s</td><td class="none" colspan="2">–</td><td class="none" colspan="2">–</td><td class="num">95</td><td class="time">272 s</td><td class="none" colspan="2">–</td></tr>
+      <tr><td>Gemma 4 12B</td><td class="num">32</td><td class="time">71 s</td><td class="none" colspan="2">–</td><td class="none" colspan="2">–</td><td class="num">111</td><td class="time">82 s</td><td class="none" colspan="2">–</td></tr>
+      <tr><td>gpt-oss-20b</td><td class="none" colspan="2">–</td><td class="num">66</td><td class="time">39 s</td><td class="num">82</td><td class="time">121 s</td><td class="num">92</td><td class="time">406 s</td><td class="none" colspan="2">–</td></tr>
+      <tr><td>Llama 3.1 8B</td><td class="num">7</td><td class="time">12 s</td><td class="none" colspan="2">–</td><td class="none" colspan="2">–</td><td class="none" colspan="2">–</td><td class="none" colspan="2">–</td></tr>
+    </tbody>
+  </table>
+  <p class="src">Right RMs of 138 runs at each level; in grey, the median time of a run. Times compare only within a group.</p>
+  <p class="src">138 runs = 46 hard task texts (where the Generator had made mistakes) × 3 runs each. Generation only.</p>
+  <p class="src">Thesis Table 6.5.</p>
+  <aside class="notes">
+    <ul>
+      <li>Backup. Tabla 6.5 de la memoria: las RM correctas de 138 ejecuciones y el tiempo mediano de cada modelo en cada nivel de pensamiento. Con el par por defecto, el nivel high basta para acertarlas todas, y FARM no depende de ese par: Haiku 5.5, GPT-6 Luna y Qwen3.8 27B aciertan todas o todas menos una. Los modelos que caben en un PC se quedan lejos.</li>
+      <li>Si preguntan por qué 138 y no 266: este estudio usa solo los 46 textos difíciles, aquellos en los que el Generador se había equivocado, y cada uno se genera tres veces: 46 por 3, 138. Solo se genera la RM, no se entrena.</li>
+    </ul>
+  </aside>
 </section>
 
 </div>

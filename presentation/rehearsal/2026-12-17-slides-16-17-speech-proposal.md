@@ -66,3 +66,15 @@ If they ask:
 - Cuánto: cien episodios por ejecución; la ejecución pasa con el ochenta por ciento, y la tarea cuenta como aprendida si pasan al menos dos de sus tres ejecuciones.
 - Tareas solo con preferencias: no hay nada duro que comprobar, así que se comparan con un agente parado; tiene que actuar y romper menos preferencias que él.
 - Si la RM termina el episodio demasiado pronto, ese episodio cuenta como fallado.
+
+## Slide 16, on entering: what "built" means (after the change of 2026-12-17, 23:57)
+
+The slide now lists three points under `Built` and no longer says "with no human intervention". Proposed sentence
+for the guide, in place of the one that explains "built":
+
+> Una RM cuenta como construida cuando cumple tres cosas: codifica bien la tarea, según su Critic; pasa las
+> comprobaciones de su método; y, al pasarle trazas sintéticas de la tarea, da la recompensa correcta. Todo sin que
+> nadie la revise.
+
+Short version: «Construida quiere decir tres cosas: codifica bien la tarea, pasa las comprobaciones de su método y
+da la recompensa correcta con trazas sintéticas, sin que nadie la revise.»

@@ -217,7 +217,7 @@
 .whole .wires .step { fill: var(--part); }
 .reveal .whole .key { position: absolute; left: 850px; top: 539px; width: 280px; display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--muted); font-size: 22px; }
 .whole .key i { box-sizing: border-box; width: 40px; height: 24px; border: 2px solid var(--part); border-radius: 7px; background: #fff; }
-.whole.present :is(.part, .box, .key) { animation: fb-in 0.6s ease-out calc(0.3s + var(--s) * 0.4s) backwards; }
+.whole:not(.backup).present :is(.part, .box, .key) { animation: fb-in 0.6s ease-out calc(0.3s + var(--s) * 0.4s) backwards; } /* slide 14 builds step by step; its backup is whole at the first frame */
 /* Slide 14 only (data-mark, set by farm-b.js): three ways to mark what FARM adds, to compare. */
 .whole .key span { white-space: nowrap; }
 .whole .key .dim-only { display: none; }
@@ -236,11 +236,7 @@
 .whole[data-mark="dim"] .wires text { opacity: 0.65; }
 .whole[data-mark="dim"] .key :is(i, .plain) { display: none; }
 .whole[data-mark="dim"] .key .dim-only { display: inline; }
-/* The same pipeline with every step, a backup slide: it keeps the title and the top padding of slide 14 instead of the
-   smaller ones of a backup slide, and points its arrows at its own tip. */
-.reveal .slides > section.backup.whole { padding-top: var(--pad-top); }
-html.reveal-print .reveal .slides section.backup.whole { padding-top: var(--pad-top) !important; }
-.reveal .backup.whole h2 { margin-bottom: 10px; font-size: var(--r-heading2-size); }
+/* The same pipeline with every step, a backup slide: it points its arrows at its own tip. */
 .backup.whole .wires .flow { marker-end: url(#whole-full-tip); }
 
 /* The PDF has one still page per click state: everything is there at once. */

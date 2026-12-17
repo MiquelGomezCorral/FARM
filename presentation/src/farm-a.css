@@ -379,11 +379,7 @@ html.reveal-print .farm-intro *, html.reveal-print .farm-intro *::before, html.r
 .arr { --lw: 84px; position: relative; display: flex; align-items: center; justify-content: center; height: 62px; }
 .arr .al { position: absolute; left: 0; right: 0; top: -2px; text-align: center; color: var(--muted); font: 22px/1.2 var(--font-text); }
 
-/* ---- Hard and soft: the two backups with this grid. The backup "Hard and soft" keeps the title and the top padding of a
-   FARM slide instead of the backup's. */
-.reveal .slides > section.backup.priority { padding-top: var(--pad-top); }
-html.reveal-print .reveal .slides section.backup.priority { padding-top: var(--pad-top) !important; }
-.reveal .backup.priority h2 { margin-bottom: 10px; font-size: var(--r-heading2-size); }
+/* ---- Hard and soft: the two backups with this grid. */
 :is(.priority, .backup) .quad { display: grid; grid-template-columns: 130px 1fr 1fr; gap: 16px 22px; margin-top: 24px; align-items: stretch; }
 .quad .head { align-self: start; text-align: center; font-size: 38px; font-weight: 600; line-height: 1.2; }
 .quad .side { display: flex; align-items: center; justify-content: flex-end; color: var(--muted); font-size: 32px; font-weight: 600; }
