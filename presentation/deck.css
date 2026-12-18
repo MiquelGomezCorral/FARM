@@ -372,3 +372,7 @@ html.reveal-print .reveal .slides section.backup { padding-top: 36px !important;
 .backup .bk-tpl svg { display: block; }
 .reveal .backup .bk-tpl .drawing tspan.tt { font-family: KaTeX_Math, var(--math); font-style: italic; font-size: 106%; }
 .reveal .backup .bk-tpl + .src { margin-top: 8px; }
+
+/* Backup "All the rewards": the order of the five episodes, one plain line under the table. */
+.reveal .backup p.bk-order { margin: 8px 0 0; font-size: 24px; line-height: 1.25; text-align: center; }
+.reveal .backup p.bk-order .sign { margin: 0 6px; color: var(--muted); }
