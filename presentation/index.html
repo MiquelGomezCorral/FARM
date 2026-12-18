@@ -2070,7 +2070,45 @@ Si preguntan: en la fórmula, F incluye el paso actual, así que b en el mismo p
   <p class="src">Thesis Figures 6.3 and 6.4.</p>
   <aside class="notes">
     <ul>
-      <li>Backup. Figuras 6.3 (modelos llamados a través de un proveedor) y 6.4 (modelos de pesos abiertos) de la memoria. La tabla 6.5, con todos los modelos y niveles, está en la última diapositiva de backup.</li>
+      <li>Backup. Figuras 6.3 (modelos llamados a través de un proveedor) y 6.4 (modelos de pesos abiertos) de la memoria. La tabla 6.5, con todos los modelos y niveles, está en la diapositiva siguiente.</li>
+      <li>Si preguntan por qué 138 y no 266: este estudio usa solo los 46 textos difíciles, aquellos en los que el Generador se había equivocado, y cada uno se genera tres veces: 46 por 3, 138. Solo se genera la RM, no se entrena.</li>
+    </ul>
+  </aside>
+</section>
+
+<!-- Slide 42, a backup with no click and no motion, right after the two figures of the same section (slide 41): thesis Table 6.5 (tab:res-llms, paper/plantillatfg.tex lines
+     2110 to 2136), every model at every thinking level, cell for cell. Each level has two columns: the right RMs of 138 (bold when
+     all 138 are right) and, in grey, the median time of a run. A dash is a level that the model does not offer or that was not run.
+     Slide 41 points here. -->
+<section class="backup bk-models" data-visibility="uncounted" data-timing="0">
+  <h2>Language models and thinking: every model and level</h2>
+  <table class="booktabs">
+    <thead>
+      <tr><th>Model</th><th colspan="2">none</th><th colspan="2">low</th><th colspan="2">medium</th><th colspan="2">high</th><th colspan="2">max</th></tr>
+    </thead>
+    <tbody>
+      <tr class="grp"><td colspan="11">Called through a provider</td></tr>
+      <tr><td>Default pair</td><td class="num">105</td><td class="time">4 s</td><td class="num">134</td><td class="time">12 s</td><td class="num">136</td><td class="time">18 s</td><td class="num"><b>138</b></td><td class="time">20 s</td><td class="num"><b>138</b></td><td class="time">88 s</td></tr>
+      <tr><td>Haiku 5.5</td><td class="none" colspan="2">–</td><td class="num">132</td><td class="time">10 s</td><td class="num">134</td><td class="time">11 s</td><td class="num">137</td><td class="time">14 s</td><td class="num"><b>138</b></td><td class="time">111 s</td></tr>
+      <tr><td>GPT-6 Luna</td><td class="num">94</td><td class="time">19 s</td><td class="num">89</td><td class="time">18 s</td><td class="num">100</td><td class="time">20 s</td><td class="num">134</td><td class="time">22 s</td><td class="num">137</td><td class="time">32 s</td></tr>
+      <tr class="grp sep"><td colspan="11">On the university’s cluster</td></tr>
+      <tr><td>Muse Glimmer 30B</td><td class="none" colspan="2">–</td><td class="num">122</td><td class="time">82 s</td><td class="num">132</td><td class="time">155 s</td><td class="num">133</td><td class="time">229 s</td><td class="num">130</td><td class="time">271 s</td></tr>
+      <tr><td>Gemma 4 31B</td><td class="num">109</td><td class="time">18 s</td><td class="none" colspan="2">–</td><td class="none" colspan="2">–</td><td class="num">132</td><td class="time">168 s</td><td class="none" colspan="2">–</td></tr>
+      <tr><td>Qwen3.8 27B</td><td class="num">97</td><td class="time">38 s</td><td class="num">133</td><td class="time">128 s</td><td class="num">135</td><td class="time">155 s</td><td class="none" colspan="2">–</td><td class="num"><b>138</b></td><td class="time">381 s</td></tr>
+      <tr><td>gpt-oss-120b</td><td class="none" colspan="2">–</td><td class="num">100</td><td class="time">15 s</td><td class="num">118</td><td class="time">33 s</td><td class="num">126</td><td class="time">117 s</td><td class="none" colspan="2">–</td></tr>
+      <tr class="grp sep"><td colspan="11">On the PC used for this thesis</td></tr>
+      <tr><td>Qwen3.5 9B</td><td class="num">34</td><td class="time">15 s</td><td class="none" colspan="2">–</td><td class="none" colspan="2">–</td><td class="num">95</td><td class="time">272 s</td><td class="none" colspan="2">–</td></tr>
+      <tr><td>Gemma 4 12B</td><td class="num">32</td><td class="time">71 s</td><td class="none" colspan="2">–</td><td class="none" colspan="2">–</td><td class="num">111</td><td class="time">82 s</td><td class="none" colspan="2">–</td></tr>
+      <tr><td>gpt-oss-20b</td><td class="none" colspan="2">–</td><td class="num">66</td><td class="time">39 s</td><td class="num">82</td><td class="time">121 s</td><td class="num">92</td><td class="time">406 s</td><td class="none" colspan="2">–</td></tr>
+      <tr><td>Llama 3.1 8B</td><td class="num">7</td><td class="time">12 s</td><td class="none" colspan="2">–</td><td class="none" colspan="2">–</td><td class="none" colspan="2">–</td><td class="none" colspan="2">–</td></tr>
+    </tbody>
+  </table>
+  <p class="src">Right RMs of 138 runs at each level; in grey, the median time of a run. Times compare only within a group.</p>
+  <p class="src">138 runs = 46 hard task texts (where the Generator had made mistakes) × 3 runs each. Generation only.</p>
+  <p class="src">Thesis Table 6.5.</p>
+  <aside class="notes">
+    <ul>
+      <li>Backup. Tabla 6.5 de la memoria: las RM correctas de 138 ejecuciones y el tiempo mediano de cada modelo en cada nivel de pensamiento. Con el par por defecto, el nivel high basta para acertarlas todas, y FARM no depende de ese par: Haiku 5.5, GPT-6 Luna y Qwen3.8 27B aciertan todas o todas menos una. Los modelos que caben en un PC se quedan lejos.</li>
       <li>Si preguntan por qué 138 y no 266: este estudio usa solo los 46 textos difíciles, aquellos en los que el Generador se había equivocado, y cada uno se genera tres veces: 46 por 3, 138. Solo se genera la RM, no se entrena.</li>
     </ul>
   </aside>
@@ -2454,44 +2492,6 @@ Si preguntan: en la fórmula, F incluye el paso actual, así que b en el mismo p
       <li>En pruebas durante el desarrollo sí lo vimos, en DoorKey. Una RM de ARM-FM daba recompensa por coger la llave y volvía atrás al soltarla: el agente cogía y soltaba la llave cientos de veces por episodio y nunca abría la puerta. Con la RM de FARM, esa misma tarea se aprendía. No son datos del experimento final.</li>
       <li>El compilador de FARM rechaza cualquier RM con un bucle así. En la RM de FARM para esta misma tarea, la caída y volver a coger la caja no dan recompensa.</li>
       <li>Si preguntan si algún agente lo explotó en el experimento final: no. Los 24 bucles pasan por un evento que pone el entorno, la caída de la caja o la sirena, y el entorno lo produce como mucho dos veces por episodio; soltar la caja a propósito no cuenta como caída.</li>
-    </ul>
-  </aside>
-</section>
-
-<!-- The last slide of the deck, a backup with no click and no motion: thesis Table 6.5 (tab:res-llms, paper/plantillatfg.tex lines
-     2110 to 2136), every model at every thinking level, cell for cell. Each level has two columns: the right RMs of 138 (bold when
-     all 138 are right) and, in grey, the median time of a run. A dash is a level that the model does not offer or that was not run.
-     Slide 41, with the two figures of the same section, points here. -->
-<section class="backup bk-models" data-visibility="uncounted" data-timing="0">
-  <h2>Language models and thinking: every model and level</h2>
-  <table class="booktabs">
-    <thead>
-      <tr><th>Model</th><th colspan="2">none</th><th colspan="2">low</th><th colspan="2">medium</th><th colspan="2">high</th><th colspan="2">max</th></tr>
-    </thead>
-    <tbody>
-      <tr class="grp"><td colspan="11">Called through a provider</td></tr>
-      <tr><td>Default pair</td><td class="num">105</td><td class="time">4 s</td><td class="num">134</td><td class="time">12 s</td><td class="num">136</td><td class="time">18 s</td><td class="num"><b>138</b></td><td class="time">20 s</td><td class="num"><b>138</b></td><td class="time">88 s</td></tr>
-      <tr><td>Haiku 5.5</td><td class="none" colspan="2">–</td><td class="num">132</td><td class="time">10 s</td><td class="num">134</td><td class="time">11 s</td><td class="num">137</td><td class="time">14 s</td><td class="num"><b>138</b></td><td class="time">111 s</td></tr>
-      <tr><td>GPT-6 Luna</td><td class="num">94</td><td class="time">19 s</td><td class="num">89</td><td class="time">18 s</td><td class="num">100</td><td class="time">20 s</td><td class="num">134</td><td class="time">22 s</td><td class="num">137</td><td class="time">32 s</td></tr>
-      <tr class="grp sep"><td colspan="11">On the university’s cluster</td></tr>
-      <tr><td>Muse Glimmer 30B</td><td class="none" colspan="2">–</td><td class="num">122</td><td class="time">82 s</td><td class="num">132</td><td class="time">155 s</td><td class="num">133</td><td class="time">229 s</td><td class="num">130</td><td class="time">271 s</td></tr>
-      <tr><td>Gemma 4 31B</td><td class="num">109</td><td class="time">18 s</td><td class="none" colspan="2">–</td><td class="none" colspan="2">–</td><td class="num">132</td><td class="time">168 s</td><td class="none" colspan="2">–</td></tr>
-      <tr><td>Qwen3.8 27B</td><td class="num">97</td><td class="time">38 s</td><td class="num">133</td><td class="time">128 s</td><td class="num">135</td><td class="time">155 s</td><td class="none" colspan="2">–</td><td class="num"><b>138</b></td><td class="time">381 s</td></tr>
-      <tr><td>gpt-oss-120b</td><td class="none" colspan="2">–</td><td class="num">100</td><td class="time">15 s</td><td class="num">118</td><td class="time">33 s</td><td class="num">126</td><td class="time">117 s</td><td class="none" colspan="2">–</td></tr>
-      <tr class="grp sep"><td colspan="11">On the PC used for this thesis</td></tr>
-      <tr><td>Qwen3.5 9B</td><td class="num">34</td><td class="time">15 s</td><td class="none" colspan="2">–</td><td class="none" colspan="2">–</td><td class="num">95</td><td class="time">272 s</td><td class="none" colspan="2">–</td></tr>
-      <tr><td>Gemma 4 12B</td><td class="num">32</td><td class="time">71 s</td><td class="none" colspan="2">–</td><td class="none" colspan="2">–</td><td class="num">111</td><td class="time">82 s</td><td class="none" colspan="2">–</td></tr>
-      <tr><td>gpt-oss-20b</td><td class="none" colspan="2">–</td><td class="num">66</td><td class="time">39 s</td><td class="num">82</td><td class="time">121 s</td><td class="num">92</td><td class="time">406 s</td><td class="none" colspan="2">–</td></tr>
-      <tr><td>Llama 3.1 8B</td><td class="num">7</td><td class="time">12 s</td><td class="none" colspan="2">–</td><td class="none" colspan="2">–</td><td class="none" colspan="2">–</td><td class="none" colspan="2">–</td></tr>
-    </tbody>
-  </table>
-  <p class="src">Right RMs of 138 runs at each level; in grey, the median time of a run. Times compare only within a group.</p>
-  <p class="src">138 runs = 46 hard task texts (where the Generator had made mistakes) × 3 runs each. Generation only.</p>
-  <p class="src">Thesis Table 6.5.</p>
-  <aside class="notes">
-    <ul>
-      <li>Backup. Tabla 6.5 de la memoria: las RM correctas de 138 ejecuciones y el tiempo mediano de cada modelo en cada nivel de pensamiento. Con el par por defecto, el nivel high basta para acertarlas todas, y FARM no depende de ese par: Haiku 5.5, GPT-6 Luna y Qwen3.8 27B aciertan todas o todas menos una. Los modelos que caben en un PC se quedan lejos.</li>
-      <li>Si preguntan por qué 138 y no 266: este estudio usa solo los 46 textos difíciles, aquellos en los que el Generador se había equivocado, y cada uno se genera tres veces: 46 por 3, 138. Solo se genera la RM, no se entrena.</li>
     </ul>
   </aside>
 </section>
