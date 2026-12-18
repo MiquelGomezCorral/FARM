@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Study guide for the defence</title><style>
+:root{--ink:#1c1c1c;--muted:#666;--line:#ddd;--bg:#fff;--soft:#f5f2ee;--accent:#8a4500}
+@media (prefers-color-scheme:dark){:root{--ink:#e8e6e3;--muted:#a5a5a5;--line:#3a3a3a;--bg:#161616;--soft:#222;--accent:#e0a060}}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:28px 22px 80px;max-width:800px;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1{font-size:30px;margin:0 0 10px}
+h2{font-size:23px;margin:44px 0 8px;padding-top:14px;border-top:2px solid var(--accent)}
+h3{font-size:14px;margin:22px 0 6px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+p{margin:8px 0}ul,ol{margin:6px 0;padding-left:22px}li{margin:5px 0}
+a{color:var(--accent)}
+table{border-collapse:collapse;margin:8px 0;width:100%}td,th{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+nav{background:var(--soft);padding:10px 16px;border-radius:8px;margin:16px 0}nav ol{margin:0}
+details.q{border:1px solid var(--line);border-radius:8px;margin:7px 0;padding:8px 12px}
+details.q summary{cursor:pointer;font-weight:600}
+details.more{margin:18px 0 6px;padding:8px 12px;background:var(--soft);border-radius:8px}
+details.more summary{cursor:pointer;color:var(--accent);font-size:14px;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+details.q p{margin:8px 0 2px}
+.bk{color:var(--muted);font-size:15px}
+button{font:inherit;padding:5px 12px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);cursor:pointer}
+.bar{position:sticky;top:0;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;font-size:15px;color:var(--muted)}
+@media print{.bar{display:none}details.q{break-inside:avoid}}
+</style></head><body>
+<div class="bar"><button id="all">Show all answers</button><span>Questions open on a click: answer aloud first, then look.</span></div>
+<h1>Study guide for the defence</h1>
+<p><strong>Checked version.</strong> A second reader compared every line with the thesis, about 210 items.</p>
+<p>Six sections, one per block of chapters, each with the same blocks: what matters, what the slides leave out, where
+each thing comes from, questions with an answer to say aloud, and what the thesis leaves open. Source: the shipped
+thesis and its bibliography, nothing else.</p>
+<h2 id="corrected-by-the-check">Corrected by the check</h2>
+<p>If you read the first version (22:42 to 22:47), these are the lines that changed. Everything else was confirmed.</p>
+<ul>
+<li><strong>ARM-FM and rewarding loops (section 1).</strong> It is the condition of its guarantee that fails, not the guarantee: the guarantee needs an RM with no rewarding loop, and the paper's own Meta-World RM has one. ARM-FM has no automatic check for them: it only asks its Critic, a language model, to look.</li>
+<li><strong>ARM-FM and the human (section 1).</strong> A person is needed sometimes (3 of its 7 settings), not always.</li>
+<li><strong>The well (section 1).</strong> A broken hard rule leads to the well, except in RespondedExistence and Response, which have no violated state.</li>
+<li><strong>Who intersects (section 2).</strong> FL-AT intersects the automata; FARM prepares them before.</li>
+<li><strong>Re-arming (section 2).</strong> Only the violated state of a soft rule takes the start state's edges.</li>
+<li><strong>Environment description (section 2).</strong> Its eight parts go from the environment to example tasks.</li>
+<li><strong>Preferences against finishing (section 3).</strong> One unmet preference does not outweigh finishing; many can.</li>
+<li><strong>Hard break (section 3).</strong> The progress already paid is taken back: «se quita», not «se devuelve».</li>
+<li><strong>The Critic's 30% (section 3).</strong> 12 of 41 on average, at its first call.</li>
+<li><strong>The judge (section 4).</strong> The trained agent plays the 100 judged episodes and the judge scores them. Only FARM and ARM-FM train on the reward of an RM; "right" (clauses equal to an accepted answer) is said of FARM's RMs only.</li>
+<li><strong>No RM learns 23 of 60 (section 5).</strong> The first version said the thesis gives no count. By kind: step-by-step 3, no goal 9, with a goal 10, shop 1.</li>
+<li><strong>ARM-FM's 114 RMs not built (section 5).</strong> The start state marked final explains 57 of them, not all.</li>
+<li><strong>A right RM that does not learn (sections 5 and 6).</strong> The missing reward is the likely cause; no run isolates it.</li>
+<li><strong>Rewording (section 6).</strong> Rephrasing has little effect on the RM, which is less than "the same RM for any wording".</li>
+<li><strong>A model that writes LTLf (section 6).</strong> It could give smaller RMs; untested.</li>
+</ul>
+<nav><ol><li><a href="#corrected-by-the-check">Corrected by the check</a></li><li><a href="#the-thesis-in-ten-sentences">The thesis in ten sentences</a></li><li><a href="#1-motivation-and-state-of-the-art">1. Motivation and state of the art</a></li><li><a href="#2-farm-steps-1-and-2-from-the-task-to-the-automaton">2. FARM, steps 1 and 2: from the task to the automaton</a></li><li><a href="#3-farm-steps-3-and-4-the-rewards-the-critic-the-output">3. FARM, steps 3 and 4: the rewards, the Critic, the output</a></li><li><a href="#4-limitations-and-how-it-was-evaluated">4. Limitations and how it was evaluated</a></li><li><a href="#5-results">5. Results</a></li><li><a href="#6-conclusions-future-work-and-the-rest">6. Conclusions, future work and the rest</a></li><li><a href="#7-where-the-thesis-can-be-challenged">7. Where the thesis can be challenged</a></li></ol></nav>
+<h2 id="the-thesis-in-ten-sentences">The thesis in ten sentences</h2>
+<ol>
+<li>Foundation-model methods write Reward Machines (RMs) from natural-language tasks, but give no formal guarantee and need a human to check them.</li>
+<li>FARM has a language model state the task as clauses from eight fixed templates; fixed tools compile them into the RM.</li>
+<li>Step 1: the Generator writes clauses, each with a template, propositions, a priority and one plain sentence.</li>
+<li>Step 2: the compiler builds one automaton per clause and combines them.</li>
+<li>Step 3: it turns the automaton into an RM whose rewards follow a few rules.</li>
+<li>Step 4: the Critic, a second language model, accepts the result or rejects it with comments.</li>
+<li>Two experiments: one builds RMs and checks them against their tasks, one trains agents and judges what they learn.</li>
+<li>FARM built 265 of 266 RMs (99.6%), none edited by hand; the rebuilt ARM-FM built 57%; agents learned 72% of 60 tasks with FARM's RMs and 38% with no RM.</li>
+<li>Limits: ambiguous language, RMs that cannot maximise or count without bound, environments where a right RM is not enough.</li>
+<li>Next: smaller RMs, a model that writes LTLf, a way to refuse, counting.</li>
+</ol>
+<h2 id="1-motivation-and-state-of-the-art">1. Motivation and state of the art</h2>
+<p><strong>In one line.</strong> A hand-written reward is costly and an LLM alone is unreliable, so FARM lets the LLM read the task and fixed tools build the RM.</p>
+<h3>What matters</h3>
+<ul>
+<li><strong>Reward is hard to write.</strong> The reward decides what the agent learns. Sparse reward gives almost no signal, shaping helps, and people tune it by hand.</li>
+<li><strong>Formal methods and RMs.</strong> A formal task has one exact meaning, so fixed tools build the same reward each time. An RM pays as the steps are done.</li>
+<li><strong>An LLM alone is not reliable.</strong> It gives different answers to the same input and states false things, so ARM-FM relies on a person to check.</li>
+<li><strong>The whole task.</strong> A person states a goal, an order, rules and preferences. Only a reward that holds all of them carries the whole task.</li>
+<li><strong>Four objectives.</strong> Capture the whole task. Fixed tools, same kind of task, same kind of RM. No human expert. Compare with ARM-FM and with no RM.</li>
+<li><strong>Four problems of ARM-FM.</strong> Narrow tasks, inconsistent generation, human verification, reproducibility.</li>
+<li><strong>Three aims.</strong> Wider tasks with rules and preferences, RMs without an expert, same task kind and same RM kind (a shared schema).</li>
+</ul>
+<h3>Not on the slides</h3>
+<ul>
+<li><strong>Two groups.</strong> People who know RL save tuning time. People who know only the task state it in plain language. No study with users: only learning is measured.</li>
+<li><strong>Shaping guarantee.</strong> Shaping with γΦ(s')−Φ(s) leaves the optimal policy unchanged, and no other form does in general.</li>
+<li><strong>Reward on the transition.</strong> The 2018 formulation pays on the pair of states of a transition, as the RM text format of the thesis does.</li>
+<li><strong>Costs of RMs.</strong> Someone must build the RM, and the labelling function is assumed to exist and be correct.</li>
+<li><strong>ARM-FM output.</strong> A LARM has an RM, labelling code and a description of each state. GPT-4o writes it, except in one environment, which uses open-source models.</li>
+<li><strong>Its DoorKey RM.</strong> Four states: key 0.2, door 0.3, goal 1.0. Dropping the key before the door is open costs 0.2.</li>
+<li><strong>Its condition fails.</strong> Its guarantee needs no rewarding loop. The paper says its RMs have none, yet its Meta-World RM has a three-transition cycle that leaves +0.20 per lap.</li>
+<li><strong>Human help.</strong> 3 of the 7 settings needed a human. One lacked a transition for dropping the key, one needed intermediate rewards.</li>
+<li><strong>Template RMs.</strong> Sixteen RMs, hard and soft. Only a hard goal gives a final state. A broken hard rule leads to the well, except in RespondedExistence and Response. A soft clause never ends the episode.</li>
+</ul>
+<h3>Where it comes from</h3>
+<ul>
+<li><strong>Reward Machines and shaping.</strong> Toro Icarte et al., 2018 (ICML) and 2022 (JAIR); shaping by Ng et al., 1999. FARM follows them for the formalisation, counterfactual learning and shaping.</li>
+<li><strong>ARM-FM.</strong> Creus Castanyer et al., 2026 (ICLR). An LLM writes the RM. FARM compares against a reconstruction of it.</li>
+<li><strong>LTL, LTLf, RL.</strong> Pnueli, 1977. De Giacomo and Vardi, 2013: every LTLf formula has a DFA. Camacho et al., 2019: RMs express LTLf rewards.</li>
+<li><strong>Templates.</strong> Declare, by Pesic and van der Aalst, 2006 (ConDec): a catalogue of patterns, each with an LTL meaning.</li>
+<li><strong>Hard and soft.</strong> PDDL3, Gerevini and Long, 2006. FARM carries the split into RMs.</li>
+<li><strong>LLM faults.</strong> Ouyang et al., 2025 (non-determinism); Huang et al., 2025 (false statements).</li>
+</ul>
+<h3>If they ask</h3><div class="quiz">
+<details class="q"><summary>Why generate the reward?</summary><p>«Escribir la recompensa a mano lleva tiempo y pide experiencia. Si se construye desde la tarea, se ahorra ese tiempo y el RL llega a quien no es experto.»</p></details>
+<details class="q"><summary>What is wrong with ARM-FM?</summary><p>«Cuatro cosas. Sus tareas son estrechas, el LLM escribe una RM distinta cada vez, a veces hace falta una persona que la revise y no se puede reproducir.»</p><p class="bk">Backup: <a href="../#/44">slide 44</a> (narrow tasks)</p></details>
+<details class="q"><summary>What is reward farming?</summary><p>«Es dar vueltas a un ciclo de la RM cuyas recompensas suman más de cero y cobrar sin acercarse a terminar la tarea. ARM-FM solo pide al Crítico, un LLM, que busque ciclos así.»</p><p class="bk">Backup: <a href="../#/51">slide 51</a></p></details>
+<details class="q"><summary>Why LTLf?</summary><p>«LTL habla de trazas infinitas y nuestros episodios son finitos. LTLf lee las fórmulas sobre trazas finitas, y cada fórmula tiene un DFA.»</p></details>
+<details class="q"><summary>Where do the templates come from?</summary><p>«Del catálogo Declare, de Pesic y van der Aalst, 2006. Cada plantilla tiene un significado en LTL.»</p><p class="bk">Backup: <a href="../#/27">slide 27</a></p></details>
+<details class="q"><summary>Is the RM robust to the LLM?</summary><p>«Es un objetivo, no una promesa. El modelo solo lee la tarea y herramientas fijas construyen la RM, pero su lectura puede fallar.»</p></details>
+<details class="q"><summary>Can you reproduce ARM-FM?</summary><p>«Su artículo no publica código. Reconstruimos la línea base con el material que publicó, y sus resultados pueden diferir de los originales.»</p></details>
+</div>
+<h3>The thesis does not say</h3>
+<ul>
+<li><strong>Which environment used open-source models in ARM-FM?</strong> It names none.</li>
+<li><strong>Which was the third setting that needed a human?</strong> It describes two.</li>
+<li><strong>How much better was ARM-FM than its baselines?</strong> It gives no numbers.</li>
+</ul>
+<details class="more"><summary>Further detail, for a second read</summary><ul>
+<li><strong>Thesis structure.</strong> Glossary first. Appendices: Sustainable Development Goals, use of AI, implementation, evaluation, examples.</li>
+<li><strong>RM definition and product.</strong> Five parts: states, initial state, final states, a transition function, a reward function. A labelling function gives each environment transition its propositions. The agent learns in the product of environment and RM.</li>
+<li><strong>Learning methods on RMs.</strong> QRM: one sub-policy per RM state. CRM: one experience per RM state each step. HRM: one sub-policy per edge plus a higher-level one. Shaping: Φ(s,u) = −v*(u).</li>
+<li><strong>RMs are hard to read.</strong> An RM graph is hard to follow beyond a few states.</li>
+<li><strong>ARM-FM loop.</strong> A Generator writes the RM, a Critic reviews it over several rounds, a human may approve it. The policy gets a text embedding of the current state's description.</li>
+<li><strong>ARM-FM evaluation.</strong> Four environments: MiniGrid (DoorKey and three harder tasks), Craftium, Meta-World, XLand-MiniGrid. The LARM agent beats baselines on DoorKey, alone solves all three harder MiniGrid tasks, learns on Craftium where the agent without it makes no progress.</li>
+<li><strong>LTL operators.</strong> X next, F eventually, G always, φ U ψ until: ψ holds at some step from now on, φ at every step before it.</li>
+<li><strong>LTLf expressiveness.</strong> Next needs a following step. Expressiveness: first-order logic over finite traces, less than regular expressions.</li>
+<li><strong>Two DoorKey formulas.</strong> "Reaches the goal at some point" is F at_goal. "The door is not open before the key is held" is (¬door_open U has_key) ∨ G ¬door_open.</li>
+<li><strong>Product of automata.</strong> One state per pair of states, following both graphs at once. Camacho et al., 2019 combine specifications with it.</li>
+<li><strong>PDDL3 content.</strong> State trajectory constraints (always, sometime, at-most-once, sometime-before) and preferences. A valid plan meets every hard constraint; a broken preference adds a cost.</li>
+<li><strong>Narrow-task examples.</strong> DoorKey: key, door, goal. BlockedUnlockPickup: ball, key, door, box. Craftium: wood, stone, iron, diamond. None states a rule that holds throughout or separates what must happen from what is preferable.</li>
+<li><strong>ARM-FM reproducibility.</strong> Appendices print prompts, six RMs, labelling functions of four MiniGrid tasks and the hyperparameters. The first author's public repository, uncited by the paper, covers four MiniGrid tasks. The authors did not answer contact attempts.</li>
+<li><strong>Alignment.</strong> Ji et al., 2025: alignment aims to make AI follow human intentions and values. The thesis equates it with a reward capturing the whole task.</li>
+<li><strong>Schema example.</strong> "Gather wood, then stone, then iron" and "attend the client, prepare the order, then serve it" share "first a, then b, then c".</li>
+</ul></details>
+<h2 id="2-farm-steps-1-and-2-from-the-task-to-the-automaton">2. FARM, steps 1 and 2: from the task to the automaton</h2>
+<p><strong>In one line.</strong> A language model splits the task into clauses, templates turn them into LTLf formulas, and FL-AT with MONA builds DFAs, FARM prepares them and FL-AT intersects them into one automaton.</p>
+<h3>What matters</h3>
+<ul>
+<li><strong>Four steps, two kinds.</strong> Steps 1 and 4 use a language model. Steps 2 and 3, the compiler, use none, so the models are the only source of variability.</li>
+<li><strong>A clause has three parts.</strong> Propositions, a template and a priority. "Reach the goal, ideally without ever losing the key" gives Existence(at_goal), hard, and Absence(key_lost), soft.</li>
+<li><strong>Eight Declare templates.</strong> Each is a fixed pattern with placeholders and a fixed LTLf formula. The Generator picks and fills them with propositions, which are events such as has_key.</li>
+<li><strong>Priority never changes the formula.</strong> Step 3 tells hard from soft. Breaking a hard clause prevents the task from being completed. Breaking a soft one costs a penalty.</li>
+<li><strong>Step 2 has three parts.</strong> MONA builds one DFA per clause, FARM prepares the DFAs, FL-AT intersects them.</li>
+<li><strong>DFA preparation.</strong> Progress marking labels each state Pending, Satisfied or Violated. Edge insertion re-arms soft rules. Simplification merges states.</li>
+<li><strong>One automaton.</strong> The intersection accepts a trace only if every DFA does. Each state is a tuple with one label per clause.</li>
+</ul>
+<h3>Not on the slides</h3>
+<ul>
+<li><strong>Wording picks template and priority.</strong> "Right away" is ChainResponse. "Ideally" makes a clause soft, with the same formula. A sequence is Existence on the last step plus one Precedence per consecutive pair, and the hard Existence forces the earlier steps.</li>
+<li><strong>Response against Precedence.</strong> Response(a,b): every a gets a b at the same step or later. Precedence(a,b): every b needs an earlier a.</li>
+<li><strong>Generator inputs.</strong> A fixed few-shot system prompt and a user prompt with the task and environment description.</li>
+<li><strong>The Generator prompt.</strong> NL2LTL's prompt offers five templates and defines none. FARM's defines all eight, maps phrases to templates and lists the words that make a clause soft.</li>
+<li><strong>The answer cannot carry a formula.</strong> A clause holds a template name, propositions from the environment description, a priority and one sentence the compiler never reads.</li>
+<li><strong>Environment description.</strong> Written once per environment, in plain language, with no code. Eight parts, from the environment to example tasks.</li>
+<li><strong>Re-arming.</strong> A soft rule's violated state takes the start state's edges. It applies to Absence, Precedence, ChainResponse and NotCoExistence, found by checking the DFA, not by a template table.</li>
+<li><strong>Start-state merge and fold.</strong> The start state merges with its idle successor only if no edge returns to it, the successor is not violated and both transition alike. The fold merges a soft Absence's violated state into its satisfied one and keeps the break as a mark on the edge.</li>
+</ul>
+<h3>Where it comes from</h3>
+<ul>
+<li><strong>IBM NL2LTL.</strong> Fuggitti and Chakraborti, 2023 (AAAI): natural language to LTLf. Its eight templates come from the Declare language. FARM reuses the template classes, replaces the prompt, and adds the environment description and the priority.</li>
+<li><strong>FL-AT and MONA.</strong> Middleton et al., 2020 (ICAPS demo), and Henriksen et al., 1995: formula to minimal DFA. FARM splits FL-AT's two steps and inserts the DFA preparation. FARM also replaces the rewards and final states.</li>
+<li><strong>DFA intersection.</strong> Rabin and Scott, 1959, generalised to many DFAs as in Camacho et al., 2019. Used as it is.</li>
+<li><strong>Our own.</strong> The DFA preparation, the Generator prompt and the environment description.</li>
+</ul>
+<h3>If they ask</h3><div class="quiz">
+<details class="q"><summary>Why not let the model write LTLf directly?</summary><p>«El modelo solo elige una plantilla de una lista cerrada y rellena sus proposiciones. La plantilla escribe la fórmula, así que no puede inventarla.»</p><p class="bk">Backup: <a href="../#/27">slide 27</a></p></details>
+<details class="q"><summary>Where do the eight templates come from?</summary><p>«Vienen del lenguaje Declare, a través de NL2LTL de IBM. Usamos sus clases de plantilla y escribimos un prompt propio para las ocho.»</p><p class="bk">Backup: <a href="../#/27">slide 27</a></p></details>
+<details class="q"><summary>How does a hard rule differ from a soft preference?</summary><p>«La fórmula es la misma. La diferencia aparece al refinar la RM. Una regla rota hace fallar la tarea y una preferencia rota se penaliza.»</p><p class="bk">Backup: <a href="../#/25">slide 25</a></p></details>
+<details class="q"><summary>Why give the Generator an environment description?</summary><p>«Para que sepa qué eventos existen y cómo se producen. Se escribe una vez por entorno y sin código. Las cláusulas solo usan las proposiciones que lista.»</p><p class="bk">Backup: <a href="../#/37">slide 37</a></p></details>
+<details class="q"><summary>Why re-arm soft rules?</summary><p>«Una fórmula da un solo veredicto por traza. Sin re-armar, una preferencia rota se penalizaría una vez por episodio. Con el re-armado, cada ruptura se penaliza.»</p></details>
+<details class="q"><summary>Why merge the start state?</summary><p>«El estado inicial de MONA solo sirve antes del primer paso, y un episodio siempre tiene al menos uno. Si se comporta igual que su sucesor, los unimos y la RM es más pequeña.»</p></details>
+</div>
+<h3>The thesis does not say</h3>
+<ul>
+<li><strong>Why these eight templates?</strong> It takes eight from Declare and does not say why these.</li>
+<li><strong>Do the merges keep the behaviour?</strong> It gives conditions and reasons for the merge and the fold, but no proof.</li>
+</ul>
+<details class="more"><summary>Further detail, for a second read</summary><ul>
+<li><strong>Declare origin.</strong> Declare specifies business processes declaratively. Pesic and van der Aalst introduced it as ConDec in 2006. The eight templates come from it.</li>
+<li><strong>States removed at three points.</strong> The compiler removes or merges states it does not need in the DFA simplification, the outcome marking and the RM simplification.</li>
+<li><strong>Propositions are high-level events.</strong> They go beyond the low-level actions. In DoorKey the agent moves in four directions and interacts with objects. Touching the key emits has_key, reaching the goal emits at_goal.</li>
+<li><strong>The four LTLf operators.</strong> F: holds at some step from now on. G: at every step from now on. X: at the very next step. a U b: b holds at some step and a at every step before it.</li>
+<li><strong>Running examples: clauses and templates.</strong> The three tasks hold seven clauses and use four different templates. Clauses of one template give automata of the same structure.</li>
+<li><strong>Rule against goal.</strong> A rule only restricts what may happen, like the soft Absence of key_lost. A goal requires something to happen, like the hard Existence of at_goal.</li>
+<li><strong>The three labels.</strong> Satisfied: the DFA accepts in that state. Pending: not yet, but an accepting state is reachable. Violated: none is reachable.</li>
+<li><strong>Careful key intersection.</strong> Existence has two states and Absence one, so the intersection has two. The start is (Pending, Satisfied), the only accepting state (Satisfied, Satisfied). Steps that lose the key carry the break as a mark.</li>
+<li><strong>A soft word covers part of the task.</strong> The Generator prompt lists the words that make a clause soft. Such a word covers only the part of the task it qualifies.</li>
+<li><strong>The fork's two changes.</strong> In FL-AT, MONA's first state is removed only when redundant. Each intersection state tells the state of every clause.</li>
+</ul></details>
+<h2 id="3-farm-steps-3-and-4-the-rewards-the-critic-the-output">3. FARM, steps 3 and 4: the rewards, the Critic, the output</h2>
+<p><strong>In one line.</strong> Step 3 turns the intersection automaton into an RM that marks outcomes, pays rewards in a fixed order and merges equal states; Step 4 has a second LLM, the Critic, review the clauses.</p>
+<h3>What matters</h3>
+<ul>
+<li><strong>Three parts, FL-AT's rewards dropped.</strong> Outcome marking, reward assignment, RM simplification: FARM's main contribution. FARM keeps FL-AT's states and edges, not its rewards or final states.</li>
+<li><strong>Done and failed.</strong> The final state needs every hard clause satisfied, and only a task with a hard goal has one. The rejection well is entered when a hard clause is violated. Both end the episode.</li>
+<li><strong>Goals and rules.</strong> A goal asks for something to happen; a rule only limits. Only Existence and ExistenceTwo are goals.</li>
+<li><strong>Order of five episodes.</strong> Finished &gt; started &gt; not started ≥ soft break &gt; hard break. Every reward keeps it.</li>
+<li><strong>Three kinds of reward.</strong> Progress pays events closed. Fixed: +10 completion, −1 soft break, −5 soft clause pending at the end. A hard break costs most.</li>
+<li><strong>Two checks.</strong> The loop check refuses an RM with a loop paying more than zero. The order check verifies the five-episode order.</li>
+<li><strong>Rule-only tasks.</strong> No final state. A trigger costs one unit per owed event; each answering event pays one back.</li>
+<li><strong>Simplification.</strong> States with the same outgoing edges and the same ending are merged.</li>
+<li><strong>The Critic.</strong> Six inputs. It accepts the RM or rejects it with comments, and never edits it. It judges the clauses against the task.</li>
+<li><strong>Output.</strong> Seven-field text: ARM-FM's format plus final and rejecting states and one event expression per transition.</li>
+</ul>
+<h3>Not on the slides</h3>
+<ul>
+<li><strong>Loops pay zero.</strong> Any loop adds up to zero: potential-based shaping, potential −Φ, no discount.</li>
+<li><strong>What Φ counts.</strong> The fewest events to finish plus, per soft clause, the most events it may still need.</li>
+<li><strong>Why these values.</strong> A soft break is a tenth of completion, so one does not outweigh finishing. The defaults came from trials on many tasks.</li>
+<li><strong>Hard-break formula.</strong> c = 1, N = 1 (default), γ = 0.99, T the step limit. It holds only if at most N soft rules break per step. The well edge also takes back progress.</li>
+<li><strong>Soft, pending, pruned.</strong> Soft clauses never change the final condition. A pending hard Response blocks finishing, not the episode. A hard goal with no reachable final edge fails the build.</li>
+<li><strong>Goal test.</strong> One step with nothing true on the DFA: satisfied means rule, pending means goal. Response is a rule.</li>
+<li><strong>Clues measured.</strong> On 41 known mistakes the Critic flags at its first call 12 (30%) without the clues, 23 (56%) with them.</li>
+<li><strong>Environment not judged.</strong> The RM may have edges the environment never takes.</li>
+<li><strong>Independence.</strong> The Critic sees none of the earlier attempts.</li>
+</ul>
+<h3>Where it comes from</h3>
+<ul>
+<li><strong>FL-AT.</strong> Middleton et al., 2020. It builds an RM from MONA's DFAs and user rewards; FARM keeps the structure only.</li>
+<li><strong>MONA.</strong> Henriksen et al., 1995. It returns the DFAs.</li>
+<li><strong>Potential-based shaping.</strong> Ng et al., 1999. The form of the progress reward.</li>
+<li><strong>ARM-FM.</strong> Creus Castanyer et al., 2026. The source of the text format.</li>
+<li><strong>Sutton and Barto, 2018.</strong> Agents collect as much reward as they can.</li>
+<li><strong>Huang et al., 2025.</strong> Hallucination survey.</li>
+<li><strong>Our own.</strong> Goal or rule kind, compiler clues, warnings, reward values.</li>
+</ul>
+<h3>If they ask</h3><div class="quiz">
+<details class="q"><summary>Is reward farming possible?</summary><p>«No. El progreso es una diferencia, así que cada bucle suma cero. Y una comprobación rechaza la RM si algún bucle suma más de cero.»</p><p class="bk">Backup: <a href="../#/38">slide 38</a></p></details>
+<details class="q"><summary>How do you price a hard break?</summary><p>«Sin preferencias cuesta −10. Con preferencias debe costar más que romperlas en cada paso; con 300 pasos son unos −96. Además se quita el progreso ya cobrado.»</p><p class="bk">Backup: <a href="../#/38">slide 38</a></p></details>
+<details class="q"><summary>Goal or rule: how do you decide?</summary><p>«Con una prueba sobre el DFA: un paso sin eventos. Si queda satisfecha, es una regla; si queda pendiente, un objetivo.»</p><p class="bk">Backup: <a href="../#/36">slide 36</a></p></details>
+<details class="q"><summary>And a task with only rules?</summary><p>«No tiene estado final. Cada disparo cuesta una unidad por evento debido y cada respuesta la devuelve.»</p><p class="bk">Backup: <a href="../#/38">slide 38</a></p></details>
+<details class="q"><summary>Why another LLM as Critic?</summary><p>«Una revisión solo vale si es independiente. La compilación rechaza el mismo modelo. Por defecto, deepseek-v4.1-flash genera y glm-5.3-flash critica.»</p><p class="bk">Backup: <a href="../#/41">slide 41</a></p></details>
+<details class="q"><summary>What do the clues add?</summary><p>«Son tres datos exactos del compilador. Sin pistas el Critic detecta 12 de 41 errores; con pistas, 23 de 41.»</p><p class="bk">Backup: <a href="../#/39">slide 39</a></p></details>
+<details class="q"><summary>If an RM is wrong, whose fault?</summary><p>«De los dos. La RM sale exacta de las cláusulas: el Generador propuso algo mal y el Critic no lo vio.»</p></details>
+</div>
+<h3>The thesis does not say</h3>
+<ul>
+<li><strong>How many attempts does the loop allow?</strong> This part gives no limit.</li>
+<li><strong>How sensitive are the reward values?</strong> They came from trials; no ranges are given.</li>
+<li><strong>How is N chosen for a task?</strong> It is a setting, 1 by default.</li>
+</ul>
+<details class="more"><summary>Further detail, for a second read</summary><ul>
+<li><strong>Well also for unreachable finish.</strong> With a hard goal, edges into states that cannot reach a final state go to the well. One well is enough: each edge carries its own price.</li>
+<li><strong>Rule-only examples.</strong> A rule-only episode collects at most zero. shop-siren: ringing costs −1, turning it off pays +1. shop-serve: a client owes three events, −3, each paying +1.</li>
+<li><strong>Simplification example.</strong> "Whenever the box falls, try to pick it up again on your very next move", a soft ChainResponse: u2, entered on a break, behaves like u0, so the merge drops it and the break still pays −1. Merged states pay the same, lead to the same states, end an episode alike.</li>
+<li><strong>Critic prompt tuning.</strong> Like the Generator's, tuned on separate tasks, never on those the evaluation scores.</li>
+<li><strong>The three compiler clues.</strong> Each clause in plain words with its failure cost; redundant hard clauses; the events any finished episode needs.</li>
+<li><strong>The two warnings.</strong> No hard goal, so no final state: right for a task of only rules or preferences, a mistake when the task commands something. Soft clause with no effect: hard clauses already cover it.</li>
+<li><strong>Repair example.</strong> Task: move the ball off the door before taking the key, and pick up the box in the other room. The Critic rejected a first answer whose soft Precedence gives no reward for moving the ball, asked for a soft Existence(blocker_moved) and accepted the second.</li>
+<li><strong>Thinking levels.</strong> None, low, medium, high, max; default max. Higher means more tokens, more cost.</li>
+<li><strong>Verdict on the running examples.</strong> The Critic accepted all three RMs at the first attempt, each with NO CHANGES NEEDED.</li>
+<li><strong>Sequence example.</strong> Nine intersection states, five breaking an order. RM: five states, eleven transitions, final u4, well u2. All three steps at once pay +13. Breaks cost −10 from u0, −11 from u1.</li>
+<li><strong>Events owed in detail.</strong> With a final state: the fewest events to it, each step counting the propositions its guard needs. Each soft clause adds the longest path in its own automaton times its chain weight. A violated state counts zero.</li>
+<li><strong>Dropped key example.</strong> Six intersection states. RM: five states, ten transitions, well u4. Drop −1, pick-up +1, a step without the key after a drop −10. Doing the task totals +11, leaving the key −11, nothing happening 0.</li>
+<li><strong>Careful key RM.</strong> The soft Absence is folded: losing the key is a loop costing −1. Two states, three transitions, no well.</li>
+</ul></details>
+<h2 id="4-limitations-and-how-it-was-evaluated">4. Limitations and how it was evaluated</h2>
+<p><strong>In one line.</strong> Three limits bound what FARM states and reads. Two experiments on a 126-task benchmark test that it builds right RMs and that an agent learns from them.</p>
+<h3>What matters</h3>
+<ul>
+<li><strong>Ambiguous wording.</strong> A sentence can read two ways and the Generator takes one. A zombie-lanes task reads as one NotCoExistence clause or two Absence clauses, and it takes the second.</li>
+<li><strong>Anomalies.</strong> FARM assumes the task can be done. The Generator cannot refuse, so an anomaly shows only when a later check rejects its clauses.</li>
+<li><strong>Three kinds of anomaly.</strong> Facts that cannot be observed, events that cannot occur, and parts of the task that contradict each other.</li>
+<li><strong>What the templates cannot state.</strong> A condition that combines propositions or clauses, and "as much or as little as possible".</li>
+<li><strong>Two claims, two experiments.</strong> Generation: FARM builds a right RM from plain language, measured as built, right, robust and size. Training: an agent trained on it learns the task.</li>
+<li><strong>ARM-FM as framework and baseline.</strong> Same agent and parameters, so only the RM generation differs. A no-RM baseline is trained too.</li>
+<li><strong>The benchmark.</strong> 126 tasks in eight groups: ARM-FM's MiniGrid key levels, plus rules and events, mostly in four small environments made for the thesis.</li>
+<li><strong>When a task is learned.</strong> Each run plays 100 judged episodes in the main setting, scored by a judge. A run passes at a judged success of 0.8 or more. A task is learned when at least two runs pass.</li>
+</ul>
+<h3>Not on the slides</h3>
+<ul>
+<li><strong>ARM-FM here is a reconstruction.</strong> Built from its paper's appendices and, for MiniGrid tasks, the first author's public repository, with no official code. It may differ from the original.</li>
+<li><strong>Default pair.</strong> Generator <code>deepseek-v4.1-flash</code>, Critic <code>glm-5.3-flash</code>, in both methods.</li>
+<li><strong>Why only 60 tasks train.</strong> The 60 stand for the rest. Eighteen tasks have no goal and an idle agent passes them.</li>
+<li><strong>Generation experiment size.</strong> More variations of 52 tasks: 266 RMs per method.</li>
+<li><strong>Edges, not transitions.</strong> ARM-FM also writes transitions that stay in a state, and FARM writes one per combination of events.</li>
+<li><strong>The two smaller studies.</strong> 46 hard texts, three runs each: 138 per setting. Other models play both roles and the prompts were tuned for the default pair, which may favour it.</li>
+<li><strong>Judge details.</strong> A program with a hand-written labelling function per environment. An episode also fails if the RM ends it within a tenth of the solving plan's length.</li>
+<li><strong>Scripted-plan check.</strong> It plays a solving plan and wrong plans through the RM. A plan that breaks a hard clause must never reach a final state. An RM is built when it passes this check, its Critic and its method's own checks.</li>
+<li><strong>Training settings.</strong> 47 tasks: 1.5M steps, 3 runs. The 2 pilot tasks: 0.5M steps, 2 runs. The shop has its own setting.</li>
+<li><strong>The further environments.</strong> Zombie lanes: 9×9, gaps of 3, 2, 1 or 0 rows. Shop: five levels, FARM's RM growing from 5 to 33 states.</li>
+</ul>
+<h3>Where it comes from</h3>
+<ul>
+<li><strong>ARM-FM.</strong> Creus Castanyer et al., 2026. FARM keeps its framework and agent, and changes only how the RM is built.</li>
+<li><strong>MiniGrid, BabyAI, XLand-MiniGrid.</strong> Chevalier-Boisvert et al., 2023 and 2019; Nikulin et al., 2024. Environments of the base group and of the ARM-FM paper tasks.</li>
+<li><strong>PPO and curricula.</strong> Schulman et al., 2017, the learner; Narvekar et al., 2020, easier versions first.</li>
+<li><strong>Our own.</strong> The judge, the scripted plans and four small environments.</li>
+</ul>
+<h3>If they ask</h3><div class="quiz">
+<details class="q"><summary>What can FARM not do?</summary><p>«Tiene tres límites: frases ambiguas, tareas que no se pueden hacer y condiciones que las plantillas no expresan.»</p></details>
+<details class="q"><summary>What if the task cannot be done?</summary><p>«FARM supone que se puede hacer. El Generador no puede negarse. Si se rechazan todos los intentos, la tarea queda sin RM.»</p></details>
+<details class="q"><summary>Why not "kill as many zombies as you can"?</summary><p>«Una cláusula se cumple o se rompe en todo el episodio, y LTLf no cuenta sin un límite. Es más simple dar una recompensa por evento en el entorno.»</p></details>
+<details class="q"><summary>How do you know an RM is right?</summary><p>«La RM de FARM es correcta si sus cláusulas coinciden con una respuesta aceptada, igual o por fórmula equivalente.»</p><p class="bk">Backup: <a href="../#/45">slide 45</a></p></details>
+<details class="q"><summary>Is the ARM-FM comparison fair?</summary><p>«Mismo agente y mismos parámetros: solo cambia cómo se genera la RM. Nuestro ARM-FM es una reconstrucción y puede diferir del original.»</p></details>
+<details class="q"><summary>Why a judge?</summary><p>«La recompensa de FARM y ARM-FM sale de una RM que puede estar mal. Por eso decide un juez: un programa que comprueba las cláusulas esperadas sobre los eventos.»</p></details>
+<details class="q"><summary>Why only 60 tasks?</summary><p>«Las 60 representan al resto. Dieciocho no tienen meta y un agente inactivo las pasa, así que no prueban nada.»</p></details>
+</div>
+<h3>The thesis does not say</h3>
+<ul>
+<li><strong>Why a pass bar of 0.8 and two runs?</strong> The chapter gives the thresholds, no reason.</li>
+<li><strong>How often do ambiguity and anomalies occur?</strong> It gives cases, no rate.</li>
+</ul>
+<details class="more"><summary>Further detail, for a second read</summary><ul>
+<li><strong>Task wording guide.</strong> <code>docs/LTLF_TASK_LANGUAGE.md</code> lists the readings found and how to write each.</li>
+<li><strong>Task, experiment, run.</strong> A task holds text, environment, goal, variations, accepted answers, scripted plans. An experiment tests a claim; a run executes one task.</li>
+<li><strong>Group sizes.</strong> Base 7, pilot 2, complex 6, templates 80, box-carry 14, forcing 4, forced start 2, shop 11: 126, of which 15 retrain another task's RM or serve further comparisons.</li>
+<li><strong>ARM-FM not scored right.</strong> It stores no clauses, so its RMs are not scored as right.</li>
+<li><strong>Robustness outcomes.</strong> With two or more built variations: identical RMs, same size without being identical, or different sizes.</li>
+<li><strong>The two studies.</strong> Thinking level, none to max. Other models, playing both roles.</li>
+<li><strong>What each method trains on.</strong> FARM and ARM-FM train on their RM's reward, only where built, and the agent sees its RM state. No RM uses the environment's reward.</li>
+<li><strong>Shared no-RM runs.</strong> With no RM, tasks sharing environment, layout and setting share runs: 19 sets cover the 60 tasks.</li>
+<li><strong>Soft-only tasks.</strong> With no goal and only soft rules, a run is compared with an idle agent: soft breaks and unmet soft rules no higher, one lower, labels changing more often.</li>
+<li><strong>No RM built.</strong> The task counts as not learned.</li>
+<li><strong>ARM-FM paper tasks.</strong> DoorKey, UnlockToUnlock (BabyAI) and XLand-MiniGrid. XLand trains alone or in mixes of three or five tasks.</li>
+<li><strong>Falling box setups.</strong> Falls that allow picking the box up next move: 100% (default), 75%, 50%, 25%. Each trains with the rule hard and soft.</li>
+<li><strong>Lane variants.</strong> The hard rule on the top lane alone, or plus a soft rule on the other two. Cacti stun for two steps and add a soft rule: four RMs, two from clauses we chose among FARM's. With a soft rule, penalties are divided by 9.6: -10 hard, about -0.1 soft.</li>
+<li><strong>Shop sizes and curricula.</strong> Default 8×8; each level also trains at 3×3, 5×5, 7×7. Curricula: growing shop; siren or falls off until the agent serves; curriculum of tasks. Runs train 5M steps, 15M for the curriculum of tasks.</li>
+<li><strong>Hardware.</strong> A PC (AMD Ryzen 9 9900X, 64 GB of RAM, RTX 5070 with 12 GB); the rest on the university cluster.</li>
+<li><strong>60 from 126.</strong> 18 left out: 17 template tasks, one complex. 28 of 80 template tasks train, 5 of 6 complex, 2 pilot, 5 shop tasks twice, 11 step-by-step.</li>
+</ul></details>
+<h2 id="5-results">5. Results</h2>
+<p><strong>In one line.</strong> FARM builds a right RM for 265 of 266 RMs asked, and agents on its RMs learn 43 of the 60 tasks, but a right RM does not always teach the task.</p>
+<h3>What matters</h3>
+<ul>
+<li><strong>FARM builds 265 of 266 RMs.</strong> All are right: their clauses match an accepted answer. The rebuilt ARM-FM builds 152 (57.1%); its rightness is not measured.</li>
+<li><strong>ARM-FM stumbles on tasks with no goal.</strong> Its 114 unbuilt RMs pass its Critic and fail the scripted-plan check. In 57 the start state is final.</li>
+<li><strong>No rewarding loops in FARM.</strong> 24 of ARM-FM's 152 built RMs have one, none of FARM's 265: its compiler refuses any RM with one. On the 152 both built, median edges are 6.5 against 4.</li>
+<li><strong>Rewording barely changes FARM's RM.</strong> It gives the same RM for every variation on 47 of 52 tasks, ARM-FM on 3 of 29.</li>
+<li><strong>Thinking brings the gain; other models work.</strong> The default pair gets 105 of 138 right at none, 138 at high; max only raises the time. Haiku 5.5, GPT-6 Luna and Qwen3.8 27B get all or all but one.</li>
+<li><strong>FARM learns more tasks.</strong> ARM-FM paper tasks, of 16: FARM 11, rebuilt ARM-FM 6, no RM 3. The 60 tasks: FARM 43, ARM-FM 29.</li>
+<li><strong>A right RM is not enough.</strong> FARM leaves 17 of the 60 unlearned. Nine ask to react to events. The other eight point to reward on the way, training time and environment size.</li>
+<li><strong>Reacting to events.</strong> Falling box: with a hard rule, the fewer falls can be picked up, the fewer methods learn. Lanes: FARM's agents put the hard rule first. Shop: the more the task asks, the less is learned.</li>
+</ul>
+<h3>Not on the slides</h3>
+<ul>
+<li><strong>How the 266 are counted.</strong> 111 tasks give one RM each, 52 of them have 155 more variations. Both methods use the default pair at thinking max.</li>
+<li><strong>The one RM not built.</strong> <code>shop-boil~p2</code>: the generator assumed a shop event that is not real. The Critic accepted it, the scripted-plan check refused it before any agent trained.</li>
+<li><strong>ARM-FM failures by first problem.</strong> Start state final 57, soft break costs nothing 27, hard break reaches a final state 20, plan ends in no final state 9, labelling function crashes 1.</li>
+<li><strong>Rules that only forbid or react.</strong> Doing nothing already meets them, so the model usually marks the start state final. ARM-FM builds only 4 of these 74 RMs.</li>
+<li><strong>Siren task.</strong> FARM charges −1 per ring, pays +1 when it is turned off, and +11 for the exit. ARM-FM pays +0.1 for the first two turn-offs, then nothing.</li>
+<li><strong>Rebuild against its paper.</strong> The paper's values are read by eye. On DoorKey 16×16 with new layouts the rebuild reaches 0.89, the paper about 0.03, but the learner differs.</li>
+<li><strong>Soft rules.</strong> A third of the 60 tasks have one. With no RM the agents leave it unmet in every episode.</li>
+</ul>
+<h3>Where it comes from</h3>
+<ul>
+<li><strong>ARM-FM.</strong> Creus Castanyer et al., 2026. The baseline, rebuilt for this thesis; it writes an RM as a chain of steps. FARM writes clauses from templates and separates hard from soft.</li>
+<li><strong>MiniGrid, BabyAI, XLand-MiniGrid.</strong> Chevalier-Boisvert et al., 2023; Chevalier-Boisvert et al., 2019; Nikulin et al., 2024. The environments of the ARM-FM paper tasks.</li>
+<li><strong>Falling box, zombie lanes, shop.</strong> Made for this thesis.</li>
+</ul>
+<h3>If they ask</h3><div class="quiz">
+<details class="q"><summary>Why does the rebuilt ARM-FM build only 152 RMs?</summary><p>«57 de las 114 RMs que no construye fallan así: su formato espera una meta que paga +1. Si la regla solo prohíbe o reacciona, ya se cumple al inicio y el modelo suele marcar el estado inicial como final. El episodio acaba antes de que el agente actúe.»</p></details>
+<details class="q"><summary>How do you know FARM's RMs are right?</summary><p>«Una RM es correcta si sus cláusulas coinciden con una respuesta aceptada de la tarea. Lo cumplen las 265 RMs construidas. De ARM-FM no lo medimos.»</p></details>
+<details class="q"><summary>Why use max thinking if high is enough?</summary><p>«Esperábamos que max diera más RMs correctas. Con high el par por defecto ya acierta las 138, y max solo sube el tiempo de 20 a 88 segundos.»</p><p class="bk">Backup: <a href="../#/41">slide 41</a>, <a href="../#/42">slide 42</a></p></details>
+<details class="q"><summary>Does FARM beat ARM-FM everywhere?</summary><p>«No. FARM aprende 43 de las 60 tareas y ARM-FM 29. Con meta, ARM-FM aprende algunas más. La ventaja de FARM está en las tareas sin meta, porque ARM-FM no construyó la RM de la mayoría.»</p></details>
+<details class="q"><summary>If the RM is right, why does the agent not learn?</summary><p>«La RM dice qué pide la tarea, pero el agente depende también de la recompensa por el camino, del tiempo y del entorno. Las siete tareas que solo aprende ARM-FM están en BlockedUnlockPickup, donde la RM de FARM deja sin recompensa parte del camino; es la causa más probable.»</p></details>
+<details class="q"><summary>What did the zombie lanes and the shop show?</summary><p>«En los carriles, el agente de FARM pone la regla primero y casi ignora las preferencias. En la tienda, cuanto más pide la tarea, menos se aprende, con RM y sin ella.»</p></details>
+</div>
+<h3>Numbers to know</h3>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Number</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RMs built</td>
+<td>FARM 265 of 266, ARM-FM 152 of 266</td>
+</tr>
+<tr>
+<td>Rewarding loops</td>
+<td>FARM 0 of 265, ARM-FM 24 of 152</td>
+</tr>
+<tr>
+<td>Same RM for all variations</td>
+<td>FARM 47 of 52 tasks, ARM-FM 3 of 29</td>
+</tr>
+<tr>
+<td>Default pair, right of 138</td>
+<td>105 at none, 134 at low, 138 at high</td>
+</tr>
+<tr>
+<td>Tasks learned, ARM-FM paper, of 16</td>
+<td>FARM 11, ARM-FM 6, no RM 3</td>
+</tr>
+<tr>
+<td>Tasks learned, of 60</td>
+<td>FARM 43, ARM-FM 29, no RM 23</td>
+</tr>
+<tr>
+<td>Both, FARM only, ARM-FM only, neither</td>
+<td>22, 21, 7, 10</td>
+</tr>
+<tr>
+<td>FARM's right RM, task not learned</td>
+<td>17 of 60</td>
+</tr>
+<tr>
+<td>Zombie through the top lane, top-lane task</td>
+<td>FARM 3.6%, no RM 8.8%</td>
+</tr>
+<tr>
+<td>Shop tasks learned, of 15</td>
+<td>FARM 8, no RM 8</td>
+</tr>
+</tbody>
+</table>
+<h3>The thesis does not say</h3>
+<ul>
+<li><strong>How right are ARM-FM's 152 built RMs?</strong> Not measured; it stores no clauses.</li>
+<li><strong>Why does ARM-FM learn the seven BlockedUnlockPickup tasks?</strong> The missing reward is the likely cause; no run isolates it.</li>
+</ul>
+<details class="more"><summary>Further detail, for a second read</summary><ul>
+<li><strong>Critic rounds.</strong> FARM: a second round on 3 of 265 RMs. ARM-FM: more rounds on 20 of 152, 19 rejected by the Critic, one by its format checks.</li>
+<li><strong>ARM-FM's best groups.</strong> It builds every base and pilot RM and 15 of the 16 box-carry ones.</li>
+<li><strong>What ARM-FM pays.</strong> Each step pays +0.05 to +0.4, the last usually +1. It writes in steps the task does not name, and holds steps, not rules.</li>
+<li><strong>Edges and clauses.</strong> FARM joins every clause's automaton. States: both median 4. With one or two clauses (101 of 152) both median 4 edges; with three or more, FARM 11, ARM-FM 5.</li>
+<li><strong>Side by side.</strong> DoorKey: FARM enters u1 on the key, a broken order enters the well; ARM-FM has no state for it. Blocked box: ARM-FM pays each step before the box, FARM only the box.</li>
+<li><strong>Open-weight models.</strong> gpt-oss-120b, the largest, gets 126 right; Qwen3.8 27B all 138, on one cluster GPU in 381 s. Thinking off: none above 109. PC-size models: best, Gemma 4 12B, 111.</li>
+<li><strong>XLand shortfall.</strong> The rebuild falls short of its paper in the mixes, likely from training time: 5M steps shared among tasks. FARM is at or above it on every row.</li>
+<li><strong>Learned by kind.</strong> FARM / ARM-FM / no RM: step-by-step (11) 11 / 8 / 3; no goal (15) 14 / 4 / 9; with a goal (23) 15 / 17 / 10; shop (11) 3 / 0 / 1. FARM learns 21 that ARM-FM does not, 18 where ARM-FM built no RM.</li>
+<li><strong>Time and size.</strong> At 4.5M steps, not 1.5M, FARM learns the forced-start task (0.80 to 0.85 against 0.55 to 0.67); one BlockedUnlockPickup task stays unlearned. KeyCorridor: rooms of size 3 and 4, not 5 or 6.</li>
+<li><strong>Falling box.</strong> A run passes at 80% of the episodes it can solve. Hard rule, failing runs: FARM's agents pick the box up, put it down and walk to the exit; ARM-FM's stall; no RM learns every setup. Soft rule: all learn all.</li>
+<li><strong>Zombie lanes.</strong> No ARM-FM RM for the two lanes tasks. With a three-row gap FARM's agents never defend the other lanes; no-RM agents kill about twice as many.</li>
+<li><strong>Shop curricula.</strong> Growing shop: FARM learns cooking. Holding an event back: deliver + falls everywhere, cook + siren at 3×3. Curriculum of tasks: stage 3 in 4 of 6 FARM runs, 5×5 in none; furthest, cooking with both events at 3×3, in training.</li>
+</ul></details>
+<h2 id="6-conclusions-future-work-and-the-rest">6. Conclusions, future work and the rest</h2>
+<p><strong>In one line.</strong> FARM turns plain-language tasks into right RMs with no expert in between.</p>
+<h3>What matters</h3>
+<ul>
+<li><strong>The aim.</strong> Plain-language tasks become RMs with no expert; 265 of 266 requested RMs were built, none edited.</li>
+<li><strong>Guarantees, traceable.</strong> No requirement beyond the clauses, no rewarding loops; each state and reward can be traced.</li>
+<li><strong>Rules and preferences.</strong> One task can mix a goal, an order, hard rules and soft preferences, or have no goal.</li>
+<li><strong>Wording changes little.</strong> The same clauses always give the same RM.</li>
+<li><strong>Better than ARM-FM.</strong> ARM-FM built just over half of the 266. Two cheap models work; more reasoning helps.</li>
+<li><strong>Open issues.</strong> They come from language, RMs and environments.</li>
+</ul>
+<h3>Not on the slides</h3>
+<ul>
+<li><strong>Only the RM changes.</strong> Labelling functions, state descriptions and training are ARM-FM's; its paper has no code, so it was rebuilt, on two small, cheap models.</li>
+<li><strong>Out of reach.</strong> As much or as little as possible, and unbounded counting; templates count only to two.</li>
+<li><strong>Size grows with clauses.</strong> One automaton per clause: states can grow exponentially; boil has 65 states, 10,662 transitions.</li>
+<li><strong>Nested LTLf.</strong> Three chained Response clauses: 8 states, 55 transitions; one nested formula: 4 and 15, but loses each clause's known price.</li>
+<li><strong>No refusal.</strong> The Generator returns clauses only, so an anomalous task ends in failed attempts or near-miss clauses.</li>
+<li><strong>Unused transitions.</strong> The compiler cannot know what the environment rules out; some never fire.</li>
+</ul>
+<h3>Where it comes from</h3>
+<ul>
+<li><strong>ARM-FM.</strong> Creus Castanyer et al., 2026 (ICLR): a model writes the RM as text. FARM changes only the RM.</li>
+<li><strong>Templates.</strong> Declare (Pesic and van der Aalst, 2006) via IBM NL2LTL (Fuggitti and Chakraborti, 2023), extended in a public fork.</li>
+<li><strong>FL-AT.</strong> Middleton et al., 2020; extended in a public fork.</li>
+<li><strong>LTLf.</strong> De Giacomo and Vardi, 2013: LTL over finite sequences.</li>
+<li><strong>Hard and soft.</strong> Planning (Gerevini and Long, 2006).</li>
+</ul>
+<h3>If they ask</h3><div class="quiz">
+<details class="q"><summary>What does FARM guarantee?</summary><p>«La RM no añade requisitos fuera de las cláusulas y no tiene bucles de recompensa. El modelo aún puede elegir cláusulas equivocadas.»</p></details>
+<details class="q"><summary>What are the limits?</summary><p>«Tres: el lenguaje es ambiguo, las RM no sirven para maximizar ni contar sin límite, y algunos entornos son demasiado complejos.»</p></details>
+<details class="q"><summary>Why not a model that writes LTLf?</summary><p>«Las plantillas dan a cada cláusula significado, autómata y precio conocidos. Un modelo que escribe LTLf los perdería, aunque podría dar RM más pequeñas.»</p><p class="bk">Backup: <a href="../#/23">slide 23</a></p></details>
+<details class="q"><summary>Do the RMs get too big?</summary><p>«Sí, crecen con las cláusulas, hasta de forma exponencial. La tarea boil, con seis reglas, tiene 65 estados.»</p><p class="bk">Backup: <a href="../#/46">slide 46</a></p></details>
+<details class="q"><summary>Why does ARM-FM learn where FARM fails?</summary><p>«La causa probable es que la RM de FARM premia solo lo que dice la tarea. Un paso que el entorno necesita y la tarea no nombra no recibe recompensa.»</p><p class="bk">Backup: <a href="../#/45">slide 45</a></p></details>
+<details class="q"><summary>What if the task cannot be done?</summary><p>«El Generador solo devuelve cláusulas y no puede rechazar. Proponemos un campo de rechazo con su motivo.»</p><p class="bk">Backup: <a href="../#/24">slide 24</a></p></details>
+</div>
+<h3>The thesis does not say</h3>
+<ul>
+<li><strong>How does RM size grow with the kind of rules?</strong> Not measured.</li>
+<li><strong>Does it save users time or energy?</strong> No user study; not measured.</li>
+</ul>
+<details class="more"><summary>Further detail, for a second read</summary><ul>
+<li><strong>Events owed.</strong> The events still needed to finish the task. Each state of an RM that FARM builds owes a number of them; progress pays as it falls.</li>
+<li><strong>Final state.</strong> A state where every hard clause is satisfied. Reaching it ends the episode; only a task with a hard goal has one.</li>
+<li><strong>Learned.</strong> At least two runs pass, a run at 0.8 or more judged success; an unbuilt RM counts as not learned.</li>
+<li><strong>Re-arming and folding.</strong> A re-armed soft rule watches for the next break, so every break costs again. A folded Absence adds no state; its break becomes a loop that costs reward.</li>
+<li><strong>Task schema.</strong> The clauses of a task with the propositions left open. Tasks of one schema get RMs of one shape.</li>
+<li><strong>Default thinking level.</strong> Levels run from none to max; FARM uses max by default.</li>
+<li><strong>Variation.</strong> One text of a task: its own, or reworded. Each gives its own RM.</li>
+<li><strong>The well.</strong> One rejecting state, which an RM may lack. An edge leads there when a step breaks a hard clause or, with a hard goal, makes the task impossible; each such edge carries its own price.</li>
+<li><strong>ARM-FM against FARM.</strong> Some of ARM-FM's RMs have rewarding loops. Agents tend to learn more tasks with FARM's RMs than ARM-FM's or no RM.</li>
+<li><strong>Ambiguity and the guide.</strong> Where a sentence reads two ways the Generator takes one. A guide to task wording gives the readings found and how to write each.</li>
+<li><strong>Infeasible hard rules.</strong> When a hard rule is often infeasible, agents trained with an RM avoid it and solve the task less often than with no RM; as a preference, they learn it in every run.</li>
+<li><strong>First steps of future work.</strong> Measure how RM size grows with the number and kind of rules; ask a model that writes LTLf for formulas the catalogue cannot state and run the same checks; find how a count would be written as a clause and priced.</li>
+<li><strong>Sustainable Development Goals.</strong> High relation with SDG 9, low with SDGs 8, 12 and 16; no user study; time and energy not measured.</li>
+<li><strong>AI usage.</strong> Grounding, then plan and code, the human last. The developer writes the important code, agents most of the side code and draft text and figures from the authors' notes.</li>
+<li><strong>Development tools.</strong> Orca, LaTeX, Python, Visual Studio Code and a web interface with a task settings page and an RM viewer.</li>
+</ul></details>
+<h2 id="7-where-the-thesis-can-be-challenged">7. Where the thesis can be challenged</h2>
+<p><strong>In one line.</strong> Four pairs of passages differ, and three claims are likely, not proven.</p>
+<h3>Two passages that differ</h3>
+<ul>
+<li><strong>Four problems or three.</strong> The critique names four problems of ARM-FM; the proposed approach says three, and reproducibility has no aim. «Son cuatro problemas. Tres son objetivos de la tesis; la reproducibilidad explica por qué reconstruimos ARM-FM.»</li>
+<li><strong>A human always or sometimes.</strong> ARM-FM's RMs "partially" depend on a human; later, "a person has to check each RM". 3 of its 7 settings needed one. «A veces: 3 de 7 casos del artículo. Nuestro objetivo es una RM sin experto.»</li>
+<li><strong>Priority and the formula.</strong> Priority does not alter the formulas; Step 3 tells hard from soft. Yet Step 2.2 already re-arms soft clauses. «La fórmula no cambia con la prioridad, pero ya en el paso 2.2 una preferencia recibe una arista para recuperarse.»</li>
+<li><strong>Same RM or little change.</strong> The heading says the same RM regardless of wording; the text says rephrasing has little effect. 47 of 52 tasks give one RM for every variation. «Cambiar la redacción cambia poco la RM: 47 de 52 tareas dan la misma.»</li>
+</ul>
+<h3>Likely, not proven</h3>
+<ul>
+<li><strong>FARM fails where ARM-FM learns.</strong> Seven BlockedUnlockPickup tasks only ARM-FM learns. The thesis suggests missing reward on the way to the box; no run isolates it. «La causa más probable es que la RM de FARM premia solo lo que dice la tarea. Ningún experimento lo aísla.»</li>
+<li><strong>XLand shortfall.</strong> The rebuild falls short of its paper in the mixes; "The likely reason is training time." «La causa probable es el tiempo de entrenamiento. Nuestra ventaja es sobre la reconstrucción, no sobre el artículo.»</li>
+<li><strong>A model that writes LTLf.</strong> It "could" give smaller RMs (4 states against 8), but "it still needs testing". «Podría dar RM más pequeñas, pero no lo hemos probado.»</li>
+</ul>
+<script>
+const b=document.getElementById('all');let open=false;
+b.onclick=()=>{open=!open;document.querySelectorAll('details.q').forEach(d=>d.open=open);b.textContent=open?'Hide all answers':'Show all answers';};
+</script></body></html>
