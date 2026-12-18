@@ -234,6 +234,10 @@ html.reveal-print .farm-intro *, html.reveal-print .farm-intro *::before, html.r
 .farm-intro :is(.fi-step, .fi-small) { opacity: 0; transition: opacity 0.2s ease-in-out; }
 .farm-intro:has([data-st="6"].visible) :is(.fi-step, .fi-small) { opacity: 1; transition: opacity 0.5s ease-in-out 0.45s; }
 .reveal .farm-intro .fi-small-task { font-size: 30px; white-space: nowrap; }
+/* The same task in two other wordings, under the first line (they come and go with it, with no motion of their own). */
+.farm-intro .fi-small-texts { display: flex; flex-direction: column; align-items: flex-start; }
+.reveal .farm-intro .fi-small-also { margin-top: 18px; color: var(--muted); font: 600 22px/1.2 var(--font-text); }
+.reveal .farm-intro .fi-small-alt { margin-top: 8px; font-size: 30px; white-space: nowrap; }
 .reveal .farm-intro .fi-small img { border: 1.5px solid #bbb; border-radius: 4px; }
 /* The four steps inside the frame (left and width are those of the open box): icon over name, step and caption under. */
 .farm-intro .fi-steps { --bw: 196px; --bh: 104px; --lw: 30px; position: absolute; left: 188px; top: 293px; width: 904px; transition: top 0.7s ease-in-out 0.1s; }

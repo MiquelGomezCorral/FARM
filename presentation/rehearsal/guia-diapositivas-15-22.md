@@ -18,10 +18,10 @@ en el texto hablado, en negrita. Todas juntas: `frases-de-memoria.md`.
   - Empírica: ¿aprenden los agentes con ellas?
 
 - Clic 1,
-  - Las máquinas que construye cada método para las mismas tareas
+  - Para lo premero Evaluaremos las RM producidas por métodos basados en solo LLMs
+  - VS los nuestros formales
 - Clic 2,
-  - Qué pasa al usarlas y al no usarlas: agentes entrenados con esas máquinas y sin ninguna
-  - Todas estas tareas en distintos entornos
+  - Y luegeo, entrenaremos agentes con y sin dichas RM
 
 - No decir: cómo se mide (cuántas tareas, qué es «construida», qué es «aprendida»): va en la 16 y en la 17. Ni los
   entornos uno por uno.
@@ -31,9 +31,10 @@ en el texto hablado, en negrita. Todas juntas: `frases-de-memoria.md`.
 - Vamos a ver Las máquinas mismas:
   - Y para ello se han definido 266 tareas
     - Todas definidas aposta para este experimento
-    - desde las listas de pasos para las que se diseñó ARM-FM hasta las reglas y los prioridades que añade FARM.
+    - desde las tareas por pasos hasta las reglas y los prioridades.
     - algunas de ellas escritas varias veces con palabars distintas para comprobar la robustez ante la variabilidad del lenguaje
-- Pediremos una RM por cada texto de tarea contando como construida si, sin intervención humana, pasa su crítico y unas comprobaciones que usan las trazas de ejecuciones sintéticas para ver qué las máquinas funcionen correctamente
+- Pediremos una RM por cada texto de tarea contando como construida si, y
+- y marcaremos como correcta una RM si codifica correctamente la tarea, pasa las comprobaciones de su método, y si tras una serie de trazas sintéticas sobre ellas la máquina de recompensas penaliza o recompensa correctamente a la gente en diferentes situaciones.
 
 Clic 1, la gráfica: solo el total de cada método
 - Lo bueno de FARM: construye prácticamente todas mientras que  
@@ -45,7 +46,6 @@ Clic 1, la gráfica: solo el total de cada método
   - una parte de este set tiene fallos que podrían ser aprovechados por la gente, mientras que Farm ninguno.
   - y que las tareas definidas con otras palabras casi nunca dan la misma máquina (3 de 29 tareas); FARM, casi siempre (47 de 52)
   - Luego así como la diferencia: ARM FM añaden pasos que la tarea no nombra pero sí el entorno; las de FARM se limita solo lo que la tarea pide
-
 
 - No decir: la tabla fila por fila, ni «algunas complicaciones» (es casi la mitad sin construir), ni «ARM-FM no cumple en ninguno» (sí cumple en parte: «una parte», «casi nunca»).
 - Solo si preguntan: a la primera o tras otra ronda (está en la diapositiva de backup). Y cómo fallan las de ARM-FM: todas pasan su propio crítico y fallan la comprobación; en la mitad, la máquina da la tarea por terminada antes de empezar (57 de 114).

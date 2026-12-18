@@ -63,8 +63,9 @@
     <li><b>Built</b>:
       <ul class="x-list x-sub">
         <li>The RM encodes the task properly.</li>
-        <li>It passes its method’s checks.</li>
-        <li>Synthetic traces give the proper reward.</li>
+        <li>The RM gives proper rewards following agent behavior.</li>
+        <!-- <li>It passes its method’s checks.</li>
+        <li>Synthetic traces give the proper reward.</li> -->
       </ul>
     </li>
   </ul>
@@ -88,7 +89,7 @@
        small). FARM's file has 2 states and 3 rewarded edges; the two that go from u0 to u1 are a curved pair. The three edges
        before the box are the steps the task does not name: ball moved (u0 to u1), key picked up (u1 to u2), door opened (u2 to u3). -->
   <div class="x-example fragment" data-fragment-index="4" style="--d: 1.05s">
-    <p class="x-task-line"><b>Task:</b> Pick up the box in the other room, but try not to both drop the key while the door is still closed and open the door.</p>
+    <p class="x-task-line"><b>Task:</b> Pick up the box in the other room, but try not to drop the key.</p>
     <figure class="x-rm x-rm-arm">
       <p class="x-who armfm-name">ARM-FM<span class="x-key">Steps the task does not name</span></p>
       <svg id="x-ex-arm" viewBox="0 0 1140 122" width="1140" height="122" role="img" aria-label="Blocked box, the RM of ARM-FM"></svg>
