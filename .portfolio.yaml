@@ -12,7 +12,7 @@ descriptionLong:
     Trabajo de Fin de Máster 'FARM: A Formal Approach to Reward Machine Generation in Reinforcement Learning'. Una Reward Machine (RM) es un autómata que indica a un agente de RL en qué paso de la tarea está y qué recompensa da cada paso, pero escribirla requiere un experto. FARM la construye a partir de una tarea en lenguaje natural y una descripción del entorno, en cuatro pasos: (1) un LLM Generador divide la tarea en cláusulas, cada una una plantilla Declare de IBM NL2LTL marcada como hard (debe cumplirse) o soft (una preferencia con penalización); (2) cada cláusula pasa a una fórmula LTLf, MONA la convierte en un autómata y FL-AT hace su intersección; (3) FARM refina el resultado hasta una RM: estados finales y de fallo, fusión de estados, recompensas por progreso, ningún bucle con recompensa; (4) un LLM Crítico comprueba la RM frente a la tarea y puede devolverla. Los pasos 2 y 3 no usan ningún modelo de lenguaje. Se compara con una reconstrucción de ARM-FM en niveles de MiniGrid, BabyAI y XLand-MiniGrid y en cuatro entornos propios (zombie lanes, shop, service room, KeyGift): FARM construye 265 de 266 RMs, todas correctas y ninguna editada a mano (ARM-FM: 152), y los agentes PPO aprenden 43 de 60 tareas con FARM, 29 con ARM-FM y 23 sin RM. Incluye una CLI, una interfaz web para compilar e inspeccionar RMs, el benchmark, la memoria en LaTeX y las diapositivas de la defensa en reveal.js.
 technologies: [ai, docker, javascript, jupyter, latex, numpy, pandas, plotly, prompt-engineering, python, pytorch, reinforcement-learning, tailwind]
 tags: [class]
-logo: presentation/media/thumbs/07.png
+logo: readme/images/thumbnail_169.png
 gif: readme/images/rollouts_169.gif
 screenShoots:
   - presentation/media/thumbs/07.png
